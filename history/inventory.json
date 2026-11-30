@@ -1,0 +1,1338 @@
+{
+  "schema_version": 1,
+  "repository": "vixttha/Veraphify",
+  "tracker": 21,
+  "baseline": "add4a029312c958a5e126990fc49e802c0112c27",
+  "mechanical_merge": "ed5650085e33cf142a37de695757a4df999a7cf3",
+  "producer": "6af3c2025be3f51e02dca4e4502088c526aae6d1",
+  "runtime": "add4a029312c958a5e126990fc49e802c0112c27",
+  "records": [
+    {
+      "version": "v0.0.8.3",
+      "issue": 22,
+      "title": "Put the approved Veraphify identity on the default README and About",
+      "source": "e42e9ff321432619a6004a59164f51b002ff6055",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44645804412"
+      ],
+      "cases": [],
+      "focus_paths": [
+        "README.md",
+        "docs/verification.md"
+      ],
+      "implementation_hint": null,
+      "issue_paths": [
+        "README.md",
+        "docs/verification.md",
+        "LICENSE",
+        "docs/reuse.md"
+      ]
+    },
+    {
+      "version": "v0.0.8.4",
+      "issue": 23,
+      "title": "Reconcile the Veraphifiy naming decision with current branding records",
+      "source": "ad35c72ba34bed882ecac620899139c75951cf80",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44539607677"
+      ],
+      "cases": [],
+      "focus_paths": [
+        "brand-identity/01-strategy/creative-decision.json",
+        "brand-identity/02-naming/naming.md"
+      ],
+      "implementation_hint": null,
+      "issue_paths": [
+        "brand-identity/01-strategy/creative-decision.json",
+        "brand-identity/02-naming/naming.md",
+        "brand-identity/08-review/review.md"
+      ]
+    },
+    {
+      "version": "v0.0.8.5",
+      "issue": 17,
+      "title": "Use the canonical Veraphifiy repository in maintained evidence references",
+      "source": "ad35c72ba34bed882ecac620899139c75951cf80",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44539607677"
+      ],
+      "cases": [],
+      "focus_paths": [
+        "test-vault/ASSERTION-AUDIT.md",
+        "test-vault/LANGUAGE-AUDIT.md"
+      ],
+      "implementation_hint": null,
+      "issue_paths": [
+        "test-vault/ASSERTION-AUDIT.md",
+        "test-vault/LANGUAGE-AUDIT.md"
+      ]
+    },
+    {
+      "version": "v0.0.8.6",
+      "issue": 25,
+      "title": "Document and verify Test Vault identifier compatibility through the rebrand",
+      "source": "ad35c72ba34bed882ecac620899139c75951cf80",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44539607677"
+      ],
+      "cases": [],
+      "focus_paths": [
+        "test-vault/verify_case_run.py",
+        "test-vault/record_handoff.py",
+        ".github/workflows/test-vault.yml"
+      ],
+      "implementation_hint": null,
+      "issue_paths": [
+        ".github/workflows/test-vault.yml",
+        "test-vault/verify_case_run.py",
+        "test-vault/record_handoff.py",
+        "test-vault/go/go.mod",
+        "test-vault/typescript/package.json",
+        "test-vault/bash/workflow.tests.sh"
+      ]
+    },
+    {
+      "version": "v0.0.8.7",
+      "issue": 9,
+      "title": "Run the Graphify Vault on pull requests to its dedicated branch",
+      "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+      "source_basis": "selected historical Vault revision; PR run separately cited",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44538823809"
+      ],
+      "cases": [],
+      "focus_paths": [
+        ".github/workflows/test-vault.yml"
+      ],
+      "implementation_hint": null,
+      "issue_paths": [
+        ".github/workflows/test-vault.yml"
+      ]
+    },
+    {
+      "version": "v0.0.8.8",
+      "issue": 24,
+      "title": "Rebrand Test Vault workflow labels and coordinate any branch ref migration",
+      "source": "ad35c72ba34bed882ecac620899139c75951cf80",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44539607677"
+      ],
+      "cases": [],
+      "focus_paths": [
+        ".github/workflows/test-vault.yml"
+      ],
+      "implementation_hint": null,
+      "issue_paths": [
+        ".github/workflows/test-vault.yml"
+      ]
+    },
+    {
+      "version": "v0.0.8.9",
+      "issue": 26,
+      "title": "Complete and verify the Veraphify logo and wordmark handoff",
+      "source": "35c463cf063a9a52dc7397491978a25284743556",
+      "source_basis": "partial naming/artwork-readiness snapshot; artwork not accepted",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44631263772"
+      ],
+      "cases": [],
+      "focus_paths": [
+        "brand-identity/01-strategy/creative-decision.json",
+        "brand-identity/09-assets/manifest.json",
+        "brand-identity/04-logo/logo.md"
+      ],
+      "implementation_hint": null,
+      "issue_paths": [
+        "brand-identity/01-strategy/creative-decision.json",
+        "brand-identity/04-logo/logo.md",
+        "brand-identity/09-assets/manifest.json"
+      ]
+    },
+    {
+      "version": "v0.0.8.13",
+      "issue": 31,
+      "title": "Reject duplicate evidence in typed graph intake and citation lookup",
+      "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44538412520"
+      ],
+      "cases": [
+        "GHQ-TS-016",
+        "GHQ-TS-017"
+      ],
+      "focus_paths": [
+        "test-vault/typescript/citations.ts"
+      ],
+      "implementation_hint": "duplicate",
+      "issue_paths": [
+        "test-vault/typescript/citations.ts",
+        "test-vault/typescript/citations.test.ts",
+        "test-vault/cases.md"
+      ]
+    },
+    {
+      "version": "v0.0.8.14",
+      "issue": 32,
+      "title": "Bind the published Vault verdict to tracked inputs and copied verifier modules",
+      "source": "9a5137b731a87aaf87eb678d77a6b120a6502fa0",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44537013695"
+      ],
+      "cases": [
+        "GHQ-PS-039"
+      ],
+      "focus_paths": [
+        "test-vault/verify_receipts.py"
+      ],
+      "implementation_hint": "tracked",
+      "issue_paths": [
+        "test-vault/verify_receipts.py",
+        "test-vault/record_handoff.py",
+        ".github/workflows/test-vault.yml"
+      ]
+    },
+    {
+      "version": "v0.0.8.15",
+      "issue": 33,
+      "title": "Catch missing and invisible case rows in the copied Vault catalog parser",
+      "source": "9a5137b731a87aaf87eb678d77a6b120a6502fa0",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44537013695"
+      ],
+      "cases": [
+        "GHQ-PY-058"
+      ],
+      "focus_paths": [
+        "test-vault/validate_catalog.py"
+      ],
+      "implementation_hint": "catalog",
+      "issue_paths": [
+        "test-vault/validate_catalog.py",
+        "test-vault/verify_case_run.py"
+      ]
+    },
+    {
+      "version": "v0.0.8.16",
+      "issue": 34,
+      "title": "Explain or handle Windows-only Vault reruns with a prior-attempt handoff",
+      "source": "c692d14c59acdf04ea13d58bc2687f9ea776ff88",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44538343343",
+        "44538823809"
+      ],
+      "cases": [],
+      "focus_paths": [
+        ".github/workflows/test-vault.yml"
+      ],
+      "implementation_hint": "attempt",
+      "issue_paths": [
+        ".github/workflows/test-vault.yml",
+        "test-vault/verify_receipts.py"
+      ]
+    },
+    {
+      "version": "v0.0.8.17",
+      "issue": 35,
+      "title": "Scope four-part checkpoints by repository and exact source revision",
+      "source": "ad35c72ba34bed882ecac620899139c75951cf80",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44539607677"
+      ],
+      "cases": [],
+      "focus_paths": [
+        "test-vault/README.md"
+      ],
+      "implementation_hint": null,
+      "issue_paths": []
+    },
+    {
+      "version": "v0.0.8.18",
+      "issue": 36,
+      "title": "Provide a clean-checkout entry point for the Veraphifiy release",
+      "source": "fe1e35e3211a189dbbd711327aaccd1580209c6b",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44539607677",
+        "44621938534"
+      ],
+      "cases": [],
+      "focus_paths": [
+        "veraphifiy.mjs"
+      ],
+      "implementation_hint": "function importVersion",
+      "issue_paths": [
+        "test-vault/README.md",
+        "docs/adopter-walkthrough.md"
+      ]
+    },
+    {
+      "version": "v0.0.8.19",
+      "issue": 37,
+      "title": "Prove feature navigation across two independently pinned project versions",
+      "source": "fe1e35e3211a189dbbd711327aaccd1580209c6b",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44539607677",
+        "44621938534"
+      ],
+      "cases": [
+        "GHQ-PY-100"
+      ],
+      "focus_paths": [
+        "veraphifiy.mjs"
+      ],
+      "implementation_hint": "function readVersion",
+      "issue_paths": [
+        "test-vault/README.md",
+        "docs/adopter-walkthrough.md"
+      ]
+    },
+    {
+      "version": "v0.0.8.20",
+      "issue": 1,
+      "title": "Fail Vault validation when a registered Graphify assertion disappears",
+      "source": "ad35c72ba34bed882ecac620899139c75951cf80",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44539607677"
+      ],
+      "cases": [
+        "GHQ-PY-023",
+        "GHQ-TS-004"
+      ],
+      "focus_paths": [
+        "test-vault/verify_case_run.py"
+      ],
+      "implementation_hint": "missing",
+      "issue_paths": [
+        "test-vault/cases.md",
+        "test-vault/typescript/citations.test.ts",
+        ".github/workflows/test-vault.yml"
+      ]
+    },
+    {
+      "version": "v0.0.8.21",
+      "issue": 2,
+      "title": "Retain the Graphify handoff files and Lydite verdict from public CI",
+      "source": "ad35c72ba34bed882ecac620899139c75951cf80",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44539607677"
+      ],
+      "cases": [],
+      "focus_paths": [
+        ".github/workflows/test-vault.yml",
+        "test-vault/record_handoff.py",
+        "test-vault/evidence_bundle.py"
+      ],
+      "implementation_hint": null,
+      "issue_paths": [
+        ".github/workflows/test-vault.yml"
+      ]
+    },
+    {
+      "version": "v0.0.8.22",
+      "issue": 3,
+      "title": "Bind the Graphify handoff receipt to both graph and provenance bytes",
+      "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44538412520"
+      ],
+      "cases": [
+        "GHQ-PY-027",
+        "GHQ-PY-032"
+      ],
+      "focus_paths": [
+        "test-vault/record_handoff.py"
+      ],
+      "implementation_hint": "bundle",
+      "issue_paths": [
+        "test-vault/LANGUAGE-AUDIT.md",
+        "test-vault/record_handoff.py",
+        ".github/workflows/test-vault.yml"
+      ]
+    },
+    {
+      "version": "v0.0.8.23",
+      "issue": 4,
+      "title": "Validate the Graphify source-root identity and inventory digests in Node",
+      "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44538412520"
+      ],
+      "cases": [
+        "GHQ-JS-015",
+        "GHQ-JS-016",
+        "GHQ-JS-019"
+      ],
+      "focus_paths": [
+        "test-vault/javascript/inspect-evidence.mjs"
+      ],
+      "implementation_hint": "Source root",
+      "issue_paths": [
+        "test-vault/javascript/inspect-evidence.mjs",
+        "test-vault/LANGUAGE-AUDIT.md"
+      ]
+    },
+    {
+      "version": "v0.0.8.24",
+      "issue": 5,
+      "title": "Reject contradictory graph direction and duplicate logical edges",
+      "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44538412520"
+      ],
+      "cases": [
+        "GHQ-JS-017",
+        "GHQ-JS-018"
+      ],
+      "focus_paths": [
+        "test-vault/javascript/inspect-evidence.mjs"
+      ],
+      "implementation_hint": "Duplicate",
+      "issue_paths": [
+        "test-vault/javascript/inspect-evidence.mjs",
+        "test-vault/LANGUAGE-AUDIT.md"
+      ]
+    },
+    {
+      "version": "v0.0.8.25",
+      "issue": 6,
+      "title": "Reject ambiguous or invalid UTF-8 Graphify JSON in the Node consumer",
+      "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44538412520"
+      ],
+      "cases": [
+        "GHQ-JS-013",
+        "GHQ-JS-014"
+      ],
+      "focus_paths": [
+        "test-vault/javascript/inspect-evidence.mjs"
+      ],
+      "implementation_hint": "rejectDuplicateKeys",
+      "issue_paths": [
+        "test-vault/javascript/inspect-evidence.mjs",
+        "test-vault/LANGUAGE-AUDIT.md"
+      ]
+    },
+    {
+      "version": "v0.0.8.26",
+      "issue": 7,
+      "title": "Make Node and TypeScript reject malformed implementation citations",
+      "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44538412520"
+      ],
+      "cases": [
+        "GHQ-TS-013",
+        "GHQ-TS-015",
+        "GHQ-JS-025"
+      ],
+      "focus_paths": [
+        "test-vault/typescript/citations.ts"
+      ],
+      "implementation_hint": "location",
+      "issue_paths": [
+        "test-vault/typescript/citations.ts",
+        "test-vault/javascript/inspect-evidence.mjs",
+        "test-vault/LANGUAGE-AUDIT.md"
+      ]
+    },
+    {
+      "version": "v0.0.8.27",
+      "issue": 8,
+      "title": "Validate Graphify node label types and finite graph numbers",
+      "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44538412520"
+      ],
+      "cases": [
+        "GHQ-JS-028",
+        "GHQ-JS-029"
+      ],
+      "focus_paths": [
+        "test-vault/javascript/inspect-evidence.mjs"
+      ],
+      "implementation_hint": "Nonfinite",
+      "issue_paths": [
+        "test-vault/javascript/inspect-evidence.mjs",
+        "test-vault/LANGUAGE-AUDIT.md"
+      ]
+    },
+    {
+      "version": "v0.0.8.28",
+      "issue": 10,
+      "title": "Reject contradictory terminal case outcomes in standalone run reconciliation",
+      "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44538412520"
+      ],
+      "cases": [
+        "GHQ-PY-040"
+      ],
+      "focus_paths": [
+        "test-vault/verify_case_run.py"
+      ],
+      "implementation_hint": "contradict",
+      "issue_paths": [
+        "test-vault/verify_case_run.py",
+        "test-vault/LANGUAGE-AUDIT.md"
+      ]
+    },
+    {
+      "version": "v0.0.8.29",
+      "issue": 11,
+      "title": "Refuse invalid environment metadata before writing a passing handoff receipt",
+      "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44538412520"
+      ],
+      "cases": [
+        "GHQ-PY-046"
+      ],
+      "focus_paths": [
+        "test-vault/record_handoff.py"
+      ],
+      "implementation_hint": "runtime",
+      "issue_paths": [
+        "test-vault/record_handoff.py",
+        "test-vault/LANGUAGE-AUDIT.md"
+      ]
+    },
+    {
+      "version": "v0.0.8.30",
+      "issue": 12,
+      "title": "Bind compile-time Vault cases to their intended TypeScript diagnostics",
+      "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44538412520"
+      ],
+      "cases": [
+        "GHQ-PY-033"
+      ],
+      "focus_paths": [
+        "test-vault/verify_case_run.py"
+      ],
+      "implementation_hint": "diagnostic",
+      "issue_paths": [
+        "test-vault/verify_case_run.py",
+        "test-vault/LANGUAGE-AUDIT.md"
+      ]
+    },
+    {
+      "version": "v0.0.8.31",
+      "issue": 13,
+      "title": "Reconcile available Graphify case results when a runner step fails",
+      "source": "ad35c72ba34bed882ecac620899139c75951cf80",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44539607677"
+      ],
+      "cases": [
+        "GHQ-PY-056"
+      ],
+      "focus_paths": [
+        "test-vault/verify_case_run.py"
+      ],
+      "implementation_hint": "missing",
+      "issue_paths": [
+        ".github/workflows/test-vault.yml",
+        "test-vault/verify_case_run.py"
+      ]
+    },
+    {
+      "version": "v0.0.8.32",
+      "issue": 14,
+      "title": "Require terminal Go package success in standalone Vault reconciliation",
+      "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44538412520"
+      ],
+      "cases": [
+        "GHQ-PY-051"
+      ],
+      "focus_paths": [
+        "test-vault/verify_case_run.py"
+      ],
+      "implementation_hint": "package",
+      "issue_paths": [
+        "test-vault/ASSERTION-AUDIT.md"
+      ]
+    },
+    {
+      "version": "v0.0.8.33",
+      "issue": 15,
+      "title": "Complete and track the remaining Vault test proposals",
+      "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+      "source_basis": "partial test inventory snapshot; proposals remain",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44534637196",
+        "44538412520"
+      ],
+      "cases": [],
+      "focus_paths": [
+        "test-vault/LANGUAGE-PLAN.md",
+        "test-vault/cases.md"
+      ],
+      "implementation_hint": null,
+      "issue_paths": [
+        "test-vault/LANGUAGE-PLAN.md",
+        "test-vault/cases.md"
+      ]
+    },
+    {
+      "version": "v0.0.8.34",
+      "issue": 16,
+      "title": "Use a stable UTF-8 rejection contract in the frozen-builder test",
+      "source": "c692d14c59acdf04ea13d58bc2687f9ea776ff88",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44537901410"
+      ],
+      "cases": [
+        "GHQ-PY-009",
+        "GHQ-PY-001"
+      ],
+      "focus_paths": [
+        "test-vault/python/test_builder.py"
+      ],
+      "implementation_hint": "utf-8",
+      "issue_paths": [
+        "test-vault/ASSERTION-AUDIT.md"
+      ]
+    },
+    {
+      "version": "v0.0.8.35",
+      "issue": 18,
+      "title": "Bind Graphify observer records to the run attempt that produced them",
+      "source": "ad35c72ba34bed882ecac620899139c75951cf80",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44539607677"
+      ],
+      "cases": [
+        "GHQ-PY-053"
+      ],
+      "focus_paths": [
+        "test-vault/record_handoff.py"
+      ],
+      "implementation_hint": "attempt",
+      "issue_paths": [
+        "test-vault/record_handoff.py",
+        "test-vault/python/test_builder.py",
+        "test-vault/LANGUAGE-AUDIT.md",
+        "test-vault/evidence_bundle.py",
+        ".github/workflows/test-vault.yml"
+      ]
+    },
+    {
+      "version": "v0.0.8.36",
+      "issue": 19,
+      "title": "Reject catalog case IDs that no Graphify runner will reconcile",
+      "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44538412520"
+      ],
+      "cases": [
+        "GHQ-PY-060"
+      ],
+      "focus_paths": [
+        "test-vault/verify_case_run.py"
+      ],
+      "implementation_hint": "namespace",
+      "issue_paths": [
+        "test-vault/verify_case_run.py",
+        "test-vault/cases.md"
+      ]
+    },
+    {
+      "version": "v0.0.8.37",
+      "issue": 20,
+      "title": "Reject malformed source revisions in typed implementation navigation",
+      "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44538412520"
+      ],
+      "cases": [
+        "GHQ-TS-031"
+      ],
+      "focus_paths": [
+        "test-vault/typescript/citations.ts"
+      ],
+      "implementation_hint": "source",
+      "issue_paths": [
+        "test-vault/typescript/citations.ts",
+        "test-vault/LANGUAGE-AUDIT.md"
+      ]
+    },
+    {
+      "version": "v0.0.8.39",
+      "issue": 29,
+      "title": "State reuse terms for Veraphify-authored code and tests",
+      "source": "66e822b56528c5f3e7b7730709d4b472ae2d5f1e",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44644119066",
+        "44644127430"
+      ],
+      "cases": [],
+      "focus_paths": [
+        "LICENSE",
+        "docs/reuse.md"
+      ],
+      "implementation_hint": null,
+      "issue_paths": [
+        "test-vault/README.md",
+        "test-vault/LICENSE",
+        "LICENSE",
+        "docs/reuse.md",
+        "brand-identity/LICENSE"
+      ]
+    },
+    {
+      "version": "v0.0.8.40",
+      "issue": 30,
+      "title": "Preserve exact Lydite case-plan bytes across Ubuntu and Windows checkouts",
+      "source": "c692d14c59acdf04ea13d58bc2687f9ea776ff88",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44537901410"
+      ],
+      "cases": [
+        "GHQ-PS-019"
+      ],
+      "focus_paths": [
+        ".gitattributes",
+        ".github/workflows/test-vault.yml"
+      ],
+      "implementation_hint": null,
+      "issue_paths": []
+    },
+    {
+      "version": "v0.0.8.55",
+      "issue": 42,
+      "title": "Bind the public handoff to independently replayable source evidence",
+      "source": "c692d14c59acdf04ea13d58bc2687f9ea776ff88",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44537901410"
+      ],
+      "cases": [
+        "GHQ-JS-035",
+        "GHQ-JS-038"
+      ],
+      "focus_paths": [
+        "test-vault/evidence_bundle.py"
+      ],
+      "implementation_hint": "source",
+      "issue_paths": [
+        "test-vault/javascript/evidence.test.mjs",
+        "test-vault/python/test_builder.py",
+        "test-vault/evidence_bundle.py"
+      ]
+    },
+    {
+      "version": "v0.0.8.56",
+      "issue": 43,
+      "title": "Reject nonexistent source lines and non-code implementation citations",
+      "source": "c692d14c59acdf04ea13d58bc2687f9ea776ff88",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44537901410"
+      ],
+      "cases": [
+        "GHQ-JS-039",
+        "GHQ-TS-037"
+      ],
+      "focus_paths": [
+        "test-vault/javascript/inspect-evidence.mjs"
+      ],
+      "implementation_hint": "implementation",
+      "issue_paths": [
+        "test-vault/javascript/inspect-evidence.mjs",
+        "test-vault/typescript/citations.ts",
+        "test-vault/javascript/evidence.test.mjs"
+      ]
+    },
+    {
+      "version": "v0.0.8.57",
+      "issue": 44,
+      "title": "Enforce artifact read limits on the normal Vault replay path",
+      "source": "c692d14c59acdf04ea13d58bc2687f9ea776ff88",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44537901410"
+      ],
+      "cases": [
+        "GHQ-PY-059",
+        "GHQ-JS-040"
+      ],
+      "focus_paths": [
+        "test-vault/javascript/inspect-evidence.mjs"
+      ],
+      "implementation_hint": "maxBytes",
+      "issue_paths": [
+        "test-vault/javascript/inspect-evidence.mjs",
+        "test-vault/javascript/evidence.test.mjs",
+        "test-vault/evidence_bundle.py",
+        ".github/workflows/test-vault.yml"
+      ]
+    },
+    {
+      "version": "v0.0.8.58",
+      "issue": 45,
+      "title": "Keep PR-generated Vault receipts distinct from release evidence",
+      "source": "3a1527baa2c8ba093a84977587e19779df5a24e8",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44539607677",
+        "44539619447",
+        "44542033723",
+        "44542045232"
+      ],
+      "cases": [],
+      "focus_paths": [
+        "veraphifiy.mjs",
+        ".github/workflows/test-vault.yml"
+      ],
+      "implementation_hint": null,
+      "issue_paths": [
+        ".github/workflows/test-vault.yml",
+        "test-vault/record_handoff.py"
+      ]
+    },
+    {
+      "version": "v0.0.8.59",
+      "issue": 46,
+      "title": "Apply upstream brand-approval and PNG integrity checks before artwork handoff",
+      "source": "ad35c72ba34bed882ecac620899139c75951cf80",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44539607677"
+      ],
+      "cases": [],
+      "focus_paths": [
+        "brand-identity/verify.py",
+        "brand-identity/png_integrity.py"
+      ],
+      "implementation_hint": null,
+      "issue_paths": [
+        "brand-identity/verify.py",
+        "brand-identity/png_integrity.py"
+      ]
+    },
+    {
+      "version": "v0.0.8.62",
+      "issue": 38,
+      "title": "Preserve native failure logs at literal PowerShell paths",
+      "source": "9a5137b731a87aaf87eb678d77a6b120a6502fa0",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44537013695"
+      ],
+      "cases": [
+        "GHQ-PS-020"
+      ],
+      "focus_paths": [
+        ".github/workflows/test-vault.yml"
+      ],
+      "implementation_hint": "LiteralPath",
+      "issue_paths": [
+        ".github/workflows/test-vault.yml"
+      ]
+    },
+    {
+      "version": "v0.0.8.63",
+      "issue": 39,
+      "title": "Make standalone Vault reconciliation reject failures outside the case catalog",
+      "source": "9a5137b731a87aaf87eb678d77a6b120a6502fa0",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44537013695"
+      ],
+      "cases": [
+        "GHQ-PY-057"
+      ],
+      "focus_paths": [
+        "test-vault/verify_case_run.py"
+      ],
+      "implementation_hint": "TAP",
+      "issue_paths": [
+        "test-vault/verify_case_run.py",
+        ".github/workflows/test-vault.yml"
+      ]
+    },
+    {
+      "version": "v0.0.8.64",
+      "issue": 40,
+      "title": "Make receipt extension matching consistent across runners",
+      "source": "9a5137b731a87aaf87eb678d77a6b120a6502fa0",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44537013695"
+      ],
+      "cases": [
+        "GHQ-PS-035"
+      ],
+      "focus_paths": [
+        "test-vault/verify_receipts.py"
+      ],
+      "implementation_hint": "glob",
+      "issue_paths": [
+        "test-vault/verify_receipts.py"
+      ]
+    },
+    {
+      "version": "v0.0.8.65",
+      "issue": 41,
+      "title": "Correct the installed-file provenance for the adapted Lydite verifier",
+      "source": "9a5137b731a87aaf87eb678d77a6b120a6502fa0",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44537013695"
+      ],
+      "cases": [],
+      "focus_paths": [
+        "test-vault/README.md",
+        "test-vault/verify_receipts.py"
+      ],
+      "implementation_hint": null,
+      "issue_paths": [
+        "test-vault/README.md",
+        "test-vault/verify_receipts.py",
+        "test-vault/powershell/verify-receipts.tests.ps1"
+      ]
+    },
+    {
+      "version": "v0.0.8.67",
+      "issue": 47,
+      "title": "Bind version lookup to the selected project and archive identity",
+      "source": "3a1527baa2c8ba093a84977587e19779df5a24e8",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44539607677",
+        "44542033723",
+        "44542045232"
+      ],
+      "cases": [
+        "GHQ-PY-100"
+      ],
+      "focus_paths": [
+        "veraphifiy.mjs"
+      ],
+      "implementation_hint": "function readVersion",
+      "issue_paths": [
+        "test-vault/javascript/inspect-evidence.mjs",
+        "test-vault/typescript/citations.ts"
+      ]
+    },
+    {
+      "version": "v0.0.8.68",
+      "issue": 49,
+      "title": "Preserve physical Git line numbers in archived citations",
+      "source": "379d50a3bc5270381f39247499a90ce43a041b67",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44631263772"
+      ],
+      "cases": [
+        "GHQ-PY-101"
+      ],
+      "focus_paths": [
+        "test-vault/javascript/inspect-evidence.mjs"
+      ],
+      "implementation_hint": "mapSourceLines",
+      "issue_paths": [
+        "test-vault/javascript/inspect-evidence.mjs",
+        "veraphifiy.mjs"
+      ]
+    },
+    {
+      "version": "v0.0.8.69",
+      "issue": 50,
+      "title": "Give archived source blobs restrictive permissions by default",
+      "source": "0e2a2038ad923b11376c99cb2ca3f386ff37f6a4",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44631263772"
+      ],
+      "cases": [
+        "GHQ-PY-102"
+      ],
+      "focus_paths": [
+        "veraphifiy.mjs"
+      ],
+      "implementation_hint": "mode:",
+      "issue_paths": [
+        "veraphifiy.mjs",
+        "README.md"
+      ]
+    },
+    {
+      "version": "v0.0.8.70",
+      "issue": 51,
+      "title": "Use one repository casing policy for archive keys and verification",
+      "source": "2ecf4922a9aac3b39e83cd7908350ad5f4b6ba9d",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44640005952"
+      ],
+      "cases": [
+        "GHQ-PY-103",
+        "GHQ-PY-100"
+      ],
+      "focus_paths": [
+        "veraphifiy.mjs"
+      ],
+      "implementation_hint": "function projectKey",
+      "issue_paths": [
+        "veraphifiy.mjs"
+      ]
+    },
+    {
+      "version": "v0.0.8.71",
+      "issue": 52,
+      "title": "Reject out-of-range palette indices in indexed brand PNGs",
+      "source": "91ccf6bdc4ac4645006151d68605c2b77239d651",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44640005952"
+      ],
+      "cases": [],
+      "focus_paths": [
+        "brand-identity/png_integrity.py"
+      ],
+      "implementation_hint": "palette",
+      "issue_paths": [
+        "brand-identity/png_integrity.py"
+      ]
+    },
+    {
+      "version": "v0.0.8.72",
+      "issue": 53,
+      "title": "Require a completed successful unittest run during Vault replay",
+      "source": "2ddc71af9635375bdcd1c1a1e92721bc6426a86e",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44641816024"
+      ],
+      "cases": [
+        "GHQ-PY-104"
+      ],
+      "focus_paths": [
+        "test-vault/verify_case_run.py"
+      ],
+      "implementation_hint": "unittest",
+      "issue_paths": [
+        "test-vault/verify_case_run.py"
+      ]
+    },
+    {
+      "version": "v0.0.8.73",
+      "issue": 54,
+      "title": "Require source-file links for inventoried evidence anchors",
+      "source": "fe9e40acebdcb80e6451600a69378b5b9947bd63",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44641816024",
+        "44641529911"
+      ],
+      "cases": [
+        "GHQ-JS-041"
+      ],
+      "focus_paths": [
+        "test-vault/javascript/inspect-evidence.mjs"
+      ],
+      "implementation_hint": "attachment",
+      "issue_paths": [
+        "test-vault/javascript/inspect-evidence.mjs"
+      ]
+    },
+    {
+      "version": "v0.0.8.74",
+      "issue": 61,
+      "title": "Allow dot-prefixed repository names in the Veraphify CLI",
+      "source": "fdef4867c87148bdf0782e16de372b584d51588e",
+      "source_basis": "documented fix or combined verification snapshot; not necessarily original isolated fix",
+      "issue_state": "closed",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44653386073"
+      ],
+      "cases": [
+        "GHQ-PY-109"
+      ],
+      "focus_paths": [
+        "veraphifiy.mjs"
+      ],
+      "implementation_hint": "const PROJECT",
+      "issue_paths": [
+        "veraphifiy.mjs"
+      ]
+    },
+    {
+      "version": "v0.0.9",
+      "issue": 21,
+      "title": "Veraphify v0.0.9 mechanical integration (not published release)",
+      "source": "ed5650085e33cf142a37de695757a4df999a7cf3",
+      "source_basis": "merged mechanical product snapshot; release remains open",
+      "issue_state": "open",
+      "ancestor_of_mechanical_merge": true,
+      "evidence_runs": [
+        "44653386073"
+      ],
+      "cases": [
+        "GHQ-PY-109"
+      ],
+      "focus_paths": [
+        "veraphifiy.mjs",
+        "test-vault/javascript/inspect-evidence.mjs",
+        "README.md",
+        "docs/adopter-walkthrough.md",
+        ".github/workflows/test-vault.yml"
+      ],
+      "implementation_hint": "function readVersion",
+      "issue_paths": []
+    }
+  ],
+  "excluded": [
+    {
+      "version": "v0.0.8.1",
+      "classification": "historical/upstream/adopter reference; not a first-party checkpoint",
+      "tracker_row": "| `v0.0.8.1` | [BART #77](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/issues/77) | Historical repository identity repair. BART #78 tracks the associated OBJ/MTL provenance. |"
+    },
+    {
+      "version": "v0.0.8.2",
+      "classification": "historical/upstream/adopter reference; not a first-party checkpoint",
+      "tracker_row": "| `v0.0.8.2` | [BART #79](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/issues/79) | Historical graph and receipt recovery candidate. BART #85 tracks the incomplete-journal follow-up. |"
+    },
+    {
+      "version": "v0.0.8.10",
+      "classification": "historical/upstream/adopter reference; not a first-party checkpoint",
+      "tracker_row": "| `v0.0.8.10` | [#27](https://github.com/vixttha/Veraphify/issues/27) | Align the Branchwell adoption and describe its verified coverage. |"
+    },
+    {
+      "version": "v0.0.8.11",
+      "classification": "historical/upstream/adopter reference; not a first-party checkpoint",
+      "tracker_row": "| `v0.0.8.11` | [BART #89](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/issues/89) | Update BART’s maintained adoption. |"
+    },
+    {
+      "version": "v0.0.8.12",
+      "classification": "historical/upstream/adopter reference; not a first-party checkpoint",
+      "tracker_row": "| `v0.0.8.12` | [AlderVale #171](https://github.com/vixttha/AlderVale-Pact-of-Ten/issues/171) | Update AlderVale’s maintained adoption. |"
+    },
+    {
+      "version": "v0.0.8.38",
+      "classification": "historical/upstream/adopter reference; not a first-party checkpoint",
+      "tracker_row": "| `v0.0.8.38` | [#28](https://github.com/vixttha/Veraphify/issues/28) | Distinguish invalid selectors from true no-match in the pinned Graphify server. |"
+    },
+    {
+      "version": "v0.0.8.41",
+      "classification": "historical/upstream/adopter reference; not a first-party checkpoint",
+      "tracker_row": "| `v0.0.8.41` | [BART #66](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/issues/66) | Verify frozen archive identities through the BART rename. Candidate issues and PRs #77 and #78 cover different parts of BART’s inherited `v0.0.8.1` checkpoint. |"
+    },
+    {
+      "version": "v0.0.8.42",
+      "classification": "historical/upstream/adopter reference; not a first-party checkpoint",
+      "tracker_row": "| `v0.0.8.42` | [BART #75](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/issues/75) | Verify graph/receipt publication consistency before adopting the candidate. BART #79 tracks the inherited `v0.0.8.2` candidate. Recovery-journal follow-up is tracked separately in BART #85. |"
+    },
+    {
+      "version": "v0.0.8.43",
+      "classification": "historical/upstream/adopter reference; not a first-party checkpoint",
+      "tracker_row": "| `v0.0.8.43` | [BART #84](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/issues/84) | Diagnose incomplete PR history before declaring a historical source absent. |"
+    },
+    {
+      "version": "v0.0.8.44",
+      "classification": "historical/upstream/adopter reference; not a first-party checkpoint",
+      "tracker_row": "| `v0.0.8.44` | [BART #85](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/issues/85) | Preserve published evidence when the recovery journal is incomplete. |"
+    },
+    {
+      "version": "v0.0.8.45",
+      "classification": "historical/upstream/adopter reference; not a first-party checkpoint",
+      "tracker_row": "| `v0.0.8.45` | [BART #87](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/issues/87) | Verify physical source lines and ordinary Git blobs for evidence citations. |"
+    },
+    {
+      "version": "v0.0.8.46",
+      "classification": "historical/upstream/adopter reference; not a first-party checkpoint",
+      "tracker_row": "| `v0.0.8.46` | [BART #88](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/issues/88) | Apply consistent file-type rules to publication and archive readback. |"
+    },
+    {
+      "version": "v0.0.8.47",
+      "classification": "historical/upstream/adopter reference; not a first-party checkpoint",
+      "tracker_row": "| `v0.0.8.47` | [AlderVale #159](https://github.com/vixttha/AlderVale-Pact-of-Ten/issues/159) | Verify the First Spark merge keeps its pinned verifier and lock. PR #157 has a restoration candidate at `8e0b402`; verify against the intended merge result. |"
+    },
+    {
+      "version": "v0.0.8.48",
+      "classification": "historical/upstream/adopter reference; not a first-party checkpoint",
+      "tracker_row": "| `v0.0.8.48` | [AlderVale #160](https://github.com/vixttha/AlderVale-Pact-of-Ten/issues/160) | Connect First Spark reward and save evidence to implementation anchors. |"
+    },
+    {
+      "version": "v0.0.8.49",
+      "classification": "historical/upstream/adopter reference; not a first-party checkpoint",
+      "tracker_row": "| `v0.0.8.49` | [AlderVale #164](https://github.com/vixttha/AlderVale-Pact-of-Ten/issues/164) | Align adopted workflow path filters with documented merge coverage. |"
+    },
+    {
+      "version": "v0.0.8.50",
+      "classification": "historical/upstream/adopter reference; not a first-party checkpoint",
+      "tracker_row": "| `v0.0.8.50` | [AlderVale #165](https://github.com/vixttha/AlderVale-Pact-of-Ten/issues/165) | Pin historical First Spark evidence to its original snapshot. |"
+    },
+    {
+      "version": "v0.0.8.51",
+      "classification": "historical/upstream/adopter reference; not a first-party checkpoint",
+      "tracker_row": "| `v0.0.8.51` | [AlderVale #166](https://github.com/vixttha/AlderVale-Pact-of-Ten/issues/166) | Fail the workflow when graph audit or independent readback fails. |"
+    },
+    {
+      "version": "v0.0.8.52",
+      "classification": "historical/upstream/adopter reference; not a first-party checkpoint",
+      "tracker_row": "| `v0.0.8.52` | [AlderVale #168](https://github.com/vixttha/AlderVale-Pact-of-Ten/issues/168) | Identify the exact producing run attempt in newly published receipts. |"
+    },
+    {
+      "version": "v0.0.8.53",
+      "classification": "historical/upstream/adopter reference; not a first-party checkpoint",
+      "tracker_row": "| `v0.0.8.53` | [AlderVale #173](https://github.com/vixttha/AlderVale-Pact-of-Ten/issues/173) | Protect canonical Vault and Graphify snapshot refs at the adopter boundary. |"
+    },
+    {
+      "version": "v0.0.8.54",
+      "classification": "historical/upstream/adopter reference; not a first-party checkpoint",
+      "tracker_row": "| `v0.0.8.54` | [AlderVale #174](https://github.com/vixttha/AlderVale-Pact-of-Ten/issues/174) | Use reviewed wheel hashes for Graphify build and readback. |"
+    },
+    {
+      "version": "v0.0.8.60",
+      "classification": "historical/upstream/adopter reference; not a first-party checkpoint",
+      "tracker_row": "| `v0.0.8.60` | [AlderVale-Pact-of-Ten #177](https://github.com/vixttha/AlderVale-Pact-of-Ten/issues/177) | Verify AlderVale’s transferred graph against an exact source citation. |"
+    },
+    {
+      "version": "v0.0.8.61",
+      "classification": "historical/upstream/adopter reference; not a first-party checkpoint",
+      "tracker_row": "| `v0.0.8.61` | [Blender-Agent-Refinement-Toolkit #94](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/issues/94) | Verify inherited BART MCP readback against the expected paths and coordinates. |"
+    },
+    {
+      "version": "v0.0.8.66",
+      "classification": "historical/upstream/adopter reference; not a first-party checkpoint",
+      "tracker_row": "| `v0.0.8.66` | [Blender-Agent-Refinement-Toolkit #93](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/issues/93) | Verify that staged source commits are available from the named origin, independently of the local cache. |"
+    }
+  ]
+}
