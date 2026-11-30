@@ -69,27 +69,57 @@ def build(batch, kit, out, source):
         paths=sorted({p for p in row["focus_paths"]+row["issue_paths"] if lines(p)})
         require(any(p in paths for p in row["focus_paths"]),v+": no focus file at pinned source")
         features=[]
-        # Link a named test definition only when a unique literal case reference exists.
-        # Do not infer an implementation location from a loose substring: use an exact
-        # declared function/constant anchor for implemented_in; other maps are inventory-only.
-        hint=row["implementation_hint"]
-        if hint and (hint.startswith("function ") or hint.startswith("const ")):
-            implementation=anchor(row["focus_paths"][0],hint)
-            for case in row["cases"]:
-                doc=anchor("test-vault/cases.md",case)
-                tests=[p for p in available if re.search(r"(^|/)(test_[^/]+\.py|[^/]+\.test\.(?:mjs|ts)|[^/]+\.tests\.ps1|[^/]+_test\.go)$",p)]
-                test=next((a for p in sorted(tests) if (a:=anchor(p,case))),None)
-                if implementation and doc and test:
-                    paths=sorted(set(paths+[doc["path"],test["path"]]))
-                    features=[{"id":"checkpoint","label":row["title"],"documented_in":[doc],"changed_in":[implementation],"implemented_in":[implementation],"tested_by":[test]}]
-                    break
-        # Retain test catalog and exact test-definition files as source inventory, without
-        # claiming an execution or completion edge for historical issues.
-        if row["cases"]:
-            if lines("test-vault/cases.md"): paths.append("test-vault/cases.md")
-            for p in available:
-                if re.search(r"(^|/)(test_[^/]+\.py|[^/]+\.test\.(?:mjs|ts)|[^/]+\.tests\.ps1|[^/]+_test\.go)$",p):
-                    if any(anchor(p,c) for c in row["cases"]): paths.append(p)
+        test_paths=[p for p in available if re.search(r"(^|/)(test_[^/]+\.py|[^/]+\.test\.(?:mjs|ts)|[^/]+\.tests\.ps1|[^/]+_test\.go)$",p)]
+        def unique_line(path, predicate):
+            data=lines(path)
+            matches=[x.strip() for x in data if predicate(x.strip()) and 0<len(x.strip())<=500 and x.strip().isprintable()]
+            if len(matches)!=1 or sum(x.strip()==matches[0] for x in data)!=1: return None
+            return {"path":path,"anchor":matches[0]}
+        def case_doc(case):
+            return unique_line("test-vault/cases.md",lambda x:x.startswith("| "+case+" |"))
+        def case_test(case):
+            prefix=case.replace("-","_")
+            matches=[]
+            for path in sorted(test_paths):
+                ref=unique_line(path,lambda x: (
+                    x.startswith("def test_"+prefix+"_") or
+                    x.startswith('test("'+case+" ") or
+                    x.startswith("test('"+case+" ") or
+                    x.startswith("Test-Case '"+case+" ") or
+                    x.startswith('Test-Case "'+case+" ")
+                ))
+                if ref: matches.append(ref)
+            return matches[0] if len(matches)==1 else None
+        def make_feature(identity,label,cases,spec):
+            docs,tests=[],[]
+            for case in cases:
+                doc,test=case_doc(case),case_test(case)
+                if doc and test:
+                    docs.append(doc)
+                    tests.append(test)
+            if not docs: return
+            feature={"id":identity,"label":label[:120],"documented_in":docs,"tested_by":tests}
+            implementation=unique_line(spec[0],lambda x:x.startswith(spec[1])) if spec else None
+            if implementation:
+                feature["changed_in"]=[implementation]
+                feature["implemented_in"]=[implementation]
+            else:
+                feature["changed_in"]=tests
+            features.append(feature)
+        if v=="v0.0.9":
+            make_feature("checkpoint","Version archive import and selected Git checkout",["GHQ-PY-100","GHQ-PY-105","GHQ-PY-106"],["veraphifiy.mjs","function importVersion("])
+            make_feature("verify-archive","Verify exact archived version and source integrity",["GHQ-PY-100","GHQ-PY-109"],["veraphifiy.mjs","function verifyEntry("])
+            make_feature("lookup-feature","Resolve implementation citations for selected version",["GHQ-PY-100","GHQ-PY-109"],["veraphifiy.mjs","function readVersion("])
+            # Include all ordinary readable source files in the mechanical product snapshot.
+            paths.extend(p for p in available if lines(p))
+        elif row["cases"]:
+            make_feature("checkpoint",row["title"],row["cases"],row["implementation_anchor"])
+        for feature in features:
+            for relation in ("documented_in","changed_in","tested_by","implemented_in"):
+                paths.extend(ref["path"] for ref in feature.get(relation,[]))
+        if row["cases"] and lines("test-vault/cases.md"):
+            paths.append("test-vault/cases.md")
+        # A named test definition is evidence of coverage intent, not a test execution.
         paths=sorted(set(paths))
         require(len(paths)<=64 and sum(available[p] for p in paths)<8*1024*1024,v+": source budget")
         evidence=out/v
@@ -102,7 +132,17 @@ def build(batch, kit, out, source):
         base=["--archive",str(archive),"--project",PROJECT,"--version",v,"--source",sha]
         imported=cli("import",base+["--checkout",str(source),"--evidence",str(evidence)])
         pin={k:imported[k] for k in ("source","archive_sha256","graph_sha256","receipt_sha256")}
-        pin["feature_lookup"]=bool(features)
+        lookups={}
+        for feature in features:
+            if "implemented_in" not in feature: continue
+            expected=[]
+            for ref in feature["implemented_in"]:
+                raw=run(["git","-C",source,"show",sha+":"+ref["path"]]).decode("utf-8")
+                physical=[n for n,line in enumerate(raw.split("\n"),1) if line.strip()==ref["anchor"]]
+                require(len(physical)==1,v+": physical line is ambiguous")
+                expected.append({"path":ref["path"],"line":physical[0]})
+            lookups["feature:"+feature["id"]]=expected
+        pin["lookup_citations"]=lookups
         save(evidence/"pin.json",pin)
         require(all(digest(archive/name)==d for name,d in previous.items()),"prior archive mutation")
         print("BUILT "+v+" "+sha,flush=True)
@@ -123,9 +163,9 @@ def replay(batch,out,collect=False):
         opts=base+["--source",row["source"],"--archive-sha256",pin["archive_sha256"]]
         check=cli("verify",opts)
         require(all(check[k]==pin[k] for k in ("source","archive_sha256","graph_sha256","receipt_sha256")),v+": replay pin")
-        if pin["feature_lookup"]:
-            result=cli("lookup",opts+["--feature","feature:checkpoint"])
-            require(result["citations"] and result["source"]==row["source"],v+": feature lookup")
+        for feature,expected in pin["lookup_citations"].items():
+            result=cli("lookup",opts+["--feature",feature])
+            require(result["citations"]==expected and result["source"]==row["source"],v+": exact feature lookup")
         cli("verify",base+["--source",row["source"],"--archive-sha256","0"*64],reject="Archive SHA-256 mismatch")
         cli("verify",base+["--source","0"*40,"--archive-sha256",pin["archive_sha256"]],reject="Archive source commit mismatch")
         if collect:

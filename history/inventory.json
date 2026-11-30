@@ -23,13 +23,13 @@
         "README.md",
         "docs/verification.md"
       ],
-      "implementation_hint": null,
       "issue_paths": [
         "README.md",
         "docs/verification.md",
         "LICENSE",
         "docs/reuse.md"
-      ]
+      ],
+      "implementation_anchor": null
     },
     {
       "version": "v0.0.8.4",
@@ -47,12 +47,12 @@
         "brand-identity/01-strategy/creative-decision.json",
         "brand-identity/02-naming/naming.md"
       ],
-      "implementation_hint": null,
       "issue_paths": [
         "brand-identity/01-strategy/creative-decision.json",
         "brand-identity/02-naming/naming.md",
         "brand-identity/08-review/review.md"
-      ]
+      ],
+      "implementation_anchor": null
     },
     {
       "version": "v0.0.8.5",
@@ -70,11 +70,11 @@
         "test-vault/ASSERTION-AUDIT.md",
         "test-vault/LANGUAGE-AUDIT.md"
       ],
-      "implementation_hint": null,
       "issue_paths": [
         "test-vault/ASSERTION-AUDIT.md",
         "test-vault/LANGUAGE-AUDIT.md"
-      ]
+      ],
+      "implementation_anchor": null
     },
     {
       "version": "v0.0.8.6",
@@ -93,7 +93,6 @@
         "test-vault/record_handoff.py",
         ".github/workflows/test-vault.yml"
       ],
-      "implementation_hint": null,
       "issue_paths": [
         ".github/workflows/test-vault.yml",
         "test-vault/verify_case_run.py",
@@ -101,7 +100,8 @@
         "test-vault/go/go.mod",
         "test-vault/typescript/package.json",
         "test-vault/bash/workflow.tests.sh"
-      ]
+      ],
+      "implementation_anchor": null
     },
     {
       "version": "v0.0.8.7",
@@ -118,10 +118,10 @@
       "focus_paths": [
         ".github/workflows/test-vault.yml"
       ],
-      "implementation_hint": null,
       "issue_paths": [
         ".github/workflows/test-vault.yml"
-      ]
+      ],
+      "implementation_anchor": null
     },
     {
       "version": "v0.0.8.8",
@@ -138,10 +138,10 @@
       "focus_paths": [
         ".github/workflows/test-vault.yml"
       ],
-      "implementation_hint": null,
       "issue_paths": [
         ".github/workflows/test-vault.yml"
-      ]
+      ],
+      "implementation_anchor": null
     },
     {
       "version": "v0.0.8.9",
@@ -160,12 +160,12 @@
         "brand-identity/09-assets/manifest.json",
         "brand-identity/04-logo/logo.md"
       ],
-      "implementation_hint": null,
       "issue_paths": [
         "brand-identity/01-strategy/creative-decision.json",
         "brand-identity/04-logo/logo.md",
         "brand-identity/09-assets/manifest.json"
-      ]
+      ],
+      "implementation_anchor": null
     },
     {
       "version": "v0.0.8.13",
@@ -185,11 +185,14 @@
       "focus_paths": [
         "test-vault/typescript/citations.ts"
       ],
-      "implementation_hint": "duplicate",
       "issue_paths": [
         "test-vault/typescript/citations.ts",
         "test-vault/typescript/citations.test.ts",
         "test-vault/cases.md"
+      ],
+      "implementation_anchor": [
+        "test-vault/typescript/citations.ts",
+        "function indexEvidence("
       ]
     },
     {
@@ -209,11 +212,14 @@
       "focus_paths": [
         "test-vault/verify_receipts.py"
       ],
-      "implementation_hint": "tracked",
       "issue_paths": [
         "test-vault/verify_receipts.py",
         "test-vault/record_handoff.py",
         ".github/workflows/test-vault.yml"
+      ],
+      "implementation_anchor": [
+        "test-vault/verify_receipts.py",
+        "def main("
       ]
     },
     {
@@ -233,10 +239,13 @@
       "focus_paths": [
         "test-vault/validate_catalog.py"
       ],
-      "implementation_hint": "catalog",
       "issue_paths": [
         "test-vault/validate_catalog.py",
         "test-vault/verify_case_run.py"
+      ],
+      "implementation_anchor": [
+        "test-vault/validate_catalog.py",
+        "def read_cases("
       ]
     },
     {
@@ -255,11 +264,11 @@
       "focus_paths": [
         ".github/workflows/test-vault.yml"
       ],
-      "implementation_hint": "attempt",
       "issue_paths": [
         ".github/workflows/test-vault.yml",
         "test-vault/verify_receipts.py"
-      ]
+      ],
+      "implementation_anchor": null
     },
     {
       "version": "v0.0.8.17",
@@ -276,8 +285,8 @@
       "focus_paths": [
         "test-vault/README.md"
       ],
-      "implementation_hint": null,
-      "issue_paths": []
+      "issue_paths": [],
+      "implementation_anchor": null
     },
     {
       "version": "v0.0.8.18",
@@ -291,14 +300,19 @@
         "44539607677",
         "44621938534"
       ],
-      "cases": [],
+      "cases": [
+        "GHQ-PY-100"
+      ],
       "focus_paths": [
         "veraphifiy.mjs"
       ],
-      "implementation_hint": "function importVersion",
       "issue_paths": [
         "test-vault/README.md",
         "docs/adopter-walkthrough.md"
+      ],
+      "implementation_anchor": [
+        "veraphifiy.mjs",
+        "function importVersion("
       ]
     },
     {
@@ -319,10 +333,13 @@
       "focus_paths": [
         "veraphifiy.mjs"
       ],
-      "implementation_hint": "function readVersion",
       "issue_paths": [
         "test-vault/README.md",
         "docs/adopter-walkthrough.md"
+      ],
+      "implementation_anchor": [
+        "veraphifiy.mjs",
+        "function readVersion("
       ]
     },
     {
@@ -343,11 +360,14 @@
       "focus_paths": [
         "test-vault/verify_case_run.py"
       ],
-      "implementation_hint": "missing",
       "issue_paths": [
         "test-vault/cases.md",
         "test-vault/typescript/citations.test.ts",
         ".github/workflows/test-vault.yml"
+      ],
+      "implementation_anchor": [
+        "test-vault/verify_case_run.py",
+        "def require_cases("
       ]
     },
     {
@@ -367,10 +387,10 @@
         "test-vault/record_handoff.py",
         "test-vault/evidence_bundle.py"
       ],
-      "implementation_hint": null,
       "issue_paths": [
         ".github/workflows/test-vault.yml"
-      ]
+      ],
+      "implementation_anchor": null
     },
     {
       "version": "v0.0.8.22",
@@ -390,11 +410,14 @@
       "focus_paths": [
         "test-vault/record_handoff.py"
       ],
-      "implementation_hint": "bundle",
       "issue_paths": [
         "test-vault/LANGUAGE-AUDIT.md",
         "test-vault/record_handoff.py",
         ".github/workflows/test-vault.yml"
+      ],
+      "implementation_anchor": [
+        "test-vault/record_handoff.py",
+        "def main("
       ]
     },
     {
@@ -416,10 +439,13 @@
       "focus_paths": [
         "test-vault/javascript/inspect-evidence.mjs"
       ],
-      "implementation_hint": "Source root",
       "issue_paths": [
         "test-vault/javascript/inspect-evidence.mjs",
         "test-vault/LANGUAGE-AUDIT.md"
+      ],
+      "implementation_anchor": [
+        "test-vault/javascript/inspect-evidence.mjs",
+        "function inspect("
       ]
     },
     {
@@ -440,10 +466,13 @@
       "focus_paths": [
         "test-vault/javascript/inspect-evidence.mjs"
       ],
-      "implementation_hint": "Duplicate",
       "issue_paths": [
         "test-vault/javascript/inspect-evidence.mjs",
         "test-vault/LANGUAGE-AUDIT.md"
+      ],
+      "implementation_anchor": [
+        "test-vault/javascript/inspect-evidence.mjs",
+        "function inspect("
       ]
     },
     {
@@ -464,10 +493,13 @@
       "focus_paths": [
         "test-vault/javascript/inspect-evidence.mjs"
       ],
-      "implementation_hint": "rejectDuplicateKeys",
       "issue_paths": [
         "test-vault/javascript/inspect-evidence.mjs",
         "test-vault/LANGUAGE-AUDIT.md"
+      ],
+      "implementation_anchor": [
+        "test-vault/javascript/inspect-evidence.mjs",
+        "function rejectDuplicateKeys("
       ]
     },
     {
@@ -489,11 +521,14 @@
       "focus_paths": [
         "test-vault/typescript/citations.ts"
       ],
-      "implementation_hint": "location",
       "issue_paths": [
         "test-vault/typescript/citations.ts",
         "test-vault/javascript/inspect-evidence.mjs",
         "test-vault/LANGUAGE-AUDIT.md"
+      ],
+      "implementation_anchor": [
+        "test-vault/typescript/citations.ts",
+        "export function findImplementation("
       ]
     },
     {
@@ -514,10 +549,13 @@
       "focus_paths": [
         "test-vault/javascript/inspect-evidence.mjs"
       ],
-      "implementation_hint": "Nonfinite",
       "issue_paths": [
         "test-vault/javascript/inspect-evidence.mjs",
         "test-vault/LANGUAGE-AUDIT.md"
+      ],
+      "implementation_anchor": [
+        "test-vault/javascript/inspect-evidence.mjs",
+        "function inspect("
       ]
     },
     {
@@ -537,10 +575,13 @@
       "focus_paths": [
         "test-vault/verify_case_run.py"
       ],
-      "implementation_hint": "contradict",
       "issue_paths": [
         "test-vault/verify_case_run.py",
         "test-vault/LANGUAGE-AUDIT.md"
+      ],
+      "implementation_anchor": [
+        "test-vault/verify_case_run.py",
+        "def passed_cases("
       ]
     },
     {
@@ -560,10 +601,13 @@
       "focus_paths": [
         "test-vault/record_handoff.py"
       ],
-      "implementation_hint": "runtime",
       "issue_paths": [
         "test-vault/record_handoff.py",
         "test-vault/LANGUAGE-AUDIT.md"
+      ],
+      "implementation_anchor": [
+        "test-vault/record_handoff.py",
+        "def main("
       ]
     },
     {
@@ -583,10 +627,13 @@
       "focus_paths": [
         "test-vault/verify_case_run.py"
       ],
-      "implementation_hint": "diagnostic",
       "issue_paths": [
         "test-vault/verify_case_run.py",
         "test-vault/LANGUAGE-AUDIT.md"
+      ],
+      "implementation_anchor": [
+        "test-vault/verify_case_run.py",
+        "def typed_passes("
       ]
     },
     {
@@ -606,10 +653,13 @@
       "focus_paths": [
         "test-vault/verify_case_run.py"
       ],
-      "implementation_hint": "missing",
       "issue_paths": [
         ".github/workflows/test-vault.yml",
         "test-vault/verify_case_run.py"
+      ],
+      "implementation_anchor": [
+        "test-vault/verify_case_run.py",
+        "def main("
       ]
     },
     {
@@ -629,9 +679,12 @@
       "focus_paths": [
         "test-vault/verify_case_run.py"
       ],
-      "implementation_hint": "package",
       "issue_paths": [
         "test-vault/ASSERTION-AUDIT.md"
+      ],
+      "implementation_anchor": [
+        "test-vault/verify_case_run.py",
+        "def go_outcomes("
       ]
     },
     {
@@ -651,11 +704,11 @@
         "test-vault/LANGUAGE-PLAN.md",
         "test-vault/cases.md"
       ],
-      "implementation_hint": null,
       "issue_paths": [
         "test-vault/LANGUAGE-PLAN.md",
         "test-vault/cases.md"
-      ]
+      ],
+      "implementation_anchor": null
     },
     {
       "version": "v0.0.8.34",
@@ -675,10 +728,10 @@
       "focus_paths": [
         "test-vault/python/test_builder.py"
       ],
-      "implementation_hint": "utf-8",
       "issue_paths": [
         "test-vault/ASSERTION-AUDIT.md"
-      ]
+      ],
+      "implementation_anchor": null
     },
     {
       "version": "v0.0.8.35",
@@ -697,13 +750,16 @@
       "focus_paths": [
         "test-vault/record_handoff.py"
       ],
-      "implementation_hint": "attempt",
       "issue_paths": [
         "test-vault/record_handoff.py",
         "test-vault/python/test_builder.py",
         "test-vault/LANGUAGE-AUDIT.md",
         "test-vault/evidence_bundle.py",
         ".github/workflows/test-vault.yml"
+      ],
+      "implementation_anchor": [
+        "test-vault/record_handoff.py",
+        "def main("
       ]
     },
     {
@@ -723,10 +779,13 @@
       "focus_paths": [
         "test-vault/verify_case_run.py"
       ],
-      "implementation_hint": "namespace",
       "issue_paths": [
         "test-vault/verify_case_run.py",
         "test-vault/cases.md"
+      ],
+      "implementation_anchor": [
+        "test-vault/verify_case_run.py",
+        "def catalog_lanes("
       ]
     },
     {
@@ -746,10 +805,13 @@
       "focus_paths": [
         "test-vault/typescript/citations.ts"
       ],
-      "implementation_hint": "source",
       "issue_paths": [
         "test-vault/typescript/citations.ts",
         "test-vault/LANGUAGE-AUDIT.md"
+      ],
+      "implementation_anchor": [
+        "test-vault/typescript/citations.ts",
+        "function validPin("
       ]
     },
     {
@@ -769,14 +831,14 @@
         "LICENSE",
         "docs/reuse.md"
       ],
-      "implementation_hint": null,
       "issue_paths": [
         "test-vault/README.md",
         "test-vault/LICENSE",
         "LICENSE",
         "docs/reuse.md",
         "brand-identity/LICENSE"
-      ]
+      ],
+      "implementation_anchor": null
     },
     {
       "version": "v0.0.8.40",
@@ -796,8 +858,8 @@
         ".gitattributes",
         ".github/workflows/test-vault.yml"
       ],
-      "implementation_hint": null,
-      "issue_paths": []
+      "issue_paths": [],
+      "implementation_anchor": null
     },
     {
       "version": "v0.0.8.55",
@@ -817,11 +879,14 @@
       "focus_paths": [
         "test-vault/evidence_bundle.py"
       ],
-      "implementation_hint": "source",
       "issue_paths": [
         "test-vault/javascript/evidence.test.mjs",
         "test-vault/python/test_builder.py",
         "test-vault/evidence_bundle.py"
+      ],
+      "implementation_anchor": [
+        "test-vault/javascript/inspect-evidence.mjs",
+        "function inspect("
       ]
     },
     {
@@ -842,11 +907,14 @@
       "focus_paths": [
         "test-vault/javascript/inspect-evidence.mjs"
       ],
-      "implementation_hint": "implementation",
       "issue_paths": [
         "test-vault/javascript/inspect-evidence.mjs",
         "test-vault/typescript/citations.ts",
         "test-vault/javascript/evidence.test.mjs"
+      ],
+      "implementation_anchor": [
+        "test-vault/javascript/inspect-evidence.mjs",
+        "export function implementationLocation("
       ]
     },
     {
@@ -867,12 +935,15 @@
       "focus_paths": [
         "test-vault/javascript/inspect-evidence.mjs"
       ],
-      "implementation_hint": "maxBytes",
       "issue_paths": [
         "test-vault/javascript/inspect-evidence.mjs",
         "test-vault/javascript/evidence.test.mjs",
         "test-vault/evidence_bundle.py",
         ".github/workflows/test-vault.yml"
+      ],
+      "implementation_anchor": [
+        "test-vault/javascript/inspect-evidence.mjs",
+        "function readBytes("
       ]
     },
     {
@@ -894,11 +965,11 @@
         "veraphifiy.mjs",
         ".github/workflows/test-vault.yml"
       ],
-      "implementation_hint": null,
       "issue_paths": [
         ".github/workflows/test-vault.yml",
         "test-vault/record_handoff.py"
-      ]
+      ],
+      "implementation_anchor": null
     },
     {
       "version": "v0.0.8.59",
@@ -916,11 +987,11 @@
         "brand-identity/verify.py",
         "brand-identity/png_integrity.py"
       ],
-      "implementation_hint": null,
       "issue_paths": [
         "brand-identity/verify.py",
         "brand-identity/png_integrity.py"
-      ]
+      ],
+      "implementation_anchor": null
     },
     {
       "version": "v0.0.8.62",
@@ -939,10 +1010,10 @@
       "focus_paths": [
         ".github/workflows/test-vault.yml"
       ],
-      "implementation_hint": "LiteralPath",
       "issue_paths": [
         ".github/workflows/test-vault.yml"
-      ]
+      ],
+      "implementation_anchor": null
     },
     {
       "version": "v0.0.8.63",
@@ -961,10 +1032,13 @@
       "focus_paths": [
         "test-vault/verify_case_run.py"
       ],
-      "implementation_hint": "TAP",
       "issue_paths": [
         "test-vault/verify_case_run.py",
         ".github/workflows/test-vault.yml"
+      ],
+      "implementation_anchor": [
+        "test-vault/verify_case_run.py",
+        "def require_complete_tap("
       ]
     },
     {
@@ -984,9 +1058,12 @@
       "focus_paths": [
         "test-vault/verify_receipts.py"
       ],
-      "implementation_hint": "glob",
       "issue_paths": [
         "test-vault/verify_receipts.py"
+      ],
+      "implementation_anchor": [
+        "test-vault/verify_receipts.py",
+        "def main("
       ]
     },
     {
@@ -1005,12 +1082,12 @@
         "test-vault/README.md",
         "test-vault/verify_receipts.py"
       ],
-      "implementation_hint": null,
       "issue_paths": [
         "test-vault/README.md",
         "test-vault/verify_receipts.py",
         "test-vault/powershell/verify-receipts.tests.ps1"
-      ]
+      ],
+      "implementation_anchor": null
     },
     {
       "version": "v0.0.8.67",
@@ -1031,10 +1108,13 @@
       "focus_paths": [
         "veraphifiy.mjs"
       ],
-      "implementation_hint": "function readVersion",
       "issue_paths": [
         "test-vault/javascript/inspect-evidence.mjs",
         "test-vault/typescript/citations.ts"
+      ],
+      "implementation_anchor": [
+        "veraphifiy.mjs",
+        "function readVersion("
       ]
     },
     {
@@ -1054,10 +1134,13 @@
       "focus_paths": [
         "test-vault/javascript/inspect-evidence.mjs"
       ],
-      "implementation_hint": "mapSourceLines",
       "issue_paths": [
         "test-vault/javascript/inspect-evidence.mjs",
         "veraphifiy.mjs"
+      ],
+      "implementation_anchor": [
+        "test-vault/javascript/inspect-evidence.mjs",
+        "function mapSourceLines("
       ]
     },
     {
@@ -1077,10 +1160,13 @@
       "focus_paths": [
         "veraphifiy.mjs"
       ],
-      "implementation_hint": "mode:",
       "issue_paths": [
         "veraphifiy.mjs",
         "README.md"
+      ],
+      "implementation_anchor": [
+        "veraphifiy.mjs",
+        "function importVersion("
       ]
     },
     {
@@ -1101,9 +1187,12 @@
       "focus_paths": [
         "veraphifiy.mjs"
       ],
-      "implementation_hint": "function projectKey",
       "issue_paths": [
         "veraphifiy.mjs"
+      ],
+      "implementation_anchor": [
+        "veraphifiy.mjs",
+        "function projectKey("
       ]
     },
     {
@@ -1121,10 +1210,10 @@
       "focus_paths": [
         "brand-identity/png_integrity.py"
       ],
-      "implementation_hint": "palette",
       "issue_paths": [
         "brand-identity/png_integrity.py"
-      ]
+      ],
+      "implementation_anchor": null
     },
     {
       "version": "v0.0.8.72",
@@ -1143,9 +1232,12 @@
       "focus_paths": [
         "test-vault/verify_case_run.py"
       ],
-      "implementation_hint": "unittest",
       "issue_paths": [
         "test-vault/verify_case_run.py"
+      ],
+      "implementation_anchor": [
+        "test-vault/verify_case_run.py",
+        "def require_complete_unittest("
       ]
     },
     {
@@ -1166,9 +1258,12 @@
       "focus_paths": [
         "test-vault/javascript/inspect-evidence.mjs"
       ],
-      "implementation_hint": "attachment",
       "issue_paths": [
         "test-vault/javascript/inspect-evidence.mjs"
+      ],
+      "implementation_anchor": [
+        "test-vault/javascript/inspect-evidence.mjs",
+        "function inspect("
       ]
     },
     {
@@ -1188,9 +1283,12 @@
       "focus_paths": [
         "veraphifiy.mjs"
       ],
-      "implementation_hint": "const PROJECT",
       "issue_paths": [
         "veraphifiy.mjs"
+      ],
+      "implementation_anchor": [
+        "veraphifiy.mjs",
+        "const PROJECT ="
       ]
     },
     {
@@ -1205,6 +1303,11 @@
         "44653386073"
       ],
       "cases": [
+        "GHQ-PY-100",
+        "GHQ-PY-105",
+        "GHQ-PY-106",
+        "GHQ-PY-107",
+        "GHQ-PY-108",
         "GHQ-PY-109"
       ],
       "focus_paths": [
@@ -1214,8 +1317,8 @@
         "docs/adopter-walkthrough.md",
         ".github/workflows/test-vault.yml"
       ],
-      "implementation_hint": "function readVersion",
-      "issue_paths": []
+      "issue_paths": [],
+      "implementation_anchor": null
     }
   ],
   "excluded": [
