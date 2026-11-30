@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "template_version": "v0.0.8",
+  "repository": "vixttha/Veraphify",
+  "source_commit": "9a5137b731a87aaf87eb678d77a6b120a6502fa0",
+  "pull_request": null,
+  "scope": "feature-evidence",
+  "graphify_version": "0.9.109",
+  "graph_sha256": "80b5975d95ef45c48b4f3e58d983d712b6249ad3344930443dad7d1cc4996594",
+  "nodes": 11,
+  "edges": 14,
+  "feature_links": {
+    "feature:checkpoint": {
+      "documented_in": 1,
+      "changed_in": 1,
+      "tested_by": 1,
+      "implemented_in": 1
+    }
+  },
+  "source_files": [
+    ".github/workflows/test-vault.yml",
+    "test-vault/cases.md",
+    "test-vault/powershell/verify-receipts.tests.ps1",
+    "test-vault/record_handoff.py",
+    "test-vault/verify_receipts.py"
+  ],
+  "source_sha256": {
+    ".github/workflows/test-vault.yml": "aba8dad35eaf1c003bbdafe3654b1568598f83919a9c567d5ba88959d3c8c753",
+    "test-vault/cases.md": "d6efcabe2c4a38c942f8ab0ee6bdbfda696b4b1bdc5045d327ef2e604352b2c4",
+    "test-vault/powershell/verify-receipts.tests.ps1": "85c0c820ce6f26851624b3bdc4fd9ac6de35864df8b832a03f3bf3078e4c1ff2",
+    "test-vault/record_handoff.py": "2f99cfbb7b0076c223aadbf68a725226f98d9d0ed5ecb72c17978e8dffe38c3c",
+    "test-vault/verify_receipts.py": "3b776e4c8df9226d0ac8cceeda04b4a3c7dedda87792c545eace2965495d2975"
+  },
+  "mcp_verified": true
+}

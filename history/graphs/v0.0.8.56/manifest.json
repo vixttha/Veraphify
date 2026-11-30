@@ -1,0 +1,50 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "c692d14c59acdf04ea13d58bc2687f9ea776ff88",
+  "title": "v0.0.8.56 Reject nonexistent source lines and non-code implementation citations",
+  "source_files": [
+    "test-vault/cases.md",
+    "test-vault/javascript/evidence.test.mjs",
+    "test-vault/javascript/inspect-evidence.mjs",
+    "test-vault/typescript/citations.test.ts",
+    "test-vault/typescript/citations.ts"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Reject nonexistent source lines and non-code implementation citations",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-JS-039 | JavaScript | P0 | Look up the last and the next line against the raw pinned source. `node --test test-vault/javascript/evidence.test.mjs` | The real final line is navigable. A citation changed to the next line is rejected even when the graph and source digests are valid. |"
+        },
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-TS-037 | TypeScript | P0 | Compare the released code anchor with the same node classified as a concept. `npm --prefix test-vault/typescript test` | The code anchor is navigable. The concept cannot supply an implementation citation despite matching coordinates. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/javascript/evidence.test.mjs",
+          "anchor": "test(\"GHQ-JS-039 rejects implementation lines past the last pinned source line\", (t) => {"
+        },
+        {
+          "path": "test-vault/typescript/citations.test.ts",
+          "anchor": "test(\"GHQ-TS-037 withholds implementation navigation for a non-code graph node\", () => {"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "anchor": "export function implementationLocation({ nodes, links }, feature, target) {"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "anchor": "export function implementationLocation({ nodes, links }, feature, target) {"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "0e2a2038ad923b11376c99cb2ca3f386ff37f6a4",
+  "title": "v0.0.8.69 Give archived source blobs restrictive permissions by default",
+  "source_files": [
+    "README.md",
+    "test-vault/cases.md",
+    "test-vault/python/test_builder.py",
+    "veraphifiy.mjs"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Give archived source blobs restrictive permissions by default",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-102 | Python | P0 | Import synthetic evidence under POSIX umask 022, retry, and import into an existing directory. `python -B -m unittest discover -s test-vault/python -v` | New directories and entries are owner-only, an identical retry keeps the original file, and existing directory permissions are preserved. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/python/test_builder.py",
+          "anchor": "def test_GHQ_PY_102_archive_is_private_under_normal_umask(self):"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "veraphifiy.mjs",
+          "anchor": "function importVersion(options) {"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "veraphifiy.mjs",
+          "anchor": "function importVersion(options) {"
+        }
+      ]
+    }
+  ]
+}

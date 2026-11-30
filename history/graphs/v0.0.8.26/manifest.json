@@ -1,0 +1,59 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+  "title": "v0.0.8.26 Make Node and TypeScript reject malformed implementation citations",
+  "source_files": [
+    "test-vault/LANGUAGE-AUDIT.md",
+    "test-vault/cases.md",
+    "test-vault/javascript/evidence.test.mjs",
+    "test-vault/javascript/inspect-evidence.mjs",
+    "test-vault/typescript/citations.test.ts",
+    "test-vault/typescript/citations.ts"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Make Node and TypeScript reject malformed implementation citations",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-TS-013 | TypeScript | P1 | Reject conflicting citation metadata. `npm --prefix test-vault/typescript test` | Lookup returns the invalid-citation state. A matched edge and node resolve to the expected repository file and line. |"
+        },
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-TS-015 | TypeScript | P0 | Reject non-string coordinates without coercion. `npm --prefix test-vault/typescript test` | Malformed values produce invalid-citation and no numeric line. The valid string returns line 3. Line 0 is never returned. |"
+        },
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-JS-025 | JavaScript | P0 | Require a canonical source-navigation path. `node --test test-vault/javascript/evidence.test.mjs` | Agreement alone cannot produce a citation for the noncanonical path. The original path still resolves to the expected one-based line. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/typescript/citations.test.ts",
+          "anchor": "test(\"GHQ-TS-013 rejects contradictory edge and node coordinates\", () => {"
+        },
+        {
+          "path": "test-vault/typescript/citations.test.ts",
+          "anchor": "test(\"GHQ-TS-015 rejects a non-string coordinate without coercion\", () => {"
+        },
+        {
+          "path": "test-vault/javascript/evidence.test.mjs",
+          "anchor": "test(\"GHQ-JS-025 requires a canonical repository citation path\", () => {"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/typescript/citations.ts",
+          "anchor": "export function findImplementation(graph: EvidenceGraph, feature: string, expectedSource?: string): ImplementationLookup {"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "test-vault/typescript/citations.ts",
+          "anchor": "export function findImplementation(graph: EvidenceGraph, feature: string, expectedSource?: string): ImplementationLookup {"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+  "title": "v0.0.8.25 Reject ambiguous or invalid UTF-8 Graphify JSON in the Node consumer",
+  "source_files": [
+    "test-vault/LANGUAGE-AUDIT.md",
+    "test-vault/cases.md",
+    "test-vault/javascript/evidence.test.mjs",
+    "test-vault/javascript/inspect-evidence.mjs"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Reject ambiguous or invalid UTF-8 Graphify JSON in the Node consumer",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-JS-013 | JavaScript | P1 | Reject ambiguous JSON fields. `node --test test-vault/javascript/evidence.test.mjs` | The receipt is rejected as ambiguous before any claim of verification is produced. |"
+        },
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-JS-014 | JavaScript | P1 | Require valid UTF-8 evidence bytes. `node --test test-vault/javascript/evidence.test.mjs` | The raw encoding error fails verification even though the forged digest matches the bytes. A valid non-ASCII label survives unchanged. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/javascript/evidence.test.mjs",
+          "anchor": "test(\"GHQ-JS-013 rejects ambiguous JSON keys even when the last value is valid\", (t) => {"
+        },
+        {
+          "path": "test-vault/javascript/evidence.test.mjs",
+          "anchor": "test(\"GHQ-JS-014 rejects invalid UTF-8 in a graph with a matching digest\", (t) => {"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "anchor": "function rejectDuplicateKeys(text, filename) {"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "anchor": "function rejectDuplicateKeys(text, filename) {"
+        }
+      ]
+    }
+  ]
+}

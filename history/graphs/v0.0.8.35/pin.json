@@ -1,0 +1,14 @@
+{
+  "source": "ad35c72ba34bed882ecac620899139c75951cf80",
+  "archive_sha256": "979ca1744ae8bb03a943f11c39c0c4fd6f4668e592b0bea7b3f1709721751b5e",
+  "graph_sha256": "61997b8b4fbbb312deb9fb985068da57585b902a71ca75cb194b2e02055bb44d",
+  "receipt_sha256": "044d687a9d5f14e4aae2588dc66ea3eb9bcd89588dfacf162a5af16898fb64be",
+  "lookup_citations": {
+    "feature:checkpoint": [
+      {
+        "path": "test-vault/record_handoff.py",
+        "line": 18
+      }
+    ]
+  }
+}

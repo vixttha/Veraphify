@@ -1,0 +1,14 @@
+{
+  "source": "9a5137b731a87aaf87eb678d77a6b120a6502fa0",
+  "archive_sha256": "655074662ec0282ebb6b7aae39388952ab79167007aa46f23dfc13c601a67052",
+  "graph_sha256": "61c7e3c6648b2125f28e0657d8085e203ba8c2baf790fb943892817d88ffb245",
+  "receipt_sha256": "0d25e84800c07a1095c232786091e93ddb92842c20fa8a0e1494f8f191daf541",
+  "lookup_citations": {
+    "feature:checkpoint": [
+      {
+        "path": "test-vault/verify_case_run.py",
+        "line": 108
+      }
+    ]
+  }
+}

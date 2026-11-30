@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "template_version": "v0.0.8",
+  "repository": "vixttha/Veraphify",
+  "source_commit": "ad35c72ba34bed882ecac620899139c75951cf80",
+  "pull_request": null,
+  "scope": "feature-evidence",
+  "graphify_version": "0.9.109",
+  "graph_sha256": "3a1e78b3777fd6ba4f5839cc47260f487537a9d599ddc6ae0a102140afc3a501",
+  "nodes": 2,
+  "edges": 1,
+  "feature_links": {},
+  "source_files": [
+    ".github/workflows/test-vault.yml"
+  ],
+  "source_sha256": {
+    ".github/workflows/test-vault.yml": "d5e9c14bc8760da097f305581cd397fa95594f7c3dc57eaca813f2d59b8e57fa"
+  },
+  "mcp_verified": true
+}

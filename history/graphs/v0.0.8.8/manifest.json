@@ -1,0 +1,9 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "ad35c72ba34bed882ecac620899139c75951cf80",
+  "title": "v0.0.8.8 Rebrand Test Vault workflow labels and coordinate any branch ref migration",
+  "source_files": [
+    ".github/workflows/test-vault.yml"
+  ],
+  "features": []
+}

@@ -1,0 +1,9 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+  "title": "v0.0.8.7 Run the Graphify Vault on pull requests to its dedicated branch",
+  "source_files": [
+    ".github/workflows/test-vault.yml"
+  ],
+  "features": []
+}

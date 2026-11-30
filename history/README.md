@@ -83,6 +83,70 @@ Source: [release tracker #21](https://github.com/vixttha/Veraphify/issues/21). T
 - v0.0.8.61: [Blender-Agent-Refinement-Toolkit #94](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/issues/94)  —  Verify inherited BART MCP readback against the expected paths and coordinates.
 - v0.0.8.66: [Blender-Agent-Refinement-Toolkit #93](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/issues/93)  —  Verify that staged source commits are available from the named origin, independently of the local cache.
 
-## Build status
+## Committed graph index
 
-Collection candidate: generated outputs are not yet retained in Git. Public Ubuntu runs the pinned Graphify producer twice, imports with v0.0.9, and verifies archive pins and negative controls. Independent Ubuntu/Windows replay must succeed; strict committed byte comparison is required after collection. Do not mistake a collection artifact for permanent integration.
+All 52 graph/receipt/manifest/pin groups are retained in Git. The six corrected collection jobs completed successfully in [run 46451484558](https://github.com/vixttha/Veraphify/actions/runs/46451484558). Graph and receipt SHA-256 values were independently recomputed from collected bytes before commit. Strict committed-byte Ubuntu/Windows replay is required for this candidate; its result is not predeclared here.
+
+- 522 nodes and 658 edges across the selected graphs.
+- 36 checkpoint maps have named source/test evidence relations (38 feature nodes); 33 support exact Veraphify implementation lookups (35 lookup features).
+- 16 maps are selected source-inventory-only snapshots; no test or implementation relation is invented for missing or incomplete evidence. Historical issues can remain open even when source is present. These are feature-evidence/source-inventory maps, not exhaustive AST dependency graphs or proof of acceptance.
+- Independent archive SHA-256 pins are in [archive-pins.json](archive-pins.json); archive bundles can be deterministically reconstructed using the pinned Graphify producer and the branch-local v0.0.9 runtime. CI retains full archive payloads as artifacts.
+
+| Version | Nodes | Edges | Feature relations | Exact lookups | Files |
+|---|---:|---:|---:|---:|---|
+| v0.0.8.3 | 3 | 2 | 0 | 0 | [Graph](graphs/v0.0.8.3/graph.json) · [Receipt](graphs/v0.0.8.3/receipt.json) · [Manifest](graphs/v0.0.8.3/manifest.json) · [Pin](graphs/v0.0.8.3/pin.json) |
+| v0.0.8.4 | 4 | 3 | 0 | 0 | [Graph](graphs/v0.0.8.4/graph.json) · [Receipt](graphs/v0.0.8.4/receipt.json) · [Manifest](graphs/v0.0.8.4/manifest.json) · [Pin](graphs/v0.0.8.4/pin.json) |
+| v0.0.8.5 | 3 | 2 | 0 | 0 | [Graph](graphs/v0.0.8.5/graph.json) · [Receipt](graphs/v0.0.8.5/receipt.json) · [Manifest](graphs/v0.0.8.5/manifest.json) · [Pin](graphs/v0.0.8.5/pin.json) |
+| v0.0.8.6 | 7 | 6 | 0 | 0 | [Graph](graphs/v0.0.8.6/graph.json) · [Receipt](graphs/v0.0.8.6/receipt.json) · [Manifest](graphs/v0.0.8.6/manifest.json) · [Pin](graphs/v0.0.8.6/pin.json) |
+| v0.0.8.7 | 2 | 1 | 0 | 0 | [Graph](graphs/v0.0.8.7/graph.json) · [Receipt](graphs/v0.0.8.7/receipt.json) · [Manifest](graphs/v0.0.8.7/manifest.json) · [Pin](graphs/v0.0.8.7/pin.json) |
+| v0.0.8.8 | 2 | 1 | 0 | 0 | [Graph](graphs/v0.0.8.8/graph.json) · [Receipt](graphs/v0.0.8.8/receipt.json) · [Manifest](graphs/v0.0.8.8/manifest.json) · [Pin](graphs/v0.0.8.8/pin.json) |
+| v0.0.8.9 | 4 | 3 | 0 | 0 | [Graph](graphs/v0.0.8.9/graph.json) · [Receipt](graphs/v0.0.8.9/receipt.json) · [Manifest](graphs/v0.0.8.9/manifest.json) · [Pin](graphs/v0.0.8.9/pin.json) |
+| v0.0.8.13 | 11 | 16 | 1 | 1 | [Graph](graphs/v0.0.8.13/graph.json) · [Receipt](graphs/v0.0.8.13/receipt.json) · [Manifest](graphs/v0.0.8.13/manifest.json) · [Pin](graphs/v0.0.8.13/pin.json) |
+| v0.0.8.14 | 11 | 14 | 1 | 1 | [Graph](graphs/v0.0.8.14/graph.json) · [Receipt](graphs/v0.0.8.14/receipt.json) · [Manifest](graphs/v0.0.8.14/manifest.json) · [Pin](graphs/v0.0.8.14/pin.json) |
+| v0.0.8.15 | 10 | 13 | 1 | 1 | [Graph](graphs/v0.0.8.15/graph.json) · [Receipt](graphs/v0.0.8.15/receipt.json) · [Manifest](graphs/v0.0.8.15/manifest.json) · [Pin](graphs/v0.0.8.15/pin.json) |
+| v0.0.8.16 | 3 | 2 | 0 | 0 | [Graph](graphs/v0.0.8.16/graph.json) · [Receipt](graphs/v0.0.8.16/receipt.json) · [Manifest](graphs/v0.0.8.16/manifest.json) · [Pin](graphs/v0.0.8.16/pin.json) |
+| v0.0.8.17 | 2 | 1 | 0 | 0 | [Graph](graphs/v0.0.8.17/graph.json) · [Receipt](graphs/v0.0.8.17/receipt.json) · [Manifest](graphs/v0.0.8.17/manifest.json) · [Pin](graphs/v0.0.8.17/pin.json) |
+| v0.0.8.18 | 11 | 14 | 1 | 1 | [Graph](graphs/v0.0.8.18/graph.json) · [Receipt](graphs/v0.0.8.18/receipt.json) · [Manifest](graphs/v0.0.8.18/manifest.json) · [Pin](graphs/v0.0.8.18/pin.json) |
+| v0.0.8.19 | 11 | 14 | 1 | 1 | [Graph](graphs/v0.0.8.19/graph.json) · [Receipt](graphs/v0.0.8.19/receipt.json) · [Manifest](graphs/v0.0.8.19/manifest.json) · [Pin](graphs/v0.0.8.19/pin.json) |
+| v0.0.8.20 | 13 | 18 | 1 | 1 | [Graph](graphs/v0.0.8.20/graph.json) · [Receipt](graphs/v0.0.8.20/receipt.json) · [Manifest](graphs/v0.0.8.20/manifest.json) · [Pin](graphs/v0.0.8.20/pin.json) |
+| v0.0.8.21 | 4 | 3 | 0 | 0 | [Graph](graphs/v0.0.8.21/graph.json) · [Receipt](graphs/v0.0.8.21/receipt.json) · [Manifest](graphs/v0.0.8.21/manifest.json) · [Pin](graphs/v0.0.8.21/pin.json) |
+| v0.0.8.22 | 13 | 18 | 1 | 1 | [Graph](graphs/v0.0.8.22/graph.json) · [Receipt](graphs/v0.0.8.22/receipt.json) · [Manifest](graphs/v0.0.8.22/manifest.json) · [Pin](graphs/v0.0.8.22/pin.json) |
+| v0.0.8.23 | 14 | 21 | 1 | 1 | [Graph](graphs/v0.0.8.23/graph.json) · [Receipt](graphs/v0.0.8.23/receipt.json) · [Manifest](graphs/v0.0.8.23/manifest.json) · [Pin](graphs/v0.0.8.23/pin.json) |
+| v0.0.8.24 | 12 | 17 | 1 | 1 | [Graph](graphs/v0.0.8.24/graph.json) · [Receipt](graphs/v0.0.8.24/receipt.json) · [Manifest](graphs/v0.0.8.24/manifest.json) · [Pin](graphs/v0.0.8.24/pin.json) |
+| v0.0.8.25 | 12 | 17 | 1 | 1 | [Graph](graphs/v0.0.8.25/graph.json) · [Receipt](graphs/v0.0.8.25/receipt.json) · [Manifest](graphs/v0.0.8.25/manifest.json) · [Pin](graphs/v0.0.8.25/pin.json) |
+| v0.0.8.26 | 16 | 23 | 1 | 1 | [Graph](graphs/v0.0.8.26/graph.json) · [Receipt](graphs/v0.0.8.26/receipt.json) · [Manifest](graphs/v0.0.8.26/manifest.json) · [Pin](graphs/v0.0.8.26/pin.json) |
+| v0.0.8.27 | 12 | 17 | 1 | 1 | [Graph](graphs/v0.0.8.27/graph.json) · [Receipt](graphs/v0.0.8.27/receipt.json) · [Manifest](graphs/v0.0.8.27/manifest.json) · [Pin](graphs/v0.0.8.27/pin.json) |
+| v0.0.8.28 | 10 | 13 | 1 | 1 | [Graph](graphs/v0.0.8.28/graph.json) · [Receipt](graphs/v0.0.8.28/receipt.json) · [Manifest](graphs/v0.0.8.28/manifest.json) · [Pin](graphs/v0.0.8.28/pin.json) |
+| v0.0.8.29 | 10 | 13 | 1 | 1 | [Graph](graphs/v0.0.8.29/graph.json) · [Receipt](graphs/v0.0.8.29/receipt.json) · [Manifest](graphs/v0.0.8.29/manifest.json) · [Pin](graphs/v0.0.8.29/pin.json) |
+| v0.0.8.30 | 10 | 13 | 1 | 1 | [Graph](graphs/v0.0.8.30/graph.json) · [Receipt](graphs/v0.0.8.30/receipt.json) · [Manifest](graphs/v0.0.8.30/manifest.json) · [Pin](graphs/v0.0.8.30/pin.json) |
+| v0.0.8.31 | 10 | 13 | 1 | 1 | [Graph](graphs/v0.0.8.31/graph.json) · [Receipt](graphs/v0.0.8.31/receipt.json) · [Manifest](graphs/v0.0.8.31/manifest.json) · [Pin](graphs/v0.0.8.31/pin.json) |
+| v0.0.8.32 | 10 | 13 | 1 | 1 | [Graph](graphs/v0.0.8.32/graph.json) · [Receipt](graphs/v0.0.8.32/receipt.json) · [Manifest](graphs/v0.0.8.32/manifest.json) · [Pin](graphs/v0.0.8.32/pin.json) |
+| v0.0.8.33 | 3 | 2 | 0 | 0 | [Graph](graphs/v0.0.8.33/graph.json) · [Receipt](graphs/v0.0.8.33/receipt.json) · [Manifest](graphs/v0.0.8.33/manifest.json) · [Pin](graphs/v0.0.8.33/pin.json) |
+| v0.0.8.34 | 11 | 16 | 1 | 0 | [Graph](graphs/v0.0.8.34/graph.json) · [Receipt](graphs/v0.0.8.34/receipt.json) · [Manifest](graphs/v0.0.8.34/manifest.json) · [Pin](graphs/v0.0.8.34/pin.json) |
+| v0.0.8.35 | 13 | 16 | 1 | 1 | [Graph](graphs/v0.0.8.35/graph.json) · [Receipt](graphs/v0.0.8.35/receipt.json) · [Manifest](graphs/v0.0.8.35/manifest.json) · [Pin](graphs/v0.0.8.35/pin.json) |
+| v0.0.8.36 | 9 | 12 | 1 | 1 | [Graph](graphs/v0.0.8.36/graph.json) · [Receipt](graphs/v0.0.8.36/receipt.json) · [Manifest](graphs/v0.0.8.36/manifest.json) · [Pin](graphs/v0.0.8.36/pin.json) |
+| v0.0.8.37 | 10 | 13 | 1 | 1 | [Graph](graphs/v0.0.8.37/graph.json) · [Receipt](graphs/v0.0.8.37/receipt.json) · [Manifest](graphs/v0.0.8.37/manifest.json) · [Pin](graphs/v0.0.8.37/pin.json) |
+| v0.0.8.39 | 6 | 5 | 0 | 0 | [Graph](graphs/v0.0.8.39/graph.json) · [Receipt](graphs/v0.0.8.39/receipt.json) · [Manifest](graphs/v0.0.8.39/manifest.json) · [Pin](graphs/v0.0.8.39/pin.json) |
+| v0.0.8.40 | 9 | 11 | 1 | 0 | [Graph](graphs/v0.0.8.40/graph.json) · [Receipt](graphs/v0.0.8.40/receipt.json) · [Manifest](graphs/v0.0.8.40/manifest.json) · [Pin](graphs/v0.0.8.40/pin.json) |
+| v0.0.8.55 | 13 | 18 | 1 | 1 | [Graph](graphs/v0.0.8.55/graph.json) · [Receipt](graphs/v0.0.8.55/receipt.json) · [Manifest](graphs/v0.0.8.55/manifest.json) · [Pin](graphs/v0.0.8.55/pin.json) |
+| v0.0.8.56 | 13 | 18 | 1 | 1 | [Graph](graphs/v0.0.8.56/graph.json) · [Receipt](graphs/v0.0.8.56/receipt.json) · [Manifest](graphs/v0.0.8.56/manifest.json) · [Pin](graphs/v0.0.8.56/pin.json) |
+| v0.0.8.57 | 14 | 19 | 1 | 1 | [Graph](graphs/v0.0.8.57/graph.json) · [Receipt](graphs/v0.0.8.57/receipt.json) · [Manifest](graphs/v0.0.8.57/manifest.json) · [Pin](graphs/v0.0.8.57/pin.json) |
+| v0.0.8.58 | 4 | 3 | 0 | 0 | [Graph](graphs/v0.0.8.58/graph.json) · [Receipt](graphs/v0.0.8.58/receipt.json) · [Manifest](graphs/v0.0.8.58/manifest.json) · [Pin](graphs/v0.0.8.58/pin.json) |
+| v0.0.8.59 | 3 | 2 | 0 | 0 | [Graph](graphs/v0.0.8.59/graph.json) · [Receipt](graphs/v0.0.8.59/receipt.json) · [Manifest](graphs/v0.0.8.59/manifest.json) · [Pin](graphs/v0.0.8.59/pin.json) |
+| v0.0.8.62 | 8 | 10 | 1 | 0 | [Graph](graphs/v0.0.8.62/graph.json) · [Receipt](graphs/v0.0.8.62/receipt.json) · [Manifest](graphs/v0.0.8.62/manifest.json) · [Pin](graphs/v0.0.8.62/pin.json) |
+| v0.0.8.63 | 10 | 13 | 1 | 1 | [Graph](graphs/v0.0.8.63/graph.json) · [Receipt](graphs/v0.0.8.63/receipt.json) · [Manifest](graphs/v0.0.8.63/manifest.json) · [Pin](graphs/v0.0.8.63/pin.json) |
+| v0.0.8.64 | 9 | 12 | 1 | 1 | [Graph](graphs/v0.0.8.64/graph.json) · [Receipt](graphs/v0.0.8.64/receipt.json) · [Manifest](graphs/v0.0.8.64/manifest.json) · [Pin](graphs/v0.0.8.64/pin.json) |
+| v0.0.8.65 | 4 | 3 | 0 | 0 | [Graph](graphs/v0.0.8.65/graph.json) · [Receipt](graphs/v0.0.8.65/receipt.json) · [Manifest](graphs/v0.0.8.65/manifest.json) · [Pin](graphs/v0.0.8.65/pin.json) |
+| v0.0.8.67 | 11 | 14 | 1 | 1 | [Graph](graphs/v0.0.8.67/graph.json) · [Receipt](graphs/v0.0.8.67/receipt.json) · [Manifest](graphs/v0.0.8.67/manifest.json) · [Pin](graphs/v0.0.8.67/pin.json) |
+| v0.0.8.68 | 10 | 13 | 1 | 1 | [Graph](graphs/v0.0.8.68/graph.json) · [Receipt](graphs/v0.0.8.68/receipt.json) · [Manifest](graphs/v0.0.8.68/manifest.json) · [Pin](graphs/v0.0.8.68/pin.json) |
+| v0.0.8.69 | 10 | 13 | 1 | 1 | [Graph](graphs/v0.0.8.69/graph.json) · [Receipt](graphs/v0.0.8.69/receipt.json) · [Manifest](graphs/v0.0.8.69/manifest.json) · [Pin](graphs/v0.0.8.69/pin.json) |
+| v0.0.8.70 | 11 | 16 | 1 | 1 | [Graph](graphs/v0.0.8.70/graph.json) · [Receipt](graphs/v0.0.8.70/receipt.json) · [Manifest](graphs/v0.0.8.70/manifest.json) · [Pin](graphs/v0.0.8.70/pin.json) |
+| v0.0.8.71 | 2 | 1 | 0 | 0 | [Graph](graphs/v0.0.8.71/graph.json) · [Receipt](graphs/v0.0.8.71/receipt.json) · [Manifest](graphs/v0.0.8.71/manifest.json) · [Pin](graphs/v0.0.8.71/pin.json) |
+| v0.0.8.72 | 9 | 12 | 1 | 1 | [Graph](graphs/v0.0.8.72/graph.json) · [Receipt](graphs/v0.0.8.72/receipt.json) · [Manifest](graphs/v0.0.8.72/manifest.json) · [Pin](graphs/v0.0.8.72/pin.json) |
+| v0.0.8.73 | 9 | 12 | 1 | 1 | [Graph](graphs/v0.0.8.73/graph.json) · [Receipt](graphs/v0.0.8.73/receipt.json) · [Manifest](graphs/v0.0.8.73/manifest.json) · [Pin](graphs/v0.0.8.73/pin.json) |
+| v0.0.8.74 | 9 | 12 | 1 | 1 | [Graph](graphs/v0.0.8.74/graph.json) · [Receipt](graphs/v0.0.8.74/receipt.json) · [Manifest](graphs/v0.0.8.74/manifest.json) · [Pin](graphs/v0.0.8.74/pin.json) |
+| v0.0.9 | 82 | 101 | 3 | 3 | [Graph](graphs/v0.0.9/graph.json) · [Receipt](graphs/v0.0.9/receipt.json) · [Manifest](graphs/v0.0.9/manifest.json) · [Pin](graphs/v0.0.9/pin.json) |
+
+## Strict verification
+
+The temporary collection path is removed. Every run rebuilds each graph twice, imports it using the current pinned v0.0.9 runtime, verifies all graph and receipt bytes against Git, checks all 52 durable archive pins, replays available exact feature lookups, refuses wrong source and archive pins, and checks read-only preservation independently on public Ubuntu and Windows. No product release, issue closure or merge to main is authorized by this work.

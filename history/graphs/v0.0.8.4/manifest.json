@@ -1,0 +1,11 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "ad35c72ba34bed882ecac620899139c75951cf80",
+  "title": "v0.0.8.4 Reconcile the Veraphifiy naming decision with current branding records",
+  "source_files": [
+    "brand-identity/01-strategy/creative-decision.json",
+    "brand-identity/02-naming/naming.md",
+    "brand-identity/08-review/review.md"
+  ],
+  "features": []
+}

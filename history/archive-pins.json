@@ -1,0 +1,609 @@
+{
+  "v0.0.8.3": {
+    "source": "e42e9ff321432619a6004a59164f51b002ff6055",
+    "archive_sha256": "669a1694bad2a20d8c39f882f952710df87de098ff590bd1a00f240d36330ada",
+    "graph_sha256": "bae236e29477870b77747bd9873777a99eea43f1c29248c6bf923efe4e951e6b",
+    "receipt_sha256": "d58262ba7d127cb5a97da4ae66905295ed2046ee6ee9e1dcb60da0437262e00f",
+    "lookup_citations": {}
+  },
+  "v0.0.8.4": {
+    "source": "ad35c72ba34bed882ecac620899139c75951cf80",
+    "archive_sha256": "834d8cf88020436c8ccf26a55d57a9aa79304dfb2ad3b5e09f19d01f94c175c8",
+    "graph_sha256": "2d1de8ce8b34b21d26bc76d0d8751982e48d691c9f0d83a3c9720bddcfe3d7f9",
+    "receipt_sha256": "ac26a4736a59b0bef1f364c02a80ab13020d9aade311e8313238261f29505f13",
+    "lookup_citations": {}
+  },
+  "v0.0.8.5": {
+    "source": "ad35c72ba34bed882ecac620899139c75951cf80",
+    "archive_sha256": "146eb79507a4e8761e54e572383f8b6a1268c23ba85ad09420a5ddc82694589f",
+    "graph_sha256": "1349ea568fb0bb8d714cdb9443dd46e3d013e049f1a8ac54dabaf5bc164762e5",
+    "receipt_sha256": "0f37a839c74704b7648d002fa9fce9eefb431d7e4542014598a1c105c538cae1",
+    "lookup_citations": {}
+  },
+  "v0.0.8.6": {
+    "source": "ad35c72ba34bed882ecac620899139c75951cf80",
+    "archive_sha256": "f37cbb5c5fe4fede88669c27fdbf0c04da30dc460f6d3aaf4747c0cb4f8ecbed",
+    "graph_sha256": "9b11a4cc0139b06b31c096c29a9885bf16b9a7171f29bab35bd438add1c28558",
+    "receipt_sha256": "f8d51e91fdb4bf7810c4787dfe44d78f93f2e5cf778ee4884fb8040c8bf423de",
+    "lookup_citations": {}
+  },
+  "v0.0.8.7": {
+    "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+    "archive_sha256": "3b5110836188b60a6a8a6a33f46ece29c7f4b38e843974553b1b155b37637a89",
+    "graph_sha256": "187b5790235d2bad17c13ab583f90f5cd2bc61f332de7234a8ac84c59a0c015f",
+    "receipt_sha256": "5706fb4247f2568d0519a058106987f80c1e16903a14f707bfe3b68bb44b0628",
+    "lookup_citations": {}
+  },
+  "v0.0.8.8": {
+    "source": "ad35c72ba34bed882ecac620899139c75951cf80",
+    "archive_sha256": "202638b4431721a385f9b4a3e508d03acc30b9fe2b776a32e95c48a4c5487d0b",
+    "graph_sha256": "3a1e78b3777fd6ba4f5839cc47260f487537a9d599ddc6ae0a102140afc3a501",
+    "receipt_sha256": "3abc639752aef39c65c18d212f66c2f1d538e6fc09ce7dabd3b2e7c64e231ee2",
+    "lookup_citations": {}
+  },
+  "v0.0.8.9": {
+    "source": "35c463cf063a9a52dc7397491978a25284743556",
+    "archive_sha256": "3fb33cedb2ea0c1a89e15438650745cbb675632eea01e0f329f44b380a61af41",
+    "graph_sha256": "9fc498ac294c3887eba91fcb399f64c7720d069e80c368c4250b1ba196f51432",
+    "receipt_sha256": "6f1a0e84ad3f5938ba4ffe4d95ac5e9762411a7ded4254dde1839916d91b306a",
+    "lookup_citations": {}
+  },
+  "v0.0.8.13": {
+    "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+    "archive_sha256": "a42a9019e254cce3b92606ed05f01a20dcddcd5eee65fe07b6ea81ccc6fb8c6e",
+    "graph_sha256": "3d1193f5f351dec15cd106af4003f32137e0619eef98eaeb0a0172505c39c60a",
+    "receipt_sha256": "db3609f2db6a764dcace0b7d221b3495b5d9a31f51eaa0e5d0430bb20ef12315",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/typescript/citations.ts",
+          "line": 49
+        }
+      ]
+    }
+  },
+  "v0.0.8.14": {
+    "source": "9a5137b731a87aaf87eb678d77a6b120a6502fa0",
+    "archive_sha256": "3f9b0bf28c9753e7981aa1cf0602984296d38869e488d0ba036f46e7866d451f",
+    "graph_sha256": "80b5975d95ef45c48b4f3e58d983d712b6249ad3344930443dad7d1cc4996594",
+    "receipt_sha256": "452e79b28624f4a06d512e67f0c24e7741125f4da23700340a851bac451a7a27",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/verify_receipts.py",
+          "line": 136
+        }
+      ]
+    }
+  },
+  "v0.0.8.15": {
+    "source": "9a5137b731a87aaf87eb678d77a6b120a6502fa0",
+    "archive_sha256": "06e8a169c2e250b129e8539cb4f316603529163edd9a66869c96c5c55b26f140",
+    "graph_sha256": "24512d0671235896fb759aa9d6dcdd016d7b3ce68de07873d2d8a36d7a5649b8",
+    "receipt_sha256": "8f15cf4ae7df9361a4ab15f4d4df4bda80def7e3815b252e421a72929bc3e5e3",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/validate_catalog.py",
+          "line": 31
+        }
+      ]
+    }
+  },
+  "v0.0.8.16": {
+    "source": "c692d14c59acdf04ea13d58bc2687f9ea776ff88",
+    "archive_sha256": "13629060045dec7e51c6c012409a1af232ebb15660cfc757d647a316cdf952a3",
+    "graph_sha256": "93dbdadd18fd9bd1f1ebc7c4cbb320be3bcff762374beacab9cec6a31ec7a4e7",
+    "receipt_sha256": "cbf3aeaf7fba8bddc96c94d187901ba22715ac4fb5021150d2eed4b78faf7077",
+    "lookup_citations": {}
+  },
+  "v0.0.8.17": {
+    "source": "ad35c72ba34bed882ecac620899139c75951cf80",
+    "archive_sha256": "55bdd8231fdffafc0183fd1792c5951725e7fc74a27dd91d38a6b521aa0563dc",
+    "graph_sha256": "a7d5ed23d1d9d4d1b73ecc9fd0af2da16f40a1ebbc9cd9a8183ae8ac3a2de8db",
+    "receipt_sha256": "91f335118debcf809785462b70826bacc79e8a57f2ac12535b38032a1e1f2deb",
+    "lookup_citations": {}
+  },
+  "v0.0.8.18": {
+    "source": "fe1e35e3211a189dbbd711327aaccd1580209c6b",
+    "archive_sha256": "26dc787a88975a76c8965b56cb059e7e7eb999788fbd33658dba3655a0c71161",
+    "graph_sha256": "60888765d7046e5bfcd77d4637a28fbad872a422d44b25c29469dbcf9ab188eb",
+    "receipt_sha256": "d6b38a8e2514ba3cc5648c22ebb2e82df4b796052db79b4a5212cae502816ebd",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "veraphifiy.mjs",
+          "line": 110
+        }
+      ]
+    }
+  },
+  "v0.0.8.19": {
+    "source": "fe1e35e3211a189dbbd711327aaccd1580209c6b",
+    "archive_sha256": "3bcc4d6be59103d3641134f1f8a55e129017eeb8867bdec338d80a912f192e2b",
+    "graph_sha256": "4e8e508987ebbeb981251d7e0f5f9bdf0dccbca2063034f2f301626ba13197c8",
+    "receipt_sha256": "da9fc1eb7e6411f1a815dd39a3912c7f0d721589a7c40270307d90f75b153fc7",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "veraphifiy.mjs",
+          "line": 147
+        }
+      ]
+    }
+  },
+  "v0.0.8.20": {
+    "source": "ad35c72ba34bed882ecac620899139c75951cf80",
+    "archive_sha256": "3a29185c7616e38d2ff48a211f10ff5d8b34d01fabb837887eb73f8edf5a4fc5",
+    "graph_sha256": "01c5854808efad3af7ceedef952a6c63b8abb92a59036234b478e6b339c5f932",
+    "receipt_sha256": "73fe4653aeff7126de3ad7be04346a0f4d7f6045621ed754c1c0c0514bd8aeb3",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/verify_case_run.py",
+          "line": 101
+        }
+      ]
+    }
+  },
+  "v0.0.8.21": {
+    "source": "ad35c72ba34bed882ecac620899139c75951cf80",
+    "archive_sha256": "3409215d06e8951407a2fc0c82685261fbc91caa90199bda6b9112a078c094a0",
+    "graph_sha256": "1e35fd67a157ad2019e53e106ee2408bb02fb17131f3bd79e2458eb135d7716f",
+    "receipt_sha256": "537f063f718f394190a4310b6f0e1fa5edeca83c2fe93cac294e0cccf7fd4c5d",
+    "lookup_citations": {}
+  },
+  "v0.0.8.22": {
+    "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+    "archive_sha256": "c6c435bf19632a55276c1e58765e74bb3984cbace078ce2e7dec5fff00616ea5",
+    "graph_sha256": "1032fcf07eb347ab12de6945bb188a66aedb05e43b8ca60146e2e1596cb26ac5",
+    "receipt_sha256": "28b22761e3446f3d203dce9e8caacd5dd6edf04cfadbce3e53f8b5bed47c6fbc",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/record_handoff.py",
+          "line": 19
+        }
+      ]
+    }
+  },
+  "v0.0.8.23": {
+    "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+    "archive_sha256": "130af2118b765e28a0c297f51f37c5f326e347f7a4ebf6677bc549df7b9c6f68",
+    "graph_sha256": "0401f9adcbc80deb00136e4250c84b098548e10b04a888868aec8a24e9552052",
+    "receipt_sha256": "95bff78e273423b5b86fc5419301ce0256a25c5d5165a2df4211446de21e00d0",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "line": 102
+        }
+      ]
+    }
+  },
+  "v0.0.8.24": {
+    "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+    "archive_sha256": "85105fac7e55bb18b8d2bf7d57060ad523df69cbb00ac8192813a2695d1da378",
+    "graph_sha256": "3fcd7171ae81f74be3599c8068879089545a6f0c0080689b8389ea83680bf74d",
+    "receipt_sha256": "b3da242f9d2e3f0cc0d0e45e8bc400bbb4977d1c45c3b3e6bbf39cfc215288c7",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "line": 102
+        }
+      ]
+    }
+  },
+  "v0.0.8.25": {
+    "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+    "archive_sha256": "c3d84b865c2faa8aad5ab1475d3565bfea140c2fdf8c35be2cb32fbb7a0e5f0d",
+    "graph_sha256": "b1f06e3b699a8a2c622cf7bc21c28ad500f4fcf6a8f2cd94b7e5538cf2d2baf0",
+    "receipt_sha256": "4f52770fd01ad6dd7456612f18c08e9b08e4c680c7c54d56a32e9cb7ba9bc143",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "line": 12
+        }
+      ]
+    }
+  },
+  "v0.0.8.26": {
+    "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+    "archive_sha256": "64804256e14292b4fe140d4adc334452fe267ed23aaab5fa87106177e522a1e5",
+    "graph_sha256": "7648b73fb1a7fd66ec741eee4bfa37c125646395224c8d3f59e3aadf255d7e00",
+    "receipt_sha256": "65dfba054425a79760dee0020f4dcd7c9ff9aeea3d454e722878ac5b1f4a44a4",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/typescript/citations.ts",
+          "line": 75
+        }
+      ]
+    }
+  },
+  "v0.0.8.27": {
+    "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+    "archive_sha256": "83f1179e68303353532474415f1753c4c2c08eb0add0e04616756710571e3a80",
+    "graph_sha256": "d6565228878d3c6d2cd279251a4bc71962c3b4db911e14f0001f3afbe162ca23",
+    "receipt_sha256": "23b3ddba854dd27fc0d1898f75a4ccedefdf354820ddaa0447e036d87ec9c391",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "line": 102
+        }
+      ]
+    }
+  },
+  "v0.0.8.28": {
+    "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+    "archive_sha256": "ab66fca296cc1998a2c0f0e5f5eb076636148fb0be4d17b8dcdcd1f261c79d0c",
+    "graph_sha256": "f8508f322e113bad2523dfb84c070a239cb730242d0d1e1c9c24030177a9f981",
+    "receipt_sha256": "f9473c949266bfeacb74d6e48e7823823e4babda38229454688fc62dbb7d0e7d",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/verify_case_run.py",
+          "line": 69
+        }
+      ]
+    }
+  },
+  "v0.0.8.29": {
+    "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+    "archive_sha256": "12b69c67ed7b68cb0b9482421ea1da7410be07f22cf223ac776cb0612398e605",
+    "graph_sha256": "337832940cec2a44217298b11510879a068bf5cf0c604a26feeb17b2ec36c223",
+    "receipt_sha256": "a3326a0de169495c9e5f4a2f86f7a7599a9d182058cf3c8d0b802d36e749d4ac",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/record_handoff.py",
+          "line": 19
+        }
+      ]
+    }
+  },
+  "v0.0.8.30": {
+    "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+    "archive_sha256": "daa9adbeef6f5d87fed1a97a19d93d24aab0ebe15ded9ed295654cd1b5c81e14",
+    "graph_sha256": "d59caa761e881a13a052ab838c0fdd0f98233e0b73bb22924918f6456890d471",
+    "receipt_sha256": "2b501d77fb31e6b5279d9bb3b17b96973c886c3c348de950c9c2286f48a6c00d",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/verify_case_run.py",
+          "line": 23
+        }
+      ]
+    }
+  },
+  "v0.0.8.31": {
+    "source": "ad35c72ba34bed882ecac620899139c75951cf80",
+    "archive_sha256": "991831b67bdc6880c25d257f3c33acda2260a32204ada022a0e58db29b2492e9",
+    "graph_sha256": "51146243256e0018e9f0047240a1db12d3deb94691aa6731504fa568403cc876",
+    "receipt_sha256": "852a7b4568c431ec957852c7969b508429472365b5b738c32393a37a895af9a5",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/verify_case_run.py",
+          "line": 141
+        }
+      ]
+    }
+  },
+  "v0.0.8.32": {
+    "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+    "archive_sha256": "0ee048ce80944feb718566a1248388dfc46c18ea8907a9a165ded81d5c1761b1",
+    "graph_sha256": "4e648d38505d0443bcdb2ccc0e3ced2ac321e8c59de5fd95bdf9a3d9b9e7b1a3",
+    "receipt_sha256": "29198297508e632c6654a7513bdceb19fefa49bef5cba338d065078c7c28813f",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/verify_case_run.py",
+          "line": 32
+        }
+      ]
+    }
+  },
+  "v0.0.8.33": {
+    "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+    "archive_sha256": "52071642049f6ae41ad3edca54f2c7969adbb0b4cd34cd4f9bcb49fdff7f71de",
+    "graph_sha256": "46135e0652544a324311fe79dc8a871d0dfa71146d0b42532a2458762af9d5ef",
+    "receipt_sha256": "aa83ca10eac39f3a5c598309a6480616e2aba2899059fda20c1ca93c2e10a7ac",
+    "lookup_citations": {}
+  },
+  "v0.0.8.34": {
+    "source": "c692d14c59acdf04ea13d58bc2687f9ea776ff88",
+    "archive_sha256": "6ad319f0ce6994e50081c4f462813f2a60c9bf1e683f68eaec3c9d5c4442099b",
+    "graph_sha256": "8a3082a6a545fe0904c8963fbd2d35cb77f61cf851c897bde1c677c5cc91b032",
+    "receipt_sha256": "646631a8e7657b59dcb22976d5e911a30f7a18c1dab18a49cbd8c380f0a38b19",
+    "lookup_citations": {}
+  },
+  "v0.0.8.35": {
+    "source": "ad35c72ba34bed882ecac620899139c75951cf80",
+    "archive_sha256": "979ca1744ae8bb03a943f11c39c0c4fd6f4668e592b0bea7b3f1709721751b5e",
+    "graph_sha256": "61997b8b4fbbb312deb9fb985068da57585b902a71ca75cb194b2e02055bb44d",
+    "receipt_sha256": "044d687a9d5f14e4aae2588dc66ea3eb9bcd89588dfacf162a5af16898fb64be",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/record_handoff.py",
+          "line": 18
+        }
+      ]
+    }
+  },
+  "v0.0.8.36": {
+    "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+    "archive_sha256": "c36fb6a70831cb8eef6a290a0e9ee147183ff565e0bfb997f4526d804c432e88",
+    "graph_sha256": "d6447028e9bef8338f3ae072bdc1a9879164e8a093ab683a849db0e23452e729",
+    "receipt_sha256": "b67df68ff72dfe7ef19013414a57b2be2738acdfc66def65606fb0cd4e4b8add",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/verify_case_run.py",
+          "line": 129
+        }
+      ]
+    }
+  },
+  "v0.0.8.37": {
+    "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+    "archive_sha256": "a712a47282bc8ed02b955616ccbef68b000a0fc5f0e270b0f335836bcf5c3056",
+    "graph_sha256": "f9bd594cd17247d5feb8c03f8362e676bf96bb7414b9a948b60febb71715b487",
+    "receipt_sha256": "25570f1749b0cdef613afaf22283e44b6cb3675336dbbf34020bdd5859426e26",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/typescript/citations.ts",
+          "line": 41
+        }
+      ]
+    }
+  },
+  "v0.0.8.39": {
+    "source": "66e822b56528c5f3e7b7730709d4b472ae2d5f1e",
+    "archive_sha256": "ee429fdca762fb953506f46604dda7cabaa31325ff84b31d00e336c85eae5d7e",
+    "graph_sha256": "5f5b63ed664c6f003a4a2b04f9a2348dc147065b4358408634eaf9353c7bdfc5",
+    "receipt_sha256": "f888f2c7e08927d17ed099a0c06f9e03f5337649b5348f15ff1007e5fcc81850",
+    "lookup_citations": {}
+  },
+  "v0.0.8.40": {
+    "source": "c692d14c59acdf04ea13d58bc2687f9ea776ff88",
+    "archive_sha256": "ed890ed3352109c16e537b59cdb1688900cfd273bd2b7bb08ad89d5a08d9b11f",
+    "graph_sha256": "76fe545af67783fce91c224a4cc0e78352113e8d71eb15ce921b43b8c241e384",
+    "receipt_sha256": "864f42bc5443722574b1cdc3ab35d5c4ac7eb92bb5222eff5743c3b2095313a7",
+    "lookup_citations": {}
+  },
+  "v0.0.8.55": {
+    "source": "c692d14c59acdf04ea13d58bc2687f9ea776ff88",
+    "archive_sha256": "5d9993a807f1634ce8a220ce8ed0080a1f5fcf9154858e8c9e45ca80ee201807",
+    "graph_sha256": "d5721bb703e67d99018dcefa1690127791efa14f1066df62c4649e11f1245fad",
+    "receipt_sha256": "77adfa305146ee33d497e7d406ec643fd17af19ab9cf86b006a32792c596092a",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "line": 102
+        }
+      ]
+    }
+  },
+  "v0.0.8.56": {
+    "source": "c692d14c59acdf04ea13d58bc2687f9ea776ff88",
+    "archive_sha256": "ec2e80316dbd508e4e65dabe0e4636cdf7de323e98aee4cdcb002a0ad3cacb24",
+    "graph_sha256": "7343b27c9c1d760aabc52b21d51170a52ef6427b6215f9925be40f18ec8d5b69",
+    "receipt_sha256": "2605e3976e7e7baed105275e255d1b592a93ac7afe04505fd67c44178705db69",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "line": 281
+        }
+      ]
+    }
+  },
+  "v0.0.8.57": {
+    "source": "c692d14c59acdf04ea13d58bc2687f9ea776ff88",
+    "archive_sha256": "3324d261533350e9d5e6ae94a796be952c856ba6564cd4b4d433345fbfa5a289",
+    "graph_sha256": "041eb6e0380b39abd30f721ffccd357fe8a36f3f80db9657b6d73a4ecef7743f",
+    "receipt_sha256": "f5734b6af95de95f6dc2ba4108c8dbf082895547f81ad21014938f9a93e5e1b5",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "line": 35
+        }
+      ]
+    }
+  },
+  "v0.0.8.58": {
+    "source": "3a1527baa2c8ba093a84977587e19779df5a24e8",
+    "archive_sha256": "5ef69e2d536fc6bfe183ebd80c62efe999363d9d5a451d5e8de644cc6b419c0c",
+    "graph_sha256": "d2deb76396a73d0130ef275b30e083d3c4b6b34ce0943022155bd243dedc6054",
+    "receipt_sha256": "85e6c4d0582223a8104d05800ed5a2546f1c4b88946f4e921b49211cea5951e5",
+    "lookup_citations": {}
+  },
+  "v0.0.8.59": {
+    "source": "ad35c72ba34bed882ecac620899139c75951cf80",
+    "archive_sha256": "4148f294eb432f8f2829453cbe5247a077c6a42b5411aebeff72694b38c96d1e",
+    "graph_sha256": "48629f0cda798ab4afefa1704c194be0da36d65efae8039c30a2f0ee8ee6d231",
+    "receipt_sha256": "0947a4f6126d90877de8f721459c3cb051c59da310b4d6e93c19e6b5088e739e",
+    "lookup_citations": {}
+  },
+  "v0.0.8.62": {
+    "source": "9a5137b731a87aaf87eb678d77a6b120a6502fa0",
+    "archive_sha256": "7da1d7c92e09e50a8e6b8f5507de25980ea9b07e32fec7f17e2e246983dd00a1",
+    "graph_sha256": "911c18e44a3084922a4168fe496ddc9a9dd7ec238e91bd74604ae9d12708c3de",
+    "receipt_sha256": "aa2e363c3a855816cdfe7fcb0dd7e3265376af63ce9c4028632a8964eaae1ccc",
+    "lookup_citations": {}
+  },
+  "v0.0.8.63": {
+    "source": "9a5137b731a87aaf87eb678d77a6b120a6502fa0",
+    "archive_sha256": "655074662ec0282ebb6b7aae39388952ab79167007aa46f23dfc13c601a67052",
+    "graph_sha256": "61c7e3c6648b2125f28e0657d8085e203ba8c2baf790fb943892817d88ffb245",
+    "receipt_sha256": "0d25e84800c07a1095c232786091e93ddb92842c20fa8a0e1494f8f191daf541",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/verify_case_run.py",
+          "line": 108
+        }
+      ]
+    }
+  },
+  "v0.0.8.64": {
+    "source": "9a5137b731a87aaf87eb678d77a6b120a6502fa0",
+    "archive_sha256": "8068b387373980811c092e2fb9a6334feec4af98ee2970d9160c23c73fb9579d",
+    "graph_sha256": "8f3c70931f029bf99faf89d0fd0dfa9414635b88a3876444c6043d65c34c927f",
+    "receipt_sha256": "f711dfe69735e53f3284e03472df97c124695732b0c31337813edca9b17a4427",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/verify_receipts.py",
+          "line": 136
+        }
+      ]
+    }
+  },
+  "v0.0.8.65": {
+    "source": "9a5137b731a87aaf87eb678d77a6b120a6502fa0",
+    "archive_sha256": "2325f462ac39dd421777236fed49ad94b369ae1800ce5e762ec6d0f38c0caeb2",
+    "graph_sha256": "2aa9a2c999d5e951a3bc2d341e0b631b357dd4d573f24eedb62981441459c257",
+    "receipt_sha256": "0deca36ceb94eb7258bf42bb3a521a639b0f7587c374f2206df0089c7def5686",
+    "lookup_citations": {}
+  },
+  "v0.0.8.67": {
+    "source": "3a1527baa2c8ba093a84977587e19779df5a24e8",
+    "archive_sha256": "dfbbea44d787f419a7949d8a8de42250e4bad39c9e0bffb9e99f64a0a0ee6fae",
+    "graph_sha256": "b841bec188f00eba22738a7ce44c2019d364706d2feba6bf504d0c4eee519609",
+    "receipt_sha256": "7484abbeef651607b594f15000509a7f545cd360140d63a1c99fa6c7e724ed07",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "veraphifiy.mjs",
+          "line": 147
+        }
+      ]
+    }
+  },
+  "v0.0.8.68": {
+    "source": "379d50a3bc5270381f39247499a90ce43a041b67",
+    "archive_sha256": "49cfab1e08557c319a2e8697d8b49f99a5933cec0884ecbb0416b38b87198a8a",
+    "graph_sha256": "0f66de717c21ad081a38613e0b5c4b4a427ed1f093e358bc830388f213444d8a",
+    "receipt_sha256": "de0e7e04d1d315a04d5482eb54e7545371dcc6cb4b84426b865b3b918cd7319a",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "line": 289
+        }
+      ]
+    }
+  },
+  "v0.0.8.69": {
+    "source": "0e2a2038ad923b11376c99cb2ca3f386ff37f6a4",
+    "archive_sha256": "81d68a8881f9a1c15d016efa2301f8f38e3d5597251c8116b9a5a63bdc937bb7",
+    "graph_sha256": "af1fef15a72378f75b85c367d769fe0d9d09df3caee89764993b797674687b78",
+    "receipt_sha256": "d15d2155f766876d05db13066b83e2445016f01468c58a8be64045d5ac56ffdf",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "veraphifiy.mjs",
+          "line": 110
+        }
+      ]
+    }
+  },
+  "v0.0.8.70": {
+    "source": "2ecf4922a9aac3b39e83cd7908350ad5f4b6ba9d",
+    "archive_sha256": "2ae3a404299c31e40ad2a68e8d7e87df6cc137300cd078f816946654349f1c2a",
+    "graph_sha256": "54d75b4c13b80af6598f650434e73b427fcdbd69a9d185aff191f32e6285106f",
+    "receipt_sha256": "3faf5176adb8c5c8b4f4808887a5298239e358723de9aaac075330213aa0bfa7",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "veraphifiy.mjs",
+          "line": 19
+        }
+      ]
+    }
+  },
+  "v0.0.8.71": {
+    "source": "91ccf6bdc4ac4645006151d68605c2b77239d651",
+    "archive_sha256": "f863e24dcb22b6241ebf0ac59d6021b4d16635481d27c69e3f85649ffd991755",
+    "graph_sha256": "d5bdfba319b904e30eec4bdf92ea8e840c42faf9ddf302d497278df2d9552125",
+    "receipt_sha256": "7db8c5bc817b12972f3b9fbe093c08392650fb1a78debe46379cb38839f36cd0",
+    "lookup_citations": {}
+  },
+  "v0.0.8.72": {
+    "source": "2ddc71af9635375bdcd1c1a1e92721bc6426a86e",
+    "archive_sha256": "c0c7fe99566fdc893bd285296cd829e731821897ea74967cbd9cce0040f46270",
+    "graph_sha256": "f2d71134544ae75be3aeca8f45c8ea60140c2825a9a1c0aec5864ca452831e6f",
+    "receipt_sha256": "44df61ec34e2282c1d5934e8beef56b1eb70fbb5c112b3c51545a9a721bbafc4",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/verify_case_run.py",
+          "line": 136
+        }
+      ]
+    }
+  },
+  "v0.0.8.73": {
+    "source": "fe9e40acebdcb80e6451600a69378b5b9947bd63",
+    "archive_sha256": "0236894320c737289b803b94f4ac98a61ad7ceaa3f7a614be6f72ad214a519e5",
+    "graph_sha256": "061bbcdd187c3f0b9be49025dd2e2cad1d20c02c1a7e07ef2d62fab1906bd3bf",
+    "receipt_sha256": "5fdcf0525a5cacb0aca937fe4d25ce5126112618748e3a7ae94304fd3ceb070a",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "line": 118
+        }
+      ]
+    }
+  },
+  "v0.0.8.74": {
+    "source": "fdef4867c87148bdf0782e16de372b584d51588e",
+    "archive_sha256": "414cf900db2a858983eb88f15326672602ad6c570c545808309cc0ad5196b10e",
+    "graph_sha256": "d6180c526f184dccebba176eaf558d2db65cc4073072484dcf4e1e6000e979fe",
+    "receipt_sha256": "239a469ca5dddc09bf4f9dc68ba2b76932e86fe5dd107e8d84b4f873aae30243",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "veraphifiy.mjs",
+          "line": 16
+        }
+      ]
+    }
+  },
+  "v0.0.9": {
+    "source": "ed5650085e33cf142a37de695757a4df999a7cf3",
+    "archive_sha256": "883c661c99d0c050d5f2a3331231ab3a5183949f705ab8901f15526ffbd9daf2",
+    "graph_sha256": "fba124bd1020350bdcb7061dee64b2aa4cc2dcd7fac74e82a2ef4ecff34c9f7f",
+    "receipt_sha256": "4edc74d686a753462678945666c1f3d2f68e156b4543fbfebf5f3c368a724ab7",
+    "lookup_citations": {
+      "feature:checkpoint": [
+        {
+          "path": "veraphifiy.mjs",
+          "line": 125
+        }
+      ],
+      "feature:verify-archive": [
+        {
+          "path": "veraphifiy.mjs",
+          "line": 92
+        }
+      ],
+      "feature:lookup-feature": [
+        {
+          "path": "veraphifiy.mjs",
+          "line": 164
+        }
+      ]
+    }
+  }
+}

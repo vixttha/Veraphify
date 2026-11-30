@@ -1,0 +1,14 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "ad35c72ba34bed882ecac620899139c75951cf80",
+  "title": "v0.0.8.6 Document and verify Test Vault identifier compatibility through the rebrand",
+  "source_files": [
+    ".github/workflows/test-vault.yml",
+    "test-vault/bash/workflow.tests.sh",
+    "test-vault/go/go.mod",
+    "test-vault/record_handoff.py",
+    "test-vault/typescript/package.json",
+    "test-vault/verify_case_run.py"
+  ],
+  "features": []
+}

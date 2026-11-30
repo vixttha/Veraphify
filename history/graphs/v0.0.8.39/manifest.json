@@ -1,0 +1,13 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "66e822b56528c5f3e7b7730709d4b472ae2d5f1e",
+  "title": "v0.0.8.39 State reuse terms for Veraphify-authored code and tests",
+  "source_files": [
+    "LICENSE",
+    "brand-identity/LICENSE",
+    "docs/reuse.md",
+    "test-vault/LICENSE",
+    "test-vault/README.md"
+  ],
+  "features": []
+}

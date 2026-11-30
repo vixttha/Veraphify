@@ -1,0 +1,40 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "fdef4867c87148bdf0782e16de372b584d51588e",
+  "title": "v0.0.8.74 Allow dot-prefixed repository names in the Veraphify CLI",
+  "source_files": [
+    "test-vault/cases.md",
+    "test-vault/python/test_builder.py",
+    "veraphifiy.mjs"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Allow dot-prefixed repository names in the Veraphify CLI",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-109 | Python | P1 | Build a Graphify export for a dot-prefixed repository and replay its archive through the CLI. `python -B -m unittest discover -s test-vault/python -v` | Import, verify, and lookup accept `.github` and preserve the producer's identity across case aliases. The repository names `.` and `..` are rejected before archive creation. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/python/test_builder.py",
+          "anchor": "def test_GHQ_PY_109_archives_dot_prefixed_repositories(self):"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "veraphifiy.mjs",
+          "anchor": "const PROJECT = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}\\/(?!\\.{1,2}$)[A-Za-z0-9_.][A-Za-z0-9_.-]{0,99}$/;"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "veraphifiy.mjs",
+          "anchor": "const PROJECT = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}\\/(?!\\.{1,2}$)[A-Za-z0-9_.][A-Za-z0-9_.-]{0,99}$/;"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "template_version": "v0.0.8",
+  "repository": "vixttha/Veraphify",
+  "source_commit": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+  "pull_request": null,
+  "scope": "feature-evidence",
+  "graphify_version": "0.9.109",
+  "graph_sha256": "46135e0652544a324311fe79dc8a871d0dfa71146d0b42532a2458762af9d5ef",
+  "nodes": 3,
+  "edges": 2,
+  "feature_links": {},
+  "source_files": [
+    "test-vault/LANGUAGE-PLAN.md",
+    "test-vault/cases.md"
+  ],
+  "source_sha256": {
+    "test-vault/LANGUAGE-PLAN.md": "bcb5b7c3fc3c270f0b1cb8d1bca79257f350e8eae0f3a9be35bae9cc700c3747",
+    "test-vault/cases.md": "84a2472a333b7a38d95a3c15651232a46c12ebf4f2592e2d33961406a0113342"
+  },
+  "mcp_verified": true
+}

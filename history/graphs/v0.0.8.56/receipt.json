@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "template_version": "v0.0.8",
+  "repository": "vixttha/Veraphify",
+  "source_commit": "c692d14c59acdf04ea13d58bc2687f9ea776ff88",
+  "pull_request": null,
+  "scope": "feature-evidence",
+  "graphify_version": "0.9.109",
+  "graph_sha256": "7343b27c9c1d760aabc52b21d51170a52ef6427b6215f9925be40f18ec8d5b69",
+  "nodes": 13,
+  "edges": 18,
+  "feature_links": {
+    "feature:checkpoint": {
+      "documented_in": 2,
+      "changed_in": 1,
+      "tested_by": 2,
+      "implemented_in": 1
+    }
+  },
+  "source_files": [
+    "test-vault/cases.md",
+    "test-vault/javascript/evidence.test.mjs",
+    "test-vault/javascript/inspect-evidence.mjs",
+    "test-vault/typescript/citations.test.ts",
+    "test-vault/typescript/citations.ts"
+  ],
+  "source_sha256": {
+    "test-vault/cases.md": "89b8236942119ebf3de111e1bf03f9052197bd0bf81fa2c5b4746507491b707b",
+    "test-vault/javascript/evidence.test.mjs": "8bec5b31ea5db58703805e9de47331af19229448663534b2d7f50484e6028b81",
+    "test-vault/javascript/inspect-evidence.mjs": "918b4c44dd1a03696c48733c2d3542f63993673eb5023d41c1b7d9547280da89",
+    "test-vault/typescript/citations.test.ts": "b8a5335cf063351e72bdc184d130c6e9ffeb7f4672ba0373840909a269751fbf",
+    "test-vault/typescript/citations.ts": "8c6f95e966405a4fe6bafb2ae598f67bd20e7eaf6dc2e2cebd2a959bc66f3582"
+  },
+  "mcp_verified": true
+}

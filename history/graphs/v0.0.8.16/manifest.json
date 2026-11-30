@@ -1,0 +1,10 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "c692d14c59acdf04ea13d58bc2687f9ea776ff88",
+  "title": "v0.0.8.16 Explain or handle Windows-only Vault reruns with a prior-attempt handoff",
+  "source_files": [
+    ".github/workflows/test-vault.yml",
+    "test-vault/verify_receipts.py"
+  ],
+  "features": []
+}

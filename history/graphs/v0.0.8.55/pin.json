@@ -1,0 +1,14 @@
+{
+  "source": "c692d14c59acdf04ea13d58bc2687f9ea776ff88",
+  "archive_sha256": "5d9993a807f1634ce8a220ce8ed0080a1f5fcf9154858e8c9e45ca80ee201807",
+  "graph_sha256": "d5721bb703e67d99018dcefa1690127791efa14f1066df62c4649e11f1245fad",
+  "receipt_sha256": "77adfa305146ee33d497e7d406ec643fd17af19ab9cf86b006a32792c596092a",
+  "lookup_citations": {
+    "feature:checkpoint": [
+      {
+        "path": "test-vault/javascript/inspect-evidence.mjs",
+        "line": 102
+      }
+    ]
+  }
+}

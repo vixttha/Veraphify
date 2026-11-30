@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "template_version": "v0.0.8",
+  "repository": "vixttha/Veraphify",
+  "source_commit": "ad35c72ba34bed882ecac620899139c75951cf80",
+  "pull_request": null,
+  "scope": "feature-evidence",
+  "graphify_version": "0.9.109",
+  "graph_sha256": "1349ea568fb0bb8d714cdb9443dd46e3d013e049f1a8ac54dabaf5bc164762e5",
+  "nodes": 3,
+  "edges": 2,
+  "feature_links": {},
+  "source_files": [
+    "test-vault/ASSERTION-AUDIT.md",
+    "test-vault/LANGUAGE-AUDIT.md"
+  ],
+  "source_sha256": {
+    "test-vault/ASSERTION-AUDIT.md": "1b4f5628d39faa2d50421fed58f17516cd675c2f432ae2f14a42ba18e3e4b5a2",
+    "test-vault/LANGUAGE-AUDIT.md": "996c598bd118f0aeae3afbf49fb1b6f13f8fe6bfe1ea3f5759488aedbb07d01c"
+  },
+  "mcp_verified": true
+}

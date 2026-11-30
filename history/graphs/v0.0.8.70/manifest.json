@@ -1,0 +1,48 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "2ecf4922a9aac3b39e83cd7908350ad5f4b6ba9d",
+  "title": "v0.0.8.70 Use one repository casing policy for archive keys and verification",
+  "source_files": [
+    "test-vault/cases.md",
+    "test-vault/python/test_builder.py",
+    "veraphifiy.mjs"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Use one repository casing policy for archive keys and verification",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-103 | Python | P0 | Import and verify the same commit through a case-only repository alias. `python -B -m unittest discover -s test-vault/python -v` | Both spellings select identical archive bytes and report the producer spelling. Different projects and wrong recorded digests fail. |"
+        },
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-100 | Python | P0 | Import two real Graphify fixture exports using the Veraphify CLI. `python -B -m unittest discover -s test-vault/python -v` | Verify two pinned versions, exact citation changes, immutable old bytes and failure on an unknown selection, wrong project or source, or damaged receipt. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/python/test_builder.py",
+          "anchor": "def test_GHQ_PY_103_case_alias_preserves_archived_identity(self):"
+        },
+        {
+          "path": "test-vault/python/test_builder.py",
+          "anchor": "def test_GHQ_PY_100_archives_and_replays_two_pinned_versions(self):"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "veraphifiy.mjs",
+          "anchor": "function projectKey(project) {"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "veraphifiy.mjs",
+          "anchor": "function projectKey(project) {"
+        }
+      ]
+    }
+  ]
+}

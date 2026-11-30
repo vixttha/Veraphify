@@ -1,0 +1,44 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "ad35c72ba34bed882ecac620899139c75951cf80",
+  "title": "v0.0.8.35 Bind Graphify observer records to the run attempt that produced them",
+  "source_files": [
+    ".github/workflows/test-vault.yml",
+    "test-vault/LANGUAGE-AUDIT.md",
+    "test-vault/cases.md",
+    "test-vault/evidence_bundle.py",
+    "test-vault/python/test_builder.py",
+    "test-vault/python/test_case_run.py",
+    "test-vault/record_handoff.py"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Bind Graphify observer records to the run attempt that produced them",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-053 | Python | P0 | Bind each observer result to its own execution attempt. `python -B -m unittest discover -s test-vault/python -v` | Reissuing a receipt from the original observation fails. A real re-observation of identical bytes in the new attempt can produce a receipt for that attempt. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/python/test_case_run.py",
+          "anchor": "def test_GHQ_PY_053_refuses_to_reuse_an_observation_from_an_earlier_attempt(self):"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/record_handoff.py",
+          "anchor": "def main():"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "test-vault/record_handoff.py",
+          "anchor": "def main():"
+        }
+      ]
+    }
+  ]
+}

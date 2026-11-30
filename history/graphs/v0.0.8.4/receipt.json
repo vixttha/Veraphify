@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "template_version": "v0.0.8",
+  "repository": "vixttha/Veraphify",
+  "source_commit": "ad35c72ba34bed882ecac620899139c75951cf80",
+  "pull_request": null,
+  "scope": "feature-evidence",
+  "graphify_version": "0.9.109",
+  "graph_sha256": "2d1de8ce8b34b21d26bc76d0d8751982e48d691c9f0d83a3c9720bddcfe3d7f9",
+  "nodes": 4,
+  "edges": 3,
+  "feature_links": {},
+  "source_files": [
+    "brand-identity/01-strategy/creative-decision.json",
+    "brand-identity/02-naming/naming.md",
+    "brand-identity/08-review/review.md"
+  ],
+  "source_sha256": {
+    "brand-identity/01-strategy/creative-decision.json": "ba8bd82bb75482f385bd03452ee0ed0345ecac7ec96384f72235d4e70fd202e4",
+    "brand-identity/02-naming/naming.md": "e39eb6f14db32b815f3cc98c2dc241a6cd50155b22df0ee3c5c6dda906564287",
+    "brand-identity/08-review/review.md": "4db8543b4334d6c5c7a902ea0a1b3cbb1a3d0346ff8993bfee67dc5cffe38fb2"
+  },
+  "mcp_verified": true
+}

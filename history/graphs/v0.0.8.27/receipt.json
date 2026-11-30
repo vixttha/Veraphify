@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "template_version": "v0.0.8",
+  "repository": "vixttha/Veraphify",
+  "source_commit": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+  "pull_request": null,
+  "scope": "feature-evidence",
+  "graphify_version": "0.9.109",
+  "graph_sha256": "d6565228878d3c6d2cd279251a4bc71962c3b4db911e14f0001f3afbe162ca23",
+  "nodes": 12,
+  "edges": 17,
+  "feature_links": {
+    "feature:checkpoint": {
+      "documented_in": 2,
+      "changed_in": 1,
+      "tested_by": 2,
+      "implemented_in": 1
+    }
+  },
+  "source_files": [
+    "test-vault/LANGUAGE-AUDIT.md",
+    "test-vault/cases.md",
+    "test-vault/javascript/evidence.test.mjs",
+    "test-vault/javascript/inspect-evidence.mjs"
+  ],
+  "source_sha256": {
+    "test-vault/LANGUAGE-AUDIT.md": "88c745b17784df7e5df8aea6a6d0746cb623a5477e97c542261ed856ceea91df",
+    "test-vault/cases.md": "84a2472a333b7a38d95a3c15651232a46c12ebf4f2592e2d33961406a0113342",
+    "test-vault/javascript/evidence.test.mjs": "8bec5b31ea5db58703805e9de47331af19229448663534b2d7f50484e6028b81",
+    "test-vault/javascript/inspect-evidence.mjs": "918b4c44dd1a03696c48733c2d3542f63993673eb5023d41c1b7d9547280da89"
+  },
+  "mcp_verified": true
+}

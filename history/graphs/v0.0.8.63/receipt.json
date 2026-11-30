@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "template_version": "v0.0.8",
+  "repository": "vixttha/Veraphify",
+  "source_commit": "9a5137b731a87aaf87eb678d77a6b120a6502fa0",
+  "pull_request": null,
+  "scope": "feature-evidence",
+  "graphify_version": "0.9.109",
+  "graph_sha256": "61c7e3c6648b2125f28e0657d8085e203ba8c2baf790fb943892817d88ffb245",
+  "nodes": 10,
+  "edges": 13,
+  "feature_links": {
+    "feature:checkpoint": {
+      "documented_in": 1,
+      "changed_in": 1,
+      "tested_by": 1,
+      "implemented_in": 1
+    }
+  },
+  "source_files": [
+    ".github/workflows/test-vault.yml",
+    "test-vault/cases.md",
+    "test-vault/python/test_case_run.py",
+    "test-vault/verify_case_run.py"
+  ],
+  "source_sha256": {
+    ".github/workflows/test-vault.yml": "aba8dad35eaf1c003bbdafe3654b1568598f83919a9c567d5ba88959d3c8c753",
+    "test-vault/cases.md": "d6efcabe2c4a38c942f8ab0ee6bdbfda696b4b1bdc5045d327ef2e604352b2c4",
+    "test-vault/python/test_case_run.py": "94402de4f78a1ca8199182ed89bab50e9fcd200e172045af658341dbf61b9837",
+    "test-vault/verify_case_run.py": "59f5e557e8f5d30a689b7b7eb11fd68153b1057e29fb755c84b0402f8ba1bf1b"
+  },
+  "mcp_verified": true
+}

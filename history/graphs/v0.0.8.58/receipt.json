@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "template_version": "v0.0.8",
+  "repository": "vixttha/Veraphify",
+  "source_commit": "3a1527baa2c8ba093a84977587e19779df5a24e8",
+  "pull_request": null,
+  "scope": "feature-evidence",
+  "graphify_version": "0.9.109",
+  "graph_sha256": "d2deb76396a73d0130ef275b30e083d3c4b6b34ce0943022155bd243dedc6054",
+  "nodes": 4,
+  "edges": 3,
+  "feature_links": {},
+  "source_files": [
+    ".github/workflows/test-vault.yml",
+    "test-vault/record_handoff.py",
+    "veraphifiy.mjs"
+  ],
+  "source_sha256": {
+    ".github/workflows/test-vault.yml": "870a3230e821682ccf8361a018cc228d985f7596c3c615a5de5074f96bf3f167",
+    "test-vault/record_handoff.py": "5dcf872ccbcfc75c01ab84f128eefcea2faad1dff649798456c3f9d1687a0db4",
+    "veraphifiy.mjs": "136dbf20d1aeeb89e442ee119b2517f16bf5d44f0c4861125a946c0d84a8fac4"
+  },
+  "mcp_verified": true
+}

@@ -1,0 +1,34 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "9a5137b731a87aaf87eb678d77a6b120a6502fa0",
+  "title": "v0.0.8.62 Preserve native failure logs at literal PowerShell paths",
+  "source_files": [
+    ".github/workflows/test-vault.yml",
+    "test-vault/cases.md",
+    "test-vault/powershell/verify-receipts.tests.ps1"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Preserve native failure logs at literal PowerShell paths",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PS-020 | PowerShell | P0 | Keep a native failure through Tee-Object. `pwsh -File test-vault/powershell/verify-receipts.tests.ps1` | Actions sees the native nonzero code after logging. The original diagnostic survives and reconciliation cannot report an overall PASS. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/powershell/verify-receipts.tests.ps1",
+          "anchor": "Test-Case 'GHQ-PS-020 preserves a native verifier failure through Tee-Object' {"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/powershell/verify-receipts.tests.ps1",
+          "anchor": "Test-Case 'GHQ-PS-020 preserves a native verifier failure through Tee-Object' {"
+        }
+      ]
+    }
+  ]
+}

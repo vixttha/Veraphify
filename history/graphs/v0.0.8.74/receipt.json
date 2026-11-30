@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "template_version": "v0.0.8",
+  "repository": "vixttha/Veraphify",
+  "source_commit": "fdef4867c87148bdf0782e16de372b584d51588e",
+  "pull_request": null,
+  "scope": "feature-evidence",
+  "graphify_version": "0.9.109",
+  "graph_sha256": "d6180c526f184dccebba176eaf558d2db65cc4073072484dcf4e1e6000e979fe",
+  "nodes": 9,
+  "edges": 12,
+  "feature_links": {
+    "feature:checkpoint": {
+      "documented_in": 1,
+      "changed_in": 1,
+      "tested_by": 1,
+      "implemented_in": 1
+    }
+  },
+  "source_files": [
+    "test-vault/cases.md",
+    "test-vault/python/test_builder.py",
+    "veraphifiy.mjs"
+  ],
+  "source_sha256": {
+    "test-vault/cases.md": "ade60037a2f05f9d001fa4bf77e6b50dfd27f43f126bfd21e0f48adf821868a4",
+    "test-vault/python/test_builder.py": "f5965da353c8e69878f9229db48bd5faaf42960ce7b63c394589f16cd1d01bdb",
+    "veraphifiy.mjs": "43e46c9a3f1cdddd7858947720a9cafe42d633244e381b05e27a330fc76d5445"
+  },
+  "mcp_verified": true
+}

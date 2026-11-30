@@ -1,0 +1,40 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+  "title": "v0.0.8.36 Reject catalog case IDs that no Graphify runner will reconcile",
+  "source_files": [
+    "test-vault/cases.md",
+    "test-vault/python/test_case_run.py",
+    "test-vault/verify_case_run.py"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Reject catalog case IDs that no Graphify runner will reconcile",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-060 | Python | P0 | Pass syntactically valid but unsupported IDs to the native result reconciler. `python -B -m unittest discover -s test-vault/python -v` | Alternate namespaces, unavailable lanes, and invalid executable ID shapes fail with the complete ID before the catalog can be counted. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/python/test_case_run.py",
+          "anchor": "def test_GHQ_PY_060_rejects_an_executable_case_outside_the_supported_namespaces(self):"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/verify_case_run.py",
+          "anchor": "def catalog_lanes(cases):"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "test-vault/verify_case_run.py",
+          "anchor": "def catalog_lanes(cases):"
+        }
+      ]
+    }
+  ]
+}

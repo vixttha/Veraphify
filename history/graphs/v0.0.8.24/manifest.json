@@ -1,0 +1,49 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+  "title": "v0.0.8.24 Reject contradictory graph direction and duplicate logical edges",
+  "source_files": [
+    "test-vault/LANGUAGE-AUDIT.md",
+    "test-vault/cases.md",
+    "test-vault/javascript/evidence.test.mjs",
+    "test-vault/javascript/inspect-evidence.mjs"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Reject contradictory graph direction and duplicate logical edges",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-JS-017 | JavaScript | P0 | Reject duplicate single edges. `node --test test-vault/javascript/evidence.test.mjs` | The verifier detects duplicate topology. Two valid edges to different features still pass with the correct counts. |"
+        },
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-JS-018 | JavaScript | P0 | Require the directed evidence contract. `node --test test-vault/javascript/evidence.test.mjs` | Unsupported flags are rejected. The normal directed, non-multigraph fixture passes. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/javascript/evidence.test.mjs",
+          "anchor": "test(\"GHQ-JS-017 rejects a repeated logical edge with matching graph counts\", (t) => {"
+        },
+        {
+          "path": "test-vault/javascript/evidence.test.mjs",
+          "anchor": "test(\"GHQ-JS-018 requires the directed simple-graph contract\", (t) => {"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "anchor": "function inspect(read, sourceCommit, {"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "anchor": "function inspect(read, sourceCommit, {"
+        }
+      ]
+    }
+  ]
+}

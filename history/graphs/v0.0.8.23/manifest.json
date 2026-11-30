@@ -1,0 +1,57 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+  "title": "v0.0.8.23 Validate the Graphify source-root identity and inventory digests in Node",
+  "source_files": [
+    "test-vault/LANGUAGE-AUDIT.md",
+    "test-vault/cases.md",
+    "test-vault/javascript/evidence.test.mjs",
+    "test-vault/javascript/inspect-evidence.mjs"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Validate the Graphify source-root identity and inventory digests in Node",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-JS-015 | JavaScript | P1 | Bind evidence to its source root. `node --test test-vault/javascript/evidence.test.mjs` | A source root for the wrong Git commit fails even when graph and receipt metadata still agree. |"
+        },
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-JS-016 | JavaScript | P1 | Reconcile the source inventory. `node --test test-vault/javascript/evidence.test.mjs` | The verifier identifies the missing digest or inconsistent inventory. Linked-only and inventoried source paths follow their documented rules. |"
+        },
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-JS-019 | JavaScript | P0 | Require a valid digest for each declared source. `node --test test-vault/javascript/evidence.test.mjs` | Each source digest is checked independently. A correct graph digest does not substitute for a valid source digest. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/javascript/evidence.test.mjs",
+          "anchor": "test(\"GHQ-JS-015 binds topology to the requested source root\", (t) => {"
+        },
+        {
+          "path": "test-vault/javascript/evidence.test.mjs",
+          "anchor": "test(\"GHQ-JS-016 reconciles inventory with actual file nodes\", (t) => {"
+        },
+        {
+          "path": "test-vault/javascript/evidence.test.mjs",
+          "anchor": "test(\"GHQ-JS-019 requires valid digests for inventoried and cited files\", (t) => {"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "anchor": "function inspect(read, sourceCommit, {"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "anchor": "function inspect(read, sourceCommit, {"
+        }
+      ]
+    }
+  ]
+}

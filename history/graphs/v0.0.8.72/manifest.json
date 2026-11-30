@@ -1,0 +1,40 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "2ddc71af9635375bdcd1c1a1e92721bc6426a86e",
+  "title": "v0.0.8.72 Require a completed successful unittest run during Vault replay",
+  "source_files": [
+    "test-vault/cases.md",
+    "test-vault/python/test_case_run.py",
+    "test-vault/verify_case_run.py"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Require a completed successful unittest run during Vault replay",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-104 | Python | P0 | Reconcile real verbose unittest output alongside its catalog IDs. `python -B -m unittest discover -s test-vault/python -v` | A complete passing run is accepted. An ordinary failure, missing final verdict, repeated summary, or incomplete result count is rejected. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/python/test_case_run.py",
+          "anchor": "def test_GHQ_PY_104_requires_complete_native_unittest_output(self):"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/verify_case_run.py",
+          "anchor": "def require_complete_unittest(log):"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "test-vault/verify_case_run.py",
+          "anchor": "def require_complete_unittest(log):"
+        }
+      ]
+    }
+  ]
+}

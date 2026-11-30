@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "template_version": "v0.0.8",
+  "repository": "vixttha/Veraphify",
+  "source_commit": "c692d14c59acdf04ea13d58bc2687f9ea776ff88",
+  "pull_request": null,
+  "scope": "feature-evidence",
+  "graphify_version": "0.9.109",
+  "graph_sha256": "76fe545af67783fce91c224a4cc0e78352113e8d71eb15ce921b43b8c241e384",
+  "nodes": 9,
+  "edges": 11,
+  "feature_links": {
+    "feature:checkpoint": {
+      "documented_in": 1,
+      "changed_in": 1,
+      "tested_by": 1
+    }
+  },
+  "source_files": [
+    ".gitattributes",
+    ".github/workflows/test-vault.yml",
+    "test-vault/cases.md",
+    "test-vault/powershell/verify-receipts.tests.ps1"
+  ],
+  "source_sha256": {
+    ".gitattributes": "e1ff69307fbca4741cbb07b745abd3d1fdcbb75372a8ffdf505580c49422d80f",
+    ".github/workflows/test-vault.yml": "0fea66d55896ffc32871c713d51013aa4569bf534f2deecc3dd17c09d21ea4c0",
+    "test-vault/cases.md": "89b8236942119ebf3de111e1bf03f9052197bd0bf81fa2c5b4746507491b707b",
+    "test-vault/powershell/verify-receipts.tests.ps1": "85c0c820ce6f26851624b3bdc4fd9ac6de35864df8b832a03f3bf3078e4c1ff2"
+  },
+  "mcp_verified": true
+}

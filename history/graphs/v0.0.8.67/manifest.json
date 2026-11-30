@@ -1,0 +1,42 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "3a1527baa2c8ba093a84977587e19779df5a24e8",
+  "title": "v0.0.8.67 Bind version lookup to the selected project and archive identity",
+  "source_files": [
+    "test-vault/cases.md",
+    "test-vault/javascript/inspect-evidence.mjs",
+    "test-vault/python/test_builder.py",
+    "test-vault/typescript/citations.ts",
+    "veraphifiy.mjs"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Bind version lookup to the selected project and archive identity",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-100 | Python | P0 | Import two real Graphify fixture exports using the Veraphifiy CLI. `python -B -m unittest discover -s test-vault/python -v` | Verify two pinned versions, exact citation changes, immutable old bytes and failure on an unknown selection, wrong project or source, or damaged receipt. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/python/test_builder.py",
+          "anchor": "def test_GHQ_PY_100_archives_and_replays_two_pinned_versions(self):"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "veraphifiy.mjs",
+          "anchor": "function readVersion(command, { archive, project, version, feature, source, \"archive-sha256\": expectedDigest }) {"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "veraphifiy.mjs",
+          "anchor": "function readVersion(command, { archive, project, version, feature, source, \"archive-sha256\": expectedDigest }) {"
+        }
+      ]
+    }
+  ]
+}

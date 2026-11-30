@@ -1,0 +1,41 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+  "title": "v0.0.8.32 Require terminal Go package success in standalone Vault reconciliation",
+  "source_files": [
+    "test-vault/ASSERTION-AUDIT.md",
+    "test-vault/cases.md",
+    "test-vault/python/test_case_run.py",
+    "test-vault/verify_case_run.py"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Require terminal Go package success in standalone Vault reconciliation",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-051 | Python | P1 | Require a passing Go package result in standalone reconciliation. `python -B -m unittest discover -s test-vault/python -v` | Named passes count only in a complete passing package stream. A package failure remains visible even after every named subtest has passed. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/python/test_case_run.py",
+          "anchor": "def test_GHQ_PY_051_requires_a_passing_terminal_package_event(self):"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/verify_case_run.py",
+          "anchor": "def go_outcomes(log, failed_cases):"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "test-vault/verify_case_run.py",
+          "anchor": "def go_outcomes(log, failed_cases):"
+        }
+      ]
+    }
+  ]
+}

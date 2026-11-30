@@ -1,0 +1,40 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "9a5137b731a87aaf87eb678d77a6b120a6502fa0",
+  "title": "v0.0.8.64 Make receipt extension matching consistent across runners",
+  "source_files": [
+    "test-vault/cases.md",
+    "test-vault/powershell/verify-receipts.tests.ps1",
+    "test-vault/verify_receipts.py"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Make receipt extension matching consistent across runners",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PS-035 | PowerShell | P1 | Make receipt extension discovery predictable across runner filesystems. `pwsh -File test-vault/powershell/verify-receipts.tests.ps1` | Both hosts implement one explicit filename-profile decision. Case handling cannot silently change an observed check into a missing check on one platform. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/powershell/verify-receipts.tests.ps1",
+          "anchor": "Test-Case 'GHQ-PS-035 discovers lowercase receipt extensions consistently' {"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/verify_receipts.py",
+          "anchor": "def main():"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "test-vault/verify_receipts.py",
+          "anchor": "def main():"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "template_version": "v0.0.8",
+  "repository": "vixttha/Veraphify",
+  "source_commit": "fe9e40acebdcb80e6451600a69378b5b9947bd63",
+  "pull_request": null,
+  "scope": "feature-evidence",
+  "graphify_version": "0.9.109",
+  "graph_sha256": "061bbcdd187c3f0b9be49025dd2e2cad1d20c02c1a7e07ef2d62fab1906bd3bf",
+  "nodes": 9,
+  "edges": 12,
+  "feature_links": {
+    "feature:checkpoint": {
+      "documented_in": 1,
+      "changed_in": 1,
+      "tested_by": 1,
+      "implemented_in": 1
+    }
+  },
+  "source_files": [
+    "test-vault/cases.md",
+    "test-vault/javascript/evidence.test.mjs",
+    "test-vault/javascript/inspect-evidence.mjs"
+  ],
+  "source_sha256": {
+    "test-vault/cases.md": "96d8421968542e58c03b32840dad846b22ecc9b30543b6813cbf9e449fb8ac6e",
+    "test-vault/javascript/evidence.test.mjs": "69caa2df4324b360dee88f1eecf1612b4dcac9a1be656ebe3b06636c5235c07c",
+    "test-vault/javascript/inspect-evidence.mjs": "fea2f33d9d1f8e4013960dc826bb87e68b4bfb17b9123e4b1cd9d4205feab30a"
+  },
+  "mcp_verified": true
+}

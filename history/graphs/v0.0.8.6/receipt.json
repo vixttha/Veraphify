@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "template_version": "v0.0.8",
+  "repository": "vixttha/Veraphify",
+  "source_commit": "ad35c72ba34bed882ecac620899139c75951cf80",
+  "pull_request": null,
+  "scope": "feature-evidence",
+  "graphify_version": "0.9.109",
+  "graph_sha256": "9b11a4cc0139b06b31c096c29a9885bf16b9a7171f29bab35bd438add1c28558",
+  "nodes": 7,
+  "edges": 6,
+  "feature_links": {},
+  "source_files": [
+    ".github/workflows/test-vault.yml",
+    "test-vault/bash/workflow.tests.sh",
+    "test-vault/go/go.mod",
+    "test-vault/record_handoff.py",
+    "test-vault/typescript/package.json",
+    "test-vault/verify_case_run.py"
+  ],
+  "source_sha256": {
+    ".github/workflows/test-vault.yml": "d5e9c14bc8760da097f305581cd397fa95594f7c3dc57eaca813f2d59b8e57fa",
+    "test-vault/bash/workflow.tests.sh": "5298a0be0cea13eff7e768b0e991f0e619c27fd4772babf3c33189e026ba4122",
+    "test-vault/go/go.mod": "c1f81de96073ad2ae844eec699cb864892461c5a448d6d4f495bf7d0b35ef446",
+    "test-vault/record_handoff.py": "5dcf872ccbcfc75c01ab84f128eefcea2faad1dff649798456c3f9d1687a0db4",
+    "test-vault/typescript/package.json": "7e350cec64f8de0f733ce6212cfd0ac475bb599a59fc0875c5643e9bd8109510",
+    "test-vault/verify_case_run.py": "94d74ab6a9d96443c3a066427ae25a91498abc6d6476c2a181a7032fab2e5f95"
+  },
+  "mcp_verified": true
+}

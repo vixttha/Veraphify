@@ -1,0 +1,50 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "ad35c72ba34bed882ecac620899139c75951cf80",
+  "title": "v0.0.8.20 Fail Vault validation when a registered Graphify assertion disappears",
+  "source_files": [
+    ".github/workflows/test-vault.yml",
+    "test-vault/cases.md",
+    "test-vault/python/test_case_run.py",
+    "test-vault/typescript/citations.test.ts",
+    "test-vault/verify_case_run.py"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Fail Vault validation when a registered Graphify assertion disappears",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-023 | Python | P0 | Detect missing and skipped case results. `python -B -m unittest discover -s test-vault/python -v` | A skipped TAP record cannot satisfy an expected catalog ID. |"
+        },
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-TS-004 | TypeScript | P0 | Resolve implementation citations from the pinned graph. `npm --prefix test-vault/typescript test` | The export yields all three expected implementation paths and one-based lines at the archived source commit. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/python/test_case_run.py",
+          "anchor": "def test_GHQ_PY_023_rejects_missing_or_skipped_catalog_cases(self):"
+        },
+        {
+          "path": "test-vault/typescript/citations.test.ts",
+          "anchor": "test(\"GHQ-TS-004 maps the actual implementation edges to editor locations\", () => {"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/verify_case_run.py",
+          "anchor": "def require_cases(expected, actual):"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "test-vault/verify_case_run.py",
+          "anchor": "def require_cases(expected, actual):"
+        }
+      ]
+    }
+  ]
+}

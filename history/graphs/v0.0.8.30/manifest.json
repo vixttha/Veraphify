@@ -1,0 +1,41 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+  "title": "v0.0.8.30 Bind compile-time Vault cases to their intended TypeScript diagnostics",
+  "source_files": [
+    "test-vault/LANGUAGE-AUDIT.md",
+    "test-vault/cases.md",
+    "test-vault/python/test_case_run.py",
+    "test-vault/verify_case_run.py"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Bind compile-time Vault cases to their intended TypeScript diagnostics",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-033 | Python | P0 | Bind negative compiler cases to the intended diagnostic. `python -B -m unittest discover -s test-vault/python -v` | The named case passes only for the expected diagnostic code at the intended source span. An unrelated diagnostic or missing compiler result fails that ID. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/python/test_case_run.py",
+          "anchor": "def test_GHQ_PY_033_checks_the_real_compiler_error_location(self):"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/verify_case_run.py",
+          "anchor": "def typed_passes(log, source):"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "test-vault/verify_case_run.py",
+          "anchor": "def typed_passes(log, source):"
+        }
+      ]
+    }
+  ]
+}

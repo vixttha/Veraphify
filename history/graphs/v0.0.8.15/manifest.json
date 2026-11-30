@@ -1,0 +1,41 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "9a5137b731a87aaf87eb678d77a6b120a6502fa0",
+  "title": "v0.0.8.15 Catch missing and invisible case rows in the copied Vault catalog parser",
+  "source_files": [
+    "test-vault/cases.md",
+    "test-vault/python/test_case_run.py",
+    "test-vault/validate_catalog.py",
+    "test-vault/verify_case_run.py"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Catch missing and invisible case rows in the copied Vault catalog parser",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-058 | Python | P0 | Check visibility and headings in committed case-catalog syntax. `python -B -m unittest discover -s test-vault/python -v` | Preformatted examples are ignored. Detached rows, malformed headings, and comment-only cells fail. Both normal tables register their IDs. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/python/test_case_run.py",
+          "anchor": "def test_GHQ_PY_058_keeps_only_visible_well_formed_case_tables(self):"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/validate_catalog.py",
+          "anchor": "def read_cases(path):"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "test-vault/validate_catalog.py",
+          "anchor": "def read_cases(path):"
+        }
+      ]
+    }
+  ]
+}

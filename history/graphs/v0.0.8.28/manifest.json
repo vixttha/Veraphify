@@ -1,0 +1,41 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+  "title": "v0.0.8.28 Reject contradictory terminal case outcomes in standalone run reconciliation",
+  "source_files": [
+    "test-vault/LANGUAGE-AUDIT.md",
+    "test-vault/cases.md",
+    "test-vault/python/test_case_run.py",
+    "test-vault/verify_case_run.py"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Reject contradictory terminal case outcomes in standalone run reconciliation",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-040 | Python | P0 | Refuse contradictory named runner results. `python -B -m unittest discover -s test-vault/python -v` | A solitary pass is accepted. A conflicting terminal result makes reconciliation fail and names the affected ID regardless of record order. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/python/test_case_run.py",
+          "anchor": "def test_GHQ_PY_040_rejects_contradictory_native_results(self):"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/verify_case_run.py",
+          "anchor": "def passed_cases(kind, log, *, failed_cases=None):"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "test-vault/verify_case_run.py",
+          "anchor": "def passed_cases(kind, log, *, failed_cases=None):"
+        }
+      ]
+    }
+  ]
+}

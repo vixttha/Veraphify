@@ -1,0 +1,10 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "ad35c72ba34bed882ecac620899139c75951cf80",
+  "title": "v0.0.8.59 Apply upstream brand-approval and PNG integrity checks before artwork handoff",
+  "source_files": [
+    "brand-identity/png_integrity.py",
+    "brand-identity/verify.py"
+  ],
+  "features": []
+}

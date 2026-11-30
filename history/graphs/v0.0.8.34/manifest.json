@@ -1,0 +1,46 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "c692d14c59acdf04ea13d58bc2687f9ea776ff88",
+  "title": "v0.0.8.34 Use a stable UTF-8 rejection contract in the frozen-builder test",
+  "source_files": [
+    "test-vault/ASSERTION-AUDIT.md",
+    "test-vault/cases.md",
+    "test-vault/python/test_builder.py"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Use a stable UTF-8 rejection contract in the frozen-builder test",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-009 | Python | P1 | Fail on unusable pinned source objects. `python -B -m unittest discover -s test-vault/python -v` | Each scenario stops before MCP and publication and preserves a prior pair. A valid committed UTF-8 source blob succeeds. |"
+        },
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-001 | Python | P0 | Graph generation and MCP readback. `python -B -m unittest discover -s test-vault/python -v` | The generated graph reports the pinned source commit. Following the relationship discovers the expected implementation file and line from the feature ID alone. The receipt records successful MCP verification. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/python/test_builder.py",
+          "anchor": "def test_GHQ_PY_009_rejects_unusable_git_objects_before_publication(self):"
+        },
+        {
+          "path": "test-vault/python/test_builder.py",
+          "anchor": "def test_GHQ_PY_001_build_and_discover_exact_source_over_mcp(self):"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/python/test_builder.py",
+          "anchor": "def test_GHQ_PY_009_rejects_unusable_git_objects_before_publication(self):"
+        },
+        {
+          "path": "test-vault/python/test_builder.py",
+          "anchor": "def test_GHQ_PY_001_build_and_discover_exact_source_over_mcp(self):"
+        }
+      ]
+    }
+  ]
+}

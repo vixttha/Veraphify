@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "template_version": "v0.0.8",
+  "repository": "vixttha/Veraphify",
+  "source_commit": "66e822b56528c5f3e7b7730709d4b472ae2d5f1e",
+  "pull_request": null,
+  "scope": "feature-evidence",
+  "graphify_version": "0.9.109",
+  "graph_sha256": "5f5b63ed664c6f003a4a2b04f9a2348dc147065b4358408634eaf9353c7bdfc5",
+  "nodes": 6,
+  "edges": 5,
+  "feature_links": {},
+  "source_files": [
+    "LICENSE",
+    "brand-identity/LICENSE",
+    "docs/reuse.md",
+    "test-vault/LICENSE",
+    "test-vault/README.md"
+  ],
+  "source_sha256": {
+    "LICENSE": "2b4290b4cff8f562faa9220256204a3ef37449061ce9d0b87c5166298633b555",
+    "brand-identity/LICENSE": "95ac17cc5c068c33be2c9b13c6b2fcb10fcc56d113e8a4790ed4feadc0fc8acd",
+    "docs/reuse.md": "7df997afa305c516f1aae3dcbb6b9c6c99c3e7a1540167418f7e1fdc855efe41",
+    "test-vault/LICENSE": "175dfc08f61924dd54523e2ccbd297cd544e565c4f6c32a4b1309ad67699d9cb",
+    "test-vault/README.md": "a8f45124cede9825ff4a89f83667a48216f92756674dc8b6b76ce77babf5f482"
+  },
+  "mcp_verified": true
+}

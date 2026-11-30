@@ -1,0 +1,189 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "ed5650085e33cf142a37de695757a4df999a7cf3",
+  "title": "v0.0.9 Veraphify v0.0.9 mechanical integration (not published release)",
+  "source_files": [
+    ".gitattributes",
+    ".github/workflows/test-vault.yml",
+    "LICENSE",
+    "README.md",
+    "brand-identity/01-strategy/brief.md",
+    "brand-identity/01-strategy/creative-decision.json",
+    "brand-identity/01-strategy/creative-direction.md",
+    "brand-identity/02-naming/naming.md",
+    "brand-identity/03-messaging/voice.md",
+    "brand-identity/04-logo/logo.md",
+    "brand-identity/05-wordmark/wordmark.md",
+    "brand-identity/06-visual-system/system.md",
+    "brand-identity/07-applications/applications.md",
+    "brand-identity/08-review/review.md",
+    "brand-identity/09-assets/README.md",
+    "brand-identity/09-assets/manifest.json",
+    "brand-identity/LICENSE",
+    "brand-identity/README.md",
+    "brand-identity/png_integrity.py",
+    "brand-identity/test_assets.py",
+    "brand-identity/test_verify.py",
+    "brand-identity/verify.py",
+    "docs/adopter-walkthrough.md",
+    "docs/reuse.md",
+    "docs/verification.md",
+    "test-vault/ASSERTION-AUDIT.md",
+    "test-vault/AUDIT.md",
+    "test-vault/LANGUAGE-AUDIT.md",
+    "test-vault/LANGUAGE-PLAN.md",
+    "test-vault/LICENSE",
+    "test-vault/PLAN.md",
+    "test-vault/README.md",
+    "test-vault/bash/workflow.tests.sh",
+    "test-vault/case-and-receipt.md",
+    "test-vault/cases.md",
+    "test-vault/evidence_bundle.py",
+    "test-vault/go/go.mod",
+    "test-vault/go/go.sum",
+    "test-vault/go/mcp_test.go",
+    "test-vault/go/server_test.go",
+    "test-vault/go/transport_test.go",
+    "test-vault/handoff-profile.json",
+    "test-vault/javascript/case.json",
+    "test-vault/javascript/evidence.test.mjs",
+    "test-vault/javascript/inspect-evidence.mjs",
+    "test-vault/javascript/verify-archive-replay.mjs",
+    "test-vault/powershell/verify-receipts.tests.ps1",
+    "test-vault/python/test_builder.py",
+    "test-vault/python/test_candidates.py",
+    "test-vault/python/test_case_run.py",
+    "test-vault/record_handoff.py",
+    "test-vault/source_commit.py",
+    "test-vault/typescript/.gitignore",
+    "test-vault/typescript/check-type-cases.mjs",
+    "test-vault/typescript/citations.test.ts",
+    "test-vault/typescript/citations.ts",
+    "test-vault/typescript/citations.types.ts",
+    "test-vault/typescript/package-lock.json",
+    "test-vault/typescript/package.json",
+    "test-vault/typescript/tsconfig.json",
+    "test-vault/validate_catalog.py",
+    "test-vault/verify_case_run.py",
+    "test-vault/verify_receipts.py",
+    "veraphifiy.mjs"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Version archive import and selected Git checkout",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-100 | Python | P0 | Import two real Graphify fixture exports using the Veraphify CLI. `python -B -m unittest discover -s test-vault/python -v` | Verify two pinned versions, exact citation changes, immutable old bytes and failure on an unknown selection, wrong project or source, or damaged receipt. |"
+        },
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-105 | Python | P0 | Import a real Graphify export with a selected checkout and unrelated inherited Git context. `python -B -m unittest discover -s test-vault/python -v` | The selected repository supplies the objects. An unrelated checkout publishes no entry, and the correct checkout and its linked worktree import identical bytes. |"
+        },
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-106 | Python | P1 | Import valid Graphify exports on either side of the aggregate source budget. `python -B -m unittest discover -s test-vault/python -v` | The smaller map imports and verifies. The oversized map reports the source limit and publishes no entry. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/python/test_builder.py",
+          "anchor": "def test_GHQ_PY_100_archives_and_replays_two_pinned_versions(self):"
+        },
+        {
+          "path": "test-vault/python/test_builder.py",
+          "anchor": "def test_GHQ_PY_105_import_uses_the_explicit_checkout_under_inherited_git_context(self):"
+        },
+        {
+          "path": "test-vault/python/test_builder.py",
+          "anchor": "def test_GHQ_PY_106_enforces_the_archive_source_budget_for_valid_producer_maps(self):"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "veraphifiy.mjs",
+          "anchor": "function importVersion(options) {"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "veraphifiy.mjs",
+          "anchor": "function importVersion(options) {"
+        }
+      ]
+    },
+    {
+      "id": "verify-archive",
+      "label": "Verify exact archived version and source integrity",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-100 | Python | P0 | Import two real Graphify fixture exports using the Veraphify CLI. `python -B -m unittest discover -s test-vault/python -v` | Verify two pinned versions, exact citation changes, immutable old bytes and failure on an unknown selection, wrong project or source, or damaged receipt. |"
+        },
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-109 | Python | P1 | Build a Graphify export for a dot-prefixed repository and replay its archive through the CLI. `python -B -m unittest discover -s test-vault/python -v` | Import, verify, and lookup accept `.github` and preserve the producer's identity across case aliases. The repository names `.` and `..` are rejected before archive creation. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/python/test_builder.py",
+          "anchor": "def test_GHQ_PY_100_archives_and_replays_two_pinned_versions(self):"
+        },
+        {
+          "path": "test-vault/python/test_builder.py",
+          "anchor": "def test_GHQ_PY_109_archives_dot_prefixed_repositories(self):"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "veraphifiy.mjs",
+          "anchor": "function verifyEntry(entry, project, version) {"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "veraphifiy.mjs",
+          "anchor": "function verifyEntry(entry, project, version) {"
+        }
+      ]
+    },
+    {
+      "id": "lookup-feature",
+      "label": "Resolve implementation citations for selected version",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-100 | Python | P0 | Import two real Graphify fixture exports using the Veraphify CLI. `python -B -m unittest discover -s test-vault/python -v` | Verify two pinned versions, exact citation changes, immutable old bytes and failure on an unknown selection, wrong project or source, or damaged receipt. |"
+        },
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-109 | Python | P1 | Build a Graphify export for a dot-prefixed repository and replay its archive through the CLI. `python -B -m unittest discover -s test-vault/python -v` | Import, verify, and lookup accept `.github` and preserve the producer's identity across case aliases. The repository names `.` and `..` are rejected before archive creation. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/python/test_builder.py",
+          "anchor": "def test_GHQ_PY_100_archives_and_replays_two_pinned_versions(self):"
+        },
+        {
+          "path": "test-vault/python/test_builder.py",
+          "anchor": "def test_GHQ_PY_109_archives_dot_prefixed_repositories(self):"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "veraphifiy.mjs",
+          "anchor": "function readVersion(command, { archive, project, version, feature, source, \"archive-sha256\": expectedDigest }) {"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "veraphifiy.mjs",
+          "anchor": "function readVersion(command, { archive, project, version, feature, source, \"archive-sha256\": expectedDigest }) {"
+        }
+      ]
+    }
+  ]
+}

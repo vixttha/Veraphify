@@ -1,0 +1,11 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "9a5137b731a87aaf87eb678d77a6b120a6502fa0",
+  "title": "v0.0.8.65 Correct the installed-file provenance for the adapted Lydite verifier",
+  "source_files": [
+    "test-vault/README.md",
+    "test-vault/powershell/verify-receipts.tests.ps1",
+    "test-vault/verify_receipts.py"
+  ],
+  "features": []
+}

@@ -1,0 +1,9 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "ad35c72ba34bed882ecac620899139c75951cf80",
+  "title": "v0.0.8.17 Scope four-part checkpoints by repository and exact source revision",
+  "source_files": [
+    "test-vault/README.md"
+  ],
+  "features": []
+}

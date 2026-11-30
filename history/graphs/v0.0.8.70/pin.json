@@ -1,0 +1,14 @@
+{
+  "source": "2ecf4922a9aac3b39e83cd7908350ad5f4b6ba9d",
+  "archive_sha256": "2ae3a404299c31e40ad2a68e8d7e87df6cc137300cd078f816946654349f1c2a",
+  "graph_sha256": "54d75b4c13b80af6598f650434e73b427fcdbd69a9d185aff191f32e6285106f",
+  "receipt_sha256": "3faf5176adb8c5c8b4f4808887a5298239e358723de9aaac075330213aa0bfa7",
+  "lookup_citations": {
+    "feature:checkpoint": [
+      {
+        "path": "veraphifiy.mjs",
+        "line": 19
+      }
+    ]
+  }
+}

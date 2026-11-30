@@ -1,0 +1,41 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "379d50a3bc5270381f39247499a90ce43a041b67",
+  "title": "v0.0.8.68 Preserve physical Git line numbers in archived citations",
+  "source_files": [
+    "test-vault/cases.md",
+    "test-vault/javascript/inspect-evidence.mjs",
+    "test-vault/python/test_builder.py",
+    "veraphifiy.mjs"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Preserve physical Git line numbers in archived citations",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-101 | Python | P0 | Import and look up committed LF, CRLF, and Unicode-separator sources. `python -B -m unittest discover -s test-vault/python -v` | Lookup uses LF-delimited Git line numbers, reports the differing producer coordinate, and preserves the original evidence bytes. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/python/test_builder.py",
+          "anchor": "def test_GHQ_PY_101_lookup_uses_physical_git_lines(self):"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "anchor": "function mapSourceLines(blob, path, requested) {"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "anchor": "function mapSourceLines(blob, path, requested) {"
+        }
+      ]
+    }
+  ]
+}

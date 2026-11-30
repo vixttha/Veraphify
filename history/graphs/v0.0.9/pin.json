@@ -1,0 +1,26 @@
+{
+  "source": "ed5650085e33cf142a37de695757a4df999a7cf3",
+  "archive_sha256": "883c661c99d0c050d5f2a3331231ab3a5183949f705ab8901f15526ffbd9daf2",
+  "graph_sha256": "fba124bd1020350bdcb7061dee64b2aa4cc2dcd7fac74e82a2ef4ecff34c9f7f",
+  "receipt_sha256": "4edc74d686a753462678945666c1f3d2f68e156b4543fbfebf5f3c368a724ab7",
+  "lookup_citations": {
+    "feature:checkpoint": [
+      {
+        "path": "veraphifiy.mjs",
+        "line": 125
+      }
+    ],
+    "feature:verify-archive": [
+      {
+        "path": "veraphifiy.mjs",
+        "line": 92
+      }
+    ],
+    "feature:lookup-feature": [
+      {
+        "path": "veraphifiy.mjs",
+        "line": 164
+      }
+    ]
+  }
+}

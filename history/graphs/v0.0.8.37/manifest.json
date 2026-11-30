@@ -1,0 +1,41 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+  "title": "v0.0.8.37 Reject malformed source revisions in typed implementation navigation",
+  "source_files": [
+    "test-vault/LANGUAGE-AUDIT.md",
+    "test-vault/cases.md",
+    "test-vault/typescript/citations.test.ts",
+    "test-vault/typescript/citations.ts"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Reject malformed source revisions in typed implementation navigation",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-TS-031 | TypeScript | P0 | Reject malformed source identity at the lookup entry point. `npm --prefix test-vault/typescript test` | Only the full valid source identity can produce a ready-to-use citation. A malformed pin gives an explicit unusable-evidence state. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/typescript/citations.test.ts",
+          "anchor": "test(\"GHQ-TS-031 withholds navigable results for an invalid graph source pin\", () => {"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/typescript/citations.ts",
+          "anchor": "function validPin(value: unknown): value is string {"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "test-vault/typescript/citations.ts",
+          "anchor": "function validPin(value: unknown): value is string {"
+        }
+      ]
+    }
+  ]
+}

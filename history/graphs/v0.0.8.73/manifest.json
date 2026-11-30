@@ -1,0 +1,40 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "fe9e40acebdcb80e6451600a69378b5b9947bd63",
+  "title": "v0.0.8.73 Require source-file links for inventoried evidence anchors",
+  "source_files": [
+    "test-vault/cases.md",
+    "test-vault/javascript/evidence.test.mjs",
+    "test-vault/javascript/inspect-evidence.mjs"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Require source-file links for inventoried evidence anchors",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-JS-041 | JavaScript | P0 | Read a fresh Graphify handoff and an export missing an anchor-to-file link. `node --test test-vault/javascript/evidence.test.mjs` | Shared inventoried anchors need one attachment. Linked-only anchors still pass. Missing inventory attachments fail even when counts and digests agree. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/javascript/evidence.test.mjs",
+          "anchor": "test(\"GHQ-JS-041 requires source-file links for inventoried anchors\", (t) => {"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "anchor": "function inspect(read, sourceCommit, {"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "anchor": "function inspect(read, sourceCommit, {"
+        }
+      ]
+    }
+  ]
+}

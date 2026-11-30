@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "template_version": "v0.0.8",
+  "repository": "vixttha/Veraphify",
+  "source_commit": "9a5137b731a87aaf87eb678d77a6b120a6502fa0",
+  "pull_request": null,
+  "scope": "feature-evidence",
+  "graphify_version": "0.9.109",
+  "graph_sha256": "8f3c70931f029bf99faf89d0fd0dfa9414635b88a3876444c6043d65c34c927f",
+  "nodes": 9,
+  "edges": 12,
+  "feature_links": {
+    "feature:checkpoint": {
+      "documented_in": 1,
+      "changed_in": 1,
+      "tested_by": 1,
+      "implemented_in": 1
+    }
+  },
+  "source_files": [
+    "test-vault/cases.md",
+    "test-vault/powershell/verify-receipts.tests.ps1",
+    "test-vault/verify_receipts.py"
+  ],
+  "source_sha256": {
+    "test-vault/cases.md": "d6efcabe2c4a38c942f8ab0ee6bdbfda696b4b1bdc5045d327ef2e604352b2c4",
+    "test-vault/powershell/verify-receipts.tests.ps1": "85c0c820ce6f26851624b3bdc4fd9ac6de35864df8b832a03f3bf3078e4c1ff2",
+    "test-vault/verify_receipts.py": "3b776e4c8df9226d0ac8cceeda04b4a3c7dedda87792c545eace2965495d2975"
+  },
+  "mcp_verified": true
+}

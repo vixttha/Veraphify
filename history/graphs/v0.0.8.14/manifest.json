@@ -1,0 +1,42 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "9a5137b731a87aaf87eb678d77a6b120a6502fa0",
+  "title": "v0.0.8.14 Bind the published Vault verdict to tracked inputs and copied verifier modules",
+  "source_files": [
+    ".github/workflows/test-vault.yml",
+    "test-vault/cases.md",
+    "test-vault/powershell/verify-receipts.tests.ps1",
+    "test-vault/record_handoff.py",
+    "test-vault/verify_receipts.py"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Bind the published Vault verdict to tracked inputs and copied verifier modules",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PS-039 | PowerShell | P0 | Run the published receipt verifier with tracked and external plan controls and untracked verifier helpers. `pwsh -NoProfile -File test-vault/powershell/verify-receipts.tests.ps1` | The published verdict binds both the committed plan and its verifier modules. A local-only external plan can still be verified and reports its scope. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/powershell/verify-receipts.tests.ps1",
+          "anchor": "Test-Case 'GHQ-PS-039 binds published receipts to the tracked plan and verifier modules' {"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/verify_receipts.py",
+          "anchor": "def main():"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "test-vault/verify_receipts.py",
+          "anchor": "def main():"
+        }
+      ]
+    }
+  ]
+}

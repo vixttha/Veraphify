@@ -1,0 +1,11 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "35c463cf063a9a52dc7397491978a25284743556",
+  "title": "v0.0.8.9 Complete and verify the Veraphify logo and wordmark handoff",
+  "source_files": [
+    "brand-identity/01-strategy/creative-decision.json",
+    "brand-identity/04-logo/logo.md",
+    "brand-identity/09-assets/manifest.json"
+  ],
+  "features": []
+}

@@ -1,0 +1,51 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "c692d14c59acdf04ea13d58bc2687f9ea776ff88",
+  "title": "v0.0.8.57 Enforce artifact read limits on the normal Vault replay path",
+  "source_files": [
+    ".github/workflows/test-vault.yml",
+    "test-vault/cases.md",
+    "test-vault/evidence_bundle.py",
+    "test-vault/javascript/evidence.test.mjs",
+    "test-vault/javascript/inspect-evidence.mjs",
+    "test-vault/python/test_case_run.py"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Enforce artifact read limits on the normal Vault replay path",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-059 | Python | P1 | Run bundle encoding and receipt publication with ordinary and oversized parts. `python -B -m unittest discover -s test-vault/python -v` | Per-part and total limits are enforced by the normal bundle reader. An oversized part cannot produce a passing receipt. |"
+        },
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-JS-040 | JavaScript | P1 | Verify the normal handoff path with low per-part and total limits. `node --test test-vault/javascript/evidence.test.mjs` | The ordinary bundle passes. Oversized inputs are declined before parsing, with the offending part named. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/python/test_case_run.py",
+          "anchor": "def test_GHQ_PY_059_bounds_the_bundle_before_recording_or_replaying_receipts(self):"
+        },
+        {
+          "path": "test-vault/javascript/evidence.test.mjs",
+          "anchor": "test(\"GHQ-JS-040 bounds ordinary graph, receipt and total handoff inputs\", () => {"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "anchor": "function readBytes(path, maxBytes, remaining = Infinity) {"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "anchor": "function readBytes(path, maxBytes, remaining = Infinity) {"
+        }
+      ]
+    }
+  ]
+}

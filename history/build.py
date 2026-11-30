@@ -146,16 +146,19 @@ def build(batch, kit, out, source):
         save(evidence/"pin.json",pin)
         require(all(digest(archive/name)==d for name,d in previous.items()),"prior archive mutation")
         print("BUILT "+v+" "+sha,flush=True)
-    replay(batch,out,collect=True)
+    replay(batch,out)
 
-def replay(batch,out,collect=False):
+def replay(batch,out):
     archive=out/"archive"
+    committed=load(H/"archive-pins.json")
+    require(set(committed)=={r["version"] for r in INDEX["records"]},"durable pin inventory mismatch")
     before={p.name:digest(p) for p in archive.glob("*.json")}
     require(len(before)==len(records(batch)),"archive count")
     for row in records(batch):
         v=row["version"]
         folder=out/v
         pin=load(folder/"pin.json")
+        require(pin==committed[v],v+": durable pin differs")
         manifest=load(folder/"manifest.json")
         require(pin["source"]==row["source"]==manifest["source_commit"],v+": source pin")
         require(all(digest(folder/(k+".json"))==pin[k+"_sha256"] for k in ("graph","receipt")),v+": graph/receipt hash")
@@ -168,18 +171,11 @@ def replay(batch,out,collect=False):
             require(result["citations"]==expected and result["source"]==row["source"],v+": exact feature lookup")
         cli("verify",base+["--source",row["source"],"--archive-sha256","0"*64],reject="Archive SHA-256 mismatch")
         cli("verify",base+["--source","0"*40,"--archive-sha256",pin["archive_sha256"]],reject="Archive source commit mismatch")
-        if collect:
-            print("ARCHIVE_PIN "+json.dumps({"version":v,**pin}),flush=True)
-            for name in ("graph","receipt","manifest","pin"):
-                data=(folder/(name+".json")).read_bytes().decode("utf-8")
-                for offset in range(0,len(data),1000):
-                    print("MAP_CHUNK "+json.dumps({"version":v,"name":name,"offset":offset,"text":data[offset:offset+1000]},ensure_ascii=True),flush=True)
-        else:
-            # Strict mode becomes mandatory after generated files are retained.
-            checked=H/"graphs"/v
-            if checked.exists():
-                for name in ("graph","receipt","manifest","pin"):
-                    require((checked/(name+".json")).read_bytes()==(folder/(name+".json")).read_bytes(),v+": committed bytes differ")
+        checked=H/"graphs"/v
+        require(checked.is_dir(),v+": missing committed graph directory")
+        for name in ("graph","receipt","manifest","pin"):
+            require((checked/(name+".json")).is_file(),v+": missing committed "+name)
+            require((checked/(name+".json")).read_bytes()==(folder/(name+".json")).read_bytes(),v+": committed bytes differ")
     require(before=={p.name:digest(p) for p in archive.glob("*.json")},"archive changed")
     print("REPLAY PASS",batch,len(records(batch)),flush=True)
 

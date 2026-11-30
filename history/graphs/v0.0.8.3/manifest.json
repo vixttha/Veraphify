@@ -1,0 +1,10 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "e42e9ff321432619a6004a59164f51b002ff6055",
+  "title": "v0.0.8.3 Put the approved Veraphify identity on the default README and About",
+  "source_files": [
+    "README.md",
+    "docs/verification.md"
+  ],
+  "features": []
+}

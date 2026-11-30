@@ -1,0 +1,42 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "fe1e35e3211a189dbbd711327aaccd1580209c6b",
+  "title": "v0.0.8.18 Provide a clean-checkout entry point for the Veraphifiy release",
+  "source_files": [
+    "docs/adopter-walkthrough.md",
+    "test-vault/README.md",
+    "test-vault/cases.md",
+    "test-vault/python/test_builder.py",
+    "veraphifiy.mjs"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Provide a clean-checkout entry point for the Veraphifiy release",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-100 | Python | P0 | Import two real Graphify fixture exports using the Veraphifiy CLI. `python -B -m unittest discover -s test-vault/python -v` | Verify two pinned versions, exact citation changes, immutable old bytes and failure on an unknown selection, wrong project or source, or damaged receipt. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/python/test_builder.py",
+          "anchor": "def test_GHQ_PY_100_archives_and_replays_two_pinned_versions(self):"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "veraphifiy.mjs",
+          "anchor": "function importVersion(options) {"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "veraphifiy.mjs",
+          "anchor": "function importVersion(options) {"
+        }
+      ]
+    }
+  ]
+}

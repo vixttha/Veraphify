@@ -1,0 +1,35 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "c692d14c59acdf04ea13d58bc2687f9ea776ff88",
+  "title": "v0.0.8.40 Preserve exact Lydite case-plan bytes across Ubuntu and Windows checkouts",
+  "source_files": [
+    ".gitattributes",
+    ".github/workflows/test-vault.yml",
+    "test-vault/cases.md",
+    "test-vault/powershell/verify-receipts.tests.ps1"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Preserve exact Lydite case-plan bytes across Ubuntu and Windows checkouts",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PS-019 | PowerShell | P1 | Preserve valid Windows case-plan bytes. `pwsh -File test-vault/powershell/verify-receipts.tests.ps1` | The original passes. The newline-normalized plan fails the expected case-plan digest check. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/powershell/verify-receipts.tests.ps1",
+          "anchor": "Test-Case 'GHQ-PS-019 distinguishes CRLF and LF plan bytes' {"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/powershell/verify-receipts.tests.ps1",
+          "anchor": "Test-Case 'GHQ-PS-019 distinguishes CRLF and LF plan bytes' {"
+        }
+      ]
+    }
+  ]
+}

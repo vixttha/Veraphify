@@ -1,0 +1,14 @@
+{
+  "source": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+  "archive_sha256": "a712a47282bc8ed02b955616ccbef68b000a0fc5f0e270b0f335836bcf5c3056",
+  "graph_sha256": "f9bd594cd17247d5feb8c03f8362e676bf96bb7414b9a948b60febb71715b487",
+  "receipt_sha256": "25570f1749b0cdef613afaf22283e44b6cb3675336dbbf34020bdd5859426e26",
+  "lookup_citations": {
+    "feature:checkpoint": [
+      {
+        "path": "test-vault/typescript/citations.ts",
+        "line": 41
+      }
+    ]
+  }
+}

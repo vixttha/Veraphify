@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "template_version": "v0.0.8",
+  "repository": "vixttha/Veraphify",
+  "source_commit": "ad35c72ba34bed882ecac620899139c75951cf80",
+  "pull_request": null,
+  "scope": "feature-evidence",
+  "graphify_version": "0.9.109",
+  "graph_sha256": "61997b8b4fbbb312deb9fb985068da57585b902a71ca75cb194b2e02055bb44d",
+  "nodes": 13,
+  "edges": 16,
+  "feature_links": {
+    "feature:checkpoint": {
+      "documented_in": 1,
+      "changed_in": 1,
+      "tested_by": 1,
+      "implemented_in": 1
+    }
+  },
+  "source_files": [
+    ".github/workflows/test-vault.yml",
+    "test-vault/LANGUAGE-AUDIT.md",
+    "test-vault/cases.md",
+    "test-vault/evidence_bundle.py",
+    "test-vault/python/test_builder.py",
+    "test-vault/python/test_case_run.py",
+    "test-vault/record_handoff.py"
+  ],
+  "source_sha256": {
+    ".github/workflows/test-vault.yml": "d5e9c14bc8760da097f305581cd397fa95594f7c3dc57eaca813f2d59b8e57fa",
+    "test-vault/LANGUAGE-AUDIT.md": "996c598bd118f0aeae3afbf49fb1b6f13f8fe6bfe1ea3f5759488aedbb07d01c",
+    "test-vault/cases.md": "1b18e1a6c2b5727a2e730ea05c5b1f3b2b787eeb99b2730a5a1a8572562245c0",
+    "test-vault/evidence_bundle.py": "61b6f2a00c8d3278fc1d882f8d52ac77d3d15c9f2d0dab28ab02bbb43bda3f41",
+    "test-vault/python/test_builder.py": "72b1fb9fdf60fe6a1a11e3983f3022ff204cde1fcb0753a7af78f6d3f4df2997",
+    "test-vault/python/test_case_run.py": "4b3c11068fd283b6f1a7563e4cb3b9dd025105d945c91395e1d185442a13eb51",
+    "test-vault/record_handoff.py": "5dcf872ccbcfc75c01ab84f128eefcea2faad1dff649798456c3f9d1687a0db4"
+  },
+  "mcp_verified": true
+}

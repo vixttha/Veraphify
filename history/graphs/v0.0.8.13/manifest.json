@@ -1,0 +1,48 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+  "title": "v0.0.8.13 Reject duplicate evidence in typed graph intake and citation lookup",
+  "source_files": [
+    "test-vault/cases.md",
+    "test-vault/typescript/citations.test.ts",
+    "test-vault/typescript/citations.ts"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Reject duplicate evidence in typed graph intake and citation lookup",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-TS-016 | TypeScript | P1 | Reject duplicate node IDs and logical edges at intake and lookup. `npm --prefix test-vault/typescript test` | Duplicate evidence fails both paths. The normal export still resolves to its source citations. |"
+        },
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-TS-017 | TypeScript | P1 | Retain two source lines from the same file. `npm --prefix test-vault/typescript test` | The typed lookup retains both distinct citations. It does not collapse them to a single path-level match. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/typescript/citations.test.ts",
+          "anchor": "test(\"GHQ-TS-016 refuses repeated evidence nodes or edges\", () => {"
+        },
+        {
+          "path": "test-vault/typescript/citations.test.ts",
+          "anchor": "test(\"GHQ-TS-017 keeps distinct coordinates in the same implementation file\", () => {"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/typescript/citations.ts",
+          "anchor": "function indexEvidence(graph: EvidenceGraph): Map<string, EvidenceGraph[\"nodes\"][number]> | null {"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "test-vault/typescript/citations.ts",
+          "anchor": "function indexEvidence(graph: EvidenceGraph): Map<string, EvidenceGraph[\"nodes\"][number]> | null {"
+        }
+      ]
+    }
+  ]
+}

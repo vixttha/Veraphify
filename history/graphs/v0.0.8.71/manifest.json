@@ -1,0 +1,9 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "91ccf6bdc4ac4645006151d68605c2b77239d651",
+  "title": "v0.0.8.71 Reject out-of-range palette indices in indexed brand PNGs",
+  "source_files": [
+    "brand-identity/png_integrity.py"
+  ],
+  "features": []
+}

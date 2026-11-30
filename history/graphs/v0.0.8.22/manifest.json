@@ -1,0 +1,50 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+  "title": "v0.0.8.22 Bind the Graphify handoff receipt to both graph and provenance bytes",
+  "source_files": [
+    ".github/workflows/test-vault.yml",
+    "test-vault/LANGUAGE-AUDIT.md",
+    "test-vault/cases.md",
+    "test-vault/python/test_case_run.py",
+    "test-vault/record_handoff.py"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Bind the Graphify handoff receipt to both graph and provenance bytes",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-027 | Python | P0 | Refuse a receipt after the shared graph changes. `python -B -m unittest discover -s test-vault/python -v` | The recorder exits nonzero before writing a receipt for changed bytes. |"
+        },
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-032 | Python | P0 | Bind the entire observed handoff. `python -B -m unittest discover -s test-vault/python -v` | Bundles use an ordered digest of the graph, graph receipt, and independent source pin. Either change prevents a shared PASS. The unchanged bundle passes. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/python/test_case_run.py",
+          "anchor": "def test_GHQ_PY_027_refuses_to_issue_a_receipt_after_the_observation_changes(self):"
+        },
+        {
+          "path": "test-vault/python/test_case_run.py",
+          "anchor": "def test_GHQ_PY_032_binds_graph_receipt_and_independent_source_pin(self):"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/record_handoff.py",
+          "anchor": "def main():"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "test-vault/record_handoff.py",
+          "anchor": "def main():"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+  "title": "v0.0.8.29 Refuse invalid environment metadata before writing a passing handoff receipt",
+  "source_files": [
+    "test-vault/LANGUAGE-AUDIT.md",
+    "test-vault/cases.md",
+    "test-vault/python/test_case_run.py",
+    "test-vault/record_handoff.py"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Refuse invalid environment metadata before writing a passing handoff receipt",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-PY-046 | Python | P1 | Refuse missing runtime identity before recording a passing result. `python -B -m unittest discover -s test-vault/python -v` | Invalid runtime values fail before creating a receipt. The normal value produces a record the aggregate verifier can accept. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/python/test_case_run.py",
+          "anchor": "def test_GHQ_PY_046_rejects_blank_runtime_before_writing_receipt(self):"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/record_handoff.py",
+          "anchor": "def main():"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "test-vault/record_handoff.py",
+          "anchor": "def main():"
+        }
+      ]
+    }
+  ]
+}

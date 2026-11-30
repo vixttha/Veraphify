@@ -1,0 +1,50 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "c692d14c59acdf04ea13d58bc2687f9ea776ff88",
+  "title": "v0.0.8.55 Bind the public handoff to independently replayable source evidence",
+  "source_files": [
+    "test-vault/cases.md",
+    "test-vault/evidence_bundle.py",
+    "test-vault/javascript/evidence.test.mjs",
+    "test-vault/javascript/inspect-evidence.mjs",
+    "test-vault/python/test_builder.py"
+  ],
+  "features": [
+    {
+      "id": "checkpoint",
+      "label": "Bind the public handoff to independently replayable source evidence",
+      "documented_in": [
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-JS-035 | JavaScript | P2 | Cross-check the producer runtime against the accepted evidence profile. `node --test test-vault/javascript/evidence.test.mjs` | A supported runtime can attest the export. An incompatible producer version is diagnosed separately from an incompatible template schema. |"
+        },
+        {
+          "path": "test-vault/cases.md",
+          "anchor": "| GHQ-JS-038 | JavaScript | P1 | Compare actual source bytes with the graph receipt inventory. `node --test test-vault/javascript/evidence.test.mjs` | The digest of the real blob passes. A syntactically valid but incorrect source digest is diagnosed independently of the graph artifact digest. |"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "test-vault/javascript/evidence.test.mjs",
+          "anchor": "test(\"GHQ-JS-035 checks the producer version independently of the template schema\", (t) => {"
+        },
+        {
+          "path": "test-vault/javascript/evidence.test.mjs",
+          "anchor": "test(\"GHQ-JS-038 validates the raw Git blobs against the receipt\", (t) => {"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "anchor": "function inspect(read, sourceCommit, {"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "test-vault/javascript/inspect-evidence.mjs",
+          "anchor": "function inspect(read, sourceCommit, {"
+        }
+      ]
+    }
+  ]
+}
