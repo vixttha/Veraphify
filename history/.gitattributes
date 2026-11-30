@@ -1,0 +1,2 @@
+# Historical JSON is signed by exact-byte digests; never normalize line endings.
+*.json -text

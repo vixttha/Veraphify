@@ -175,7 +175,7 @@ def replay(batch,out):
         require(checked.is_dir(),v+": missing committed graph directory")
         for name in ("graph","receipt","manifest","pin"):
             require((checked/(name+".json")).is_file(),v+": missing committed "+name)
-            require((checked/(name+".json")).read_bytes()==(folder/(name+".json")).read_bytes(),v+": committed bytes differ")
+            require((checked/(name+".json")).read_bytes()==(folder/(name+".json")).read_bytes(),v+": committed bytes differ: "+name)
     require(before=={p.name:digest(p) for p in archive.glob("*.json")},"archive changed")
     print("REPLAY PASS",batch,len(records(batch)),flush=True)
 
