@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000043",
+  "title": "Append-only development graph snapshots",
+  "summary": "Development-only snapshots are keyed by project, version and full source SHA, with independently pinned graph and receipt evidence; finalized archives remain unchanged.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000040",
+    "IDEA-000003",
+    "IDEA-000005",
+    "IDEA-000009",
+    "IDEA-000012",
+    "IDEA-000013",
+    "IDEA-000037"
+  ],
+  "acceptance_criteria": [
+    "Retain multiple immutable snapshots per project/version with full source, tree, producer, run/attempt and digest identities and explicit development status.",
+    "Retrieve by exact source and digest; reject wrong identity, malformed data, tampering and conflicting duplicate content; identical replay is idempotent.",
+    "Separate moving refs from pinned source, development from finalized archives and graph integrity from acceptance; no mandatory VIB or automated writes.",
+    "Verify retrieval and negative controls on ordinary public Ubuntu and Windows; preserve old archive bytes, document retention and freshness."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [
+    {
+      "kind": "other",
+      "claim": "Issue #88 records proposed scope or related constraint; no implementation or qualification asserted.",
+      "source_sha": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "source_path": "audit/2026-12-02/issue-sources.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/88"
+    }
+  ],
+  "release_membership": "NOT_ASSERTED"
+}

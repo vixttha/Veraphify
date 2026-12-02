@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000041",
+  "title": "Standalone runtime and scoped template consumption",
+  "summary": "A clean product checkout starts and runs the archive CLI without the Vault or branding workspaces; dedicated workspaces retain their own files and evidence.",
+  "kind": "workflow",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000038",
+    "IDEA-000015",
+    "IDEA-000024",
+    "IDEA-000026",
+    "IDEA-000032"
+  ],
+  "acceptance_criteria": [
+    "Product runtime starts without installed template workspaces and preserves the existing archive contract.",
+    "Brand Identity and Lydite workspaces retain their pinned history, notices and independent checks; existing Lydite cases only, no expansion.",
+    "README and other reviewed outputs are consumed without importing complete workspaces; legitimate product changes remain possible.",
+    "Record canonical workspace and legacy ref dispositions without deleting history or enabling new enforcement."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [
+    {
+      "kind": "other",
+      "claim": "Issue #63 records proposed scope or related constraint; no implementation or qualification asserted.",
+      "source_sha": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "source_path": "audit/2026-12-02/issue-sources.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/63"
+    },
+    {
+      "kind": "other",
+      "claim": "Issue #64 records proposed scope or related constraint; no implementation or qualification asserted.",
+      "source_sha": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "source_path": "audit/2026-12-02/issue-sources.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/64"
+    },
+    {
+      "kind": "other",
+      "claim": "Issue #65 records proposed scope or related constraint; no implementation or qualification asserted.",
+      "source_sha": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "source_path": "audit/2026-12-02/issue-sources.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/65"
+    },
+    {
+      "kind": "other",
+      "claim": "Issue #66 records proposed scope or related constraint; no implementation or qualification asserted.",
+      "source_sha": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "source_path": "audit/2026-12-02/issue-sources.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/66"
+    },
+    {
+      "kind": "other",
+      "claim": "Issue #67 records proposed scope or related constraint; no implementation or qualification asserted.",
+      "source_sha": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "source_path": "audit/2026-12-02/issue-sources.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/67"
+    },
+    {
+      "kind": "other",
+      "claim": "Issue #68 records proposed scope or related constraint; no implementation or qualification asserted.",
+      "source_sha": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "source_path": "audit/2026-12-02/issue-sources.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/68"
+    },
+    {
+      "kind": "other",
+      "claim": "Issue #69 records proposed scope or related constraint; no implementation or qualification asserted.",
+      "source_sha": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "source_path": "audit/2026-12-02/issue-sources.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/69"
+    }
+  ],
+  "release_membership": "NOT_ASSERTED"
+}

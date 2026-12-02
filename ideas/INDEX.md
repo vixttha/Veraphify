@@ -41,3 +41,7 @@
 | [IDEA-000035](records/IDEA-000035.json) | Make producer and physical Git citation coordinates explicit | captured | not\_planned |
 | [IDEA-000036](records/IDEA-000036.json) | Give each runtime an independently observable Veraphify job | captured | not\_planned |
 | [IDEA-000037](records/IDEA-000037.json) | Observe archive consistency while callers overlap | captured | not\_planned |
+| [IDEA-000038](records/IDEA-000038.json) | Independent product and template workspaces | captured | not_planned |
+| [IDEA-000039](records/IDEA-000039.json) | Retain version-bound relationship discoveries | captured | not_planned |
+| [IDEA-000040](records/IDEA-000040.json) | Preserve development graph snapshots separately | captured | not_planned |
+| [IDEA-000041](records/IDEA-000041.json) | Agent-ready discovery within one selected archive | captured | not_planned |

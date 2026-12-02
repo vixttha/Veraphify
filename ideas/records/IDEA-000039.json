@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "IDEA-000039",
+  "title": "Retain version-bound relationship discoveries",
+  "summary": "Preserve notable graph relationships and their engineering significance as immutable observations, explicitly separating extracted edges, hypotheses, source support and independently reproduced defects.",
+  "kind": "feature",
+  "origin": {
+    "created_by": "imported",
+    "source": "https://github.com/vixttha/Veraphify/issues/81"
+  },
+  "lifecycle_status": "captured",
+  "implementation_status": "not_planned",
+  "testing": {
+    "status": "untested"
+  },
+  "importance": "unknown",
+  "complexity": "unknown",
+  "categories": [
+    "discovery",
+    "provenance",
+    "graph-navigation"
+  ],
+  "benefits": [
+    "Retains useful investigations beyond a single agent session; supports historical comparison."
+  ],
+  "risks": [
+    "Static graph edges can be misleading; concurrency, unsafe input, ambiguous identity and untrusted rendering need design."
+  ],
+  "related_ideas": [
+    "IDEA-000001",
+    "IDEA-000003",
+    "IDEA-000006",
+    "IDEA-000009",
+    "IDEA-000014",
+    "IDEA-000017",
+    "IDEA-000025"
+  ],
+  "evidence": [
+    {
+      "relation": "context",
+      "claim": "Public issue #81 records the request or related constraint: https://github.com/vixttha/Veraphify/issues/81. Snapshot is context, not implementation proof.",
+      "repository": "vixttha/Veraphify",
+      "commit": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "path": "audit/2026-12-02/issue-sources.json"
+    },
+    {
+      "relation": "context",
+      "claim": "Public issue #82 records the request or related constraint: https://github.com/vixttha/Veraphify/issues/82. Snapshot is context, not implementation proof.",
+      "repository": "vixttha/Veraphify",
+      "commit": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "path": "audit/2026-12-02/issue-sources.json"
+    },
+    {
+      "relation": "context",
+      "claim": "Public issue #83 records the request or related constraint: https://github.com/vixttha/Veraphify/issues/83. Snapshot is context, not implementation proof.",
+      "repository": "vixttha/Veraphify",
+      "commit": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "path": "audit/2026-12-02/issue-sources.json"
+    },
+    {
+      "relation": "context",
+      "claim": "Public issue #84 records the request or related constraint: https://github.com/vixttha/Veraphify/issues/84. Snapshot is context, not implementation proof.",
+      "repository": "vixttha/Veraphify",
+      "commit": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "path": "audit/2026-12-02/issue-sources.json"
+    },
+    {
+      "relation": "context",
+      "claim": "Public issue #85 records the request or related constraint: https://github.com/vixttha/Veraphify/issues/85. Snapshot is context, not implementation proof.",
+      "repository": "vixttha/Veraphify",
+      "commit": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "path": "audit/2026-12-02/issue-sources.json"
+    },
+    {
+      "relation": "context",
+      "claim": "Public issue #86 records the request or related constraint: https://github.com/vixttha/Veraphify/issues/86. Snapshot is context, not implementation proof.",
+      "repository": "vixttha/Veraphify",
+      "commit": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "path": "audit/2026-12-02/issue-sources.json"
+    }
+  ]
+}

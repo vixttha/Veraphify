@@ -1,0 +1,3326 @@
+{
+  "baseline": "26dd39f516a0f4a138e5337d77b2dbac3c8fe9e9",
+  "records": [
+    {
+      "id": "IDEA-000001",
+      "title": "Graph-guided change planning",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "workflow"
+      ],
+      "related_ideas": [
+        "IDEA-000002",
+        "IDEA-000004",
+        "IDEA-000014"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "5a6d5f1af5f1de53fe6914aed9390b80e4bf1a7e",
+      "issues": [],
+      "audit_disposition": "Retain graph-guided planning; linked feature brief not complete."
+    },
+    {
+      "id": "IDEA-000002",
+      "title": "Coverage across feature boundaries",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "testing"
+      ],
+      "related_ideas": [
+        "IDEA-000001",
+        "IDEA-000006",
+        "IDEA-000016"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "fdd089724eae895b50d245451c44e02a81ec953e",
+      "issues": [
+        15
+      ],
+      "audit_disposition": "Retain coverage idea; existing Vault scope paused."
+    },
+    {
+      "id": "IDEA-000003",
+      "title": "Compare candidate and baseline graphs",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "review"
+      ],
+      "related_ideas": [
+        "IDEA-000005",
+        "IDEA-000012"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "b74b70a9f3beebeb03a08ad1d25b5af71c2d1594",
+      "issues": [],
+      "audit_disposition": "Retain exact revision comparison; link development snapshots."
+    },
+    {
+      "id": "IDEA-000004",
+      "title": "Measure graph-guided discovery",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "research"
+      ],
+      "related_ideas": [
+        "IDEA-000001",
+        "IDEA-000014"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "f86d8b7003b9e80021dcc877de5357f7c89e2a6c",
+      "issues": [],
+      "audit_disposition": "Retain measurement idea; benchmark proposal."
+    },
+    {
+      "id": "IDEA-000005",
+      "title": "Index graphs by project, branch, and version",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "discovery"
+      ],
+      "related_ideas": [
+        "IDEA-000003",
+        "IDEA-000013"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "82309fa5fd5f283ae48e5ea6f01005a1f30ba7a9",
+      "issues": [],
+      "audit_disposition": "Retain graph discovery; distinguish bounded single-version workflow."
+    },
+    {
+      "id": "IDEA-000006",
+      "title": "Feature-to-code-and-test navigation",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "navigation"
+      ],
+      "related_ideas": [
+        "IDEA-000002",
+        "IDEA-000007",
+        "IDEA-000017"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "1787a8c7e7611dd83dcb1d3bb7a09feb228ddca2",
+      "issues": [
+        37,
+        54
+      ],
+      "audit_disposition": "Retain code/test navigation; linked implemented lookup is partial."
+    },
+    {
+      "id": "IDEA-000007",
+      "title": "Reproducible document discovery",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "documentation"
+      ],
+      "related_ideas": [
+        "IDEA-000006",
+        "IDEA-000020"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "c37991e0ce2d85f6799cb1f0faec1869ef18a8da",
+      "issues": [],
+      "audit_disposition": "Retain documentation navigation; linked feature proposal."
+    },
+    {
+      "id": "IDEA-000008",
+      "title": "Detect Git-mode archive drift",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "archive"
+      ],
+      "related_ideas": [
+        "IDEA-000009",
+        "IDEA-000017"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "7789a31e648ccead613e7c3c13dee1c1505f561c",
+      "issues": [],
+      "audit_disposition": "Retain mode-aware drift; existing archive immutability is partial."
+    },
+    {
+      "id": "IDEA-000009",
+      "title": "Publish evidence as one immutable unit",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "archive"
+      ],
+      "related_ideas": [
+        "IDEA-000008",
+        "IDEA-000019"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "2009ebd45126cdcc728415f2880f41d0eac1704f",
+      "issues": [
+        2,
+        3,
+        42
+      ],
+      "audit_disposition": "Retain immutable evidence; development snapshots must not overwrite final archives."
+    },
+    {
+      "id": "IDEA-000010",
+      "title": "Preserve evidence through repository renames",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "identity"
+      ],
+      "related_ideas": [
+        "IDEA-000013",
+        "IDEA-000024"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "1e32d8dd4a127123fd1de449ee3ba8e537bc2312",
+      "issues": [
+        17,
+        23,
+        25,
+        51
+      ],
+      "audit_disposition": "Retain repo identity/rename; reconcile open evidence and casing issues."
+    },
+    {
+      "id": "IDEA-000011",
+      "title": "Make a clean checkout enough to build and replay",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "adoption"
+      ],
+      "related_ideas": [
+        "IDEA-000015",
+        "IDEA-000020",
+        "IDEA-000025"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "bcab0140b5f181c3a9d56254bc1962e4b4edc94b",
+      "issues": [
+        36,
+        37
+      ],
+      "audit_disposition": "Retain clean checkout; real adopter proof separate."
+    },
+    {
+      "id": "IDEA-000012",
+      "title": "Avoid stale source and misleading green checkout results",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "release"
+      ],
+      "related_ideas": [
+        "IDEA-000019",
+        "IDEA-000024"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "da58dc7b660a38b18838f832e85a0405b60fb64b",
+      "issues": [
+        9,
+        18,
+        34,
+        45
+      ],
+      "audit_disposition": "Retain exact checkouts and run evidence; no inference from green checks."
+    },
+    {
+      "id": "IDEA-000013",
+      "title": "Separate version namespaces",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "identity"
+      ],
+      "related_ideas": [
+        "IDEA-000005",
+        "IDEA-000010",
+        "IDEA-000023"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "7e911cb0fc0460a13df27e81d70f5f89feaacec7",
+      "issues": [
+        35,
+        47
+      ],
+      "audit_disposition": "Retain namespace separation; development snapshot identity extends scope."
+    },
+    {
+      "id": "IDEA-000014",
+      "title": "Tie decisions to inspected evidence",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "provenance"
+      ],
+      "related_ideas": [
+        "IDEA-000001",
+        "IDEA-000025"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "45ae1555f9a7ea30f9bdb43eaee801f3e2c8cff4",
+      "issues": [],
+      "audit_disposition": "Retain evidence-backed decisions; library entries not authority."
+    },
+    {
+      "id": "IDEA-000015",
+      "title": "Support explicit public, local, and private execution modes",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "execution"
+      ],
+      "related_ideas": [
+        "IDEA-000011",
+        "IDEA-000023"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "7ff254e1d9311e1d0c1729b27b9484b6fdf57c0c",
+      "issues": [],
+      "audit_disposition": "Retain optional execution modes; no private runner claim."
+    },
+    {
+      "id": "IDEA-000016",
+      "title": "Finish and retain the named Vault coverage",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "testing"
+      ],
+      "related_ideas": [
+        "IDEA-000002",
+        "IDEA-000018"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "a643e0610df5c3c4983639bb885aa58530b20aa5",
+      "issues": [
+        1,
+        13,
+        15,
+        53
+      ],
+      "audit_disposition": "Retain Vault coverage plan; expansion paused."
+    },
+    {
+      "id": "IDEA-000017",
+      "title": "Harden citation and archive boundaries",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "archive"
+      ],
+      "related_ideas": [
+        "IDEA-000008",
+        "IDEA-000009",
+        "IDEA-000006"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "6d88c2c9b00ee6bd008cda7ce651d1c710e0a6f7",
+      "issues": [
+        20,
+        31,
+        43,
+        44,
+        49,
+        50,
+        51,
+        54
+      ],
+      "audit_disposition": "Retain archive/citation integrity; reconcile outstanding defects."
+    },
+    {
+      "id": "IDEA-000018",
+      "title": "Recognize correct MCP failure categories",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "protocol"
+      ],
+      "related_ideas": [
+        "IDEA-000002",
+        "IDEA-000016"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "37c35a70adcf40748944fdae74463a59939acbb1",
+      "issues": [
+        28
+      ],
+      "audit_disposition": "Retain protocol failure categories; upstream Graphify boundary distinct."
+    },
+    {
+      "id": "IDEA-000019",
+      "title": "Make PR and release evidence independently reviewable",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "release"
+      ],
+      "related_ideas": [
+        "IDEA-000012",
+        "IDEA-000024"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "b2349d0f3f6548e6c2f1d56595ae7259ffb73023",
+      "issues": [
+        2,
+        18,
+        21,
+        34,
+        45
+      ],
+      "audit_disposition": "Retain independent release proof; no release claim."
+    },
+    {
+      "id": "IDEA-000020",
+      "title": "Align the default README and its adoption trail",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "documentation"
+      ],
+      "related_ideas": [
+        "IDEA-000011",
+        "IDEA-000025"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "640e99845366e84ed89a360aba503e70a1518e84",
+      "issues": [
+        22,
+        24,
+        25
+      ],
+      "audit_disposition": "Retain README alignment; scoped outputs only."
+    },
+    {
+      "id": "IDEA-000021",
+      "title": "Finish the product artwork when approved",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "branding"
+      ],
+      "related_ideas": [
+        "IDEA-000020"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "08db366d3e47635268604c2cf7db64cdfdc3d2ed",
+      "issues": [
+        26,
+        46,
+        52
+      ],
+      "audit_disposition": "Retain artwork idea; approval and validation separate."
+    },
+    {
+      "id": "IDEA-000022",
+      "title": "Finish the reuse and contribution handoff",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "governance"
+      ],
+      "related_ideas": [
+        "IDEA-000020"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "b9b9940f0ec0410e2ec112a74408cc83fbd2597f",
+      "issues": [
+        29
+      ],
+      "audit_disposition": "Retain reuse terms; #80 prospective rights review."
+    },
+    {
+      "id": "IDEA-000023",
+      "title": "Make downstream adoption claims exact",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "adoption"
+      ],
+      "related_ideas": [
+        "IDEA-000015",
+        "IDEA-000024"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "13cc2ea8c5d7f75fe8adf2b721f417018961f5cd",
+      "issues": [
+        27
+      ],
+      "audit_disposition": "Retain exact adopter claims; #90–91 context only."
+    },
+    {
+      "id": "IDEA-000024",
+      "title": "Preserve release checks across workflow ref changes",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "release"
+      ],
+      "related_ideas": [
+        "IDEA-000012",
+        "IDEA-000019"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "5f276f76ab78cb8f4b9e85b0f0f1c43fe5ec7dcb",
+      "issues": [
+        9,
+        24,
+        25,
+        45
+      ],
+      "audit_disposition": "Retain ref/trigger proof; no automatic enforcement."
+    },
+    {
+      "id": "IDEA-000025",
+      "title": "Use retained evidence to recover a review session",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "adoption"
+      ],
+      "related_ideas": [
+        "IDEA-000014",
+        "IDEA-000020"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "bdf50a481c8365ed5012ae27df147fbe775e73f3",
+      "issues": [],
+      "audit_disposition": "Retain session recovery; bounded agent workflow complements."
+    },
+    {
+      "id": "IDEA-000026",
+      "title": "Keep the upstream Vault template separately reproducible",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "test-vault"
+      ],
+      "related_ideas": [
+        "IDEA-000016"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "2f88d3be2308aa111d89011772d152e0972903b7",
+      "issues": [],
+      "audit_disposition": "Retain standalone Vault; expansion paused."
+    },
+    {
+      "id": "IDEA-000027",
+      "title": "Make archive selection explicit at the command boundary",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "archive"
+      ],
+      "related_ideas": [
+        "IDEA-000013",
+        "IDEA-000017"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "7d4918615cc13f2bdecd1a5077d1d8dfbf7b1fc7",
+      "issues": [
+        57,
+        60
+      ],
+      "audit_disposition": "Retain explicit archive selection; historical tests not current proof."
+    },
+    {
+      "id": "IDEA-000028",
+      "title": "Give adopters the archive budget before graph generation",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "archive"
+      ],
+      "related_ideas": [
+        "IDEA-000011",
+        "IDEA-000017"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "25b839327a70a1ae54a457c8df79ccf915a8069e",
+      "issues": [
+        59
+      ],
+      "audit_disposition": "Retain input budgets; preflight distinct."
+    },
+    {
+      "id": "IDEA-000029",
+      "title": "Require complete runner verdicts for standalone replay",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "test-vault"
+      ],
+      "related_ideas": [
+        "IDEA-000016",
+        "IDEA-000019"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "3625a168b340b96302e46a109cacf63a5ebf6ff0",
+      "issues": [
+        58,
+        14,
+        53
+      ],
+      "audit_disposition": "Retain full verdicts; historical evidence separate."
+    },
+    {
+      "id": "IDEA-000030",
+      "title": "Prove the workflow on real downstream checkouts",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "adoption"
+      ],
+      "related_ideas": [
+        "IDEA-000006",
+        "IDEA-000012",
+        "IDEA-000023"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "54683f80e10a837b8e0b2ba3b338e9588648726a",
+      "issues": [
+        27
+      ],
+      "audit_disposition": "Retain real adopter proof; #87 and #90–91."
+    },
+    {
+      "id": "IDEA-000031",
+      "title": "Prove that each named Vault assertion detects its intended regression",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "test-vault"
+      ],
+      "related_ideas": [
+        "IDEA-000002",
+        "IDEA-000016"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "0a27ca48603fae20455187edad3a7869da9340a3",
+      "issues": [],
+      "audit_disposition": "Retain isolated regression intent; expansion paused."
+    },
+    {
+      "id": "IDEA-000032",
+      "title": "Validate Provenistem records and evidence links from a clean checkout",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "provenistem"
+      ],
+      "related_ideas": [
+        "IDEA-000014",
+        "IDEA-000025"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "d43f348d5fee9a4b537958fab48b1f68d3b391de",
+      "issues": [],
+      "audit_disposition": "Retain catalog checks; native structure passed, external evidence not authenticated."
+    },
+    {
+      "id": "IDEA-000033",
+      "title": "Preserve replayable release evidence after artifact expiry",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "release-evidence"
+      ],
+      "related_ideas": [
+        "IDEA-000009",
+        "IDEA-000019",
+        "IDEA-000025"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "995ce5f4af83fafc1c8efed3873e221e60ef1ad8",
+      "issues": [
+        2,
+        21
+      ],
+      "audit_disposition": "Retain durable replay; #87 reinforces."
+    },
+    {
+      "id": "IDEA-000034",
+      "title": "Give integrators a versioned CLI and archive reference",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "documentation"
+      ],
+      "related_ideas": [
+        "IDEA-000011",
+        "IDEA-000020"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "7bcc04ecb462d33c03202929bb3299a7de74967c",
+      "issues": [],
+      "audit_disposition": "Retain versioned reference; agent workflow complements."
+    },
+    {
+      "id": "IDEA-000035",
+      "title": "Make producer and physical Git citation coordinates explicit",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "graph-navigation"
+      ],
+      "related_ideas": [
+        "IDEA-000006",
+        "IDEA-000017",
+        "IDEA-000018"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "a94f7a6ffd35034f862ca5ee25bbc1cdbe0a09cf",
+      "issues": [
+        49
+      ],
+      "audit_disposition": "Retain physical coordinate contract; #49 remains open."
+    },
+    {
+      "id": "IDEA-000036",
+      "title": "Give each runtime an independently observable Veraphify job",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "test-vault"
+      ],
+      "related_ideas": [
+        "IDEA-000002",
+        "IDEA-000016",
+        "IDEA-000026",
+        "IDEA-000030",
+        "IDEA-000031"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "931cac5f749402b5dd5f0d47d7e047cb97fb3907",
+      "issues": [],
+      "audit_disposition": "Retain independently observable runtime jobs; expansion paused."
+    },
+    {
+      "id": "IDEA-000037",
+      "title": "Observe archive consistency while callers overlap",
+      "lifecycle_status": "captured",
+      "implementation_status": "not_planned",
+      "categories": [
+        "test-vault"
+      ],
+      "related_ideas": [
+        "IDEA-000009",
+        "IDEA-000017",
+        "IDEA-000027",
+        "IDEA-000036"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical evidence URL retained in legacy record"
+      ],
+      "legacy_blob": "00fd7fa4bb2404d1872a35ae3d52e88bdb7746b8",
+      "issues": [],
+      "audit_disposition": "Retain concurrent archive testing; development snapshots distinct."
+    },
+    {
+      "id": "FEAT-000001",
+      "title": "Version archive CLI",
+      "lifecycle_status": "implemented",
+      "implementation_status": "implemented",
+      "original_lifecycle": "verified",
+      "original_testing": {
+        "status": "passed",
+        "scope": "Pinned integration candidate",
+        "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+        "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+      },
+      "idea_ids": [
+        "IDEA-000011",
+        "IDEA-000013",
+        "IDEA-000017",
+        "IDEA-000027"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical verification retained; current verification not asserted",
+        "Original testing details preserved in legacy record"
+      ],
+      "legacy_blob": "85039e1b9836607ea3d7a98400f5aff19cb8e3f5",
+      "issues": [
+        36,
+        37,
+        47,
+        57,
+        60
+      ],
+      "audit_disposition": "Exact import/verify/lookup remains foundational; reconcile #36–37 and #47."
+    },
+    {
+      "id": "FEAT-000002",
+      "title": "Canonical project and version identity",
+      "lifecycle_status": "implemented",
+      "implementation_status": "implemented",
+      "original_lifecycle": "implemented",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000010",
+        "IDEA-000013",
+        "IDEA-000017",
+        "IDEA-000027"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "92db0470969fd016c6af0be03f5d2dbbc6ad57b1",
+      "issues": [
+        47,
+        51,
+        60,
+        61
+      ],
+      "audit_disposition": "Identity is implemented historically; reconcile #47, #51 and #61."
+    },
+    {
+      "id": "FEAT-000003",
+      "title": "Immutable evidence import",
+      "lifecycle_status": "implemented",
+      "implementation_status": "implemented",
+      "original_lifecycle": "verified",
+      "original_testing": {
+        "status": "passed",
+        "scope": "Pinned integration candidate",
+        "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+        "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+      },
+      "idea_ids": [
+        "IDEA-000008",
+        "IDEA-000009"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical verification retained; current verification not asserted",
+        "Original testing details preserved in legacy record"
+      ],
+      "legacy_blob": "27189e79c9529f6f6417d248cd6127ca74f5d289",
+      "issues": [
+        3,
+        42
+      ],
+      "audit_disposition": "Immutable final archives; preserve bytes while designing development snapshots."
+    },
+    {
+      "id": "FEAT-000004",
+      "title": "Independent source and archive pins",
+      "lifecycle_status": "implemented",
+      "implementation_status": "implemented",
+      "original_lifecycle": "verified",
+      "original_testing": {
+        "status": "passed",
+        "scope": "Pinned integration candidate",
+        "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+        "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+      },
+      "idea_ids": [
+        "IDEA-000009",
+        "IDEA-000013",
+        "IDEA-000019"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical verification retained; current verification not asserted",
+        "Original testing details preserved in legacy record"
+      ],
+      "legacy_blob": "cbf9abb94d5999fbd719426005e216d2c41b16bb",
+      "issues": [
+        42,
+        47
+      ],
+      "audit_disposition": "Independent digest pins are foundational for discovery; historical proof only."
+    },
+    {
+      "id": "FEAT-000005",
+      "title": "Physical source citation readback",
+      "lifecycle_status": "implemented",
+      "implementation_status": "implemented",
+      "original_lifecycle": "implemented",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000006",
+        "IDEA-000017"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "583bf38ed7c536e757acd4468c3d34829bda0df4",
+      "issues": [
+        43,
+        49
+      ],
+      "audit_disposition": "Review physical Git coordinate issue #49 and related typed contract."
+    },
+    {
+      "id": "FEAT-000006",
+      "title": "Archive input and storage safeguards",
+      "lifecycle_status": "implemented",
+      "implementation_status": "implemented",
+      "original_lifecycle": "implemented",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000008",
+        "IDEA-000009",
+        "IDEA-000017",
+        "IDEA-000028"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "08c0a8894bbe726ce91fbb624da64ffbb16ef10a",
+      "issues": [
+        44,
+        50,
+        59
+      ],
+      "audit_disposition": "Review archive safeguards, permissions #50 and size bounds."
+    },
+    {
+      "id": "FEAT-000007",
+      "title": "Copyable two-version adopter walkthrough",
+      "lifecycle_status": "implemented",
+      "implementation_status": "implemented",
+      "original_lifecycle": "verified",
+      "original_testing": {
+        "status": "passed",
+        "scope": "Pinned integration candidate",
+        "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+        "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+      },
+      "idea_ids": [
+        "IDEA-000011",
+        "IDEA-000020",
+        "IDEA-000028"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical verification retained; current verification not asserted",
+        "Original testing details preserved in legacy record"
+      ],
+      "legacy_blob": "68e160da0cde32627190174e05f77b9436e6f551",
+      "issues": [
+        36,
+        37,
+        59
+      ],
+      "audit_disposition": "Two-version fixture proof is not real adopter qualification."
+    },
+    {
+      "id": "FEAT-000008",
+      "title": "Cross-platform retained evidence replay",
+      "lifecycle_status": "implemented",
+      "implementation_status": "implemented",
+      "original_lifecycle": "verified",
+      "original_testing": {
+        "status": "passed",
+        "scope": "Pinned integration candidate",
+        "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+        "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+      },
+      "idea_ids": [
+        "IDEA-000009",
+        "IDEA-000012",
+        "IDEA-000019",
+        "IDEA-000029",
+        "IDEA-000033"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical verification retained; current verification not asserted",
+        "Original testing details preserved in legacy record"
+      ],
+      "legacy_blob": "f7c60483ab91e5fae3ce1b62f248d10735348d92",
+      "issues": [
+        2,
+        18,
+        30,
+        32,
+        34,
+        42,
+        45,
+        38,
+        40,
+        58
+      ],
+      "audit_disposition": "Review attempt binding #18, artifact retention #2, and durable replay."
+    },
+    {
+      "id": "FEAT-000009",
+      "title": "Six-lane Test Vault catalog",
+      "lifecycle_status": "implemented",
+      "implementation_status": "implemented",
+      "original_lifecycle": "verified",
+      "original_testing": {
+        "status": "passed",
+        "scope": "Pinned integration candidate",
+        "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+        "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+      },
+      "idea_ids": [
+        "IDEA-000002",
+        "IDEA-000016",
+        "IDEA-000029",
+        "IDEA-000031"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical verification retained; current verification not asserted",
+        "Original testing details preserved in legacy record"
+      ],
+      "legacy_blob": "d4b7fa01f1184d822a2a115038bb8c5577349cf9",
+      "issues": [
+        1,
+        10,
+        12,
+        13,
+        14,
+        19,
+        33,
+        39,
+        53,
+        58
+      ],
+      "audit_disposition": "Catalog count is historical; expansion paused. Preserve named cases."
+    },
+    {
+      "id": "FEAT-000010",
+      "title": "Pinned producer build and MCP compatibility",
+      "lifecycle_status": "implemented",
+      "implementation_status": "implemented",
+      "original_lifecycle": "verified",
+      "original_testing": {
+        "status": "passed",
+        "scope": "Pinned integration candidate",
+        "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+        "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+      },
+      "idea_ids": [
+        "IDEA-000001",
+        "IDEA-000006",
+        "IDEA-000011",
+        "IDEA-000018"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical verification retained; current verification not asserted",
+        "Original testing details preserved in legacy record"
+      ],
+      "legacy_blob": "62127f4b8677eebcde40a4195028a97c255f8d39",
+      "issues": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        11,
+        16,
+        20,
+        28,
+        31,
+        43,
+        54
+      ],
+      "audit_disposition": "Pinned upstream producer; do not infer Graphify MCP is Veraphify MCP."
+    },
+    {
+      "id": "FEAT-000011",
+      "title": "Exact-release evidence rule",
+      "lifecycle_status": "implemented",
+      "implementation_status": "implemented",
+      "original_lifecycle": "verified",
+      "original_testing": {
+        "status": "passed",
+        "scope": "Pinned integration candidate",
+        "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+        "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+      },
+      "idea_ids": [
+        "IDEA-000012",
+        "IDEA-000019",
+        "IDEA-000024",
+        "IDEA-000033"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical verification retained; current verification not asserted",
+        "Original testing details preserved in legacy record"
+      ],
+      "legacy_blob": "bd607c8f29a8ee6c8afde363caca976eb8ecd9be",
+      "issues": [
+        21,
+        34,
+        45
+      ],
+      "audit_disposition": "Exact-release rule is not release authorization; #21 remains open."
+    },
+    {
+      "id": "FEAT-000012",
+      "title": "Candidate README and reproducible verification guide",
+      "lifecycle_status": "implemented",
+      "implementation_status": "implemented",
+      "original_lifecycle": "verified",
+      "original_testing": {
+        "status": "passed",
+        "scope": "Pinned integration candidate",
+        "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+        "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+      },
+      "idea_ids": [
+        "IDEA-000020",
+        "IDEA-000025",
+        "IDEA-000028",
+        "IDEA-000034"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical verification retained; current verification not asserted",
+        "Original testing details preserved in legacy record"
+      ],
+      "legacy_blob": "524b05aaaa1a311eb5b275b27ac21080bfcc5691",
+      "issues": [
+        22,
+        59
+      ],
+      "audit_disposition": "Historical candidate docs; compare against actual main before closure."
+    },
+    {
+      "id": "FEAT-000013",
+      "title": "Brand inventory and approval checks",
+      "lifecycle_status": "implemented",
+      "implementation_status": "implemented",
+      "original_lifecycle": "implemented",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000021"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "b00de75b380f7cf35019d32b89843f554a5d7d8a",
+      "issues": [
+        26,
+        46,
+        52
+      ],
+      "audit_disposition": "Brand validation separate from artwork approval; #46, #52 remain open."
+    },
+    {
+      "id": "FEAT-000014",
+      "title": "First-party MIT and imported notices",
+      "lifecycle_status": "implemented",
+      "implementation_status": "implemented",
+      "original_lifecycle": "implemented",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000022"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "8807060d6613ab5d4d81f1bf2c5af93e98a460f5",
+      "issues": [
+        29,
+        41
+      ],
+      "audit_disposition": "Historical MIT terms; prospective #80 is separate and must preserve rights."
+    },
+    {
+      "id": "FEAT-000015",
+      "title": "Public and local operation",
+      "lifecycle_status": "implemented",
+      "implementation_status": "implemented",
+      "original_lifecycle": "verified",
+      "original_testing": {
+        "status": "passed",
+        "scope": "Pinned integration candidate",
+        "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+        "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+      },
+      "idea_ids": [
+        "IDEA-000015"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical verification retained; current verification not asserted",
+        "Original testing details preserved in legacy record"
+      ],
+      "legacy_blob": "55c8e1cd7b7a83fc06c30bed485624e4b3ef5911",
+      "issues": [
+        9,
+        24,
+        36
+      ],
+      "audit_disposition": "Public and local behavior historically supported; private execution distinct."
+    },
+    {
+      "id": "FEAT-000016",
+      "title": "Graph-guided implementation brief",
+      "lifecycle_status": "proposed",
+      "implementation_status": "not_planned",
+      "original_lifecycle": "proposed",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000001",
+        "IDEA-000002",
+        "IDEA-000004",
+        "IDEA-000014"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "46a60348b705f6984d3d5d7737fa097321762aba",
+      "issues": [],
+      "audit_disposition": "Useful graph-guided brief; depends on clear source citations, not graph assertions."
+    },
+    {
+      "id": "FEAT-000017",
+      "title": "Exact-ref comparison and graph discovery",
+      "lifecycle_status": "proposed",
+      "implementation_status": "not_planned",
+      "original_lifecycle": "proposed",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000003",
+        "IDEA-000005",
+        "IDEA-000012"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "05da24eebe5a086a97770a3588ba5737875027ab",
+      "issues": [],
+      "audit_disposition": "Cross-version comparison is broader than current single-version agent workflow."
+    },
+    {
+      "id": "FEAT-000018",
+      "title": "Feature code-to-test and document navigation",
+      "lifecycle_status": "proposed",
+      "implementation_status": "not_planned",
+      "original_lifecycle": "proposed",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000006",
+        "IDEA-000007"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "b62f653478c5896fb3cb631f31d1b7d4bfed75c0",
+      "issues": [
+        54
+      ],
+      "audit_disposition": "Test and documentation navigation is broader than exact implementation lookup."
+    },
+    {
+      "id": "FEAT-000019",
+      "title": "Git mode-aware archive drift checks",
+      "lifecycle_status": "proposed",
+      "implementation_status": "not_planned",
+      "original_lifecycle": "proposed",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000008"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "d56e81dfcb41014a7dfca2535b9585686d018006",
+      "issues": [],
+      "audit_disposition": "Mode-aware drift proposal; separate from content integrity."
+    },
+    {
+      "id": "FEAT-000020",
+      "title": "Optional private execution mode",
+      "lifecycle_status": "proposed",
+      "implementation_status": "not_planned",
+      "original_lifecycle": "proposed",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000015"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "4d715231453f52556ada1aecf07626b45d281888",
+      "issues": [],
+      "audit_disposition": "Private mode optional, not a current deployment."
+    },
+    {
+      "id": "FEAT-000021",
+      "title": "Remaining Vault adoption and protocol tests",
+      "lifecycle_status": "planned",
+      "implementation_status": "planned",
+      "original_lifecycle": "planned",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000016",
+        "IDEA-000018",
+        "IDEA-000029",
+        "IDEA-000031",
+        "IDEA-000035"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "62e70dab493b1deba997ca4bcbb0ed2ecba519a2",
+      "issues": [
+        15,
+        28,
+        53
+      ],
+      "audit_disposition": "Existing planned Vault expansion; paused by owner, retain scope."
+    },
+    {
+      "id": "FEAT-000022",
+      "title": "Canonical landing and release publication",
+      "lifecycle_status": "planned",
+      "implementation_status": "planned",
+      "original_lifecycle": "planned",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000019",
+        "IDEA-000020",
+        "IDEA-000022",
+        "IDEA-000024"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "90e44c391937ad2cba899dc087bd2d98681ec8a6",
+      "issues": [
+        21,
+        22,
+        23,
+        25,
+        29
+      ],
+      "audit_disposition": "Canonical release/publication remains separately authorized; #21–22."
+    },
+    {
+      "id": "FEAT-000023",
+      "title": "Approved final artwork handoff",
+      "lifecycle_status": "planned",
+      "implementation_status": "planned",
+      "original_lifecycle": "planned",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000021"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "a86eed8148d853f1dc44143c1e759d744494d556",
+      "issues": [
+        26,
+        46,
+        52
+      ],
+      "audit_disposition": "Owner-approved artwork handoff not established by inventory test."
+    },
+    {
+      "id": "FEAT-000024",
+      "title": "Checkpoints and cross-project adoption record",
+      "lifecycle_status": "planned",
+      "implementation_status": "planned",
+      "original_lifecycle": "planned",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000013",
+        "IDEA-000023",
+        "IDEA-000030"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "e42e01d4e7d578395ba8adee3bdcb61fcc39b5f5",
+      "issues": [
+        27,
+        35
+      ],
+      "audit_disposition": "Adopter tracking; #90–91 are evidence, not upstream release."
+    },
+    {
+      "id": "FEAT-000025",
+      "title": "Standalone ideas and features library",
+      "lifecycle_status": "implemented",
+      "implementation_status": "implemented",
+      "original_lifecycle": "implemented",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000014",
+        "IDEA-000032"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "6a06635185a7387ac4a60656083a1a7d870f02d0",
+      "issues": [],
+      "audit_disposition": "Library migration validated at pinned baseline; current expansion must validate again."
+    },
+    {
+      "id": "FEAT-000026",
+      "title": "Standalone Lydite v0.0.4 template branch",
+      "lifecycle_status": "implemented",
+      "implementation_status": "implemented",
+      "original_lifecycle": "verified",
+      "original_testing": {
+        "status": "passed",
+        "scope": "Git tree identity and history inspection of the standalone template",
+        "source_sha": "2ab0f6b1757e6a0f7e3bb419ba0f83d83b692010",
+        "receipt": "https://github.com/vixttha/Veraphify/commit/2ab0f6b1757e6a0f7e3bb419ba0f83d83b692010"
+      },
+      "idea_ids": [
+        "IDEA-000026",
+        "IDEA-000016"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical verification retained; current verification not asserted",
+        "Original testing details preserved in legacy record"
+      ],
+      "legacy_blob": "06905cf1bbf00dd34d0c738f6597a9619a09211e",
+      "issues": [],
+      "audit_disposition": "Historical exact Lydite import; keep branch and evidence, no expansion."
+    },
+    {
+      "id": "FEAT-000027",
+      "title": "Checkout-bound archive import",
+      "lifecycle_status": "implemented",
+      "implementation_status": "implemented",
+      "original_lifecycle": "verified",
+      "original_testing": {
+        "status": "passed",
+        "scope": "Integration candidate regression GHQ-PY-105",
+        "source_sha": "92ec58f3e574efd814f395d2f2bc23948d794b55",
+        "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44649433106/attempts/1"
+      },
+      "idea_ids": [
+        "IDEA-000027",
+        "IDEA-000013",
+        "IDEA-000017"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical verification retained; current verification not asserted",
+        "Original testing details preserved in legacy record"
+      ],
+      "legacy_blob": "7d9a913643f279d89b50615f5556f96ad65a6b08",
+      "issues": [
+        57
+      ],
+      "audit_disposition": "Historical checkout binding; do not infer current regression qualification."
+    },
+    {
+      "id": "FEAT-000028",
+      "title": "Unambiguous archive CLI options",
+      "lifecycle_status": "implemented",
+      "implementation_status": "implemented",
+      "original_lifecycle": "verified",
+      "original_testing": {
+        "status": "passed",
+        "scope": "Integration candidate regression GHQ-PY-107",
+        "source_sha": "92ec58f3e574efd814f395d2f2bc23948d794b55",
+        "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44649433106/attempts/1"
+      },
+      "idea_ids": [
+        "IDEA-000027",
+        "IDEA-000013"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical verification retained; current verification not asserted",
+        "Original testing details preserved in legacy record"
+      ],
+      "legacy_blob": "448e23f28b08bcd62ba5e40ac00c5a415fe23cc0",
+      "issues": [
+        60
+      ],
+      "audit_disposition": "Historical selector safeguards; preserve existing behavior."
+    },
+    {
+      "id": "FEAT-000029",
+      "title": "Documented archive source and input limits",
+      "lifecycle_status": "implemented",
+      "implementation_status": "implemented",
+      "original_lifecycle": "verified",
+      "original_testing": {
+        "status": "passed",
+        "scope": "Integration candidate regression GHQ-PY-106",
+        "source_sha": "92ec58f3e574efd814f395d2f2bc23948d794b55",
+        "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44649433106/attempts/1"
+      },
+      "idea_ids": [
+        "IDEA-000028",
+        "IDEA-000011",
+        "IDEA-000017"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical verification retained; current verification not asserted",
+        "Original testing details preserved in legacy record"
+      ],
+      "legacy_blob": "4a8a530c579b97124892830b8b15db58238833ef",
+      "issues": [
+        59
+      ],
+      "audit_disposition": "Existing documented archive budget; preflight distinct."
+    },
+    {
+      "id": "FEAT-000030",
+      "title": "Standalone suite completion reconciliation",
+      "lifecycle_status": "implemented",
+      "implementation_status": "implemented",
+      "original_lifecycle": "verified",
+      "original_testing": {
+        "status": "passed",
+        "scope": "Integration candidate regression GHQ-PY-108",
+        "source_sha": "92ec58f3e574efd814f395d2f2bc23948d794b55",
+        "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44649433106/attempts/1"
+      },
+      "idea_ids": [
+        "IDEA-000029",
+        "IDEA-000016",
+        "IDEA-000019"
+      ],
+      "testing": "untested",
+      "changes": [
+        "Historical verification retained; current verification not asserted",
+        "Original testing details preserved in legacy record"
+      ],
+      "legacy_blob": "76d9065bfe3b65f30c0e17467a4e2dcae8b1eb92",
+      "issues": [
+        58,
+        53,
+        14
+      ],
+      "audit_disposition": "Historical suite reconciliation; #53 remains open; no expansion."
+    },
+    {
+      "id": "FEAT-000031",
+      "title": "Vault assertions that isolate their failure condition",
+      "lifecycle_status": "proposed",
+      "implementation_status": "not_planned",
+      "original_lifecycle": "proposed",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000031",
+        "IDEA-000002",
+        "IDEA-000016"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "40f1ad33bc1c849a2d95468f45ce6f1c5d060899",
+      "issues": [],
+      "audit_disposition": "Existing regression-quality proposal; paused Vault expansion."
+    },
+    {
+      "id": "FEAT-000032",
+      "title": "Read-only Provenistem inventory validation",
+      "lifecycle_status": "proposed",
+      "implementation_status": "not_planned",
+      "original_lifecycle": "proposed",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000032",
+        "IDEA-000014",
+        "IDEA-000025"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "4c032d4ecf35251a69fff72eaaa1be87bca894e3",
+      "issues": [],
+      "audit_disposition": "Catalog structural validation passed at migration baseline; source-link authenticity separate."
+    },
+    {
+      "id": "FEAT-000033",
+      "title": "Preflight an adopter map against the import budget",
+      "lifecycle_status": "proposed",
+      "implementation_status": "not_planned",
+      "original_lifecycle": "proposed",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000028",
+        "IDEA-000011"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "7f43088d2afd14866ead0176d88d316545c16843",
+      "issues": [
+        59
+      ],
+      "audit_disposition": "Distinct pre-generation budget check; not implemented by documentation."
+    },
+    {
+      "id": "FEAT-000034",
+      "title": "Clean-checkout proof for downstream adopters",
+      "lifecycle_status": "proposed",
+      "implementation_status": "not_planned",
+      "original_lifecycle": "proposed",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000030",
+        "IDEA-000006",
+        "IDEA-000023"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "242b6161d990af837d9b7c8f09c09deaf8c58750",
+      "issues": [
+        27
+      ],
+      "audit_disposition": "Real adopter proof proposal; #87 and #90–91 inform scope, not automatic completion."
+    },
+    {
+      "id": "FEAT-000035",
+      "title": "Replay evidence beyond the Actions artifact lifetime",
+      "lifecycle_status": "proposed",
+      "implementation_status": "not_planned",
+      "original_lifecycle": "proposed",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000033",
+        "IDEA-000009",
+        "IDEA-000019",
+        "IDEA-000025"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "218df0a36b4e8e756b0a7eee4c9b017327dbed5b",
+      "issues": [
+        21
+      ],
+      "audit_disposition": "Durable replay proposal; #87 reinforces need."
+    },
+    {
+      "id": "FEAT-000036",
+      "title": "Versioned CLI and archive format reference",
+      "lifecycle_status": "proposed",
+      "implementation_status": "not_planned",
+      "original_lifecycle": "proposed",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000034",
+        "IDEA-000011",
+        "IDEA-000020"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "f90de6b2a27e6c64bd18337dcd6b0dcd21148df5",
+      "issues": [],
+      "audit_disposition": "Versioned CLI reference complements bounded agent orientation."
+    },
+    {
+      "id": "FEAT-000037",
+      "title": "Graph-guided discovery benchmark",
+      "lifecycle_status": "proposed",
+      "implementation_status": "not_planned",
+      "original_lifecycle": "proposed",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000004",
+        "IDEA-000001",
+        "IDEA-000006"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "e46556aca98942b6d93bf9f7fb9a3d82958ab8ca",
+      "issues": [],
+      "audit_disposition": "Benchmark remains separate from product correctness."
+    },
+    {
+      "id": "FEAT-000038",
+      "title": "Typed citation coordinate contract",
+      "lifecycle_status": "proposed",
+      "implementation_status": "not_planned",
+      "original_lifecycle": "proposed",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000035",
+        "IDEA-000006",
+        "IDEA-000017"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "d4dc5b5c4cfc4bd60a3b6440296b63ee3aebee83",
+      "issues": [
+        49
+      ],
+      "audit_disposition": "Typed coordinate proposal; distinguish physical Git lines from producer offsets."
+    },
+    {
+      "id": "FEAT-000039",
+      "title": "First-party Veraphify mechanical proof across Lydite languages",
+      "lifecycle_status": "planned",
+      "implementation_status": "planned",
+      "original_lifecycle": "planned",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000036",
+        "IDEA-000002",
+        "IDEA-000016",
+        "IDEA-000026"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "c52a0ea049859929c791e039429eb6f4f58d61df",
+      "issues": [],
+      "audit_disposition": "14-language proof plan retained; paused expansion."
+    },
+    {
+      "id": "FEAT-000040",
+      "title": "Concurrent archive publication and readback proof",
+      "lifecycle_status": "planned",
+      "implementation_status": "planned",
+      "original_lifecycle": "planned",
+      "original_testing": {
+        "status": "untested"
+      },
+      "idea_ids": [
+        "IDEA-000037",
+        "IDEA-000009",
+        "IDEA-000017",
+        "IDEA-000027"
+      ],
+      "testing": "untested",
+      "changes": [],
+      "legacy_blob": "d2979a29894ade8e32372db947608db3221efa2f",
+      "issues": [],
+      "audit_disposition": "Concurrency proposal for finalized archives; related but distinct from development snapshots."
+    }
+  ],
+  "issues": [
+    {
+      "number": 1,
+      "title": "Fail Vault validation when a registered Graphify assertion disappears",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T14:07:46Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/1",
+      "records": [
+        "FEAT-000009",
+        "IDEA-000016"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000009",
+        "IDEA-000016"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/1"
+    },
+    {
+      "number": 2,
+      "title": "[Red Team] Retain the Graphify handoff files and Lydite verdict from public CI",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T14:07:45Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/2",
+      "records": [
+        "FEAT-000008",
+        "IDEA-000009",
+        "IDEA-000019",
+        "IDEA-000033"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000008",
+        "IDEA-000009",
+        "IDEA-000019",
+        "IDEA-000033"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/2"
+    },
+    {
+      "number": 3,
+      "title": "[Red Team] Bind the Graphify handoff receipt to both graph and provenance bytes",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:39Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/3",
+      "records": [
+        "FEAT-000003",
+        "IDEA-000009"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000003",
+        "IDEA-000009"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/3"
+    },
+    {
+      "number": 4,
+      "title": "[Red Team] Validate the Graphify source-root identity and inventory digests in Node",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:43Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/4",
+      "records": [
+        "FEAT-000010"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000010"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/4"
+    },
+    {
+      "number": 5,
+      "title": "[Red Team] Reject contradictory graph direction and duplicate logical edges",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:45Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/5",
+      "records": [
+        "FEAT-000010"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000010"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/5"
+    },
+    {
+      "number": 6,
+      "title": "[Red Team] Reject ambiguous or invalid UTF-8 Graphify JSON in the Node consumer",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:41Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/6",
+      "records": [
+        "FEAT-000010"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000010"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/6"
+    },
+    {
+      "number": 7,
+      "title": "[Red Team] Make Node and TypeScript reject malformed implementation citations",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:44Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/7",
+      "records": [
+        "FEAT-000010"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000010"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/7"
+    },
+    {
+      "number": 8,
+      "title": "[Red Team] Validate Graphify node label types and finite graph numbers",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:51Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/8",
+      "records": [
+        "FEAT-000010"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000010"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/8"
+    },
+    {
+      "number": 9,
+      "title": "[Red Team] Run the Graphify Vault on pull requests to its dedicated branch",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:54Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/9",
+      "records": [
+        "FEAT-000015",
+        "IDEA-000012",
+        "IDEA-000024"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000015",
+        "IDEA-000012",
+        "IDEA-000024"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/9"
+    },
+    {
+      "number": 10,
+      "title": "[Red Team] Reject contradictory terminal case outcomes in standalone run reconciliation",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:52Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/10",
+      "records": [
+        "FEAT-000009"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000009"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/10"
+    },
+    {
+      "number": 11,
+      "title": "[Red Team] Refuse invalid environment metadata before writing a passing handoff receipt",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:47Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/11",
+      "records": [
+        "FEAT-000010"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000010"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/11"
+    },
+    {
+      "number": 12,
+      "title": "[Red Team] Bind compile-time Vault cases to their intended TypeScript diagnostics",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:50Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/12",
+      "records": [
+        "FEAT-000009"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000009"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/12"
+    },
+    {
+      "number": 13,
+      "title": "[Blue Team] Reconcile available Graphify case results when a runner step fails",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T14:07:47Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/13",
+      "records": [
+        "FEAT-000009",
+        "IDEA-000016"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000009",
+        "IDEA-000016"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/13"
+    },
+    {
+      "number": 14,
+      "title": "Require terminal Go package success in standalone Vault reconciliation",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:48Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/14",
+      "records": [
+        "FEAT-000009",
+        "FEAT-000030",
+        "IDEA-000029"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000009",
+        "FEAT-000030",
+        "IDEA-000029"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/14"
+    },
+    {
+      "number": 15,
+      "title": "Complete and track the remaining Vault test proposals",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T13:59:24Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/15",
+      "records": [
+        "FEAT-000021",
+        "IDEA-000002",
+        "IDEA-000016"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000021",
+        "IDEA-000002",
+        "IDEA-000016"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/15"
+    },
+    {
+      "number": 16,
+      "title": "Use a stable UTF-8 rejection contract in the frozen-builder test",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:57:36Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/16",
+      "records": [
+        "FEAT-000010"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000010"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/16"
+    },
+    {
+      "number": 17,
+      "title": "[Purple Team] Use the canonical Veraphifiy repository in maintained evidence references",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T14:07:38Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/17",
+      "records": [
+        "IDEA-000010"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "IDEA-000010"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/17"
+    },
+    {
+      "number": 18,
+      "title": "[Purple Team] Bind Graphify observer records to the run attempt that produced them",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T14:07:51Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/18",
+      "records": [
+        "FEAT-000008",
+        "IDEA-000012",
+        "IDEA-000019"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000008",
+        "IDEA-000012",
+        "IDEA-000019"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/18"
+    },
+    {
+      "number": 19,
+      "title": "[Purple Team] Reject catalog case IDs that no Graphify runner will reconcile",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:58:51Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/19",
+      "records": [
+        "FEAT-000009"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000009"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/19"
+    },
+    {
+      "number": 20,
+      "title": "[Purple Team] Reject malformed source revisions in typed implementation navigation",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:56Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/20",
+      "records": [
+        "FEAT-000010",
+        "IDEA-000017"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000010",
+        "IDEA-000017"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/20"
+    },
+    {
+      "number": 21,
+      "title": "Veraphify v0.0.9 — first-party release and Test Vault",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T02:10:19Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/21",
+      "records": [
+        "FEAT-000011",
+        "FEAT-000022",
+        "FEAT-000035",
+        "IDEA-000019",
+        "IDEA-000033"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000011",
+        "FEAT-000022",
+        "FEAT-000035",
+        "IDEA-000019",
+        "IDEA-000033"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/21"
+    },
+    {
+      "number": 22,
+      "title": "Put the approved Veraphify identity on the default README and About",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T00:28:01Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/22",
+      "records": [
+        "FEAT-000012",
+        "FEAT-000022",
+        "IDEA-000020"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000012",
+        "FEAT-000022",
+        "IDEA-000020"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/22"
+    },
+    {
+      "number": 23,
+      "title": "Reconcile the Veraphifiy naming decision with current branding records",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T14:07:41Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/23",
+      "records": [
+        "FEAT-000022",
+        "IDEA-000010"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000022",
+        "IDEA-000010"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/23"
+    },
+    {
+      "number": 24,
+      "title": "Rebrand Test Vault workflow labels and coordinate any branch ref migration",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T14:07:39Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/24",
+      "records": [
+        "FEAT-000015",
+        "IDEA-000020",
+        "IDEA-000024"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000015",
+        "IDEA-000020",
+        "IDEA-000024"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/24"
+    },
+    {
+      "number": 25,
+      "title": "Document and verify Test Vault identifier compatibility through the rebrand",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T14:07:40Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/25",
+      "records": [
+        "FEAT-000022",
+        "IDEA-000010",
+        "IDEA-000020",
+        "IDEA-000024"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000022",
+        "IDEA-000010",
+        "IDEA-000020",
+        "IDEA-000024"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/25"
+    },
+    {
+      "number": 26,
+      "title": "Complete and verify the Veraphify logo and wordmark handoff",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T00:34:50Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/26",
+      "records": [
+        "FEAT-000013",
+        "FEAT-000023",
+        "IDEA-000021"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000013",
+        "FEAT-000023",
+        "IDEA-000021"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/26"
+    },
+    {
+      "number": 27,
+      "title": "Align the Branchwell adoption branch with Veraphifiy and clarify its CI coverage",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T13:42:52Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/27",
+      "records": [
+        "FEAT-000024",
+        "FEAT-000034",
+        "IDEA-000023",
+        "IDEA-000030"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000024",
+        "FEAT-000034",
+        "IDEA-000023",
+        "IDEA-000030"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/27"
+    },
+    {
+      "number": 28,
+      "title": "Distinguish invalid MCP node-selector types from valid no-match queries",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T13:42:53Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/28",
+      "records": [
+        "FEAT-000010",
+        "FEAT-000021",
+        "IDEA-000018"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000010",
+        "FEAT-000021",
+        "IDEA-000018"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/28"
+    },
+    {
+      "number": 29,
+      "title": "[White Team] State reuse terms for Veraphify-authored code and tests",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T00:18:48Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/29",
+      "records": [
+        "FEAT-000014",
+        "FEAT-000022",
+        "IDEA-000022"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000014",
+        "FEAT-000022",
+        "IDEA-000022"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/29"
+    },
+    {
+      "number": 30,
+      "title": "Preserve exact Lydite case-plan bytes across Ubuntu and Windows checkouts",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:57:32Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/30",
+      "records": [
+        "FEAT-000008"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000008"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/30"
+    },
+    {
+      "number": 31,
+      "title": "Reject duplicate evidence in typed graph intake and citation lookup",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:58:53Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/31",
+      "records": [
+        "FEAT-000010",
+        "IDEA-000017"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000010",
+        "IDEA-000017"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/31"
+    },
+    {
+      "number": 32,
+      "title": "Bind the published Vault verdict to tracked inputs and copied verifier modules",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:53:41Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/32",
+      "records": [
+        "FEAT-000008"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000008"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/32"
+    },
+    {
+      "number": 33,
+      "title": "Catch missing and invisible case rows in the copied Vault catalog parser",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:53:47Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/33",
+      "records": [
+        "FEAT-000009"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000009"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/33"
+    },
+    {
+      "number": 34,
+      "title": "Explain or handle Windows-only Vault reruns with a prior-attempt handoff",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:57Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/34",
+      "records": [
+        "FEAT-000008",
+        "FEAT-000011",
+        "IDEA-000012",
+        "IDEA-000019"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000008",
+        "FEAT-000011",
+        "IDEA-000012",
+        "IDEA-000019"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/34"
+    },
+    {
+      "number": 35,
+      "title": "Scope four-part checkpoints by repository and exact source revision",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T14:07:36Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/35",
+      "records": [
+        "FEAT-000024",
+        "IDEA-000013"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000024",
+        "IDEA-000013"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/35"
+    },
+    {
+      "number": 36,
+      "title": "Provide a clean-checkout entry point for the Veraphifiy release",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T21:52:13Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/36",
+      "records": [
+        "FEAT-000001",
+        "FEAT-000007",
+        "FEAT-000015",
+        "IDEA-000011"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000001",
+        "FEAT-000007",
+        "FEAT-000015",
+        "IDEA-000011"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/36"
+    },
+    {
+      "number": 37,
+      "title": "Prove feature navigation across two independently pinned project versions",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T21:52:12Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/37",
+      "records": [
+        "FEAT-000001",
+        "FEAT-000007",
+        "IDEA-000006",
+        "IDEA-000011"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000001",
+        "FEAT-000007",
+        "IDEA-000006",
+        "IDEA-000011"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/37"
+    },
+    {
+      "number": 38,
+      "title": "Preserve native failure logs at literal PowerShell paths",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:53:44Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/38",
+      "records": [
+        "FEAT-000008"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000008"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/38"
+    },
+    {
+      "number": 39,
+      "title": "[Full-stack audit] Make standalone Vault reconciliation reject failures outside the case catalog",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:53:43Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/39",
+      "records": [
+        "FEAT-000009"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000009"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/39"
+    },
+    {
+      "number": 40,
+      "title": "Make receipt extension matching consistent across runners",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:53:45Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/40",
+      "records": [
+        "FEAT-000008"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000008"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/40"
+    },
+    {
+      "number": 41,
+      "title": "[Integration audit] Correct the installed-file provenance for the adapted Lydite verifier",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:53:40Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/41",
+      "records": [
+        "FEAT-000014"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000014"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/41"
+    },
+    {
+      "number": 42,
+      "title": "[Red Team] Bind the public handoff to independently replayable source evidence",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:57:37Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/42",
+      "records": [
+        "FEAT-000003",
+        "FEAT-000004",
+        "FEAT-000008",
+        "IDEA-000009"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000003",
+        "FEAT-000004",
+        "FEAT-000008",
+        "IDEA-000009"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/42"
+    },
+    {
+      "number": 43,
+      "title": "[Red Team] Reject nonexistent source lines and non-code implementation citations",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:57:35Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/43",
+      "records": [
+        "FEAT-000005",
+        "FEAT-000010",
+        "IDEA-000017"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000005",
+        "FEAT-000010",
+        "IDEA-000017"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/43"
+    },
+    {
+      "number": 44,
+      "title": "[Red Team] Enforce artifact read limits on the normal Vault replay path",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:57:39Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/44",
+      "records": [
+        "FEAT-000006",
+        "IDEA-000017"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000006",
+        "IDEA-000017"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/44"
+    },
+    {
+      "number": 45,
+      "title": "[Red Team] Keep PR-generated Vault receipts distinct from release evidence",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:21:53Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/45",
+      "records": [
+        "FEAT-000008",
+        "FEAT-000011",
+        "IDEA-000012",
+        "IDEA-000019",
+        "IDEA-000024"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000008",
+        "FEAT-000011",
+        "IDEA-000012",
+        "IDEA-000019",
+        "IDEA-000024"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/45"
+    },
+    {
+      "number": 46,
+      "title": "[Red Team] Apply upstream brand-approval and PNG integrity checks before artwork handoff",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T14:07:50Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/46",
+      "records": [
+        "FEAT-000013",
+        "FEAT-000023",
+        "IDEA-000021"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000013",
+        "FEAT-000023",
+        "IDEA-000021"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/46"
+    },
+    {
+      "number": 47,
+      "title": "[Red Team] Bind version lookup to the selected project and archive identity",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T14:21:54Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/47",
+      "records": [
+        "FEAT-000001",
+        "FEAT-000002",
+        "FEAT-000004",
+        "IDEA-000013"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000001",
+        "FEAT-000002",
+        "FEAT-000004",
+        "IDEA-000013"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/47"
+    },
+    {
+      "number": 49,
+      "title": "[Red Team] Preserve physical Git line numbers in archived citations",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T22:48:33Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/49",
+      "records": [
+        "FEAT-000005",
+        "FEAT-000038",
+        "IDEA-000017",
+        "IDEA-000035"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000005",
+        "FEAT-000038",
+        "IDEA-000017",
+        "IDEA-000035"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/49"
+    },
+    {
+      "number": 50,
+      "title": "[Red Team] Give archived source blobs restrictive permissions by default",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T22:48:32Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/50",
+      "records": [
+        "FEAT-000006",
+        "IDEA-000017"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000006",
+        "IDEA-000017"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/50"
+    },
+    {
+      "number": 51,
+      "title": "[Red Team Dev] Use one repository casing policy for archive keys and verification",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T23:48:53Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/51",
+      "records": [
+        "FEAT-000002",
+        "IDEA-000010",
+        "IDEA-000017"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000002",
+        "IDEA-000010",
+        "IDEA-000017"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/51"
+    },
+    {
+      "number": 52,
+      "title": "Reject out-of-range palette indices in indexed brand PNGs",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T23:49:15Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/52",
+      "records": [
+        "FEAT-000013",
+        "FEAT-000023",
+        "IDEA-000021"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000013",
+        "FEAT-000023",
+        "IDEA-000021"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/52"
+    },
+    {
+      "number": 53,
+      "title": "Require a completed successful unittest run during Vault replay",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T00:02:17Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/53",
+      "records": [
+        "FEAT-000009",
+        "FEAT-000021",
+        "FEAT-000030",
+        "IDEA-000016",
+        "IDEA-000029"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000009",
+        "FEAT-000021",
+        "FEAT-000030",
+        "IDEA-000016",
+        "IDEA-000029"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/53"
+    },
+    {
+      "number": 54,
+      "title": "Require source-file links for inventoried evidence anchors",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T00:02:16Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/54",
+      "records": [
+        "FEAT-000010",
+        "FEAT-000018",
+        "IDEA-000006",
+        "IDEA-000017"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "FEAT-000010",
+        "FEAT-000018",
+        "IDEA-000006",
+        "IDEA-000017"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/54"
+    },
+    {
+      "number": 57,
+      "title": "Bind archive import to the checkout explicitly selected by the caller",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-20T01:47:21Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/57",
+      "records": [
+        "FEAT-000001",
+        "FEAT-000027",
+        "IDEA-000027"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000001",
+        "FEAT-000027",
+        "IDEA-000027"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/57"
+    },
+    {
+      "number": 58,
+      "title": "Require successful PowerShell suite completion during standalone Vault replay",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-20T01:47:22Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/58",
+      "records": [
+        "FEAT-000008",
+        "FEAT-000009",
+        "FEAT-000030",
+        "IDEA-000029"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000008",
+        "FEAT-000009",
+        "FEAT-000030",
+        "IDEA-000029"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/58"
+    },
+    {
+      "number": 59,
+      "title": "Document Veraphify's archive size limit before adopters build a map",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-20T01:47:19Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/59",
+      "records": [
+        "FEAT-000006",
+        "FEAT-000007",
+        "FEAT-000012",
+        "FEAT-000029",
+        "FEAT-000033",
+        "IDEA-000028"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000006",
+        "FEAT-000007",
+        "FEAT-000012",
+        "FEAT-000029",
+        "FEAT-000033",
+        "IDEA-000028"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/59"
+    },
+    {
+      "number": 60,
+      "title": "Reject conflicting CLI flags that select an archive or project version",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-20T01:47:24Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/60",
+      "records": [
+        "FEAT-000001",
+        "FEAT-000002",
+        "FEAT-000028",
+        "IDEA-000027"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000001",
+        "FEAT-000002",
+        "FEAT-000028",
+        "IDEA-000027"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/60"
+    },
+    {
+      "number": 61,
+      "title": "Allow dot-prefixed repository names in the Veraphify CLI",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-20T01:47:25Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/61",
+      "records": [
+        "FEAT-000002"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed.",
+      "record_ids": [
+        "FEAT-000002"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/61"
+    },
+    {
+      "number": 63,
+      "title": "Restore Brand Identity to its permanent branch and remove the workspace from main",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T03:56:12Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/63",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "IDEA-000038",
+        "FEAT-000041"
+      ],
+      "disposition": "Corrective architecture; preserve brand evidence and approval under existing artwork records.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/63"
+    },
+    {
+      "number": 64,
+      "title": "Restore the Test Vault branch boundary and decouple the product CLI from test tooling",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T04:47:20Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/64",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "IDEA-000038",
+        "FEAT-000041"
+      ],
+      "disposition": "Corrective runtime decoupling; no Vault expansion.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/64"
+    },
+    {
+      "number": 65,
+      "title": "Consolidate Veraphify into one permanent Lydite-Test-Vault branch",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T04:37:02Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/65",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "IDEA-000038",
+        "FEAT-000041"
+      ],
+      "disposition": "Existing consolidation obligation; paused expansion.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/65"
+    },
+    {
+      "number": 66,
+      "title": "Publish Veraphify README output without merging the README HQ workspace",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T03:55:51Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/66",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "IDEA-000038",
+        "FEAT-000041"
+      ],
+      "disposition": "Scoped README output; relates to existing documentation/release records.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/66"
+    },
+    {
+      "number": 67,
+      "title": "Keep the Provenistem idea and feature library on its permanent branch",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T03:55:52Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/67",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "IDEA-000038",
+        "FEAT-000041"
+      ],
+      "disposition": "Existing owner branch rule; current catalog ref migration is separate.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/67"
+    },
+    {
+      "number": 68,
+      "title": "Prevent Graphify HQ template imports from landing on product main",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T03:55:52Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/68",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "IDEA-000038",
+        "FEAT-000041"
+      ],
+      "disposition": "Shared isolation incident; no cross-repository implementation.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/68"
+    },
+    {
+      "number": 69,
+      "title": "Enforce one permanent named branch for every adopted template",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T04:33:45Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/69",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "IDEA-000038",
+        "FEAT-000041"
+      ],
+      "disposition": "Owner rule context; no new enforcement authorization.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/69"
+    },
+    {
+      "number": 77,
+      "title": "Owner decision: ENGINEERING-ECOSYSTEM-LAWS-001 — six architectural laws",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-24T06:08:51Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/77",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [],
+      "disposition": "Authority record, not a product idea; existing ENGINEERING-LAWS.md remains authoritative.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/77"
+    },
+    {
+      "number": 80,
+      "title": "Plan prospective PolyForm Strict licensing transition — preserve existing rights",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-24T14:36:05Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/80",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "IDEA-000022",
+        "FEAT-000014"
+      ],
+      "disposition": "Prospective licensing review; do not rewrite historical rights or imply approval.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/80"
+    },
+    {
+      "number": 81,
+      "title": "Feature: permanent Relationship Discoveries library for version-bound Graphify findings",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-26T01:07:54Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/81",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "IDEA-000039",
+        "FEAT-000042"
+      ],
+      "disposition": "New proposed capability.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/81"
+    },
+    {
+      "number": 82,
+      "title": "RDL #81: define stable discovery identity, graph scope and cross-version matching",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-26T01:07:15Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/82",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "IDEA-000039",
+        "FEAT-000042"
+      ],
+      "disposition": "Identity and matching requirement.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/82"
+    },
+    {
+      "number": 83,
+      "title": "RDL #81: enforce transactional append-only revisions and concurrent writer recovery",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-26T01:07:17Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/83",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "IDEA-000039",
+        "FEAT-000042"
+      ],
+      "disposition": "Concurrency and transaction requirement.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/83"
+    },
+    {
+      "number": 84,
+      "title": "RDL #81: separate provenance, verification, lifecycle and trusted evidence",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-26T01:07:19Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/84",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "IDEA-000039",
+        "FEAT-000042"
+      ],
+      "disposition": "Independent evidence and epistemic state requirement.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/84"
+    },
+    {
+      "number": 85,
+      "title": "RDL #81: bound untrusted discovery ingestion, rendering and export",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-26T01:07:20Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/85",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "IDEA-000039",
+        "FEAT-000042"
+      ],
+      "disposition": "Untrusted ingestion and safe export requirement.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/85"
+    },
+    {
+      "number": 86,
+      "title": "RDL #81: versioned interoperability contract and bounded discovery indexing",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-26T01:07:22Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/86",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "IDEA-000039",
+        "FEAT-000042"
+      ],
+      "disposition": "Interoperability and bounded index requirement.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/86"
+    },
+    {
+      "number": 87,
+      "title": "Qualify shared adoption verifier beyond disposable single-version receipts",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-26T01:07:24Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/87",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "IDEA-000030",
+        "FEAT-000034"
+      ],
+      "disposition": "Extend existing adopter proof and durable replay scope; also IDEA-000033 and FEAT-000035. No duplicate.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/87"
+    },
+    {
+      "number": 88,
+      "title": "Feature: append-only development graph snapshots, separate from finalized version archives",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-27T11:53:22Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/88",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "IDEA-000040",
+        "FEAT-000043"
+      ],
+      "disposition": "New proposed capability, separate from finalized archives.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/88"
+    },
+    {
+      "number": 89,
+      "title": "Agent-ready read-only workflow for the current Veraphify v0.0.9 installation",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-30T06:51:05Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/89",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "IDEA-000041",
+        "FEAT-000044"
+      ],
+      "disposition": "Bounded agent workflow for current v0.0.9; not multi-version search.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/89"
+    },
+    {
+      "number": 90,
+      "title": "Provenistem adoption record — historical feature reconciliation and comprehensive production evidence map",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-30T16:38:55Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/90",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "IDEA-000023",
+        "FEAT-000024"
+      ],
+      "disposition": "Adopter-side evidence only; also IDEA-000030 and FEAT-000034; no upstream implementation.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/90"
+    },
+    {
+      "number": 91,
+      "title": "Provenistem adoption lifecycle — accepted graph freeze, future synchronization and v0.0.3 readiness handoff",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-30T16:38:41Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/91",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing.",
+      "record_ids": [
+        "IDEA-000023",
+        "FEAT-000024"
+      ],
+      "disposition": "Adopter freeze and synchronization decision only; no upstream release or change authorization.",
+      "source_url": "https://github.com/vixttha/Veraphify/issues/91"
+    }
+  ]
+}

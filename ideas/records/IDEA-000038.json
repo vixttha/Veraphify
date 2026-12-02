@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "IDEA-000038",
+  "title": "Independent product and template workspaces",
+  "summary": "Separate the product runtime from adopted template workspaces while retaining scoped outputs, independently pinned inputs and historical evidence. Keep normal development independent of optional tools.",
+  "kind": "architecture",
+  "origin": {
+    "created_by": "imported",
+    "source": "https://github.com/vixttha/Veraphify/issues/63"
+  },
+  "lifecycle_status": "captured",
+  "implementation_status": "not_planned",
+  "testing": {
+    "status": "untested"
+  },
+  "importance": "unknown",
+  "complexity": "unknown",
+  "categories": [
+    "architecture",
+    "adoption"
+  ],
+  "benefits": [
+    "Eliminates mandatory template coupling and duplicated workspace authority."
+  ],
+  "risks": [
+    "Removing copied files before relocating runtime dependencies and CI inputs breaks the product; enforcement changes require separate authorization."
+  ],
+  "related_ideas": [
+    "IDEA-000015",
+    "IDEA-000024",
+    "IDEA-000026",
+    "IDEA-000032"
+  ],
+  "evidence": [
+    {
+      "relation": "context",
+      "claim": "Public issue #63 records the request or related constraint: https://github.com/vixttha/Veraphify/issues/63. Snapshot is context, not implementation proof.",
+      "repository": "vixttha/Veraphify",
+      "commit": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "path": "audit/2026-12-02/issue-sources.json"
+    },
+    {
+      "relation": "context",
+      "claim": "Public issue #64 records the request or related constraint: https://github.com/vixttha/Veraphify/issues/64. Snapshot is context, not implementation proof.",
+      "repository": "vixttha/Veraphify",
+      "commit": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "path": "audit/2026-12-02/issue-sources.json"
+    },
+    {
+      "relation": "context",
+      "claim": "Public issue #65 records the request or related constraint: https://github.com/vixttha/Veraphify/issues/65. Snapshot is context, not implementation proof.",
+      "repository": "vixttha/Veraphify",
+      "commit": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "path": "audit/2026-12-02/issue-sources.json"
+    },
+    {
+      "relation": "context",
+      "claim": "Public issue #66 records the request or related constraint: https://github.com/vixttha/Veraphify/issues/66. Snapshot is context, not implementation proof.",
+      "repository": "vixttha/Veraphify",
+      "commit": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "path": "audit/2026-12-02/issue-sources.json"
+    },
+    {
+      "relation": "context",
+      "claim": "Public issue #67 records the request or related constraint: https://github.com/vixttha/Veraphify/issues/67. Snapshot is context, not implementation proof.",
+      "repository": "vixttha/Veraphify",
+      "commit": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "path": "audit/2026-12-02/issue-sources.json"
+    },
+    {
+      "relation": "context",
+      "claim": "Public issue #68 records the request or related constraint: https://github.com/vixttha/Veraphify/issues/68. Snapshot is context, not implementation proof.",
+      "repository": "vixttha/Veraphify",
+      "commit": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "path": "audit/2026-12-02/issue-sources.json"
+    },
+    {
+      "relation": "context",
+      "claim": "Public issue #69 records the request or related constraint: https://github.com/vixttha/Veraphify/issues/69. Snapshot is context, not implementation proof.",
+      "repository": "vixttha/Veraphify",
+      "commit": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "path": "audit/2026-12-02/issue-sources.json"
+    }
+  ]
+}

@@ -22,7 +22,7 @@ require(git("rev-parse", "HEAD:legacy") == OLD_TREE, "Legacy archive tree change
 for section, count in (("ideas", 37), ("features", 40)):
     original = {p.name: read(p) for p in (ROOT / "legacy" / section / "records").glob("*.json")}
     current = {p.name: read(p) for p in (ROOT / section / "records").glob("*.json")}
-    require(len(original) == count and original.keys() == current.keys(), "Record identities differ")
+    require(len(original) == count and original.keys() <= current.keys(), "Original record identity missing")
     for name, before in original.items():
         after = current[name]
         mutable = {"evidence"} if section == "ideas" else {"evidence", "testing", "lifecycle_status"}

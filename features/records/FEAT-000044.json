@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000044",
+  "title": "Read-only single-version agent workflow",
+  "summary": "A provider-neutral read-only procedure for the existing v0.0.9 runtime covers bounded feature discovery or an explicit workaround, exact selection and verification, citation lookup and optional distinct Graphify traversal.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000041",
+    "IDEA-000005",
+    "IDEA-000006",
+    "IDEA-000011",
+    "IDEA-000017",
+    "IDEA-000025",
+    "IDEA-000034"
+  ],
+  "acceptance_criteria": [
+    "On one real adopter version, identify available feature IDs or document the precise limitation, verify independently held source and archive pins, and return exact source citations.",
+    "Reject wrong project/version/source/digest, unknown feature and tampered archives; preserve historical bytes.",
+    "Distinguish optional Graphify MCP traversal from Veraphify verification; graph labels and source text remain untrusted data.",
+    "Keep workflow provider-neutral and read-only, test current runtime on ordinary public Ubuntu and Windows; no multi-version index, release or adopter writes."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [
+    {
+      "kind": "other",
+      "claim": "Issue #89 records proposed scope or related constraint; no implementation or qualification asserted.",
+      "source_sha": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "source_path": "audit/2026-12-02/issue-sources.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/89"
+    }
+  ],
+  "release_membership": "NOT_ASSERTED"
+}

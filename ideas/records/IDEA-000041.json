@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "IDEA-000041",
+  "title": "Agent-ready discovery within one selected archive",
+  "summary": "Help any compatible agent discover feature IDs in one explicitly selected existing v0.0.9 archive, verify independently held pins and return exact citations without mutating the archive.",
+  "kind": "feature",
+  "origin": {
+    "created_by": "imported",
+    "source": "https://github.com/vixttha/Veraphify/issues/89"
+  },
+  "lifecycle_status": "captured",
+  "implementation_status": "not_planned",
+  "testing": {
+    "status": "untested"
+  },
+  "importance": "unknown",
+  "complexity": "unknown",
+  "categories": [
+    "adoption",
+    "discovery",
+    "navigation"
+  ],
+  "benefits": [
+    "Makes the current installed product useful to agents without waiting for a new archive architecture."
+  ],
+  "risks": [
+    "Untrusted graph labels, false claims of native search or MCP, and accidental archive mutations."
+  ],
+  "related_ideas": [
+    "IDEA-000005",
+    "IDEA-000006",
+    "IDEA-000011",
+    "IDEA-000017",
+    "IDEA-000025",
+    "IDEA-000034"
+  ],
+  "evidence": [
+    {
+      "relation": "context",
+      "claim": "Public issue #89 records the request or related constraint: https://github.com/vixttha/Veraphify/issues/89. Snapshot is context, not implementation proof.",
+      "repository": "vixttha/Veraphify",
+      "commit": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "path": "audit/2026-12-02/issue-sources.json"
+    }
+  ]
+}

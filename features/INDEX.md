@@ -44,3 +44,7 @@
 | [FEAT-000038](records/FEAT-000038.json) | Typed citation coordinate contract | proposed | not\_planned |
 | [FEAT-000039](records/FEAT-000039.json) | First-party Veraphify mechanical proof across Lydite languages | planned | planned |
 | [FEAT-000040](records/FEAT-000040.json) | Concurrent archive publication and readback proof | planned | planned |
+| [FEAT-000041](records/FEAT-000041.json) | Standalone runtime and scoped template consumption | proposed | not_planned |
+| [FEAT-000042](records/FEAT-000042.json) | Relationship Discoveries library | proposed | not_planned |
+| [FEAT-000043](records/FEAT-000043.json) | Append-only development graph snapshots | proposed | not_planned |
+| [FEAT-000044](records/FEAT-000044.json) | Read-only single-version agent workflow | proposed | not_planned |

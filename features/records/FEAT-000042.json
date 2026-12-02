@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000042",
+  "title": "Relationship Discoveries library",
+  "summary": "An optional project-local library records version-bound discoveries with stable identity, immutable observation history, trusted evidence, safe navigation and portable export.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000039",
+    "IDEA-000001",
+    "IDEA-000003",
+    "IDEA-000006",
+    "IDEA-000009",
+    "IDEA-000014",
+    "IDEA-000017"
+  ],
+  "acceptance_criteria": [
+    "Define stable discovery and immutable observation identity, graph scope, directed edge identity and explicit cross-version matching; reject fuzzy promotions and collisions (#82).",
+    "Use immutable revisions, transactional publication, compare-and-swap and recoverable derived indexes; test conflicts, interrupted writes and tampering (#83).",
+    "Separate graph provenance, confidence, lifecycle and independently trusted verification; no inference or receipt alone proves runtime behavior (#84).",
+    "Bound and validate untrusted data, safe rendering, paths, privacy and deterministic offline export (#85).",
+    "Define versioned compatibility, bounded indexing and pagination, stale/partial/unknown states, replay and legacy archive preservation before gallery/export (#86)."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [
+    {
+      "kind": "other",
+      "claim": "Issue #81 records proposed scope or related constraint; no implementation or qualification asserted.",
+      "source_sha": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "source_path": "audit/2026-12-02/issue-sources.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/81"
+    },
+    {
+      "kind": "other",
+      "claim": "Issue #82 records proposed scope or related constraint; no implementation or qualification asserted.",
+      "source_sha": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "source_path": "audit/2026-12-02/issue-sources.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/82"
+    },
+    {
+      "kind": "other",
+      "claim": "Issue #83 records proposed scope or related constraint; no implementation or qualification asserted.",
+      "source_sha": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "source_path": "audit/2026-12-02/issue-sources.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/83"
+    },
+    {
+      "kind": "other",
+      "claim": "Issue #84 records proposed scope or related constraint; no implementation or qualification asserted.",
+      "source_sha": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "source_path": "audit/2026-12-02/issue-sources.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/84"
+    },
+    {
+      "kind": "other",
+      "claim": "Issue #85 records proposed scope or related constraint; no implementation or qualification asserted.",
+      "source_sha": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "source_path": "audit/2026-12-02/issue-sources.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/85"
+    },
+    {
+      "kind": "other",
+      "claim": "Issue #86 records proposed scope or related constraint; no implementation or qualification asserted.",
+      "source_sha": "a32a9045637a8a630de910d9e5f65981667471ca",
+      "source_path": "audit/2026-12-02/issue-sources.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/86"
+    }
+  ],
+  "release_membership": "NOT_ASSERTED"
+}

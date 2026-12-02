@@ -1,0 +1,45 @@
+[
+  {
+    "idea": "IDEA-000038",
+    "feature": "FEAT-000041",
+    "issues": [
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69
+    ],
+    "advisory_priority": "High — production boundary correction; distinguish runtime repair from policy enforcement."
+  },
+  {
+    "idea": "IDEA-000039",
+    "feature": "FEAT-000042",
+    "issues": [
+      81,
+      82,
+      83,
+      84,
+      85,
+      86
+    ],
+    "advisory_priority": "Strategic — design before implementation; depends on explicit evidence and identity contracts."
+  },
+  {
+    "idea": "IDEA-000040",
+    "feature": "FEAT-000043",
+    "issues": [
+      88
+    ],
+    "advisory_priority": "High — core code-memory capability; design namespace and compatibility before implementation."
+  },
+  {
+    "idea": "IDEA-000041",
+    "feature": "FEAT-000044",
+    "issues": [
+      89
+    ],
+    "advisory_priority": "First bounded candidate — improve current usefulness without a new release."
+  }
+]
