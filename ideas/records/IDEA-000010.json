@@ -34,23 +34,31 @@
     },
     {
       "relation": "context",
-      "claim": "Tracking issue #17.",
-      "repository": "vixttha/Veraphify"
+      "claim": "Historical record reports: Tracking issue #17. | Original reference: https://github.com/vixttha/Veraphify/issues/17",
+      "repository": "vixttha/Veraphify",
+      "commit": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "path": "ideas/records/IDEA-000010.json"
     },
     {
       "relation": "context",
-      "claim": "Tracking issue #23.",
-      "repository": "vixttha/Veraphify"
+      "claim": "Historical record reports: Tracking issue #23. | Original reference: https://github.com/vixttha/Veraphify/issues/23",
+      "repository": "vixttha/Veraphify",
+      "commit": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "path": "ideas/records/IDEA-000010.json"
     },
     {
       "relation": "context",
-      "claim": "Tracking issue #25.",
-      "repository": "vixttha/Veraphify"
+      "claim": "Historical record reports: Tracking issue #25. | Original reference: https://github.com/vixttha/Veraphify/issues/25",
+      "repository": "vixttha/Veraphify",
+      "commit": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "path": "ideas/records/IDEA-000010.json"
     },
     {
       "relation": "context",
-      "claim": "Tracking issue #51.",
-      "repository": "vixttha/Veraphify"
+      "claim": "Historical record reports: Tracking issue #51. | Original reference: https://github.com/vixttha/Veraphify/issues/51",
+      "repository": "vixttha/Veraphify",
+      "commit": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "path": "ideas/records/IDEA-000010.json"
     }
   ]
 }

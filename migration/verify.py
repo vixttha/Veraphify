@@ -36,7 +36,13 @@ for section, count in (("ideas", 37), ("features", 40)):
             require(after["testing"] == {"status": expected_test}, f"{name}: unexpected test status")
             require(any(e["source_sha"] == "046697b9babf215b8cf1950644c5d8b8d9ba0d65" and e["source_path"] == f"{section}/records/{name}" for e in after["evidence"]), f"{name}: original evidence reference missing")
         else:
-            expected = [{k: v for k, v in e.items() if k != "url"} for e in before["evidence"]]
+            expected = []
+            for e in before["evidence"]:
+                import re
+                if e.get("repository") and re.fullmatch(r"[a-f0-9]{40}", e.get("commit", "")) and e.get("path"):
+                    expected.append({k: e[k] for k in ("relation", "claim", "repository", "commit", "path")})
+                else:
+                    expected.append({"relation": "context", "claim": "Historical record reports: " + e["claim"] + (" | Original reference: " + e["url"] if e.get("url") else ""), "repository": "vixttha/Veraphify", "commit": "046697b9babf215b8cf1950644c5d8b8d9ba0d65", "path": f"{section}/records/{name}"})
             require(after["evidence"] == expected, f"{name}: idea evidence differs")
     print(f"{section}: {count}/{count} identity and preserved-field checks passed")
 print("Exact legacy tree preserved; no historical test or release claim newly qualified.")

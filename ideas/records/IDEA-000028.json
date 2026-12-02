@@ -27,7 +27,10 @@
   "evidence": [
     {
       "relation": "context",
-      "claim": "The current walkthrough documents the budget and how to scope a map."
+      "claim": "Historical record reports: The current walkthrough documents the budget and how to scope a map. | Original reference: https://github.com/vixttha/Veraphify/blob/92ec58f3e574efd814f395d2f2bc23948d794b55/docs/adopter-walkthrough.md",
+      "repository": "vixttha/Veraphify",
+      "commit": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "path": "ideas/records/IDEA-000028.json"
     }
   ]
 }

@@ -27,28 +27,38 @@
   "evidence": [
     {
       "relation": "context",
-      "claim": "Tracking issue #2.",
-      "repository": "vixttha/Veraphify"
+      "claim": "Historical record reports: Tracking issue #2. | Original reference: https://github.com/vixttha/Veraphify/issues/2",
+      "repository": "vixttha/Veraphify",
+      "commit": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "path": "ideas/records/IDEA-000019.json"
     },
     {
       "relation": "context",
-      "claim": "Tracking issue #18.",
-      "repository": "vixttha/Veraphify"
+      "claim": "Historical record reports: Tracking issue #18. | Original reference: https://github.com/vixttha/Veraphify/issues/18",
+      "repository": "vixttha/Veraphify",
+      "commit": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "path": "ideas/records/IDEA-000019.json"
     },
     {
       "relation": "context",
-      "claim": "Tracking issue #21.",
-      "repository": "vixttha/Veraphify"
+      "claim": "Historical record reports: Tracking issue #21. | Original reference: https://github.com/vixttha/Veraphify/issues/21",
+      "repository": "vixttha/Veraphify",
+      "commit": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "path": "ideas/records/IDEA-000019.json"
     },
     {
       "relation": "context",
-      "claim": "Tracking issue #34.",
-      "repository": "vixttha/Veraphify"
+      "claim": "Historical record reports: Tracking issue #34. | Original reference: https://github.com/vixttha/Veraphify/issues/34",
+      "repository": "vixttha/Veraphify",
+      "commit": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "path": "ideas/records/IDEA-000019.json"
     },
     {
       "relation": "context",
-      "claim": "Tracking issue #45.",
-      "repository": "vixttha/Veraphify"
+      "claim": "Historical record reports: Tracking issue #45. | Original reference: https://github.com/vixttha/Veraphify/issues/45",
+      "repository": "vixttha/Veraphify",
+      "commit": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "path": "ideas/records/IDEA-000019.json"
     }
   ]
 }

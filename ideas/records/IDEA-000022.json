@@ -26,8 +26,10 @@
   "evidence": [
     {
       "relation": "context",
-      "claim": "Tracking issue #29.",
-      "repository": "vixttha/Veraphify"
+      "claim": "Historical record reports: Tracking issue #29. | Original reference: https://github.com/vixttha/Veraphify/issues/29",
+      "repository": "vixttha/Veraphify",
+      "commit": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "path": "ideas/records/IDEA-000022.json"
     }
   ]
 }

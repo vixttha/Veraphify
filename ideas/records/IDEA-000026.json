@@ -26,7 +26,10 @@
   "evidence": [
     {
       "relation": "context",
-      "claim": "Pinned upstream Lydite template."
+      "claim": "Historical record reports: Pinned upstream Lydite template. | Original reference: https://github.com/vixttha/Lydite-Test-Vault-Template/tree/87d25d80d3154d295052412b64b29a0f0f152c27",
+      "repository": "vixttha/Veraphify",
+      "commit": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "path": "ideas/records/IDEA-000026.json"
     }
   ]
 }

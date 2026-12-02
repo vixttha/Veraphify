@@ -28,11 +28,17 @@
   "evidence": [
     {
       "relation": "context",
-      "claim": "Retained Vault evidence is a first-party requirement."
+      "claim": "Historical record reports: Retained Vault evidence is a first-party requirement. | Original reference: https://github.com/vixttha/Veraphify/issues/2",
+      "repository": "vixttha/Veraphify",
+      "commit": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "path": "ideas/records/IDEA-000033.json"
     },
     {
       "relation": "context",
-      "claim": "The release tracker determines qualifying evidence."
+      "claim": "Historical record reports: The release tracker determines qualifying evidence. | Original reference: https://github.com/vixttha/Veraphify/issues/21",
+      "repository": "vixttha/Veraphify",
+      "commit": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "path": "ideas/records/IDEA-000033.json"
     }
   ]
 }

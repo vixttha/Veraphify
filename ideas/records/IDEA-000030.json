@@ -28,11 +28,17 @@
   "evidence": [
     {
       "relation": "context",
-      "claim": "First Spark offers a concrete feature-to-code navigation check."
+      "claim": "Historical record reports: First Spark offers a concrete feature-to-code navigation check. | Original reference: https://github.com/vixttha/AlderVale-Pact-of-Ten/issues/160",
+      "repository": "vixttha/Veraphify",
+      "commit": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "path": "ideas/records/IDEA-000030.json"
     },
     {
       "relation": "context",
-      "claim": "Branchwell is a separate adopter and CI scope."
+      "claim": "Historical record reports: Branchwell is a separate adopter and CI scope. | Original reference: https://github.com/vixttha/Veraphify/issues/27",
+      "repository": "vixttha/Veraphify",
+      "commit": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "path": "ideas/records/IDEA-000030.json"
     }
   ]
 }

@@ -1,0 +1,3 @@
+# Correction 001 — legacy idea references
+
+Initial dual-OS validation failed: https://github.com/vixttha/Veraphify/actions/runs/46989214145. Thirty idea records contained references without complete repository/commit/path pins. Preserve the raw source in the exact legacy tree; map unpinned references to the original record as context, preserving the claim and URL, never as direct evidence. No ID, summary, category, relationship or other canonical field changed. The initial migration audit describes the initial transformation; this receipt records the additional normalization. Native validation must pass again.

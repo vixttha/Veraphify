@@ -27,11 +27,17 @@
   "evidence": [
     {
       "relation": "context",
-      "claim": "Earlier sampled controlled probes in all six active languages."
+      "claim": "Historical record reports: Earlier sampled controlled probes in all six active languages. | Original reference: https://github.com/vixttha/Veraphify/blob/92ec58f3e574efd814f395d2f2bc23948d794b55/test-vault/ASSERTION-AUDIT.md",
+      "repository": "vixttha/Veraphify",
+      "commit": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "path": "ideas/records/IDEA-000031.json"
     },
     {
       "relation": "context",
-      "claim": "Staging interruption timing review."
+      "claim": "Historical record reports: Staging interruption timing review. | Original reference: https://github.com/vixttha/Veraphify/pull/56#discussion_r4637140477",
+      "repository": "vixttha/Veraphify",
+      "commit": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "path": "ideas/records/IDEA-000031.json"
     }
   ]
 }

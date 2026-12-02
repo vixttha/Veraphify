@@ -27,11 +27,17 @@
   "evidence": [
     {
       "relation": "context",
-      "claim": "Go suite completion."
+      "claim": "Historical record reports: Go suite completion. | Original reference: https://github.com/vixttha/Veraphify/issues/14",
+      "repository": "vixttha/Veraphify",
+      "commit": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "path": "ideas/records/IDEA-000029.json"
     },
     {
       "relation": "context",
-      "claim": "Python suite completion."
+      "claim": "Historical record reports: Python suite completion. | Original reference: https://github.com/vixttha/Veraphify/issues/53",
+      "repository": "vixttha/Veraphify",
+      "commit": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "path": "ideas/records/IDEA-000029.json"
     }
   ]
 }
