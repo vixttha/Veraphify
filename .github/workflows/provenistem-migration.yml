@@ -1,0 +1,27 @@
+name: Provenistem migration validation
+
+on:
+  push:
+    branches: [Provenistem-v0.0.2.23]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - name: Exact checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Native populated catalog validation
+        run: python -B tools/library.py check
+      - name: Verify migration preservation
+        run: python -B migration/verify.py
