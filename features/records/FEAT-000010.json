@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000010",
+  "title": "Pinned producer build and MCP compatibility",
+  "summary": "The Vault invokes the existing Graphify 0.9.109 producer and retains a separate frozen BART compatibility control.",
+  "kind": "capability",
+  "lifecycle_status": "implemented",
+  "implementation_status": "implemented",
+  "idea_ids": [
+    "IDEA-000001",
+    "IDEA-000006",
+    "IDEA-000011",
+    "IDEA-000018"
+  ],
+  "acceptance_criteria": [
+    "The frozen baseline remains readable and a fresh pinned fixture rebuild returns the expected graph and source evidence."
+  ],
+  "release_membership": "NOT_ASSERTED",
+  "evidence": [
+    {
+      "kind": "implementation",
+      "claim": "Pinned Veraphify integration candidate.",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "source_path": "test-vault/python/test_builder.py",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/0ff057ce08bf20a45da6154000417c02652418c2/test-vault/python/test_builder.py"
+    },
+    {
+      "kind": "implementation",
+      "claim": "Pinned Veraphify integration candidate.",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "source_path": "test-vault/go/mcp_test.go",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/0ff057ce08bf20a45da6154000417c02652418c2/test-vault/go/mcp_test.go"
+    },
+    {
+      "kind": "implementation",
+      "claim": "Pinned Veraphify integration candidate.",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "source_path": "test-vault/README.md",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/0ff057ce08bf20a45da6154000417c02652418c2/test-vault/README.md"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #4.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000010.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/4"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #5.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000010.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/5"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #6.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000010.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/6"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #7.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000010.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/7"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #8.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000010.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/8"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #11.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000010.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/11"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #16.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000010.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/16"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #20.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000010.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/20"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #28.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000010.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/28"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #31.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000010.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/31"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #43.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000010.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/43"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #54.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000010.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/54"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Standard public Ubuntu and Windows jobs passed on the pinned integration candidate.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000010.json",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+    },
+    {
+      "kind": "other",
+      "claim": "Original feature record and historical testing details; not a new verification.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000010.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/046697b9babf215b8cf1950644c5d8b8d9ba0d65/features/records/FEAT-000010.json"
+    }
+  ],
+  "testing": {
+    "status": "untested"
+  }
+}

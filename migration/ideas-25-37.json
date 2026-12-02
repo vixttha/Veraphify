@@ -1,0 +1,272 @@
+[
+  {
+    "id": "IDEA-000025",
+    "title": "Use retained evidence to recover a review session",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "adoption"
+    ],
+    "related_ideas": [
+      "IDEA-000014",
+      "IDEA-000020"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "bdf50a481c8365ed5012ae27df147fbe775e73f3",
+    "issues": []
+  },
+  {
+    "id": "IDEA-000026",
+    "title": "Keep the upstream Vault template separately reproducible",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "test-vault"
+    ],
+    "related_ideas": [
+      "IDEA-000016"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "2f88d3be2308aa111d89011772d152e0972903b7",
+    "issues": []
+  },
+  {
+    "id": "IDEA-000027",
+    "title": "Make archive selection explicit at the command boundary",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "archive"
+    ],
+    "related_ideas": [
+      "IDEA-000013",
+      "IDEA-000017"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "7d4918615cc13f2bdecd1a5077d1d8dfbf7b1fc7",
+    "issues": [
+      57,
+      60
+    ]
+  },
+  {
+    "id": "IDEA-000028",
+    "title": "Give adopters the archive budget before graph generation",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "archive"
+    ],
+    "related_ideas": [
+      "IDEA-000011",
+      "IDEA-000017"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "25b839327a70a1ae54a457c8df79ccf915a8069e",
+    "issues": [
+      59
+    ]
+  },
+  {
+    "id": "IDEA-000029",
+    "title": "Require complete runner verdicts for standalone replay",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "test-vault"
+    ],
+    "related_ideas": [
+      "IDEA-000016",
+      "IDEA-000019"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "3625a168b340b96302e46a109cacf63a5ebf6ff0",
+    "issues": [
+      58,
+      14,
+      53
+    ]
+  },
+  {
+    "id": "IDEA-000030",
+    "title": "Prove the workflow on real downstream checkouts",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "adoption"
+    ],
+    "related_ideas": [
+      "IDEA-000006",
+      "IDEA-000012",
+      "IDEA-000023"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "54683f80e10a837b8e0b2ba3b338e9588648726a",
+    "issues": [
+      27
+    ]
+  },
+  {
+    "id": "IDEA-000031",
+    "title": "Prove that each named Vault assertion detects its intended regression",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "test-vault"
+    ],
+    "related_ideas": [
+      "IDEA-000002",
+      "IDEA-000016"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "0a27ca48603fae20455187edad3a7869da9340a3",
+    "issues": []
+  },
+  {
+    "id": "IDEA-000032",
+    "title": "Validate Provenistem records and evidence links from a clean checkout",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "provenistem"
+    ],
+    "related_ideas": [
+      "IDEA-000014",
+      "IDEA-000025"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "d43f348d5fee9a4b537958fab48b1f68d3b391de",
+    "issues": []
+  },
+  {
+    "id": "IDEA-000033",
+    "title": "Preserve replayable release evidence after artifact expiry",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "release-evidence"
+    ],
+    "related_ideas": [
+      "IDEA-000009",
+      "IDEA-000019",
+      "IDEA-000025"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "995ce5f4af83fafc1c8efed3873e221e60ef1ad8",
+    "issues": [
+      2,
+      21
+    ]
+  },
+  {
+    "id": "IDEA-000034",
+    "title": "Give integrators a versioned CLI and archive reference",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "documentation"
+    ],
+    "related_ideas": [
+      "IDEA-000011",
+      "IDEA-000020"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "7bcc04ecb462d33c03202929bb3299a7de74967c",
+    "issues": []
+  },
+  {
+    "id": "IDEA-000035",
+    "title": "Make producer and physical Git citation coordinates explicit",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "graph-navigation"
+    ],
+    "related_ideas": [
+      "IDEA-000006",
+      "IDEA-000017",
+      "IDEA-000018"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "a94f7a6ffd35034f862ca5ee25bbc1cdbe0a09cf",
+    "issues": [
+      49
+    ]
+  },
+  {
+    "id": "IDEA-000036",
+    "title": "Give each runtime an independently observable Veraphify job",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "test-vault"
+    ],
+    "related_ideas": [
+      "IDEA-000002",
+      "IDEA-000016",
+      "IDEA-000026",
+      "IDEA-000030",
+      "IDEA-000031"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "931cac5f749402b5dd5f0d47d7e047cb97fb3907",
+    "issues": []
+  },
+  {
+    "id": "IDEA-000037",
+    "title": "Observe archive consistency while callers overlap",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "test-vault"
+    ],
+    "related_ideas": [
+      "IDEA-000009",
+      "IDEA-000017",
+      "IDEA-000027",
+      "IDEA-000036"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "00fd7fa4bb2404d1872a35ae3d52e88bdb7746b8",
+    "issues": []
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000006",
+  "title": "Archive input and storage safeguards",
+  "summary": "The CLI bounds graph, receipt, entry, and source reads and uses restrictive new archive and entry permissions on POSIX.",
+  "kind": "capability",
+  "lifecycle_status": "implemented",
+  "implementation_status": "implemented",
+  "idea_ids": [
+    "IDEA-000008",
+    "IDEA-000009",
+    "IDEA-000017",
+    "IDEA-000028"
+  ],
+  "acceptance_criteria": [
+    "The archive accepts ordinary committed blob files, respects bounded reads, and publishes owner-restricted source entries on POSIX."
+  ],
+  "release_membership": "NOT_ASSERTED",
+  "evidence": [
+    {
+      "kind": "implementation",
+      "claim": "Pinned Veraphify integration candidate.",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "source_path": "veraphifiy.mjs",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/0ff057ce08bf20a45da6154000417c02652418c2/veraphifiy.mjs"
+    },
+    {
+      "kind": "implementation",
+      "claim": "Pinned Veraphify integration candidate.",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "source_path": "test-vault/handoff-profile.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/0ff057ce08bf20a45da6154000417c02652418c2/test-vault/handoff-profile.json"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #44.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000006.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/44"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #50.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000006.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/50"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: The current candidate documents and tests the archive input budget.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000006.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/59"
+    },
+    {
+      "kind": "other",
+      "claim": "Original feature record and historical testing details; not a new verification.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000006.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/046697b9babf215b8cf1950644c5d8b8d9ba0d65/features/records/FEAT-000006.json"
+    }
+  ],
+  "testing": {
+    "status": "untested"
+  }
+}

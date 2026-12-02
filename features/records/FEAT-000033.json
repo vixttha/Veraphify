@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000033",
+  "title": "Preflight an adopter map against the import budget",
+  "summary": "Check the selected source inventory and relevant limits before invoking the expensive producer build.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000028",
+    "IDEA-000011"
+  ],
+  "acceptance_criteria": [
+    "A supported pinned inventory passes before generation. One over the importer’s limit is identified with the total and relevant limit. Preflight and import calculate the same inventory bytes."
+  ],
+  "release_membership": "NOT_ASSERTED",
+  "evidence": [
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Observed mismatch between accepted producer inputs and importer budgets motivates preflight.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000033.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/59"
+    },
+    {
+      "kind": "other",
+      "claim": "Original feature record and historical testing details; not a new verification.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000033.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/046697b9babf215b8cf1950644c5d8b8d9ba0d65/features/records/FEAT-000033.json"
+    }
+  ],
+  "testing": {
+    "status": "untested"
+  }
+}

@@ -1,0 +1,308 @@
+[
+  {
+    "branch": "Provenistem",
+    "commit": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+    "tree": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+    "truncated": false,
+    "files": 91,
+    "top": [
+      ".github",
+      "README.md",
+      "docs",
+      "features",
+      "ideas",
+      "map-groups.json",
+      "templates",
+      "tools"
+    ],
+    "workflows": [
+      ".github/workflows/provenistem-project-map.yml"
+    ],
+    "records": 77,
+    "manifests": [],
+    "protected": false
+  },
+  {
+    "branch": "Provenistem-Legacy",
+    "commit": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+    "tree": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+    "truncated": false,
+    "files": 91,
+    "top": [
+      ".github",
+      "README.md",
+      "docs",
+      "features",
+      "ideas",
+      "map-groups.json",
+      "templates",
+      "tools"
+    ],
+    "workflows": [
+      ".github/workflows/provenistem-project-map.yml"
+    ],
+    "records": 77,
+    "manifests": [],
+    "protected": false
+  },
+  {
+    "branch": "Provenistem-v0.0.2.23",
+    "commit": "7c687e64de324abd60b4c1bfa9c24a5f324bc9a1",
+    "tree": "7c687e64de324abd60b4c1bfa9c24a5f324bc9a1",
+    "truncated": false,
+    "files": 35,
+    "top": [
+      "DISTRIBUTION-MANIFEST.json",
+      "LIBRARY-AGENT-GUIDE.md",
+      "LICENSE",
+      "MIT-LICENSE.md",
+      "PROVENISTEM-LICENSE.md",
+      "PROVENISTEM-NOTICE.md",
+      "README.md",
+      "docs",
+      "features",
+      "ideas",
+      "templates",
+      "tests",
+      "tools"
+    ],
+    "workflows": [],
+    "records": 0,
+    "manifests": [
+      "DISTRIBUTION-MANIFEST.json"
+    ],
+    "protected": false
+  },
+  {
+    "branch": "qa/provenistem-map-preview",
+    "commit": "2ebd1cf71cd2ec8ad7950dae47883194690fd9fd",
+    "tree": "2ebd1cf71cd2ec8ad7950dae47883194690fd9fd",
+    "truncated": false,
+    "files": 88,
+    "top": [
+      ".github",
+      "README.md",
+      "docs",
+      "features",
+      "ideas",
+      "qa",
+      "templates"
+    ],
+    "workflows": [
+      ".github/workflows/provenistem-map-preview.yml"
+    ],
+    "records": 77,
+    "manifests": [],
+    "protected": false
+  },
+  {
+    "branch": "readme-hq",
+    "commit": "bad0eea429fd78b5d216cf01e26bcbaacbeddcb3",
+    "tree": "bad0eea429fd78b5d216cf01e26bcbaacbeddcb3",
+    "truncated": false,
+    "files": 5,
+    "top": [
+      ".github",
+      "LEARNING.md",
+      "README.md",
+      "TEMPLATE.md",
+      "VERAPHIFY-MAIN-PLAN.md"
+    ],
+    "workflows": [
+      ".github/workflows/verify-readme.yml"
+    ],
+    "records": 0,
+    "manifests": [],
+    "protected": false
+  },
+  {
+    "branch": "Veraphify",
+    "commit": "d1bc7c3a00f89edb8981333dad7e9d96dc3e7e25",
+    "tree": "d1bc7c3a00f89edb8981333dad7e9d96dc3e7e25",
+    "truncated": false,
+    "files": 280,
+    "top": [
+      ".gitattributes",
+      ".github",
+      "ENGINEERING-LAWS.md",
+      "LICENSE",
+      "README.md",
+      "brand-identity",
+      "docs",
+      "history",
+      "test-vault",
+      "veraphifiy.mjs"
+    ],
+    "workflows": [
+      ".github/workflows/engineering-laws.yml",
+      ".github/workflows/test-vault.yml",
+      ".github/workflows/veraphify-history.yml"
+    ],
+    "records": 0,
+    "manifests": [
+      "brand-identity/09-assets/manifest.json",
+      "history/graphs/v0.0.8.13/manifest.json",
+      "history/graphs/v0.0.8.14/manifest.json",
+      "history/graphs/v0.0.8.15/manifest.json",
+      "history/graphs/v0.0.8.16/manifest.json",
+      "history/graphs/v0.0.8.17/manifest.json",
+      "history/graphs/v0.0.8.18/manifest.json",
+      "history/graphs/v0.0.8.19/manifest.json",
+      "history/graphs/v0.0.8.20/manifest.json",
+      "history/graphs/v0.0.8.21/manifest.json",
+      "history/graphs/v0.0.8.22/manifest.json",
+      "history/graphs/v0.0.8.23/manifest.json",
+      "history/graphs/v0.0.8.24/manifest.json",
+      "history/graphs/v0.0.8.25/manifest.json",
+      "history/graphs/v0.0.8.26/manifest.json",
+      "history/graphs/v0.0.8.27/manifest.json",
+      "history/graphs/v0.0.8.28/manifest.json",
+      "history/graphs/v0.0.8.29/manifest.json",
+      "history/graphs/v0.0.8.3/manifest.json",
+      "history/graphs/v0.0.8.30/manifest.json",
+      "history/graphs/v0.0.8.31/manifest.json",
+      "history/graphs/v0.0.8.32/manifest.json",
+      "history/graphs/v0.0.8.33/manifest.json",
+      "history/graphs/v0.0.8.34/manifest.json",
+      "history/graphs/v0.0.8.35/manifest.json",
+      "history/graphs/v0.0.8.36/manifest.json",
+      "history/graphs/v0.0.8.37/manifest.json",
+      "history/graphs/v0.0.8.39/manifest.json",
+      "history/graphs/v0.0.8.4/manifest.json",
+      "history/graphs/v0.0.8.40/manifest.json",
+      "history/graphs/v0.0.8.5/manifest.json",
+      "history/graphs/v0.0.8.55/manifest.json",
+      "history/graphs/v0.0.8.56/manifest.json",
+      "history/graphs/v0.0.8.57/manifest.json",
+      "history/graphs/v0.0.8.58/manifest.json",
+      "history/graphs/v0.0.8.59/manifest.json",
+      "history/graphs/v0.0.8.6/manifest.json",
+      "history/graphs/v0.0.8.62/manifest.json",
+      "history/graphs/v0.0.8.63/manifest.json",
+      "history/graphs/v0.0.8.64/manifest.json",
+      "history/graphs/v0.0.8.65/manifest.json",
+      "history/graphs/v0.0.8.67/manifest.json",
+      "history/graphs/v0.0.8.68/manifest.json",
+      "history/graphs/v0.0.8.69/manifest.json",
+      "history/graphs/v0.0.8.7/manifest.json",
+      "history/graphs/v0.0.8.70/manifest.json",
+      "history/graphs/v0.0.8.71/manifest.json",
+      "history/graphs/v0.0.8.72/manifest.json",
+      "history/graphs/v0.0.8.73/manifest.json",
+      "history/graphs/v0.0.8.74/manifest.json",
+      "history/graphs/v0.0.8.8/manifest.json",
+      "history/graphs/v0.0.8.9/manifest.json",
+      "history/graphs/v0.0.9/manifest.json"
+    ],
+    "protected": false
+  },
+  {
+    "branch": "Version-Issues-Hub",
+    "commit": "4ff974cbb0eb9bb611dcc4b66a41b39ef29c1f66",
+    "tree": "4ff974cbb0eb9bb611dcc4b66a41b39ef29c1f66",
+    "truncated": false,
+    "files": 17,
+    "top": [
+      "AGENTS.md",
+      "GATE.md",
+      "LIFECYCLE.md",
+      "README.md",
+      "STANDARD.md",
+      "VIB-LICENSE.md",
+      "VIB-NOTICE.md",
+      "WORKFLOW.md",
+      "ledger",
+      "tools",
+      "vib-install.json"
+    ],
+    "workflows": [],
+    "records": 0,
+    "manifests": [],
+    "protected": false
+  },
+  {
+    "branch": "work/lydite-vault-consolidation",
+    "commit": "bd4b13dbf0bacec24630bd198335fecedc61ca88",
+    "tree": "bd4b13dbf0bacec24630bd198335fecedc61ca88",
+    "truncated": false,
+    "files": 162,
+    "top": [
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      "Graphify HQ",
+      "LICENSE",
+      "README.md",
+      "docs",
+      "languages",
+      "starter",
+      "test-vault",
+      "tools",
+      "versions"
+    ],
+    "workflows": [
+      ".github/workflows/test-vault.yml",
+      ".github/workflows/validate.yml"
+    ],
+    "records": 0,
+    "manifests": [
+      "versions/manifest.json"
+    ],
+    "protected": false
+  },
+  {
+    "branch": "work/vault-product-ci",
+    "commit": "9cd93f72ab18655758585ccbb047e69fbfec1d13",
+    "tree": "9cd93f72ab18655758585ccbb047e69fbfec1d13",
+    "truncated": false,
+    "files": 163,
+    "top": [
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      "Graphify HQ",
+      "LICENSE",
+      "README.md",
+      "docs",
+      "languages",
+      "starter",
+      "test-vault",
+      "tools",
+      "versions"
+    ],
+    "workflows": [
+      ".github/workflows/test-vault.yml",
+      ".github/workflows/validate.yml"
+    ],
+    "records": 0,
+    "manifests": [
+      "versions/manifest.json"
+    ],
+    "protected": false
+  },
+  {
+    "branch": "work/veraphifiy-v0.0.9",
+    "commit": "66e822b56528c5f3e7b7730709d4b472ae2d5f1e",
+    "tree": "66e822b56528c5f3e7b7730709d4b472ae2d5f1e",
+    "truncated": false,
+    "files": 63,
+    "top": [
+      ".gitattributes",
+      ".github",
+      "LICENSE",
+      "README.md",
+      "brand-identity",
+      "docs",
+      "test-vault",
+      "veraphifiy.mjs"
+    ],
+    "workflows": [
+      ".github/workflows/test-vault.yml"
+    ],
+    "records": 0,
+    "manifests": [
+      "brand-identity/09-assets/manifest.json"
+    ],
+    "protected": false
+  }
+]

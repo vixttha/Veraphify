@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000034",
+  "title": "Clean-checkout proof for downstream adopters",
+  "summary": "Record project-specific Graphify evidence that checks the kit and lock are available at the exact run checkout and walks real feature relationships.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000030",
+    "IDEA-000006",
+    "IDEA-000023"
+  ],
+  "acceptance_criteria": [
+    "At least one pinned downstream feature is built from its actual integration tree and resolves to implementation and test anchors under its own public workflow. The receipt identifies the project, source revision and evidence boundaries."
+  ],
+  "release_membership": "NOT_ASSERTED",
+  "evidence": [
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Adopter integration must retain its locked verifier.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000034.json",
+      "receipt": "https://github.com/vixttha/AlderVale-Pact-of-Ten/issues/159"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Candidate reward, save and test anchors.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000034.json",
+      "receipt": "https://github.com/vixttha/AlderVale-Pact-of-Ten/issues/160"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Branchwell compatibility and CI scope.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000034.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/27"
+    },
+    {
+      "kind": "other",
+      "claim": "Original feature record and historical testing details; not a new verification.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000034.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/046697b9babf215b8cf1950644c5d8b8d9ba0d65/features/records/FEAT-000034.json"
+    }
+  ],
+  "testing": {
+    "status": "untested"
+  }
+}

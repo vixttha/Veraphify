@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000038",
+  "title": "Typed citation coordinate contract",
+  "summary": "Name the producer graph coordinate returned by the typed consumer and expose a verified physical Git line only when the resolver has the pinned source bytes.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000035",
+    "IDEA-000006",
+    "IDEA-000017"
+  ],
+  "acceptance_criteria": [
+    "At a pinned source with a Unicode line separator, the typed result explicitly describes its coordinate system and the source-backed lookup returns the expected physical line."
+  ],
+  "release_membership": "NOT_ASSERTED",
+  "evidence": [
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Typed citation coordinate contract review.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000038.json",
+      "receipt": "https://github.com/vixttha/Veraphify/pull/56#discussion_r4637140523"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Existing physical line behavior in the first-party CLI.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000038.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/49"
+    },
+    {
+      "kind": "other",
+      "claim": "Original feature record and historical testing details; not a new verification.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000038.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/046697b9babf215b8cf1950644c5d8b8d9ba0d65/features/records/FEAT-000038.json"
+    }
+  ],
+  "testing": {
+    "status": "untested"
+  }
+}

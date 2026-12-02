@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000025",
+  "title": "Standalone ideas and features library",
+  "summary": "The Provenistem branch gives Veraphify maintainers an indexed home for source-backed features, proposals, and ideas.",
+  "kind": "capability",
+  "lifecycle_status": "implemented",
+  "implementation_status": "implemented",
+  "idea_ids": [
+    "IDEA-000014",
+    "IDEA-000032"
+  ],
+  "acceptance_criteria": [
+    "A reader can navigate to every indexed record and trace it to its public source or the dedicated workflow."
+  ],
+  "release_membership": "NOT_ASSERTED",
+  "evidence": [
+    {
+      "kind": "other",
+      "claim": "Historical record reports: The dedicated library README and its two indexes implement this workflow.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000025.json",
+      "receipt": "https://github.com/vixttha/Veraphify/tree/Provenistem"
+    },
+    {
+      "kind": "other",
+      "claim": "Original feature record and historical testing details; not a new verification.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000025.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/046697b9babf215b8cf1950644c5d8b8d9ba0d65/features/records/FEAT-000025.json"
+    }
+  ],
+  "testing": {
+    "status": "untested"
+  }
+}

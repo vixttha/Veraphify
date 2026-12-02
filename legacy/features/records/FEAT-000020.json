@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000020",
+  "title": "Optional private execution mode",
+  "summary": "Define and independently verify a private operational path with explicit consent and private evidence storage.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000015"
+  ],
+  "acceptance_criteria": [
+    "Private operation is demonstrably isolated and has its own verification boundary."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [
+    {
+      "kind": "context",
+      "claim": "The BART Graphify HQ runner-mode draft documents an upstream private execution design. Veraphify live private execution remains a proposal.",
+      "receipt": "https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/pull/74"
+    }
+  ],
+  "release_membership": "NOT_ASSERTED"
+}

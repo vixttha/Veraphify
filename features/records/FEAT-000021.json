@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000021",
+  "title": "Remaining Vault adoption and protocol tests",
+  "summary": "Keep the remaining active cases and adopter-dependent language tracks in the existing proposal matrix.",
+  "kind": "capability",
+  "lifecycle_status": "planned",
+  "implementation_status": "planned",
+  "idea_ids": [
+    "IDEA-000016",
+    "IDEA-000018",
+    "IDEA-000029",
+    "IDEA-000031",
+    "IDEA-000035"
+  ],
+  "acceptance_criteria": [
+    "Each promoted test connects to a supported producer or adopter workflow and reports the required assertion."
+  ],
+  "release_membership": "NOT_ASSERTED",
+  "evidence": [
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #15.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000021.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/15"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #28.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000021.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/28"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #53.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000021.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/53"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: The first-party plan extends coverage with a separate starter contract across all 14 lanes.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000021.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/77ac3ab9c01fd34e985981c41b9c890dcebba5c9/docs/veraphify-mechanical-proof.md"
+    },
+    {
+      "kind": "other",
+      "claim": "Original feature record and historical testing details; not a new verification.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000021.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/046697b9babf215b8cf1950644c5d8b8d9ba0d65/features/records/FEAT-000021.json"
+    }
+  ],
+  "testing": {
+    "status": "untested"
+  }
+}

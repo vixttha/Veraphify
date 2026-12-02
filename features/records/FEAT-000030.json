@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000030",
+  "title": "Standalone suite completion reconciliation",
+  "summary": "Standalone replay checks suite-level completion alongside the applicable named cases. Go, Python and PowerShell have explicitly tracked terminal result checks.",
+  "kind": "capability",
+  "lifecycle_status": "implemented",
+  "implementation_status": "implemented",
+  "idea_ids": [
+    "IDEA-000029",
+    "IDEA-000016",
+    "IDEA-000019"
+  ],
+  "acceptance_criteria": [
+    "A complete PowerShell log with one terminal success record passes. A truncated log or late failure is rejected. Python and Go retain their own suite completion checks."
+  ],
+  "release_membership": "NOT_ASSERTED",
+  "evidence": [
+    {
+      "kind": "other",
+      "claim": "Historical record reports: PowerShell suite completion and candidate evidence.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000030.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/58"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Python suite completion.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000030.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/53"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Go package completion.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000030.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/14"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Current replay implementation.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000030.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/92ec58f3e574efd814f395d2f2bc23948d794b55/test-vault/verify_case_run.py"
+    },
+    {
+      "kind": "implementation",
+      "claim": "Behavior at the exact integration candidate.",
+      "source_sha": "92ec58f3e574efd814f395d2f2bc23948d794b55",
+      "source_path": "test-vault/verify_case_run.py",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/92ec58f3e574efd814f395d2f2bc23948d794b55/test-vault/verify_case_run.py"
+    },
+    {
+      "kind": "test",
+      "claim": "Public regression GHQ-PY-108 is registered in the exact candidate and cited in its issue.",
+      "source_sha": "92ec58f3e574efd814f395d2f2bc23948d794b55",
+      "source_path": "test-vault/cases.md",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44649433106/attempts/1"
+    },
+    {
+      "kind": "other",
+      "claim": "Original feature record and historical testing details; not a new verification.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000030.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/046697b9babf215b8cf1950644c5d8b8d9ba0d65/features/records/FEAT-000030.json"
+    }
+  ],
+  "testing": {
+    "status": "untested"
+  }
+}

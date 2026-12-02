@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000031",
+  "title": "Vault assertions that isolate their failure condition",
+  "summary": "Make reviewable regression cases fail for the behavior they claim, including staged interruption, diagnostics, retry source identity, and typed path and line checks.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000031",
+    "IDEA-000002",
+    "IDEA-000016"
+  ],
+  "acceptance_criteria": [
+    "For each affected case, keep a valid control and demonstrate that disabling only its intended guard changes the outcome or that the observed signal uniquely identifies failure of the intended behavior."
+  ],
+  "release_membership": "NOT_ASSERTED",
+  "evidence": [
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Bash install diagnostic observation.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000031.json",
+      "receipt": "https://github.com/vixttha/Veraphify/pull/56#discussion_r4637140469"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Cancellation must happen during the staged operation.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000031.json",
+      "receipt": "https://github.com/vixttha/Veraphify/pull/56#discussion_r4637140477"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Recovery retry should prove a new source pin.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000031.json",
+      "receipt": "https://github.com/vixttha/Veraphify/pull/56#discussion_r4637140493"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: TypeScript line check must isolate invalid coordinates.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000031.json",
+      "receipt": "https://github.com/vixttha/Veraphify/pull/56#discussion_r4637140503"
+    },
+    {
+      "kind": "other",
+      "claim": "Original feature record and historical testing details; not a new verification.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000031.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/046697b9babf215b8cf1950644c5d8b8d9ba0d65/features/records/FEAT-000031.json"
+    }
+  ],
+  "testing": {
+    "status": "untested"
+  }
+}

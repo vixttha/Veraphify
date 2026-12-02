@@ -1,0 +1,272 @@
+[
+  {
+    "id": "IDEA-000013",
+    "title": "Separate version namespaces",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "identity"
+    ],
+    "related_ideas": [
+      "IDEA-000005",
+      "IDEA-000010",
+      "IDEA-000023"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "7e911cb0fc0460a13df27e81d70f5f89feaacec7",
+    "issues": [
+      35,
+      47
+    ]
+  },
+  {
+    "id": "IDEA-000014",
+    "title": "Tie decisions to inspected evidence",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "provenance"
+    ],
+    "related_ideas": [
+      "IDEA-000001",
+      "IDEA-000025"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "45ae1555f9a7ea30f9bdb43eaee801f3e2c8cff4",
+    "issues": []
+  },
+  {
+    "id": "IDEA-000015",
+    "title": "Support explicit public, local, and private execution modes",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "execution"
+    ],
+    "related_ideas": [
+      "IDEA-000011",
+      "IDEA-000023"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "7ff254e1d9311e1d0c1729b27b9484b6fdf57c0c",
+    "issues": []
+  },
+  {
+    "id": "IDEA-000016",
+    "title": "Finish and retain the named Vault coverage",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "testing"
+    ],
+    "related_ideas": [
+      "IDEA-000002",
+      "IDEA-000018"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "a643e0610df5c3c4983639bb885aa58530b20aa5",
+    "issues": [
+      1,
+      13,
+      15,
+      53
+    ]
+  },
+  {
+    "id": "IDEA-000017",
+    "title": "Harden citation and archive boundaries",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "archive"
+    ],
+    "related_ideas": [
+      "IDEA-000008",
+      "IDEA-000009",
+      "IDEA-000006"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "6d88c2c9b00ee6bd008cda7ce651d1c710e0a6f7",
+    "issues": [
+      20,
+      31,
+      43,
+      44,
+      49,
+      50,
+      51,
+      54
+    ]
+  },
+  {
+    "id": "IDEA-000018",
+    "title": "Recognize correct MCP failure categories",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "protocol"
+    ],
+    "related_ideas": [
+      "IDEA-000002",
+      "IDEA-000016"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "37c35a70adcf40748944fdae74463a59939acbb1",
+    "issues": [
+      28
+    ]
+  },
+  {
+    "id": "IDEA-000019",
+    "title": "Make PR and release evidence independently reviewable",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "release"
+    ],
+    "related_ideas": [
+      "IDEA-000012",
+      "IDEA-000024"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "b2349d0f3f6548e6c2f1d56595ae7259ffb73023",
+    "issues": [
+      2,
+      18,
+      21,
+      34,
+      45
+    ]
+  },
+  {
+    "id": "IDEA-000020",
+    "title": "Align the default README and its adoption trail",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "documentation"
+    ],
+    "related_ideas": [
+      "IDEA-000011",
+      "IDEA-000025"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "640e99845366e84ed89a360aba503e70a1518e84",
+    "issues": [
+      22,
+      24,
+      25
+    ]
+  },
+  {
+    "id": "IDEA-000021",
+    "title": "Finish the product artwork when approved",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "branding"
+    ],
+    "related_ideas": [
+      "IDEA-000020"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "08db366d3e47635268604c2cf7db64cdfdc3d2ed",
+    "issues": [
+      26,
+      46,
+      52
+    ]
+  },
+  {
+    "id": "IDEA-000022",
+    "title": "Finish the reuse and contribution handoff",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "governance"
+    ],
+    "related_ideas": [
+      "IDEA-000020"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "b9b9940f0ec0410e2ec112a74408cc83fbd2597f",
+    "issues": [
+      29
+    ]
+  },
+  {
+    "id": "IDEA-000023",
+    "title": "Make downstream adoption claims exact",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "adoption"
+    ],
+    "related_ideas": [
+      "IDEA-000015",
+      "IDEA-000024"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "13cc2ea8c5d7f75fe8adf2b721f417018961f5cd",
+    "issues": [
+      27
+    ]
+  },
+  {
+    "id": "IDEA-000024",
+    "title": "Preserve release checks across workflow ref changes",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "release"
+    ],
+    "related_ideas": [
+      "IDEA-000012",
+      "IDEA-000019"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "5f276f76ab78cb8f4b9e85b0f0f1c43fe5ec7dcb",
+    "issues": [
+      9,
+      24,
+      25,
+      45
+    ]
+  }
+]

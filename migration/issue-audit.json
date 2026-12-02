@@ -1,0 +1,1126 @@
+{
+  "ideas": 37,
+  "features": 40,
+  "verifiedHistorical": 15,
+  "open": 46,
+  "closed": 32,
+  "prs": [
+    {
+      "number": 79,
+      "title": "Agent capability discovery and installation convention v1",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/pull/79"
+    },
+    {
+      "number": 78,
+      "title": "Adopt six owner-approved engineering ecosystem laws",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/pull/78"
+    },
+    {
+      "number": 76,
+      "title": "Add Provenistem to readme-hq",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/pull/76"
+    },
+    {
+      "number": 75,
+      "title": "Add Provenistem to Brand-Identity",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/pull/75"
+    },
+    {
+      "number": 74,
+      "title": "Add Provenistem to Lydite-Test-Vault",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/pull/74"
+    },
+    {
+      "number": 73,
+      "title": "Remove the Vault workspace from the Veraphify product tree",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/pull/73"
+    },
+    {
+      "number": 72,
+      "title": "Boundary pilot: allow reviewed product documentation",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/pull/72"
+    },
+    {
+      "number": 71,
+      "title": "Boundary pilot: replay PR #56 with both workspaces",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/pull/71"
+    },
+    {
+      "number": 70,
+      "title": "Consolidate Veraphify into the permanent Lydite Test Vault",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/pull/70"
+    },
+    {
+      "number": 62,
+      "title": "Update the public Branchwell guide for Veraphify v0.0.9",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/pull/62"
+    },
+    {
+      "number": 56,
+      "title": "Veraphify v0.0.9 mechanical integration candidate",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/pull/56"
+    },
+    {
+      "number": 55,
+      "title": "Prepare the Veraphify v0.0.9 public README",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/pull/55"
+    },
+    {
+      "number": 48,
+      "title": "Veraphify v0.0.9 first-party archive candidate",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/pull/48"
+    }
+  ],
+  "unmapped": [
+    91,
+    90,
+    89,
+    88,
+    87,
+    86,
+    85,
+    84,
+    83,
+    82,
+    81,
+    80,
+    77,
+    69,
+    68,
+    67,
+    66,
+    65,
+    64,
+    63
+  ],
+  "orphanIdeas": [],
+  "categories": [
+    "adoption",
+    "archive",
+    "branding",
+    "discovery",
+    "documentation",
+    "execution",
+    "governance",
+    "graph-navigation",
+    "identity",
+    "navigation",
+    "protocol",
+    "provenance",
+    "provenistem",
+    "release",
+    "release-evidence",
+    "research",
+    "review",
+    "test-vault",
+    "testing",
+    "workflow"
+  ],
+  "scope": "Record-level migration, relationship and issue reference census; not full source/evidence qualification.",
+  "issues": [
+    {
+      "number": 1,
+      "title": "Fail Vault validation when a registered Graphify assertion disappears",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T14:07:46Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/1",
+      "records": [
+        "FEAT-000009",
+        "IDEA-000016"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 2,
+      "title": "[Red Team] Retain the Graphify handoff files and Lydite verdict from public CI",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T14:07:45Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/2",
+      "records": [
+        "FEAT-000008",
+        "IDEA-000009",
+        "IDEA-000019",
+        "IDEA-000033"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 3,
+      "title": "[Red Team] Bind the Graphify handoff receipt to both graph and provenance bytes",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:39Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/3",
+      "records": [
+        "FEAT-000003",
+        "IDEA-000009"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 4,
+      "title": "[Red Team] Validate the Graphify source-root identity and inventory digests in Node",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:43Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/4",
+      "records": [
+        "FEAT-000010"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 5,
+      "title": "[Red Team] Reject contradictory graph direction and duplicate logical edges",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:45Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/5",
+      "records": [
+        "FEAT-000010"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 6,
+      "title": "[Red Team] Reject ambiguous or invalid UTF-8 Graphify JSON in the Node consumer",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:41Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/6",
+      "records": [
+        "FEAT-000010"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 7,
+      "title": "[Red Team] Make Node and TypeScript reject malformed implementation citations",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:44Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/7",
+      "records": [
+        "FEAT-000010"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 8,
+      "title": "[Red Team] Validate Graphify node label types and finite graph numbers",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:51Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/8",
+      "records": [
+        "FEAT-000010"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 9,
+      "title": "[Red Team] Run the Graphify Vault on pull requests to its dedicated branch",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:54Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/9",
+      "records": [
+        "FEAT-000015",
+        "IDEA-000012",
+        "IDEA-000024"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 10,
+      "title": "[Red Team] Reject contradictory terminal case outcomes in standalone run reconciliation",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:52Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/10",
+      "records": [
+        "FEAT-000009"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 11,
+      "title": "[Red Team] Refuse invalid environment metadata before writing a passing handoff receipt",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:47Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/11",
+      "records": [
+        "FEAT-000010"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 12,
+      "title": "[Red Team] Bind compile-time Vault cases to their intended TypeScript diagnostics",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:50Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/12",
+      "records": [
+        "FEAT-000009"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 13,
+      "title": "[Blue Team] Reconcile available Graphify case results when a runner step fails",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T14:07:47Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/13",
+      "records": [
+        "FEAT-000009",
+        "IDEA-000016"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 14,
+      "title": "Require terminal Go package success in standalone Vault reconciliation",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:48Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/14",
+      "records": [
+        "FEAT-000009",
+        "FEAT-000030",
+        "IDEA-000029"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 15,
+      "title": "Complete and track the remaining Vault test proposals",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T13:59:24Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/15",
+      "records": [
+        "FEAT-000021",
+        "IDEA-000002",
+        "IDEA-000016"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 16,
+      "title": "Use a stable UTF-8 rejection contract in the frozen-builder test",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:57:36Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/16",
+      "records": [
+        "FEAT-000010"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 17,
+      "title": "[Purple Team] Use the canonical Veraphifiy repository in maintained evidence references",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T14:07:38Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/17",
+      "records": [
+        "IDEA-000010"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 18,
+      "title": "[Purple Team] Bind Graphify observer records to the run attempt that produced them",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T14:07:51Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/18",
+      "records": [
+        "FEAT-000008",
+        "IDEA-000012",
+        "IDEA-000019"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 19,
+      "title": "[Purple Team] Reject catalog case IDs that no Graphify runner will reconcile",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:58:51Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/19",
+      "records": [
+        "FEAT-000009"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 20,
+      "title": "[Purple Team] Reject malformed source revisions in typed implementation navigation",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:56Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/20",
+      "records": [
+        "FEAT-000010",
+        "IDEA-000017"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 21,
+      "title": "Veraphify v0.0.9 — first-party release and Test Vault",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T02:10:19Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/21",
+      "records": [
+        "FEAT-000011",
+        "FEAT-000022",
+        "FEAT-000035",
+        "IDEA-000019",
+        "IDEA-000033"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 22,
+      "title": "Put the approved Veraphify identity on the default README and About",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T00:28:01Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/22",
+      "records": [
+        "FEAT-000012",
+        "FEAT-000022",
+        "IDEA-000020"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 23,
+      "title": "Reconcile the Veraphifiy naming decision with current branding records",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T14:07:41Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/23",
+      "records": [
+        "FEAT-000022",
+        "IDEA-000010"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 24,
+      "title": "Rebrand Test Vault workflow labels and coordinate any branch ref migration",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T14:07:39Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/24",
+      "records": [
+        "FEAT-000015",
+        "IDEA-000020",
+        "IDEA-000024"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 25,
+      "title": "Document and verify Test Vault identifier compatibility through the rebrand",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T14:07:40Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/25",
+      "records": [
+        "FEAT-000022",
+        "IDEA-000010",
+        "IDEA-000020",
+        "IDEA-000024"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 26,
+      "title": "Complete and verify the Veraphify logo and wordmark handoff",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T00:34:50Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/26",
+      "records": [
+        "FEAT-000013",
+        "FEAT-000023",
+        "IDEA-000021"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 27,
+      "title": "Align the Branchwell adoption branch with Veraphifiy and clarify its CI coverage",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T13:42:52Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/27",
+      "records": [
+        "FEAT-000024",
+        "FEAT-000034",
+        "IDEA-000023",
+        "IDEA-000030"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 28,
+      "title": "Distinguish invalid MCP node-selector types from valid no-match queries",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T13:42:53Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/28",
+      "records": [
+        "FEAT-000010",
+        "FEAT-000021",
+        "IDEA-000018"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 29,
+      "title": "[White Team] State reuse terms for Veraphify-authored code and tests",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T00:18:48Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/29",
+      "records": [
+        "FEAT-000014",
+        "FEAT-000022",
+        "IDEA-000022"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 30,
+      "title": "Preserve exact Lydite case-plan bytes across Ubuntu and Windows checkouts",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:57:32Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/30",
+      "records": [
+        "FEAT-000008"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 31,
+      "title": "Reject duplicate evidence in typed graph intake and citation lookup",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:58:53Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/31",
+      "records": [
+        "FEAT-000010",
+        "IDEA-000017"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 32,
+      "title": "Bind the published Vault verdict to tracked inputs and copied verifier modules",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:53:41Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/32",
+      "records": [
+        "FEAT-000008"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 33,
+      "title": "Catch missing and invisible case rows in the copied Vault catalog parser",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:53:47Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/33",
+      "records": [
+        "FEAT-000009"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 34,
+      "title": "Explain or handle Windows-only Vault reruns with a prior-attempt handoff",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:04:57Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/34",
+      "records": [
+        "FEAT-000008",
+        "FEAT-000011",
+        "IDEA-000012",
+        "IDEA-000019"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 35,
+      "title": "Scope four-part checkpoints by repository and exact source revision",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T14:07:36Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/35",
+      "records": [
+        "FEAT-000024",
+        "IDEA-000013"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 36,
+      "title": "Provide a clean-checkout entry point for the Veraphifiy release",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T21:52:13Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/36",
+      "records": [
+        "FEAT-000001",
+        "FEAT-000007",
+        "FEAT-000015",
+        "IDEA-000011"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 37,
+      "title": "Prove feature navigation across two independently pinned project versions",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T21:52:12Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/37",
+      "records": [
+        "FEAT-000001",
+        "FEAT-000007",
+        "IDEA-000006",
+        "IDEA-000011"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 38,
+      "title": "Preserve native failure logs at literal PowerShell paths",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:53:44Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/38",
+      "records": [
+        "FEAT-000008"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 39,
+      "title": "[Full-stack audit] Make standalone Vault reconciliation reject failures outside the case catalog",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:53:43Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/39",
+      "records": [
+        "FEAT-000009"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 40,
+      "title": "Make receipt extension matching consistent across runners",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:53:45Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/40",
+      "records": [
+        "FEAT-000008"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 41,
+      "title": "[Integration audit] Correct the installed-file provenance for the adapted Lydite verifier",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:53:40Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/41",
+      "records": [
+        "FEAT-000014"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 42,
+      "title": "[Red Team] Bind the public handoff to independently replayable source evidence",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:57:37Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/42",
+      "records": [
+        "FEAT-000003",
+        "FEAT-000004",
+        "FEAT-000008",
+        "IDEA-000009"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 43,
+      "title": "[Red Team] Reject nonexistent source lines and non-code implementation citations",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:57:35Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/43",
+      "records": [
+        "FEAT-000005",
+        "FEAT-000010",
+        "IDEA-000017"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 44,
+      "title": "[Red Team] Enforce artifact read limits on the normal Vault replay path",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T13:57:39Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/44",
+      "records": [
+        "FEAT-000006",
+        "IDEA-000017"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 45,
+      "title": "[Red Team] Keep PR-generated Vault receipts distinct from release evidence",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-19T14:21:53Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/45",
+      "records": [
+        "FEAT-000008",
+        "FEAT-000011",
+        "IDEA-000012",
+        "IDEA-000019",
+        "IDEA-000024"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 46,
+      "title": "[Red Team] Apply upstream brand-approval and PNG integrity checks before artwork handoff",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T14:07:50Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/46",
+      "records": [
+        "FEAT-000013",
+        "FEAT-000023",
+        "IDEA-000021"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 47,
+      "title": "[Red Team] Bind version lookup to the selected project and archive identity",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T14:21:54Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/47",
+      "records": [
+        "FEAT-000001",
+        "FEAT-000002",
+        "FEAT-000004",
+        "IDEA-000013"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 49,
+      "title": "[Red Team] Preserve physical Git line numbers in archived citations",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T22:48:33Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/49",
+      "records": [
+        "FEAT-000005",
+        "FEAT-000038",
+        "IDEA-000017",
+        "IDEA-000035"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 50,
+      "title": "[Red Team] Give archived source blobs restrictive permissions by default",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T22:48:32Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/50",
+      "records": [
+        "FEAT-000006",
+        "IDEA-000017"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 51,
+      "title": "[Red Team Dev] Use one repository casing policy for archive keys and verification",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T23:48:53Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/51",
+      "records": [
+        "FEAT-000002",
+        "IDEA-000010",
+        "IDEA-000017"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 52,
+      "title": "Reject out-of-range palette indices in indexed brand PNGs",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-19T23:49:15Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/52",
+      "records": [
+        "FEAT-000013",
+        "FEAT-000023",
+        "IDEA-000021"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 53,
+      "title": "Require a completed successful unittest run during Vault replay",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T00:02:17Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/53",
+      "records": [
+        "FEAT-000009",
+        "FEAT-000021",
+        "FEAT-000030",
+        "IDEA-000016",
+        "IDEA-000029"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 54,
+      "title": "Require source-file links for inventoried evidence anchors",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T00:02:16Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/54",
+      "records": [
+        "FEAT-000010",
+        "FEAT-000018",
+        "IDEA-000006",
+        "IDEA-000017"
+      ],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 57,
+      "title": "Bind archive import to the checkout explicitly selected by the caller",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-20T01:47:21Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/57",
+      "records": [
+        "FEAT-000001",
+        "FEAT-000027",
+        "IDEA-000027"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 58,
+      "title": "Require successful PowerShell suite completion during standalone Vault replay",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-20T01:47:22Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/58",
+      "records": [
+        "FEAT-000008",
+        "FEAT-000009",
+        "FEAT-000030",
+        "IDEA-000029"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 59,
+      "title": "Document Veraphify's archive size limit before adopters build a map",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-20T01:47:19Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/59",
+      "records": [
+        "FEAT-000006",
+        "FEAT-000007",
+        "FEAT-000012",
+        "FEAT-000029",
+        "FEAT-000033",
+        "IDEA-000028"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 60,
+      "title": "Reject conflicting CLI flags that select an archive or project version",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-20T01:47:24Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/60",
+      "records": [
+        "FEAT-000001",
+        "FEAT-000002",
+        "FEAT-000028",
+        "IDEA-000027"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 61,
+      "title": "Allow dot-prefixed repository names in the Veraphify CLI",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-11-20T01:47:25Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/61",
+      "records": [
+        "FEAT-000002"
+      ],
+      "review": "Historical GitHub closure; current regression not independently replayed."
+    },
+    {
+      "number": 63,
+      "title": "Restore Brand Identity to its permanent branch and remove the workspace from main",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T03:56:12Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/63",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 64,
+      "title": "Restore the Test Vault branch boundary and decouple the product CLI from test tooling",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T04:47:20Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/64",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 65,
+      "title": "Consolidate Veraphify into one permanent Lydite-Test-Vault branch",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T04:37:02Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/65",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 66,
+      "title": "Publish Veraphify README output without merging the README HQ workspace",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T03:55:51Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/66",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 67,
+      "title": "Keep the Provenistem idea and feature library on its permanent branch",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T03:55:52Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/67",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 68,
+      "title": "Prevent Graphify HQ template imports from landing on product main",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T03:55:52Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/68",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 69,
+      "title": "Enforce one permanent named branch for every adopted template",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-20T04:33:45Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/69",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 77,
+      "title": "Owner decision: ENGINEERING-ECOSYSTEM-LAWS-001 — six architectural laws",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-24T06:08:51Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/77",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 80,
+      "title": "Plan prospective PolyForm Strict licensing transition — preserve existing rights",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-24T14:36:05Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/80",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 81,
+      "title": "Feature: permanent Relationship Discoveries library for version-bound Graphify findings",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-26T01:07:54Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/81",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 82,
+      "title": "RDL #81: define stable discovery identity, graph scope and cross-version matching",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-26T01:07:15Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/82",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 83,
+      "title": "RDL #81: enforce transactional append-only revisions and concurrent writer recovery",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-26T01:07:17Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/83",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 84,
+      "title": "RDL #81: separate provenance, verification, lifecycle and trusted evidence",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-26T01:07:19Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/84",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 85,
+      "title": "RDL #81: bound untrusted discovery ingestion, rendering and export",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-26T01:07:20Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/85",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 86,
+      "title": "RDL #81: versioned interoperability contract and bounded discovery indexing",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-26T01:07:22Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/86",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 87,
+      "title": "Qualify shared adoption verifier beyond disposable single-version receipts",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-26T01:07:24Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/87",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 88,
+      "title": "Feature: append-only development graph snapshots, separate from finalized version archives",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-27T11:53:22Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/88",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 89,
+      "title": "Agent-ready read-only workflow for the current Veraphify v0.0.9 installation",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-30T06:51:05Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/89",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 90,
+      "title": "Provenistem adoption record — historical feature reconciliation and comprehensive production evidence map",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-30T16:38:55Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/90",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing."
+    },
+    {
+      "number": 91,
+      "title": "Provenistem adoption lifecycle — accepted graph freeze, future synchronization and v0.0.3 readiness handoff",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-11-30T16:38:41Z",
+      "url": "https://github.com/vixttha/Veraphify/issues/91",
+      "records": [],
+      "review": "Open obligation; verify current source and evidence before closing."
+    }
+  ],
+  "record_counts_by_lifecycle": {
+    "implemented": 21,
+    "planned": 6,
+    "proposed": 13
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000011",
+  "title": "Exact-release evidence rule",
+  "summary": "The release tracker defines which same-attempt push run, workflow revision, jobs, artifact, and digest qualify for owner review.",
+  "kind": "capability",
+  "lifecycle_status": "implemented",
+  "implementation_status": "implemented",
+  "idea_ids": [
+    "IDEA-000012",
+    "IDEA-000019",
+    "IDEA-000024",
+    "IDEA-000033"
+  ],
+  "acceptance_criteria": [
+    "An exact push run can qualify the selected source, while PR merge and earlier-attempt handoffs remain separately identified."
+  ],
+  "release_membership": "NOT_ASSERTED",
+  "evidence": [
+    {
+      "kind": "implementation",
+      "claim": "Pinned Veraphify integration candidate.",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "source_path": "docs/verification.md",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/0ff057ce08bf20a45da6154000417c02652418c2/docs/verification.md"
+    },
+    {
+      "kind": "implementation",
+      "claim": "Pinned Veraphify integration candidate.",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "source_path": ".github/workflows/test-vault.yml",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/0ff057ce08bf20a45da6154000417c02652418c2/.github/workflows/test-vault.yml"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #21.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000011.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/21"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #34.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000011.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/34"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #45.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000011.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/45"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Standard public Ubuntu and Windows jobs passed on the pinned integration candidate.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000011.json",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: The release tracker records this exact push workflow, attempt and artifact for owner review.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000011.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/21#selected-evidence-for-owner-review"
+    },
+    {
+      "kind": "other",
+      "claim": "Original feature record and historical testing details; not a new verification.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000011.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/046697b9babf215b8cf1950644c5d8b8d9ba0d65/features/records/FEAT-000011.json"
+    }
+  ],
+  "testing": {
+    "status": "untested"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000018",
+  "title": "Feature code-to-test and document navigation",
+  "summary": "Extend implementation-only lookup with verified test and document destinations, preserving exact pins and source evidence.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000006",
+    "IDEA-000007"
+  ],
+  "acceptance_criteria": [
+    "A user can follow an implementation to its associated tests and docs with evidence for each link."
+  ],
+  "release_membership": "NOT_ASSERTED",
+  "evidence": [
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #54.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000018.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/54"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Inherited design proposals from the Graphify HQ library.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000018.json",
+      "receipt": "https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/tree/edcca9ad4107a70a48c1f9f86d9e01f0b527a32b/provenistem"
+    },
+    {
+      "kind": "other",
+      "claim": "Original feature record and historical testing details; not a new verification.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000018.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/046697b9babf215b8cf1950644c5d8b8d9ba0d65/features/records/FEAT-000018.json"
+    }
+  ],
+  "testing": {
+    "status": "untested"
+  }
+}

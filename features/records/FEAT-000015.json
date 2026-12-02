@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000015",
+  "title": "Public and local operation",
+  "summary": "The current CLI runs from a local checkout and the public workflow runs on standard GitHub-hosted Ubuntu and Windows.",
+  "kind": "capability",
+  "lifecycle_status": "implemented",
+  "implementation_status": "implemented",
+  "idea_ids": [
+    "IDEA-000015"
+  ],
+  "acceptance_criteria": [
+    "Local use has a documented CLI entry and public jobs replay verified fixture evidence."
+  ],
+  "release_membership": "NOT_ASSERTED",
+  "evidence": [
+    {
+      "kind": "implementation",
+      "claim": "Pinned Veraphify integration candidate.",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "source_path": "README.md",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/0ff057ce08bf20a45da6154000417c02652418c2/README.md"
+    },
+    {
+      "kind": "implementation",
+      "claim": "Pinned Veraphify integration candidate.",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "source_path": ".github/workflows/test-vault.yml",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/0ff057ce08bf20a45da6154000417c02652418c2/.github/workflows/test-vault.yml"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #9.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000015.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/9"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #24.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000015.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/24"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #36.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000015.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/36"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Standard public Ubuntu and Windows jobs passed on the pinned integration candidate.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000015.json",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+    },
+    {
+      "kind": "other",
+      "claim": "Original feature record and historical testing details; not a new verification.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000015.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/046697b9babf215b8cf1950644c5d8b8d9ba0d65/features/records/FEAT-000015.json"
+    }
+  ],
+  "testing": {
+    "status": "untested"
+  }
+}

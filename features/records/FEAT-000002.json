@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000002",
+  "title": "Canonical project and version identity",
+  "summary": "Project keys use one casing policy and the selected project/version is checked against the archived identity.",
+  "kind": "capability",
+  "lifecycle_status": "implemented",
+  "implementation_status": "implemented",
+  "idea_ids": [
+    "IDEA-000010",
+    "IDEA-000013",
+    "IDEA-000017",
+    "IDEA-000027"
+  ],
+  "acceptance_criteria": [
+    "Two casing spellings of one GitHub repository resolve consistently while distinct project/version entries remain separate."
+  ],
+  "release_membership": "NOT_ASSERTED",
+  "evidence": [
+    {
+      "kind": "implementation",
+      "claim": "Pinned Veraphify integration candidate.",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "source_path": "veraphifiy.mjs",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/0ff057ce08bf20a45da6154000417c02652418c2/veraphifiy.mjs"
+    },
+    {
+      "kind": "implementation",
+      "claim": "Pinned Veraphify integration candidate.",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "source_path": "test-vault/python/test_builder.py",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/0ff057ce08bf20a45da6154000417c02652418c2/test-vault/python/test_builder.py"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #47.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000002.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/47"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #51.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000002.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/51"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Repeated version and project options now yield an error.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000002.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/60"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Leading-dot project name compatibility is tracked separately. The candidate registers GHQ-PY-109 at the linked revision.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000002.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/61"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: The exact public push for the newer draft passed. Issue #61 records that GHQ-PY-109 exercised a dot-prefixed repository and the existing alias and pin contract.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000002.json",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44653386073/attempts/1"
+    },
+    {
+      "kind": "other",
+      "claim": "Original feature record and historical testing details; not a new verification.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000002.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/046697b9babf215b8cf1950644c5d8b8d9ba0d65/features/records/FEAT-000002.json"
+    }
+  ],
+  "testing": {
+    "status": "untested"
+  }
+}

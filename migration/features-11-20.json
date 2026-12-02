@@ -1,0 +1,222 @@
+[
+  {
+    "id": "FEAT-000011",
+    "title": "Exact-release evidence rule",
+    "lifecycle_status": "implemented",
+    "implementation_status": "implemented",
+    "original_lifecycle": "verified",
+    "original_testing": {
+      "status": "passed",
+      "scope": "Pinned integration candidate",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+    },
+    "idea_ids": [
+      "IDEA-000012",
+      "IDEA-000019",
+      "IDEA-000024",
+      "IDEA-000033"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical verification retained; current verification not asserted",
+      "Original testing details preserved in legacy record"
+    ],
+    "legacy_blob": "bd607c8f29a8ee6c8afde363caca976eb8ecd9be",
+    "issues": [
+      21,
+      34,
+      45
+    ]
+  },
+  {
+    "id": "FEAT-000012",
+    "title": "Candidate README and reproducible verification guide",
+    "lifecycle_status": "implemented",
+    "implementation_status": "implemented",
+    "original_lifecycle": "verified",
+    "original_testing": {
+      "status": "passed",
+      "scope": "Pinned integration candidate",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+    },
+    "idea_ids": [
+      "IDEA-000020",
+      "IDEA-000025",
+      "IDEA-000028",
+      "IDEA-000034"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical verification retained; current verification not asserted",
+      "Original testing details preserved in legacy record"
+    ],
+    "legacy_blob": "524b05aaaa1a311eb5b275b27ac21080bfcc5691",
+    "issues": [
+      22,
+      59
+    ]
+  },
+  {
+    "id": "FEAT-000013",
+    "title": "Brand inventory and approval checks",
+    "lifecycle_status": "implemented",
+    "implementation_status": "implemented",
+    "original_lifecycle": "implemented",
+    "original_testing": {
+      "status": "untested"
+    },
+    "idea_ids": [
+      "IDEA-000021"
+    ],
+    "testing": "untested",
+    "changes": [],
+    "legacy_blob": "b00de75b380f7cf35019d32b89843f554a5d7d8a",
+    "issues": [
+      26,
+      46,
+      52
+    ]
+  },
+  {
+    "id": "FEAT-000014",
+    "title": "First-party MIT and imported notices",
+    "lifecycle_status": "implemented",
+    "implementation_status": "implemented",
+    "original_lifecycle": "implemented",
+    "original_testing": {
+      "status": "untested"
+    },
+    "idea_ids": [
+      "IDEA-000022"
+    ],
+    "testing": "untested",
+    "changes": [],
+    "legacy_blob": "8807060d6613ab5d4d81f1bf2c5af93e98a460f5",
+    "issues": [
+      29,
+      41
+    ]
+  },
+  {
+    "id": "FEAT-000015",
+    "title": "Public and local operation",
+    "lifecycle_status": "implemented",
+    "implementation_status": "implemented",
+    "original_lifecycle": "verified",
+    "original_testing": {
+      "status": "passed",
+      "scope": "Pinned integration candidate",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+    },
+    "idea_ids": [
+      "IDEA-000015"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical verification retained; current verification not asserted",
+      "Original testing details preserved in legacy record"
+    ],
+    "legacy_blob": "55c8e1cd7b7a83fc06c30bed485624e4b3ef5911",
+    "issues": [
+      9,
+      24,
+      36
+    ]
+  },
+  {
+    "id": "FEAT-000016",
+    "title": "Graph-guided implementation brief",
+    "lifecycle_status": "proposed",
+    "implementation_status": "not_planned",
+    "original_lifecycle": "proposed",
+    "original_testing": {
+      "status": "untested"
+    },
+    "idea_ids": [
+      "IDEA-000001",
+      "IDEA-000002",
+      "IDEA-000004",
+      "IDEA-000014"
+    ],
+    "testing": "untested",
+    "changes": [],
+    "legacy_blob": "46a60348b705f6984d3d5d7737fa097321762aba",
+    "issues": []
+  },
+  {
+    "id": "FEAT-000017",
+    "title": "Exact-ref comparison and graph discovery",
+    "lifecycle_status": "proposed",
+    "implementation_status": "not_planned",
+    "original_lifecycle": "proposed",
+    "original_testing": {
+      "status": "untested"
+    },
+    "idea_ids": [
+      "IDEA-000003",
+      "IDEA-000005",
+      "IDEA-000012"
+    ],
+    "testing": "untested",
+    "changes": [],
+    "legacy_blob": "05da24eebe5a086a97770a3588ba5737875027ab",
+    "issues": []
+  },
+  {
+    "id": "FEAT-000018",
+    "title": "Feature code-to-test and document navigation",
+    "lifecycle_status": "proposed",
+    "implementation_status": "not_planned",
+    "original_lifecycle": "proposed",
+    "original_testing": {
+      "status": "untested"
+    },
+    "idea_ids": [
+      "IDEA-000006",
+      "IDEA-000007"
+    ],
+    "testing": "untested",
+    "changes": [],
+    "legacy_blob": "b62f653478c5896fb3cb631f31d1b7d4bfed75c0",
+    "issues": [
+      54
+    ]
+  },
+  {
+    "id": "FEAT-000019",
+    "title": "Git mode-aware archive drift checks",
+    "lifecycle_status": "proposed",
+    "implementation_status": "not_planned",
+    "original_lifecycle": "proposed",
+    "original_testing": {
+      "status": "untested"
+    },
+    "idea_ids": [
+      "IDEA-000008"
+    ],
+    "testing": "untested",
+    "changes": [],
+    "legacy_blob": "d56e81dfcb41014a7dfca2535b9585686d018006",
+    "issues": []
+  },
+  {
+    "id": "FEAT-000020",
+    "title": "Optional private execution mode",
+    "lifecycle_status": "proposed",
+    "implementation_status": "not_planned",
+    "original_lifecycle": "proposed",
+    "original_testing": {
+      "status": "untested"
+    },
+    "idea_ids": [
+      "IDEA-000015"
+    ],
+    "testing": "untested",
+    "changes": [],
+    "legacy_blob": "4d715231453f52556ada1aecf07626b45d281888",
+    "issues": []
+  }
+]

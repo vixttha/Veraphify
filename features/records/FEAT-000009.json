@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000009",
+  "title": "Six-lane Test Vault catalog",
+  "summary": "The catalog maps executable results from Python, Bash, JavaScript, TypeScript, Go, and PowerShell to stable case IDs.",
+  "kind": "capability",
+  "lifecycle_status": "implemented",
+  "implementation_status": "implemented",
+  "idea_ids": [
+    "IDEA-000002",
+    "IDEA-000016",
+    "IDEA-000029",
+    "IDEA-000031"
+  ],
+  "acceptance_criteria": [
+    "The pinned integration catalog registers 206 named cases. CI must reconcile those results by lane before claiming passage."
+  ],
+  "release_membership": "NOT_ASSERTED",
+  "evidence": [
+    {
+      "kind": "implementation",
+      "claim": "Pinned Veraphify integration candidate.",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "source_path": "test-vault/cases.md",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/0ff057ce08bf20a45da6154000417c02652418c2/test-vault/cases.md"
+    },
+    {
+      "kind": "implementation",
+      "claim": "Pinned Veraphify integration candidate.",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "source_path": "test-vault/verify_case_run.py",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/0ff057ce08bf20a45da6154000417c02652418c2/test-vault/verify_case_run.py"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #1.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000009.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/1"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #10.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000009.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/10"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #12.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000009.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/12"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #13.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000009.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/13"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #14.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000009.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/14"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #19.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000009.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/19"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #33.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000009.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/33"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #39.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000009.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/39"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #53.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000009.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/53"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Standard public Ubuntu and Windows jobs passed on the pinned integration candidate.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000009.json",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: The standalone PowerShell suite verdict is separately reconciled.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000009.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/58"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Current candidate has 210 registered checks across six lanes. 114 match the original 320-proposal plan.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000009.json",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44649433106/attempts/1"
+    },
+    {
+      "kind": "other",
+      "claim": "Original feature record and historical testing details; not a new verification.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000009.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/046697b9babf215b8cf1950644c5d8b8d9ba0d65/features/records/FEAT-000009.json"
+    }
+  ],
+  "testing": {
+    "status": "untested"
+  }
+}

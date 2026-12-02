@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000007",
+  "title": "Copyable two-version adopter walkthrough",
+  "summary": "The documented Bash block builds two fixture versions with the pinned upstream producer and checks source and archive digest pins.",
+  "kind": "capability",
+  "lifecycle_status": "verified",
+  "implementation_status": "implemented",
+  "idea_ids": [
+    "IDEA-000011",
+    "IDEA-000020",
+    "IDEA-000028"
+  ],
+  "acceptance_criteria": [
+    "Both source versions yield the documented lines, the older bytes survive unchanged, and the missing-version control fails."
+  ],
+  "testing": {
+    "status": "passed",
+    "scope": "Pinned integration candidate",
+    "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+    "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+  },
+  "evidence": [
+    {
+      "kind": "implementation",
+      "claim": "Pinned Veraphify integration candidate.",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "source_path": "docs/adopter-walkthrough.md",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/0ff057ce08bf20a45da6154000417c02652418c2/docs/adopter-walkthrough.md"
+    },
+    {
+      "kind": "implementation",
+      "claim": "Pinned Veraphify integration candidate.",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "source_path": ".github/workflows/test-vault.yml",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/0ff057ce08bf20a45da6154000417c02652418c2/.github/workflows/test-vault.yml"
+    },
+    {
+      "kind": "tracking",
+      "claim": "Tracked in GitHub issue #36.",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/36"
+    },
+    {
+      "kind": "tracking",
+      "claim": "Tracked in GitHub issue #37.",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/37"
+    },
+    {
+      "kind": "test",
+      "claim": "Standard public Ubuntu and Windows jobs passed on the pinned integration candidate.",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+    },
+    {
+      "kind": "tracking",
+      "claim": "The adopter guide explains the archive input budget.",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/59"
+    }
+  ],
+  "release_membership": "NOT_ASSERTED"
+}

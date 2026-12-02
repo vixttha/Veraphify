@@ -1,0 +1,202 @@
+[
+  {
+    "id": "FEAT-000031",
+    "title": "Vault assertions that isolate their failure condition",
+    "lifecycle_status": "proposed",
+    "implementation_status": "not_planned",
+    "original_lifecycle": "proposed",
+    "original_testing": {
+      "status": "untested"
+    },
+    "idea_ids": [
+      "IDEA-000031",
+      "IDEA-000002",
+      "IDEA-000016"
+    ],
+    "testing": "untested",
+    "changes": [],
+    "legacy_blob": "40f1ad33bc1c849a2d95468f45ce6f1c5d060899",
+    "issues": []
+  },
+  {
+    "id": "FEAT-000032",
+    "title": "Read-only Provenistem inventory validation",
+    "lifecycle_status": "proposed",
+    "implementation_status": "not_planned",
+    "original_lifecycle": "proposed",
+    "original_testing": {
+      "status": "untested"
+    },
+    "idea_ids": [
+      "IDEA-000032",
+      "IDEA-000014",
+      "IDEA-000025"
+    ],
+    "testing": "untested",
+    "changes": [],
+    "legacy_blob": "4c032d4ecf35251a69fff72eaaa1be87bca894e3",
+    "issues": []
+  },
+  {
+    "id": "FEAT-000033",
+    "title": "Preflight an adopter map against the import budget",
+    "lifecycle_status": "proposed",
+    "implementation_status": "not_planned",
+    "original_lifecycle": "proposed",
+    "original_testing": {
+      "status": "untested"
+    },
+    "idea_ids": [
+      "IDEA-000028",
+      "IDEA-000011"
+    ],
+    "testing": "untested",
+    "changes": [],
+    "legacy_blob": "7f43088d2afd14866ead0176d88d316545c16843",
+    "issues": [
+      59
+    ]
+  },
+  {
+    "id": "FEAT-000034",
+    "title": "Clean-checkout proof for downstream adopters",
+    "lifecycle_status": "proposed",
+    "implementation_status": "not_planned",
+    "original_lifecycle": "proposed",
+    "original_testing": {
+      "status": "untested"
+    },
+    "idea_ids": [
+      "IDEA-000030",
+      "IDEA-000006",
+      "IDEA-000023"
+    ],
+    "testing": "untested",
+    "changes": [],
+    "legacy_blob": "242b6161d990af837d9b7c8f09c09deaf8c58750",
+    "issues": [
+      27
+    ]
+  },
+  {
+    "id": "FEAT-000035",
+    "title": "Replay evidence beyond the Actions artifact lifetime",
+    "lifecycle_status": "proposed",
+    "implementation_status": "not_planned",
+    "original_lifecycle": "proposed",
+    "original_testing": {
+      "status": "untested"
+    },
+    "idea_ids": [
+      "IDEA-000033",
+      "IDEA-000009",
+      "IDEA-000019",
+      "IDEA-000025"
+    ],
+    "testing": "untested",
+    "changes": [],
+    "legacy_blob": "218df0a36b4e8e756b0a7eee4c9b017327dbed5b",
+    "issues": [
+      21
+    ]
+  },
+  {
+    "id": "FEAT-000036",
+    "title": "Versioned CLI and archive format reference",
+    "lifecycle_status": "proposed",
+    "implementation_status": "not_planned",
+    "original_lifecycle": "proposed",
+    "original_testing": {
+      "status": "untested"
+    },
+    "idea_ids": [
+      "IDEA-000034",
+      "IDEA-000011",
+      "IDEA-000020"
+    ],
+    "testing": "untested",
+    "changes": [],
+    "legacy_blob": "f90de6b2a27e6c64bd18337dcd6b0dcd21148df5",
+    "issues": []
+  },
+  {
+    "id": "FEAT-000037",
+    "title": "Graph-guided discovery benchmark",
+    "lifecycle_status": "proposed",
+    "implementation_status": "not_planned",
+    "original_lifecycle": "proposed",
+    "original_testing": {
+      "status": "untested"
+    },
+    "idea_ids": [
+      "IDEA-000004",
+      "IDEA-000001",
+      "IDEA-000006"
+    ],
+    "testing": "untested",
+    "changes": [],
+    "legacy_blob": "e46556aca98942b6d93bf9f7fb9a3d82958ab8ca",
+    "issues": []
+  },
+  {
+    "id": "FEAT-000038",
+    "title": "Typed citation coordinate contract",
+    "lifecycle_status": "proposed",
+    "implementation_status": "not_planned",
+    "original_lifecycle": "proposed",
+    "original_testing": {
+      "status": "untested"
+    },
+    "idea_ids": [
+      "IDEA-000035",
+      "IDEA-000006",
+      "IDEA-000017"
+    ],
+    "testing": "untested",
+    "changes": [],
+    "legacy_blob": "d4dc5b5c4cfc4bd60a3b6440296b63ee3aebee83",
+    "issues": [
+      49
+    ]
+  },
+  {
+    "id": "FEAT-000039",
+    "title": "First-party Veraphify mechanical proof across Lydite languages",
+    "lifecycle_status": "planned",
+    "implementation_status": "planned",
+    "original_lifecycle": "planned",
+    "original_testing": {
+      "status": "untested"
+    },
+    "idea_ids": [
+      "IDEA-000036",
+      "IDEA-000002",
+      "IDEA-000016",
+      "IDEA-000026"
+    ],
+    "testing": "untested",
+    "changes": [],
+    "legacy_blob": "c52a0ea049859929c791e039429eb6f4f58d61df",
+    "issues": []
+  },
+  {
+    "id": "FEAT-000040",
+    "title": "Concurrent archive publication and readback proof",
+    "lifecycle_status": "planned",
+    "implementation_status": "planned",
+    "original_lifecycle": "planned",
+    "original_testing": {
+      "status": "untested"
+    },
+    "idea_ids": [
+      "IDEA-000037",
+      "IDEA-000009",
+      "IDEA-000017",
+      "IDEA-000027"
+    ],
+    "testing": "untested",
+    "changes": [],
+    "legacy_blob": "d2979a29894ade8e32372db947608db3221efa2f",
+    "issues": []
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000035",
+  "title": "Replay evidence beyond the Actions artifact lifetime",
+  "summary": "Keep an approved replay origin and the run, attempt, artifact identity, digest and source pins needed for a later release review.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000033",
+    "IDEA-000009",
+    "IDEA-000019",
+    "IDEA-000025"
+  ],
+  "acceptance_criteria": [
+    "A fresh verifier can reconstruct the documented two-version citation proof when the original Actions artifact is unavailable and can report any evidence that cannot be reconstructed."
+  ],
+  "release_membership": "NOT_ASSERTED",
+  "evidence": [
+    {
+      "kind": "other",
+      "claim": "Historical record reports: README trial identifies evidence review after artifact expiration as a reader task.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000035.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/bad0eea429fd78b5d216cf01e26bcbaacbeddcb3/LEARNING.md"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Existing release evidence rule remains authoritative.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000035.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/21"
+    },
+    {
+      "kind": "other",
+      "claim": "Original feature record and historical testing details; not a new verification.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000035.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/046697b9babf215b8cf1950644c5d8b8d9ba0d65/features/records/FEAT-000035.json"
+    }
+  ],
+  "testing": {
+    "status": "untested"
+  }
+}

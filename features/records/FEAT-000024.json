@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000024",
+  "title": "Checkpoints and cross-project adoption record",
+  "summary": "Track explicit checkpoint, repo, source ref, and proven adopter coverage for Branchwell and inherited implementations.",
+  "kind": "capability",
+  "lifecycle_status": "planned",
+  "implementation_status": "planned",
+  "idea_ids": [
+    "IDEA-000013",
+    "IDEA-000023",
+    "IDEA-000030"
+  ],
+  "acceptance_criteria": [
+    "The recorded adopter check is tied to an exact source and accurately describes the verified behavior."
+  ],
+  "release_membership": "NOT_ASSERTED",
+  "evidence": [
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #27.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000024.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/27"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #35.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000024.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/35"
+    },
+    {
+      "kind": "other",
+      "claim": "Original feature record and historical testing details; not a new verification.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000024.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/046697b9babf215b8cf1950644c5d8b8d9ba0d65/features/records/FEAT-000024.json"
+    }
+  ],
+  "testing": {
+    "status": "untested"
+  }
+}

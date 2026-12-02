@@ -1,0 +1,256 @@
+[
+  {
+    "id": "IDEA-000001",
+    "title": "Graph-guided change planning",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "workflow"
+    ],
+    "related_ideas": [
+      "IDEA-000002",
+      "IDEA-000004",
+      "IDEA-000014"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "5a6d5f1af5f1de53fe6914aed9390b80e4bf1a7e",
+    "issues": []
+  },
+  {
+    "id": "IDEA-000002",
+    "title": "Coverage across feature boundaries",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "testing"
+    ],
+    "related_ideas": [
+      "IDEA-000001",
+      "IDEA-000006",
+      "IDEA-000016"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "fdd089724eae895b50d245451c44e02a81ec953e",
+    "issues": [
+      15
+    ]
+  },
+  {
+    "id": "IDEA-000003",
+    "title": "Compare candidate and baseline graphs",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "review"
+    ],
+    "related_ideas": [
+      "IDEA-000005",
+      "IDEA-000012"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "b74b70a9f3beebeb03a08ad1d25b5af71c2d1594",
+    "issues": []
+  },
+  {
+    "id": "IDEA-000004",
+    "title": "Measure graph-guided discovery",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "research"
+    ],
+    "related_ideas": [
+      "IDEA-000001",
+      "IDEA-000014"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "f86d8b7003b9e80021dcc877de5357f7c89e2a6c",
+    "issues": []
+  },
+  {
+    "id": "IDEA-000005",
+    "title": "Index graphs by project, branch, and version",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "discovery"
+    ],
+    "related_ideas": [
+      "IDEA-000003",
+      "IDEA-000013"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "82309fa5fd5f283ae48e5ea6f01005a1f30ba7a9",
+    "issues": []
+  },
+  {
+    "id": "IDEA-000006",
+    "title": "Feature-to-code-and-test navigation",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "navigation"
+    ],
+    "related_ideas": [
+      "IDEA-000002",
+      "IDEA-000007",
+      "IDEA-000017"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "1787a8c7e7611dd83dcb1d3bb7a09feb228ddca2",
+    "issues": [
+      37,
+      54
+    ]
+  },
+  {
+    "id": "IDEA-000007",
+    "title": "Reproducible document discovery",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "documentation"
+    ],
+    "related_ideas": [
+      "IDEA-000006",
+      "IDEA-000020"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "c37991e0ce2d85f6799cb1f0faec1869ef18a8da",
+    "issues": []
+  },
+  {
+    "id": "IDEA-000008",
+    "title": "Detect Git-mode archive drift",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "archive"
+    ],
+    "related_ideas": [
+      "IDEA-000009",
+      "IDEA-000017"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "7789a31e648ccead613e7c3c13dee1c1505f561c",
+    "issues": []
+  },
+  {
+    "id": "IDEA-000009",
+    "title": "Publish evidence as one immutable unit",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "archive"
+    ],
+    "related_ideas": [
+      "IDEA-000008",
+      "IDEA-000019"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "2009ebd45126cdcc728415f2880f41d0eac1704f",
+    "issues": [
+      2,
+      3,
+      42
+    ]
+  },
+  {
+    "id": "IDEA-000010",
+    "title": "Preserve evidence through repository renames",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "identity"
+    ],
+    "related_ideas": [
+      "IDEA-000013",
+      "IDEA-000024"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "1e32d8dd4a127123fd1de449ee3ba8e537bc2312",
+    "issues": [
+      17,
+      23,
+      25,
+      51
+    ]
+  },
+  {
+    "id": "IDEA-000011",
+    "title": "Make a clean checkout enough to build and replay",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "adoption"
+    ],
+    "related_ideas": [
+      "IDEA-000015",
+      "IDEA-000020",
+      "IDEA-000025"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "bcab0140b5f181c3a9d56254bc1962e4b4edc94b",
+    "issues": [
+      36,
+      37
+    ]
+  },
+  {
+    "id": "IDEA-000012",
+    "title": "Avoid stale source and misleading green checkout results",
+    "lifecycle_status": "captured",
+    "implementation_status": "not_planned",
+    "categories": [
+      "release"
+    ],
+    "related_ideas": [
+      "IDEA-000019",
+      "IDEA-000024"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical evidence URL retained in legacy record"
+    ],
+    "legacy_blob": "da58dc7b660a38b18838f832e85a0405b60fb64b",
+    "issues": [
+      9,
+      18,
+      34,
+      45
+    ]
+  }
+]

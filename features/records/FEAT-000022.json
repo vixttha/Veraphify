@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000022",
+  "title": "Canonical landing and release publication",
+  "summary": "Move approved identity and the verified combined README to the canonical landing when the candidate is approved, and carry over the matching verification evidence.",
+  "kind": "capability",
+  "lifecycle_status": "planned",
+  "implementation_status": "planned",
+  "idea_ids": [
+    "IDEA-000019",
+    "IDEA-000020",
+    "IDEA-000022",
+    "IDEA-000024"
+  ],
+  "acceptance_criteria": [
+    "The default ref and product release links point to the exact reviewed source and approved publication."
+  ],
+  "release_membership": "NOT_ASSERTED",
+  "evidence": [
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #21.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000022.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/21"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #22.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000022.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/22"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #23.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000022.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/23"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #25.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000022.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/25"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical record reports: Tracked in GitHub issue #29.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000022.json",
+      "receipt": "https://github.com/vixttha/Veraphify/issues/29"
+    },
+    {
+      "kind": "other",
+      "claim": "Original feature record and historical testing details; not a new verification.",
+      "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
+      "source_path": "features/records/FEAT-000022.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/046697b9babf215b8cf1950644c5d8b8d9ba0d65/features/records/FEAT-000022.json"
+    }
+  ],
+  "testing": {
+    "status": "untested"
+  }
+}

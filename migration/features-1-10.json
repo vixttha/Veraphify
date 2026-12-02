@@ -1,0 +1,302 @@
+[
+  {
+    "id": "FEAT-000001",
+    "title": "Version archive CLI",
+    "lifecycle_status": "implemented",
+    "implementation_status": "implemented",
+    "original_lifecycle": "verified",
+    "original_testing": {
+      "status": "passed",
+      "scope": "Pinned integration candidate",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+    },
+    "idea_ids": [
+      "IDEA-000011",
+      "IDEA-000013",
+      "IDEA-000017",
+      "IDEA-000027"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical verification retained; current verification not asserted",
+      "Original testing details preserved in legacy record"
+    ],
+    "legacy_blob": "85039e1b9836607ea3d7a98400f5aff19cb8e3f5",
+    "issues": [
+      36,
+      37,
+      47,
+      57,
+      60
+    ]
+  },
+  {
+    "id": "FEAT-000002",
+    "title": "Canonical project and version identity",
+    "lifecycle_status": "implemented",
+    "implementation_status": "implemented",
+    "original_lifecycle": "implemented",
+    "original_testing": {
+      "status": "untested"
+    },
+    "idea_ids": [
+      "IDEA-000010",
+      "IDEA-000013",
+      "IDEA-000017",
+      "IDEA-000027"
+    ],
+    "testing": "untested",
+    "changes": [],
+    "legacy_blob": "92db0470969fd016c6af0be03f5d2dbbc6ad57b1",
+    "issues": [
+      47,
+      51,
+      60,
+      61
+    ]
+  },
+  {
+    "id": "FEAT-000003",
+    "title": "Immutable evidence import",
+    "lifecycle_status": "implemented",
+    "implementation_status": "implemented",
+    "original_lifecycle": "verified",
+    "original_testing": {
+      "status": "passed",
+      "scope": "Pinned integration candidate",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+    },
+    "idea_ids": [
+      "IDEA-000008",
+      "IDEA-000009"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical verification retained; current verification not asserted",
+      "Original testing details preserved in legacy record"
+    ],
+    "legacy_blob": "27189e79c9529f6f6417d248cd6127ca74f5d289",
+    "issues": [
+      3,
+      42
+    ]
+  },
+  {
+    "id": "FEAT-000004",
+    "title": "Independent source and archive pins",
+    "lifecycle_status": "implemented",
+    "implementation_status": "implemented",
+    "original_lifecycle": "verified",
+    "original_testing": {
+      "status": "passed",
+      "scope": "Pinned integration candidate",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+    },
+    "idea_ids": [
+      "IDEA-000009",
+      "IDEA-000013",
+      "IDEA-000019"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical verification retained; current verification not asserted",
+      "Original testing details preserved in legacy record"
+    ],
+    "legacy_blob": "cbf9abb94d5999fbd719426005e216d2c41b16bb",
+    "issues": [
+      42,
+      47
+    ]
+  },
+  {
+    "id": "FEAT-000005",
+    "title": "Physical source citation readback",
+    "lifecycle_status": "implemented",
+    "implementation_status": "implemented",
+    "original_lifecycle": "implemented",
+    "original_testing": {
+      "status": "untested"
+    },
+    "idea_ids": [
+      "IDEA-000006",
+      "IDEA-000017"
+    ],
+    "testing": "untested",
+    "changes": [],
+    "legacy_blob": "583bf38ed7c536e757acd4468c3d34829bda0df4",
+    "issues": [
+      43,
+      49
+    ]
+  },
+  {
+    "id": "FEAT-000006",
+    "title": "Archive input and storage safeguards",
+    "lifecycle_status": "implemented",
+    "implementation_status": "implemented",
+    "original_lifecycle": "implemented",
+    "original_testing": {
+      "status": "untested"
+    },
+    "idea_ids": [
+      "IDEA-000008",
+      "IDEA-000009",
+      "IDEA-000017",
+      "IDEA-000028"
+    ],
+    "testing": "untested",
+    "changes": [],
+    "legacy_blob": "08c0a8894bbe726ce91fbb624da64ffbb16ef10a",
+    "issues": [
+      44,
+      50,
+      59
+    ]
+  },
+  {
+    "id": "FEAT-000007",
+    "title": "Copyable two-version adopter walkthrough",
+    "lifecycle_status": "implemented",
+    "implementation_status": "implemented",
+    "original_lifecycle": "verified",
+    "original_testing": {
+      "status": "passed",
+      "scope": "Pinned integration candidate",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+    },
+    "idea_ids": [
+      "IDEA-000011",
+      "IDEA-000020",
+      "IDEA-000028"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical verification retained; current verification not asserted",
+      "Original testing details preserved in legacy record"
+    ],
+    "legacy_blob": "68e160da0cde32627190174e05f77b9436e6f551",
+    "issues": [
+      36,
+      37,
+      59
+    ]
+  },
+  {
+    "id": "FEAT-000008",
+    "title": "Cross-platform retained evidence replay",
+    "lifecycle_status": "implemented",
+    "implementation_status": "implemented",
+    "original_lifecycle": "verified",
+    "original_testing": {
+      "status": "passed",
+      "scope": "Pinned integration candidate",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+    },
+    "idea_ids": [
+      "IDEA-000009",
+      "IDEA-000012",
+      "IDEA-000019",
+      "IDEA-000029",
+      "IDEA-000033"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical verification retained; current verification not asserted",
+      "Original testing details preserved in legacy record"
+    ],
+    "legacy_blob": "f7c60483ab91e5fae3ce1b62f248d10735348d92",
+    "issues": [
+      2,
+      18,
+      30,
+      32,
+      34,
+      42,
+      45,
+      38,
+      40,
+      58
+    ]
+  },
+  {
+    "id": "FEAT-000009",
+    "title": "Six-lane Test Vault catalog",
+    "lifecycle_status": "implemented",
+    "implementation_status": "implemented",
+    "original_lifecycle": "verified",
+    "original_testing": {
+      "status": "passed",
+      "scope": "Pinned integration candidate",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+    },
+    "idea_ids": [
+      "IDEA-000002",
+      "IDEA-000016",
+      "IDEA-000029",
+      "IDEA-000031"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical verification retained; current verification not asserted",
+      "Original testing details preserved in legacy record"
+    ],
+    "legacy_blob": "d4b7fa01f1184d822a2a115038bb8c5577349cf9",
+    "issues": [
+      1,
+      10,
+      12,
+      13,
+      14,
+      19,
+      33,
+      39,
+      53,
+      58
+    ]
+  },
+  {
+    "id": "FEAT-000010",
+    "title": "Pinned producer build and MCP compatibility",
+    "lifecycle_status": "implemented",
+    "implementation_status": "implemented",
+    "original_lifecycle": "verified",
+    "original_testing": {
+      "status": "passed",
+      "scope": "Pinned integration candidate",
+      "source_sha": "0ff057ce08bf20a45da6154000417c02652418c2",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/44647713993/attempts/1"
+    },
+    "idea_ids": [
+      "IDEA-000001",
+      "IDEA-000006",
+      "IDEA-000011",
+      "IDEA-000018"
+    ],
+    "testing": "untested",
+    "changes": [
+      "Historical verification retained; current verification not asserted",
+      "Original testing details preserved in legacy record"
+    ],
+    "legacy_blob": "62127f4b8677eebcde40a4195028a97c255f8d39",
+    "issues": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      11,
+      16,
+      20,
+      28,
+      31,
+      43,
+      54
+    ]
+  }
+]
