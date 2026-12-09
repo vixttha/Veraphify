@@ -1,0 +1,29 @@
+{
+  "archived_indexes": {},
+  "changed_upstream_paths": [
+    "DISTRIBUTION-MANIFEST.json",
+    "LIBRARY-AGENT-GUIDE.md",
+    "README.md",
+    "docs/ADOPTION.md",
+    "docs/PRODUCT-SCOPE-LOCK.md",
+    "tests/test_adopter_profiles.py",
+    "tests/test_hardening.py",
+    "tests/test_library.py",
+    "tests/test_modularity_contract.py",
+    "tools/adopter.py",
+    "tools/library.py"
+  ],
+  "custom_paths": [],
+  "library_root": ".",
+  "manifest_sha256": "c1a5ce5626d35bac75690944dcd61399c28aa490747bf36bd52334f75d556c84",
+  "predecessor": "3bdb1d80ad4d36dc4956d4547338e76b23eb90dc",
+  "previous_source": "1b19e2b6f64cd93134a82fb0d599c450e9e62abf",
+  "profile": "full",
+  "record_bytes_preserved": true,
+  "records": {
+    "features": 44,
+    "ideas": 41
+  },
+  "source_commit": "9e0308b01b1276869eeb3021b748da3677ff4ce5",
+  "source_release": "https://github.com/vixttha/Provenistem/releases/tag/v0.0.2.32"
+}
