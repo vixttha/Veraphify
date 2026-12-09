@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  VERAPHIFY_VAULT_SHA: 9cd93f72ab18655758585ccbb047e69fbfec1d13
+  VERAPHIFY_VAULT_SHA: 6913bf172a96da044d6b257da5f40ee573e5dde4
   VERAPHIFY_PRODUCT_SHA: ${{ github.sha }}
   VERAPHIFY_EXPECTED_VERSION: v0.0.9.2
   VERAPHIFY_PRODUCT_ROOT: ${{ github.workspace }}/product-under-test
@@ -77,24 +77,8 @@ jobs:
           done
           test "$(node "$VERAPHIFY_PRODUCT_ROOT/veraphifiy.mjs" --version)" = "$VERAPHIFY_EXPECTED_VERSION"
           node "$VERAPHIFY_PRODUCT_ROOT/veraphifiy.mjs" --help
-      - name: Adapt the pinned existing Vault version assertion in the disposable checkout
-        shell: bash
-        run: |
-          test "$(git hash-object test-vault/python/test_builder.py)" = "acdf478363a16cd178adc42cc258432778f485fc"
-          python -B - <<'PYCODE'
-          import os
-          from pathlib import Path
-
-          path = Path("test-vault/python/test_builder.py")
-          original = path.read_bytes()
-          old = b'("v0.0.9", 1)'
-          expected = os.environ["VERAPHIFY_EXPECTED_VERSION"].encode("ascii")
-          if original.count(old) != 1:
-              raise SystemExit("Unexpected pinned version assertion")
-          path.write_bytes(original.replace(old, b'("' + expected + b'", 1)'))
-          PYCODE
-          git diff -- test-vault/python/test_builder.py
-          test "$(git hash-object test-vault/cases.md)" = "77dfdf58dc095129c029a2436714c387a4b42b67"
+      - name: Confirm unchanged existing case catalog
+        run: test "$(git hash-object test-vault/cases.md)" = "77dfdf58dc095129c029a2436714c387a4b42b67"
       - name: Run the documented adopter walkthrough
         working-directory: product-under-test
         run: |
