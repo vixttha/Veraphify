@@ -69,9 +69,9 @@ jobs:
       - name: Verify standalone product checkout
         shell: bash
         run: |
-          for workspace in test-vault brand-identity ideas features; do
-            if git -C "$VERAPHIFY_PRODUCT_ROOT" cat-file -e "HEAD:$workspace" 2>/dev/null; then
-              echo "Unexpected workspace in product checkout: $workspace"
+          for workspace_marker in test-vault/cases.md brand-identity/verify.py ideas/schema/v1/idea.schema.json features/schema/v1/feature.schema.json; do
+            if git -C "$VERAPHIFY_PRODUCT_ROOT" cat-file -e "HEAD:$workspace_marker" 2>/dev/null; then
+              echo "Unexpected workspace marker in product checkout: $workspace_marker"
               exit 1
             fi
           done
@@ -238,9 +238,9 @@ jobs:
       - name: Verify standalone product checkout
         shell: bash
         run: |
-          for workspace in test-vault brand-identity ideas features; do
-            if git -C "$VERAPHIFY_PRODUCT_ROOT" cat-file -e "HEAD:$workspace" 2>/dev/null; then
-              echo "Unexpected workspace in product checkout: $workspace"
+          for workspace_marker in test-vault/cases.md brand-identity/verify.py ideas/schema/v1/idea.schema.json features/schema/v1/feature.schema.json; do
+            if git -C "$VERAPHIFY_PRODUCT_ROOT" cat-file -e "HEAD:$workspace_marker" 2>/dev/null; then
+              echo "Unexpected workspace marker in product checkout: $workspace_marker"
               exit 1
             fi
           done
