@@ -179,11 +179,12 @@ class BuilderTests(unittest.TestCase):
         pins = ("--source", self.source, "--archive-sha256", summary["archive_sha256"])
         verified = self.archive_command("verify", archive, *pins, project=project)
         self.succeeds(verified)
-        self.assertEqual(json.loads(verified.stdout), summary)
+        self.assertEqual(json.loads(verified.stdout), dict(summary, **({"verification": "source_and_archive_pinned"} if "verification" in summary else {})))
         looked_up = self.archive_command("lookup", archive, *pins, "--feature", FEATURE, project=alias)
         self.succeeds(looked_up)
         self.assertEqual(json.loads(looked_up.stdout), {
-            **summary, "feature": FEATURE, "citations": [{"path": "src/feature.py", "line": 3}],
+            **summary, **({"verification": "source_and_archive_pinned", "citation_coordinates": {"line": "git-lf-one-based", "producer_line": "python-splitlines-one-based-when-different"}} if "verification" in summary else {}),
+            "feature": FEATURE, "citations": [{"path": "src/feature.py", "line": 3}],
         })
 
         rejected_archive = self.root / "rejected archive"
@@ -324,7 +325,7 @@ class BuilderTests(unittest.TestCase):
                              (project, version, source))
             self.assertEqual(looked_up["citations"], [{"path": "src/feature.py", "line": line}])
             self.assertEqual(looked_up["archive_sha256"], digest)
-            self.assertEqual((looked_up["veraphifiy_version"], looked_up["format"]), (os.environ.get("VERAPHIFY_EXPECTED_VERSION", "v0.0.9"), 1))
+            self.assertEqual((looked_up["veraphifiy_version"], looked_up["format"]), (os.environ.get("VERAPHIFY_EXPECTED_VERSION", "v0.0.9"), int(os.environ.get("VERAPHIFY_EXPECTED_FORMAT", "1"))))
             self.assertEqual(result("verify", version)["graph_sha256"], looked_up["graph_sha256"])
 
         missing = call("verify", "v1.2.0")
@@ -422,7 +423,7 @@ class BuilderTests(unittest.TestCase):
         verified = self.archive_command("verify", archive, "--source", self.source,
                                         "--archive-sha256", result["archive_sha256"], project=alias)
         self.succeeds(verified)
-        self.assertEqual(json.loads(verified.stdout), result)
+        self.assertEqual(json.loads(verified.stdout), dict(result, **({"verification": "source_and_archive_pinned"} if "verification" in result else {})))
         wrong_digest = self.archive_command("verify", archive, "--archive-sha256", "0" * 64, project=alias)
         self.assertNotEqual(wrong_digest.returncode, 0)
         self.assertIn("Archive SHA-256 mismatch", wrong_digest.stderr)
