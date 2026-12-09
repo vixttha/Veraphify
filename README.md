@@ -2,7 +2,7 @@
 
 **Code memory for each project version.** Archive a project’s evidence graph and look up the exact Git commit, file, and line that implemented a feature in a selected version.
 
-**v0.0.9.1 — Product Reconciliation & Foundation (development checkpoint)** · [Product foundation](docs/product-foundation.md) · [Try the historical two-version walkthrough](https://github.com/vixttha/Veraphify/blob/66e822b56528c5f3e7b7730709d4b472ae2d5f1e/docs/adopter-walkthrough.md) · [Verification evidence](docs/verification.md) · [Release tracker](https://github.com/vixttha/Veraphify/issues/21)
+**v0.0.9.2 — Architecture & Product Independence (development checkpoint)** · [Architecture](docs/architecture.md) · [Product foundation (.9.1)](docs/product-foundation.md) · [Try the historical two-version walkthrough](https://github.com/vixttha/Veraphify/blob/66e822b56528c5f3e7b7730709d4b472ae2d5f1e/docs/adopter-walkthrough.md) · [Verification evidence](docs/verification.md) · [Release tracker](https://github.com/vixttha/Veraphify/issues/21)
 
 ## Quickstart
 
@@ -52,9 +52,9 @@ We use and support the open-source [Graphify project](https://github.com/Graphif
 
 ## Engineering ecosystem
 
-The [product foundation](docs/product-foundation.md) distinguishes runtime capabilities, independent engineering workspaces and evidence obligations. The current product archive format remains 1; the checkpoint is not a published release.
+The [architecture](docs/architecture.md) keeps runtime code in `lib/` and independent engineering workspaces on their own branches. The product archive format remains 1; this checkpoint is not a published release. The [v0.0.9.1 foundation](docs/product-foundation.md) is historical.
 
-[Owner-approved six architectural laws](ENGINEERING-LAWS.md) apply to this product. Standalone operation and owner authority remain unchanged. The product has no mandatory coordination-tool dependency.
+[Owner-approved six architectural laws](ENGINEERING-LAWS.md) apply to this product. Standalone operation and owner authority remain unchanged. The product has no mandatory coordination-tool dependency. Running the CLI requires neither a Test Vault nor a Brand Identity checkout.
 
 
 ## Owner-approved engineering ecosystem laws
