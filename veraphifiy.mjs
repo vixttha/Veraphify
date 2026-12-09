@@ -6,9 +6,10 @@ import {
   GRAPH_BYTES, PINNED_PRODUCER, RECEIPT_BYTES, implementationLocations, inspectEvidenceBytes,
   parseEvidenceObject, readBytes, repositoryPath, sha256,
 } from "./lib/inspect-evidence.mjs";
+import { discoverFeatures, navigateFeature, pageOptions, coordinates } from "./lib/navigation.mjs";
 
 const ARCHIVE_FORMAT = 2;
-const TOOL_VERSION = "v0.0.9.3";
+const TOOL_VERSION = "v0.0.9.4";
 const SOURCE_BYTES = 8 * 1024 * 1024;
 const ENTRY_BYTES = 40 * 1024 * 1024;
 const COMMIT = /^[a-f0-9]{40}$/;
@@ -134,7 +135,7 @@ function verifyEntry(entry, project, version) {
   const evidence = inspectEvidenceBytes(graph, receipt, entry.source, {
     repository: entry.project, producerVersion: PINNED_PRODUCER, sourceBlobs,
   });
-  return { evidence, summary: {
+  return { evidence, sourceBlobs, summary: {
     project: entry.project, version, source: entry.source, format: entry.format,
     source_modes: entry.format === 2 ? entry.source_modes : null,
     veraphifiy_version: TOOL_VERSION, producer: PINNED_PRODUCER,
@@ -190,7 +191,7 @@ function importVersion(options) {
   return { ...summary, archive_sha256: sha256(bytes), verification: "checkout_validated" };
 }
 
-function readVersion(command, { archive, project, version, feature, source, "archive-sha256": expectedDigest }) {
+function readVersion(command, { archive, project, version, feature, source, "archive-sha256": expectedDigest, query, limit, offset, change }) {
   if (source !== undefined && !COMMIT.test(source)) throw new Error("Expected source must be a full commit SHA");
   if (expectedDigest !== undefined && !DIGEST.test(expectedDigest)) {
     throw new Error("Expected archive digest must be a lowercase SHA-256");
@@ -204,25 +205,36 @@ function readVersion(command, { archive, project, version, feature, source, "arc
   }
   const digest = sha256(bytes);
   if (expectedDigest !== undefined && digest !== expectedDigest) throw new Error("Archive SHA-256 mismatch");
-  const { evidence, summary } = verifyEntry(parseEvidenceObject(bytes, "archive entry"), project, version);
+  const { evidence, sourceBlobs, summary } = verifyEntry(parseEvidenceObject(bytes, "archive entry"), project, version);
   if (source !== undefined && summary.source !== source) throw new Error("Archive source commit mismatch");
   const verification = source !== undefined && expectedDigest !== undefined ? "source_and_archive_pinned"
     : source !== undefined ? "source_pinned" : expectedDigest !== undefined ? "archive_pinned" : "integrity_only";
   const result = { ...summary, archive_sha256: digest, verification };
   if (command === "verify") return result;
+  if (command === "discover") return { ...result, ...discoverFeatures(evidence, query, pageOptions(limit, offset)) };
   if (!feature?.startsWith("feature:") || !evidence.nodes.has(feature)) {
     throw new Error("Feature is not present in the selected version");
   }
-  return { ...result, feature, citations: implementationLocations(evidence, feature),
-    citation_coordinates: { line: "git-lf-one-based", producer_line: "python-splitlines-one-based-when-different" } };
+  if (command === "lookup") return { ...result, feature, citations: implementationLocations(evidence, feature),
+    citation_coordinates: coordinates };
+  if (command === "brief" && (typeof change !== "string" || !change.trim() || change.length > 1000)) {
+    throw new Error("Brief requires --change with 1 to 1000 characters");
+  }
+  const { relationships, ...page } = navigateFeature(evidence, sourceBlobs, feature, pageOptions(limit, offset));
+  const context = { ...result, feature, citation_coordinates: coordinates, ...page,
+    evidence_kind: "extracted_relationships_not_test_results" };
+  return command === "navigate" ? { ...context, relationships }
+    : { ...context, requested_change: change, inspection_targets: relationships,
+        planning_basis: "Inspect these recorded relationships before proposing edits; completeness and behavior are not established." };
 }
 
-const usage = "Usage: node veraphifiy.mjs <import|verify|lookup> --archive DIR --project OWNER/REPO --version vX.Y.Z\n"
+const usage = "Usage: node veraphifiy.mjs <import|verify|lookup|discover|navigate|brief> --archive DIR --project OWNER/REPO --version vX.Y.Z\n"
   + "  import requires --source SHA --checkout DIR --evidence DIR\n"
-  + "  lookup requires --feature feature:ID\n"
+  + "  lookup, navigate and brief require --feature feature:ID; brief also requires --change TEXT\n"
+  + "  discover accepts --query TEXT; discover, navigate and brief accept --limit 1..200 and --offset N\n"
   + "  specify each option at most once\n"
   + "  project casing is ignored for selection; results keep the receipt spelling\n"
-  + "  verify and lookup accept --source SHA and --archive-sha256 HASH to check independently recorded pins\n"
+  + "  all read commands accept --source SHA and --archive-sha256 HASH to check independently recorded pins\n"
   + "  new archives record Git file modes (format 2); format 1 remains readable";
 
 try {
@@ -232,13 +244,16 @@ try {
   } else if (command === "--version") {
     console.log(TOOL_VERSION);
   } else {
-    if (!["import", "verify", "lookup"].includes(command)) throw new Error(usage);
+    if (!["import", "verify", "lookup", "discover", "navigate", "brief"].includes(command)) throw new Error(usage);
     const validOptions = {
       archive: { type: "string" }, project: { type: "string" }, version: { type: "string" },
       source: { type: "string" },
       ...(command === "import" ? { checkout: { type: "string" }, evidence: { type: "string" } } : {}),
       ...(command !== "import" ? { "archive-sha256": { type: "string" } } : {}),
-      ...(command === "lookup" ? { feature: { type: "string" } } : {}),
+      ...(["lookup", "navigate", "brief"].includes(command) ? { feature: { type: "string" } } : {}),
+      ...(["discover", "navigate", "brief"].includes(command) ? { limit: { type: "string" }, offset: { type: "string" } } : {}),
+      ...(command === "discover" ? { query: { type: "string" } } : {}),
+      ...(command === "brief" ? { change: { type: "string" } } : {}),
     };
     const { values, tokens } = parseArgs({ args, options: validOptions, tokens: true });
     const seen = new Set();

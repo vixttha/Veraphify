@@ -2,7 +2,7 @@ name: Veraphify public verification
 
 on:
   push:
-    branches: [main, work/veraphify-v0.0.9.3]
+    branches: [main, work/veraphify-v0.0.9.4]
   pull_request:
     branches: [main]
 
@@ -12,7 +12,7 @@ permissions:
 env:
   VERAPHIFY_VAULT_SHA: 194567b700799a70183a1aec44192d058e44fade
   VERAPHIFY_PRODUCT_SHA: ${{ github.sha }}
-  VERAPHIFY_EXPECTED_VERSION: v0.0.9.3
+  VERAPHIFY_EXPECTED_VERSION: v0.0.9.4
   VERAPHIFY_EXPECTED_FORMAT: '2'
   VERAPHIFY_PRODUCT_ROOT: ${{ github.workspace }}/product-under-test
 
@@ -81,6 +81,9 @@ jobs:
       - name: Test product archive integrity and overlapping publication
         shell: bash
         run: node --test "$VERAPHIFY_PRODUCT_ROOT/tests/archive-integrity.test.mjs"
+      - name: Verify bounded navigation against a pinned real adopter archive
+        shell: bash
+        run: node --test "$VERAPHIFY_PRODUCT_ROOT/tests/navigation.test.mjs"
       - name: Confirm unchanged existing case catalog
         run: test "$(git hash-object test-vault/cases.md)" = "77dfdf58dc095129c029a2436714c387a4b42b67"
       - name: Run the documented adopter walkthrough
@@ -237,6 +240,9 @@ jobs:
       - name: Test product archive integrity and overlapping publication
         shell: bash
         run: node --test "$VERAPHIFY_PRODUCT_ROOT/tests/archive-integrity.test.mjs"
+      - name: Verify bounded navigation against a pinned real adopter archive
+        shell: bash
+        run: node --test "$VERAPHIFY_PRODUCT_ROOT/tests/navigation.test.mjs"
       - name: Check native paths, exit codes, and evidence receipts
         shell: pwsh
         run: |
