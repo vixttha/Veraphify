@@ -1,0 +1,2602 @@
+{
+  "baseline": {
+    "catalog": "9fd31dee822f7aa324a43b7d3b6d2367e4c73648",
+    "product": "add4a029312c958a5e126990fc49e802c0112c27",
+    "version": "v0.0.9",
+    "provenistem": "v0.0.2.32"
+  },
+  "scope": "Bounded source and acceptance-criteria reconciliation. No new product feature, status promotion, issue closure, or release authorization.",
+  "counts": {
+    "ideas": 41,
+    "features": 44,
+    "issues": 78,
+    "feature_categories": {
+      "product": 21,
+      "documentation": 4,
+      "verification": 11,
+      "engineering_tool": 4,
+      "branding": 2,
+      "licensing": 1,
+      "distribution": 1
+    }
+  },
+  "ideas": [
+    {
+      "id": "IDEA-000001",
+      "title": "Graph-guided change planning",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.4",
+      "feature_links": [
+        "FEAT-000016"
+      ],
+      "finding": "Planning brief distinct from evidence retrieval; combine discovery path."
+    },
+    {
+      "id": "IDEA-000002",
+      "title": "Coverage across feature boundaries",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "verification",
+      "checkpoint": "v0.0.9.8",
+      "feature_links": [
+        "FEAT-000009",
+        "FEAT-000016",
+        "FEAT-000021",
+        "FEAT-000031",
+        "FEAT-000039"
+      ],
+      "finding": "Coverage across boundaries complements implementation brief, Vault expansion paused."
+    },
+    {
+      "id": "IDEA-000003",
+      "title": "Compare candidate and baseline graphs",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.5",
+      "feature_links": [
+        "FEAT-000017",
+        "FEAT-000043"
+      ],
+      "finding": "Compare two pinned snapshots; distinguish immutable storage from comparison."
+    },
+    {
+      "id": "IDEA-000004",
+      "title": "Measure graph-guided discovery",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "verification",
+      "checkpoint": "v0.0.9.8",
+      "feature_links": [
+        "FEAT-000037"
+      ],
+      "finding": "Benchmark measures benefit, not proof of correctness."
+    },
+    {
+      "id": "IDEA-000005",
+      "title": "Index graphs by project, branch, and version",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.4",
+      "feature_links": [
+        "FEAT-000017",
+        "FEAT-000044"
+      ],
+      "finding": "Single-version discovery first; broader indexing belongs with comparison."
+    },
+    {
+      "id": "IDEA-000006",
+      "title": "Feature-to-code-and-test navigation",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.4",
+      "feature_links": [
+        "FEAT-000005",
+        "FEAT-000018",
+        "FEAT-000044"
+      ],
+      "finding": "Existing implementation citations distinct from test/doc traversal."
+    },
+    {
+      "id": "IDEA-000007",
+      "title": "Reproducible document discovery",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.4",
+      "feature_links": [
+        "FEAT-000018"
+      ],
+      "finding": "Document discovery belongs with navigation, not README authoring."
+    },
+    {
+      "id": "IDEA-000008",
+      "title": "Detect Git-mode archive drift",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.3",
+      "feature_links": [
+        "FEAT-000003",
+        "FEAT-000019"
+      ],
+      "finding": "Mode-only drift is not byte drift; preserve old format."
+    },
+    {
+      "id": "IDEA-000009",
+      "title": "Publish evidence as one immutable unit",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.3",
+      "feature_links": [
+        "FEAT-000003",
+        "FEAT-000004",
+        "FEAT-000008",
+        "FEAT-000035",
+        "FEAT-000040"
+      ],
+      "finding": "One immutable unit; separate durable evidence and concurrent proof."
+    },
+    {
+      "id": "IDEA-000010",
+      "title": "Preserve evidence through repository renames",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.3",
+      "feature_links": [
+        "FEAT-000002",
+        "FEAT-000024"
+      ],
+      "finding": "Rename continuity needs stable identity/aliases, not slug-only substitution."
+    },
+    {
+      "id": "IDEA-000011",
+      "title": "Make a clean checkout enough to build and replay",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.7",
+      "feature_links": [
+        "FEAT-000001",
+        "FEAT-000007",
+        "FEAT-000033",
+        "FEAT-000034"
+      ],
+      "finding": "Clean checkout is adoption outcome; fixture and real proof distinct."
+    },
+    {
+      "id": "IDEA-000012",
+      "title": "Avoid stale source and misleading green checkout results",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "verification",
+      "checkpoint": "v0.0.9.3",
+      "feature_links": [
+        "FEAT-000008",
+        "FEAT-000011",
+        "FEAT-000017",
+        "FEAT-000027"
+      ],
+      "finding": "Exact source/run pins prevent stale green evidence."
+    },
+    {
+      "id": "IDEA-000013",
+      "title": "Separate version namespaces",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.3",
+      "feature_links": [
+        "FEAT-000002",
+        "FEAT-000027",
+        "FEAT-000028",
+        "FEAT-000043"
+      ],
+      "finding": "Finalized namespace distinct from development source revisions."
+    },
+    {
+      "id": "IDEA-000014",
+      "title": "Tie decisions to inspected evidence",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "verification",
+      "checkpoint": "v0.0.9.1",
+      "feature_links": [
+        "FEAT-000011",
+        "FEAT-000016",
+        "FEAT-000025",
+        "FEAT-000032"
+      ],
+      "finding": "Evidence informs decisions, not automatic authority."
+    },
+    {
+      "id": "IDEA-000015",
+      "title": "Support explicit public, local, and private execution modes",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.7",
+      "feature_links": [
+        "FEAT-000015",
+        "FEAT-000020",
+        "FEAT-000041"
+      ],
+      "finding": "Optional modes; independence, no public private data."
+    },
+    {
+      "id": "IDEA-000016",
+      "title": "Finish and retain the named Vault coverage",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "engineering_tool",
+      "checkpoint": "v0.0.9.8",
+      "feature_links": [
+        "FEAT-000009",
+        "FEAT-000021",
+        "FEAT-000026",
+        "FEAT-000030",
+        "FEAT-000031",
+        "FEAT-000039"
+      ],
+      "finding": "Retain existing Vault; freeze expansion."
+    },
+    {
+      "id": "IDEA-000017",
+      "title": "Harden citation and archive boundaries",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.3",
+      "feature_links": [
+        "FEAT-000005",
+        "FEAT-000006",
+        "FEAT-000038"
+      ],
+      "finding": "Archive/citation guard common to all future discovery."
+    },
+    {
+      "id": "IDEA-000018",
+      "title": "Recognize correct MCP failure categories",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "verification",
+      "checkpoint": "v0.0.9.7",
+      "feature_links": [
+        "FEAT-000010",
+        "FEAT-000021"
+      ],
+      "finding": "Producer protocol errors, not new Veraphify server."
+    },
+    {
+      "id": "IDEA-000019",
+      "title": "Make PR and release evidence independently reviewable",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "verification",
+      "checkpoint": "v0.0.9.9",
+      "feature_links": [
+        "FEAT-000008",
+        "FEAT-000011",
+        "FEAT-000022",
+        "FEAT-000035"
+      ],
+      "finding": "Exact release provenance, no premature release claim."
+    },
+    {
+      "id": "IDEA-000020",
+      "title": "Align the default README and its adoption trail",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "documentation",
+      "checkpoint": "v0.0.9.9",
+      "feature_links": [
+        "FEAT-000012",
+        "FEAT-000022",
+        "FEAT-000036"
+      ],
+      "finding": "README output only; no workspace copying."
+    },
+    {
+      "id": "IDEA-000021",
+      "title": "Finish the product artwork when approved",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "branding",
+      "checkpoint": "v0.0.9.9",
+      "feature_links": [
+        "FEAT-000013",
+        "FEAT-000023"
+      ],
+      "finding": "Draft inventory distinct from owner-approved final asset."
+    },
+    {
+      "id": "IDEA-000022",
+      "title": "Finish the reuse and contribution handoff",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "licensing",
+      "checkpoint": "v0.0.9.9",
+      "feature_links": [
+        "FEAT-000014",
+        "FEAT-000022"
+      ],
+      "finding": "Existing rights preserved; prospective transition needs authority."
+    },
+    {
+      "id": "IDEA-000023",
+      "title": "Make downstream adoption claims exact",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "verification",
+      "checkpoint": "v0.0.9.7",
+      "feature_links": [
+        "FEAT-000024",
+        "FEAT-000034"
+      ],
+      "finding": "Adopter proof must name actual tested behavior."
+    },
+    {
+      "id": "IDEA-000024",
+      "title": "Preserve release checks across workflow ref changes",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "verification",
+      "checkpoint": "v0.0.9.2",
+      "feature_links": [
+        "FEAT-000011",
+        "FEAT-000022",
+        "FEAT-000041"
+      ],
+      "finding": "Workflow ref changes must preserve legitimate PR validation; no added gates."
+    },
+    {
+      "id": "IDEA-000025",
+      "title": "Use retained evidence to recover a review session",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.4",
+      "feature_links": [
+        "FEAT-000035",
+        "FEAT-000044"
+      ],
+      "finding": "Recover session through exact archived evidence; no mandatory VIB."
+    },
+    {
+      "id": "IDEA-000026",
+      "title": "Keep the upstream Vault template separately reproducible",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "engineering_tool",
+      "checkpoint": "v0.0.9.2",
+      "feature_links": [
+        "FEAT-000026",
+        "FEAT-000041"
+      ],
+      "finding": "Separate Vault workspace from runtime; preserve pins."
+    },
+    {
+      "id": "IDEA-000027",
+      "title": "Make archive selection explicit at the command boundary",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.3",
+      "feature_links": [
+        "FEAT-000001",
+        "FEAT-000027",
+        "FEAT-000028"
+      ],
+      "finding": "Explicit selectors, no ambiguous archive selection."
+    },
+    {
+      "id": "IDEA-000028",
+      "title": "Give adopters the archive budget before graph generation",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.7",
+      "feature_links": [
+        "FEAT-000006",
+        "FEAT-000029",
+        "FEAT-000033"
+      ],
+      "finding": "Preflight and runtime share budget; documentation not preflight."
+    },
+    {
+      "id": "IDEA-000029",
+      "title": "Require complete runner verdicts for standalone replay",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "verification",
+      "checkpoint": "v0.0.9.8",
+      "feature_links": [
+        "FEAT-000008",
+        "FEAT-000030"
+      ],
+      "finding": "Complete runner verdict, not pass-line count."
+    },
+    {
+      "id": "IDEA-000030",
+      "title": "Prove the workflow on real downstream checkouts",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "verification",
+      "checkpoint": "v0.0.9.7",
+      "feature_links": [
+        "FEAT-000024",
+        "FEAT-000034"
+      ],
+      "finding": "Real downstream vs disposable fixture; no cross-repo writes."
+    },
+    {
+      "id": "IDEA-000031",
+      "title": "Prove that each named Vault assertion detects its intended regression",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "verification",
+      "checkpoint": "v0.0.9.8",
+      "feature_links": [
+        "FEAT-000031"
+      ],
+      "finding": "Prove intended guard with isolated negative; no expanded roster."
+    },
+    {
+      "id": "IDEA-000032",
+      "title": "Validate Provenistem records and evidence links from a clean checkout",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "engineering_tool",
+      "checkpoint": "v0.0.9.1",
+      "feature_links": [
+        "FEAT-000025",
+        "FEAT-000032"
+      ],
+      "finding": "Native catalog validation vs actual external evidence verification."
+    },
+    {
+      "id": "IDEA-000033",
+      "title": "Preserve replayable release evidence after artifact expiry",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "verification",
+      "checkpoint": "v0.0.9.7",
+      "feature_links": [
+        "FEAT-000035"
+      ],
+      "finding": "Distinguish exact replay from fresh reconstruction."
+    },
+    {
+      "id": "IDEA-000034",
+      "title": "Give integrators a versioned CLI and archive reference",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "documentation",
+      "checkpoint": "v0.0.9.4",
+      "feature_links": [
+        "FEAT-000036",
+        "FEAT-000044"
+      ],
+      "finding": "Reference is navigation support, not second CLI."
+    },
+    {
+      "id": "IDEA-000035",
+      "title": "Make producer and physical Git citation coordinates explicit",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.3",
+      "feature_links": [
+        "FEAT-000038"
+      ],
+      "finding": "Typed producer vs physical coordinate contract."
+    },
+    {
+      "id": "IDEA-000036",
+      "title": "Give each runtime an independently observable Veraphify job",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "verification",
+      "checkpoint": "v0.0.9.8",
+      "feature_links": [
+        "FEAT-000039"
+      ],
+      "finding": "Runtime jobs are proof, not customer feature; freeze expansion."
+    },
+    {
+      "id": "IDEA-000037",
+      "title": "Observe archive consistency while callers overlap",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "verification",
+      "checkpoint": "v0.0.9.3",
+      "feature_links": [
+        "FEAT-000040",
+        "FEAT-000043"
+      ],
+      "finding": "Concurrent final archive proof distinct from snapshot feature."
+    },
+    {
+      "id": "IDEA-000038",
+      "title": "Independent product and template workspaces",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.2",
+      "feature_links": [
+        "FEAT-000041"
+      ],
+      "finding": "Runtime independence; templates retained in own branches."
+    },
+    {
+      "id": "IDEA-000039",
+      "title": "Retain version-bound relationship discoveries",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.6",
+      "feature_links": [
+        "FEAT-000042"
+      ],
+      "finding": "Persistent discovery observations, not automatic verified claims."
+    },
+    {
+      "id": "IDEA-000040",
+      "title": "Preserve development graph snapshots separately",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.5",
+      "feature_links": [
+        "FEAT-000043"
+      ],
+      "finding": "Append-only development snapshots independent of final archives."
+    },
+    {
+      "id": "IDEA-000041",
+      "title": "Agent-ready discovery within one selected archive",
+      "lifecycle": "captured",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.4",
+      "feature_links": [
+        "FEAT-000044"
+      ],
+      "finding": "Bounded discovery inside one selected archive, no multi-version search prerequisite."
+    }
+  ],
+  "features": [
+    {
+      "id": "FEAT-000001",
+      "title": "Version archive CLI",
+      "lifecycle": "implemented",
+      "implementation": "implemented",
+      "category": "product",
+      "checkpoint": "v0.0.9.3",
+      "assessment": "source_present",
+      "finding": "CLI import/verify/lookup exists; exact-main fixture run absent; #47 identity and #36–37 adoption proof remain open."
+    },
+    {
+      "id": "FEAT-000002",
+      "title": "Canonical project and version identity",
+      "lifecycle": "implemented",
+      "implementation": "implemented",
+      "category": "product",
+      "checkpoint": "v0.0.9.3",
+      "assessment": "source_present",
+      "finding": "Lowercase key and exact version regex exist; #51 appears partly addressed, verify casing, rename and wrong project on current head."
+    },
+    {
+      "id": "FEAT-000003",
+      "title": "Immutable evidence import",
+      "lifecycle": "implemented",
+      "implementation": "implemented",
+      "category": "product",
+      "checkpoint": "v0.0.9.3",
+      "assessment": "source_present",
+      "finding": "Hard-link publication and byte-equal idempotent retry; concurrency and permissions not newly demonstrated."
+    },
+    {
+      "id": "FEAT-000004",
+      "title": "Independent source and archive pins",
+      "lifecycle": "implemented",
+      "implementation": "implemented",
+      "category": "product",
+      "checkpoint": "v0.0.9.3",
+      "assessment": "partial",
+      "finding": "Source and archive digest checks exist but external pins optional; distinguish integrity-only output from independent verification."
+    },
+    {
+      "id": "FEAT-000005",
+      "title": "Physical source citation readback",
+      "lifecycle": "implemented",
+      "implementation": "implemented",
+      "category": "product",
+      "checkpoint": "v0.0.9.3",
+      "assessment": "source_present",
+      "finding": "Physical line mapping and implementation lookup exist; #49 and #54 require exact regression."
+    },
+    {
+      "id": "FEAT-000006",
+      "title": "Archive input and storage safeguards",
+      "lifecycle": "implemented",
+      "implementation": "implemented",
+      "category": "product",
+      "checkpoint": "v0.0.9.3",
+      "assessment": "source_present",
+      "finding": "8 MiB source/40 MiB entry budgets, ordinary Git blobs, 0700/0600 creation; preexisting directories and platform semantics need proof."
+    },
+    {
+      "id": "FEAT-000007",
+      "title": "Copyable two-version adopter walkthrough",
+      "lifecycle": "implemented",
+      "implementation": "implemented",
+      "category": "documentation",
+      "checkpoint": "v0.0.9.7",
+      "assessment": "historical_evidence",
+      "finding": "Two-version walkthrough and exact older fixture run present; not current-head or real-adopter proof."
+    },
+    {
+      "id": "FEAT-000008",
+      "title": "Cross-platform retained evidence replay",
+      "lifecycle": "implemented",
+      "implementation": "implemented",
+      "category": "verification",
+      "checkpoint": "v0.0.9.3",
+      "assessment": "historical_evidence",
+      "finding": "Retained Ubuntu/Windows replay documented at 66e822b; attempt binding and artifact expiry gaps remain."
+    },
+    {
+      "id": "FEAT-000009",
+      "title": "Six-lane Test Vault catalog",
+      "lifecycle": "implemented",
+      "implementation": "implemented",
+      "category": "engineering_tool",
+      "checkpoint": "v0.0.9.8",
+      "assessment": "paused",
+      "finding": "Catalog exists; record states 206 cases at its pin; do not expand or claim current count without runner reconciliation."
+    },
+    {
+      "id": "FEAT-000010",
+      "title": "Pinned producer build and MCP compatibility",
+      "lifecycle": "implemented",
+      "implementation": "implemented",
+      "category": "product",
+      "checkpoint": "v0.0.9.7",
+      "assessment": "partial",
+      "finding": "Producer pinned through handoff profile; graph verifier exists. MCP is producer integration, not an implemented Veraphify MCP server."
+    },
+    {
+      "id": "FEAT-000011",
+      "title": "Exact-release evidence rule",
+      "lifecycle": "implemented",
+      "implementation": "implemented",
+      "category": "verification",
+      "checkpoint": "v0.0.9.1",
+      "assessment": "documented",
+      "finding": "Exact release evidence rule exists; not equivalent to release authorization or proof at main."
+    },
+    {
+      "id": "FEAT-000012",
+      "title": "Candidate README and reproducible verification guide",
+      "lifecycle": "implemented",
+      "implementation": "implemented",
+      "category": "documentation",
+      "checkpoint": "v0.0.9.9",
+      "assessment": "source_present",
+      "finding": "README and verification guide exist, but quickstart pins older 66e822b; clarify historical vs current proof."
+    },
+    {
+      "id": "FEAT-000013",
+      "title": "Brand inventory and approval checks",
+      "lifecycle": "implemented",
+      "implementation": "implemented",
+      "category": "branding",
+      "checkpoint": "v0.0.9.9",
+      "assessment": "source_present",
+      "finding": "Brand checks and workspace exist; #46/#52 unresolved and approved artwork not established."
+    },
+    {
+      "id": "FEAT-000014",
+      "title": "First-party MIT and imported notices",
+      "lifecycle": "implemented",
+      "implementation": "implemented",
+      "category": "licensing",
+      "checkpoint": "v0.0.9.9",
+      "assessment": "source_present",
+      "finding": "MIT and imported notices present; #80 prospective transition separate, preserve existing rights."
+    },
+    {
+      "id": "FEAT-000015",
+      "title": "Public and local operation",
+      "lifecycle": "implemented",
+      "implementation": "implemented",
+      "category": "product",
+      "checkpoint": "v0.0.9.7",
+      "assessment": "partial",
+      "finding": "Local CLI and public CI documented; current head lacks direct run, private mode separate."
+    },
+    {
+      "id": "FEAT-000016",
+      "title": "Graph-guided implementation brief",
+      "lifecycle": "proposed",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.4",
+      "assessment": "not_implemented",
+      "finding": "No graph-guided brief command; depends on grounded discovery and citation verification."
+    },
+    {
+      "id": "FEAT-000017",
+      "title": "Exact-ref comparison and graph discovery",
+      "lifecycle": "proposed",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.5",
+      "assessment": "not_implemented",
+      "finding": "No exact-ref compare command; build on .9.5 snapshots and .9.4 bounded discovery; avoid duplicate index."
+    },
+    {
+      "id": "FEAT-000018",
+      "title": "Feature code-to-test and document navigation",
+      "lifecycle": "proposed",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.4",
+      "assessment": "partial",
+      "finding": "Implementation lookup exists, no exposed test/document traversal; distinct from single-version feature enumeration."
+    },
+    {
+      "id": "FEAT-000019",
+      "title": "Git mode-aware archive drift checks",
+      "lifecycle": "proposed",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.3",
+      "assessment": "partial",
+      "finding": "Git ls-tree checks regular blob mode but archived entries keep path/bytes, not mode metadata. Preserve format-1 compatibility."
+    },
+    {
+      "id": "FEAT-000020",
+      "title": "Optional private execution mode",
+      "lifecycle": "proposed",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.7",
+      "assessment": "not_implemented",
+      "finding": "No dedicated private execution workflow; local use/private storage may already suffice. No private data on public runners."
+    },
+    {
+      "id": "FEAT-000021",
+      "title": "Remaining Vault adoption and protocol tests",
+      "lifecycle": "planned",
+      "implementation": "planned",
+      "category": "verification",
+      "checkpoint": "v0.0.9.8",
+      "assessment": "paused",
+      "finding": "Remaining adoption/protocol test proposals retained; do not promote new Vault cases."
+    },
+    {
+      "id": "FEAT-000022",
+      "title": "Canonical landing and release publication",
+      "lifecycle": "planned",
+      "implementation": "planned",
+      "category": "distribution",
+      "checkpoint": "v0.0.9.9",
+      "assessment": "partial",
+      "finding": "Default README exists; preview not final publication; owner approval remains required."
+    },
+    {
+      "id": "FEAT-000023",
+      "title": "Approved final artwork handoff",
+      "lifecycle": "planned",
+      "implementation": "planned",
+      "category": "branding",
+      "checkpoint": "v0.0.9.9",
+      "assessment": "not_implemented",
+      "finding": "No approved final artwork handoff established. Keep independent from runtime release unless owner requires it."
+    },
+    {
+      "id": "FEAT-000024",
+      "title": "Checkpoints and cross-project adoption record",
+      "lifecycle": "planned",
+      "implementation": "planned",
+      "category": "verification",
+      "checkpoint": "v0.0.9.7",
+      "assessment": "partial",
+      "finding": "Adopter records and history exist; scope and exact-source coverage vary. #90–91 context only."
+    },
+    {
+      "id": "FEAT-000025",
+      "title": "Standalone ideas and features library",
+      "lifecycle": "implemented",
+      "implementation": "implemented",
+      "category": "engineering_tool",
+      "checkpoint": "v0.0.9.1",
+      "assessment": "source_present",
+      "finding": "Provenistem .32 permanent branch contains 41 ideas/44 features, native validation needed at current revision."
+    },
+    {
+      "id": "FEAT-000026",
+      "title": "Standalone Lydite v0.0.4 template branch",
+      "lifecycle": "implemented",
+      "implementation": "implemented",
+      "category": "engineering_tool",
+      "checkpoint": "v0.0.9.2",
+      "assessment": "historical_evidence",
+      "finding": "Dedicated Lydite branch exists; preserve original pinned import, no expansion or deletion."
+    },
+    {
+      "id": "FEAT-000027",
+      "title": "Checkout-bound archive import",
+      "lifecycle": "implemented",
+      "implementation": "implemented",
+      "category": "product",
+      "checkpoint": "v0.0.9.3",
+      "assessment": "source_present",
+      "finding": "Checkout-bound Git blob read exists; historical #57 closure, no current negative run."
+    },
+    {
+      "id": "FEAT-000028",
+      "title": "Unambiguous archive CLI options",
+      "lifecycle": "implemented",
+      "implementation": "implemented",
+      "category": "product",
+      "checkpoint": "v0.0.9.3",
+      "assessment": "source_present",
+      "finding": "parseArgs tokens reject repeated options; #60 closed historically; rerun exact selectors."
+    },
+    {
+      "id": "FEAT-000029",
+      "title": "Documented archive source and input limits",
+      "lifecycle": "implemented",
+      "implementation": "implemented",
+      "category": "documentation",
+      "checkpoint": "v0.0.9.3",
+      "assessment": "source_present",
+      "finding": "README states 8 MiB budget, runtime enforces it; pre-generation estimator is FEAT-33."
+    },
+    {
+      "id": "FEAT-000030",
+      "title": "Standalone suite completion reconciliation",
+      "lifecycle": "implemented",
+      "implementation": "implemented",
+      "category": "verification",
+      "checkpoint": "v0.0.9.8",
+      "assessment": "paused",
+      "finding": "Suite completion reconciler exists; #53 remains open; existing harness repair only when needed."
+    },
+    {
+      "id": "FEAT-000031",
+      "title": "Vault assertions that isolate their failure condition",
+      "lifecycle": "proposed",
+      "implementation": "not_planned",
+      "category": "verification",
+      "checkpoint": "v0.0.9.8",
+      "assessment": "paused",
+      "finding": "Distinct intended-failure assertion quality; no new Vault case expansion."
+    },
+    {
+      "id": "FEAT-000032",
+      "title": "Read-only Provenistem inventory validation",
+      "lifecycle": "proposed",
+      "implementation": "not_planned",
+      "category": "engineering_tool",
+      "checkpoint": "v0.0.9.1",
+      "assessment": "partial",
+      "finding": "Native check and populated records exist; external exact-source path authenticity is not established by schema checks."
+    },
+    {
+      "id": "FEAT-000033",
+      "title": "Preflight an adopter map against the import budget",
+      "lifecycle": "proposed",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.7",
+      "assessment": "not_implemented",
+      "finding": "No preflight command; use same inventory accounting as importer, avoid divergent budget."
+    },
+    {
+      "id": "FEAT-000034",
+      "title": "Clean-checkout proof for downstream adopters",
+      "lifecycle": "proposed",
+      "implementation": "not_planned",
+      "category": "verification",
+      "checkpoint": "v0.0.9.7",
+      "assessment": "not_implemented",
+      "finding": "Historical fixture/adopter evidence is not current end-to-end real-adopter replay. Use public pinned fixture or already-authorized sources, no external writes."
+    },
+    {
+      "id": "FEAT-000035",
+      "title": "Replay evidence beyond the Actions artifact lifetime",
+      "lifecycle": "proposed",
+      "implementation": "not_planned",
+      "category": "verification",
+      "checkpoint": "v0.0.9.7",
+      "assessment": "partial",
+      "finding": "Fresh fixture recipe exists; exact expired bytes not guaranteed. Distinguish reconstruction from behavioral repeat."
+    },
+    {
+      "id": "FEAT-000036",
+      "title": "Versioned CLI and archive format reference",
+      "lifecycle": "proposed",
+      "implementation": "not_planned",
+      "category": "documentation",
+      "checkpoint": "v0.0.9.4",
+      "assessment": "partial",
+      "finding": "Help and walkthrough exist; no full versioned format and coordinate reference."
+    },
+    {
+      "id": "FEAT-000037",
+      "title": "Graph-guided discovery benchmark",
+      "lifecycle": "proposed",
+      "implementation": "not_planned",
+      "category": "verification",
+      "checkpoint": "v0.0.9.8",
+      "assessment": "not_implemented",
+      "finding": "No controlled benchmark established; optional measurement, not release gate."
+    },
+    {
+      "id": "FEAT-000038",
+      "title": "Typed citation coordinate contract",
+      "lifecycle": "proposed",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.3",
+      "assessment": "partial",
+      "finding": "Physical mapping exists; typed coordinate contract not exposed consistently, #49."
+    },
+    {
+      "id": "FEAT-000039",
+      "title": "First-party Veraphify mechanical proof across Lydite languages",
+      "lifecycle": "planned",
+      "implementation": "planned",
+      "category": "verification",
+      "checkpoint": "v0.0.9.8",
+      "assessment": "paused",
+      "finding": "14-language proof plan retained; frozen library, use only existing applicable cases."
+    },
+    {
+      "id": "FEAT-000040",
+      "title": "Concurrent archive publication and readback proof",
+      "lifecycle": "planned",
+      "implementation": "planned",
+      "category": "verification",
+      "checkpoint": "v0.0.9.3",
+      "assessment": "not_implemented",
+      "finding": "Atomic link source exists, no independent actual-overlap test established."
+    },
+    {
+      "id": "FEAT-000041",
+      "title": "Standalone runtime and scoped template consumption",
+      "lifecycle": "proposed",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.2",
+      "assessment": "partial",
+      "finding": "Main imports Test Vault parser and profile, 38 Vault/18 Brand files on main. PR #73 moves import to lib, not merged; inspect against current main."
+    },
+    {
+      "id": "FEAT-000042",
+      "title": "Relationship Discoveries library",
+      "lifecycle": "proposed",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.6",
+      "assessment": "not_implemented",
+      "finding": "Relationship Discoveries not exposed; #81–86 are requirements not six separate features."
+    },
+    {
+      "id": "FEAT-000043",
+      "title": "Append-only development graph snapshots",
+      "lifecycle": "proposed",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.5",
+      "assessment": "not_implemented",
+      "finding": "Archive key is project+version, conflicting same-version bytes rejected. History workspace is separate, not general snapshot CLI."
+    },
+    {
+      "id": "FEAT-000044",
+      "title": "Read-only single-version agent workflow",
+      "lifecycle": "proposed",
+      "implementation": "not_planned",
+      "category": "product",
+      "checkpoint": "v0.0.9.4",
+      "assessment": "partial",
+      "finding": "Lookup requires known feature ID; no enumerate/search workflow. README discovery marker does not prove archive navigation."
+    }
+  ],
+  "issues": [
+    {
+      "number": 1,
+      "title": "Fail Vault validation when a registered Graphify assertion disappears",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/1",
+      "updated_at": "2026-11-19T14:07:46Z",
+      "category": "vault_paused",
+      "records": [
+        "FEAT-000009",
+        "IDEA-000016"
+      ],
+      "checkpoints": [
+        "v0.0.9.8"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 2,
+      "title": "[Red Team] Retain the Graphify handoff files and Lydite verdict from public CI",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/2",
+      "updated_at": "2026-11-19T14:07:45Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000008",
+        "IDEA-000009",
+        "IDEA-000019",
+        "IDEA-000033"
+      ],
+      "checkpoints": [
+        "v0.0.9.3",
+        "v0.0.9.7",
+        "v0.0.9.9"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 3,
+      "title": "[Red Team] Bind the Graphify handoff receipt to both graph and provenance bytes",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/3",
+      "updated_at": "2026-11-19T14:04:39Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000003",
+        "IDEA-000009"
+      ],
+      "checkpoints": [
+        "v0.0.9.3"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 4,
+      "title": "[Red Team] Validate the Graphify source-root identity and inventory digests in Node",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/4",
+      "updated_at": "2026-11-19T14:04:43Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000010"
+      ],
+      "checkpoints": [
+        "v0.0.9.7"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 5,
+      "title": "[Red Team] Reject contradictory graph direction and duplicate logical edges",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/5",
+      "updated_at": "2026-11-19T14:04:45Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000010"
+      ],
+      "checkpoints": [
+        "v0.0.9.7"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 6,
+      "title": "[Red Team] Reject ambiguous or invalid UTF-8 Graphify JSON in the Node consumer",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/6",
+      "updated_at": "2026-11-19T14:04:41Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000010"
+      ],
+      "checkpoints": [
+        "v0.0.9.7"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 7,
+      "title": "[Red Team] Make Node and TypeScript reject malformed implementation citations",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/7",
+      "updated_at": "2026-11-19T14:04:44Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000010"
+      ],
+      "checkpoints": [
+        "v0.0.9.7"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 8,
+      "title": "[Red Team] Validate Graphify node label types and finite graph numbers",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/8",
+      "updated_at": "2026-11-19T14:04:51Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000010"
+      ],
+      "checkpoints": [
+        "v0.0.9.7"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 9,
+      "title": "[Red Team] Run the Graphify Vault on pull requests to its dedicated branch",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/9",
+      "updated_at": "2026-11-19T14:04:54Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000015",
+        "IDEA-000012",
+        "IDEA-000024"
+      ],
+      "checkpoints": [
+        "v0.0.9.2",
+        "v0.0.9.3",
+        "v0.0.9.7"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 10,
+      "title": "[Red Team] Reject contradictory terminal case outcomes in standalone run reconciliation",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/10",
+      "updated_at": "2026-11-19T14:04:52Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000009"
+      ],
+      "checkpoints": [
+        "v0.0.9.8"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 11,
+      "title": "[Red Team] Refuse invalid environment metadata before writing a passing handoff receipt",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/11",
+      "updated_at": "2026-11-19T14:04:47Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000010"
+      ],
+      "checkpoints": [
+        "v0.0.9.7"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 12,
+      "title": "[Red Team] Bind compile-time Vault cases to their intended TypeScript diagnostics",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/12",
+      "updated_at": "2026-11-19T14:04:50Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000009"
+      ],
+      "checkpoints": [
+        "v0.0.9.8"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 13,
+      "title": "[Blue Team] Reconcile available Graphify case results when a runner step fails",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/13",
+      "updated_at": "2026-11-19T14:07:47Z",
+      "category": "vault_paused",
+      "records": [
+        "FEAT-000009",
+        "IDEA-000016"
+      ],
+      "checkpoints": [
+        "v0.0.9.8"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 14,
+      "title": "Require terminal Go package success in standalone Vault reconciliation",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/14",
+      "updated_at": "2026-11-19T14:04:48Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000009",
+        "FEAT-000030",
+        "IDEA-000029"
+      ],
+      "checkpoints": [
+        "v0.0.9.8"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 15,
+      "title": "Complete and track the remaining Vault test proposals",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/15",
+      "updated_at": "2026-11-19T13:59:24Z",
+      "category": "vault_paused",
+      "records": [
+        "FEAT-000021",
+        "IDEA-000002",
+        "IDEA-000016"
+      ],
+      "checkpoints": [
+        "v0.0.9.8"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 16,
+      "title": "Use a stable UTF-8 rejection contract in the frozen-builder test",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/16",
+      "updated_at": "2026-11-19T13:57:36Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000010"
+      ],
+      "checkpoints": [
+        "v0.0.9.7"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 17,
+      "title": "[Purple Team] Use the canonical Veraphifiy repository in maintained evidence references",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/17",
+      "updated_at": "2026-11-19T14:07:38Z",
+      "category": "open_obligation",
+      "records": [
+        "IDEA-000010",
+        "FEAT-000002",
+        "FEAT-000024"
+      ],
+      "checkpoints": [
+        "v0.0.9.3",
+        "v0.0.9.7"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 18,
+      "title": "[Purple Team] Bind Graphify observer records to the run attempt that produced them",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/18",
+      "updated_at": "2026-11-19T14:07:51Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000008",
+        "IDEA-000012",
+        "IDEA-000019"
+      ],
+      "checkpoints": [
+        "v0.0.9.3",
+        "v0.0.9.9"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 19,
+      "title": "[Purple Team] Reject catalog case IDs that no Graphify runner will reconcile",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/19",
+      "updated_at": "2026-11-19T13:58:51Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000009"
+      ],
+      "checkpoints": [
+        "v0.0.9.8"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 20,
+      "title": "[Purple Team] Reject malformed source revisions in typed implementation navigation",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/20",
+      "updated_at": "2026-11-19T14:04:56Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000010",
+        "IDEA-000017"
+      ],
+      "checkpoints": [
+        "v0.0.9.3",
+        "v0.0.9.7"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 21,
+      "title": "Veraphify v0.0.9 — first-party release and Test Vault",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/21",
+      "updated_at": "2026-11-20T02:10:19Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000011",
+        "FEAT-000022",
+        "FEAT-000035",
+        "IDEA-000019",
+        "IDEA-000033"
+      ],
+      "checkpoints": [
+        "v0.0.9.1",
+        "v0.0.9.7",
+        "v0.0.9.9"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 22,
+      "title": "Put the approved Veraphify identity on the default README and About",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/22",
+      "updated_at": "2026-11-20T00:28:01Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000012",
+        "FEAT-000022",
+        "IDEA-000020"
+      ],
+      "checkpoints": [
+        "v0.0.9.9"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 23,
+      "title": "Reconcile the Veraphifiy naming decision with current branding records",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/23",
+      "updated_at": "2026-11-19T14:07:41Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000022",
+        "IDEA-000010"
+      ],
+      "checkpoints": [
+        "v0.0.9.3",
+        "v0.0.9.9"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 24,
+      "title": "Rebrand Test Vault workflow labels and coordinate any branch ref migration",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/24",
+      "updated_at": "2026-11-19T14:07:39Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000015",
+        "IDEA-000020",
+        "IDEA-000024"
+      ],
+      "checkpoints": [
+        "v0.0.9.2",
+        "v0.0.9.7",
+        "v0.0.9.9"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 25,
+      "title": "Document and verify Test Vault identifier compatibility through the rebrand",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/25",
+      "updated_at": "2026-11-19T14:07:40Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000022",
+        "IDEA-000010",
+        "IDEA-000020",
+        "IDEA-000024"
+      ],
+      "checkpoints": [
+        "v0.0.9.2",
+        "v0.0.9.3",
+        "v0.0.9.9"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 26,
+      "title": "Complete and verify the Veraphify logo and wordmark handoff",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/26",
+      "updated_at": "2026-11-20T00:34:50Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000013",
+        "FEAT-000023",
+        "IDEA-000021"
+      ],
+      "checkpoints": [
+        "v0.0.9.9"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 27,
+      "title": "Align the Branchwell adoption branch with Veraphifiy and clarify its CI coverage",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/27",
+      "updated_at": "2026-11-19T13:42:52Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000024",
+        "FEAT-000034",
+        "IDEA-000023",
+        "IDEA-000030"
+      ],
+      "checkpoints": [
+        "v0.0.9.7"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 28,
+      "title": "Distinguish invalid MCP node-selector types from valid no-match queries",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/28",
+      "updated_at": "2026-11-19T13:42:53Z",
+      "category": "vault_paused",
+      "records": [
+        "FEAT-000010",
+        "FEAT-000021",
+        "IDEA-000018"
+      ],
+      "checkpoints": [
+        "v0.0.9.7",
+        "v0.0.9.8"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 29,
+      "title": "[White Team] State reuse terms for Veraphify-authored code and tests",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/29",
+      "updated_at": "2026-11-20T00:18:48Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000014",
+        "FEAT-000022",
+        "IDEA-000022"
+      ],
+      "checkpoints": [
+        "v0.0.9.9"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 30,
+      "title": "Preserve exact Lydite case-plan bytes across Ubuntu and Windows checkouts",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/30",
+      "updated_at": "2026-11-19T13:57:32Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000008"
+      ],
+      "checkpoints": [
+        "v0.0.9.3"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 31,
+      "title": "Reject duplicate evidence in typed graph intake and citation lookup",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/31",
+      "updated_at": "2026-11-19T13:58:53Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000010",
+        "IDEA-000017"
+      ],
+      "checkpoints": [
+        "v0.0.9.3",
+        "v0.0.9.7"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 32,
+      "title": "Bind the published Vault verdict to tracked inputs and copied verifier modules",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/32",
+      "updated_at": "2026-11-19T13:53:41Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000008"
+      ],
+      "checkpoints": [
+        "v0.0.9.3"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 33,
+      "title": "Catch missing and invisible case rows in the copied Vault catalog parser",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/33",
+      "updated_at": "2026-11-19T13:53:47Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000009"
+      ],
+      "checkpoints": [
+        "v0.0.9.8"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 34,
+      "title": "Explain or handle Windows-only Vault reruns with a prior-attempt handoff",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/34",
+      "updated_at": "2026-11-19T14:04:57Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000008",
+        "FEAT-000011",
+        "IDEA-000012",
+        "IDEA-000019"
+      ],
+      "checkpoints": [
+        "v0.0.9.1",
+        "v0.0.9.3",
+        "v0.0.9.9"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 35,
+      "title": "Scope four-part checkpoints by repository and exact source revision",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/35",
+      "updated_at": "2026-11-19T14:07:36Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000024",
+        "IDEA-000013"
+      ],
+      "checkpoints": [
+        "v0.0.9.3",
+        "v0.0.9.7"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 36,
+      "title": "Provide a clean-checkout entry point for the Veraphifiy release",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/36",
+      "updated_at": "2026-11-19T21:52:13Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000001",
+        "FEAT-000007",
+        "FEAT-000015",
+        "IDEA-000011"
+      ],
+      "checkpoints": [
+        "v0.0.9.3",
+        "v0.0.9.7"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 37,
+      "title": "Prove feature navigation across two independently pinned project versions",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/37",
+      "updated_at": "2026-11-19T21:52:12Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000001",
+        "FEAT-000007",
+        "IDEA-000006",
+        "IDEA-000011"
+      ],
+      "checkpoints": [
+        "v0.0.9.3",
+        "v0.0.9.4",
+        "v0.0.9.7"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 38,
+      "title": "Preserve native failure logs at literal PowerShell paths",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/38",
+      "updated_at": "2026-11-19T13:53:44Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000008"
+      ],
+      "checkpoints": [
+        "v0.0.9.3"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 39,
+      "title": "[Full-stack audit] Make standalone Vault reconciliation reject failures outside the case catalog",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/39",
+      "updated_at": "2026-11-19T13:53:43Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000009"
+      ],
+      "checkpoints": [
+        "v0.0.9.8"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 40,
+      "title": "Make receipt extension matching consistent across runners",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/40",
+      "updated_at": "2026-11-19T13:53:45Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000008"
+      ],
+      "checkpoints": [
+        "v0.0.9.3"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 41,
+      "title": "[Integration audit] Correct the installed-file provenance for the adapted Lydite verifier",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/41",
+      "updated_at": "2026-11-19T13:53:40Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000014"
+      ],
+      "checkpoints": [
+        "v0.0.9.9"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 42,
+      "title": "[Red Team] Bind the public handoff to independently replayable source evidence",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/42",
+      "updated_at": "2026-11-19T13:57:37Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000003",
+        "FEAT-000004",
+        "FEAT-000008",
+        "IDEA-000009"
+      ],
+      "checkpoints": [
+        "v0.0.9.3"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 43,
+      "title": "[Red Team] Reject nonexistent source lines and non-code implementation citations",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/43",
+      "updated_at": "2026-11-19T13:57:35Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000005",
+        "FEAT-000010",
+        "IDEA-000017"
+      ],
+      "checkpoints": [
+        "v0.0.9.3",
+        "v0.0.9.7"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 44,
+      "title": "[Red Team] Enforce artifact read limits on the normal Vault replay path",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/44",
+      "updated_at": "2026-11-19T13:57:39Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000006",
+        "IDEA-000017"
+      ],
+      "checkpoints": [
+        "v0.0.9.3"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 45,
+      "title": "[Red Team] Keep PR-generated Vault receipts distinct from release evidence",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/45",
+      "updated_at": "2026-11-19T14:21:53Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000008",
+        "FEAT-000011",
+        "IDEA-000012",
+        "IDEA-000019",
+        "IDEA-000024"
+      ],
+      "checkpoints": [
+        "v0.0.9.1",
+        "v0.0.9.2",
+        "v0.0.9.3",
+        "v0.0.9.9"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 46,
+      "title": "[Red Team] Apply upstream brand-approval and PNG integrity checks before artwork handoff",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/46",
+      "updated_at": "2026-11-19T14:07:50Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000013",
+        "FEAT-000023",
+        "IDEA-000021"
+      ],
+      "checkpoints": [
+        "v0.0.9.9"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 47,
+      "title": "[Red Team] Bind version lookup to the selected project and archive identity",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/47",
+      "updated_at": "2026-11-19T14:21:54Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000001",
+        "FEAT-000002",
+        "FEAT-000004",
+        "IDEA-000013"
+      ],
+      "checkpoints": [
+        "v0.0.9.3"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 49,
+      "title": "[Red Team] Preserve physical Git line numbers in archived citations",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/49",
+      "updated_at": "2026-11-19T22:48:33Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000005",
+        "FEAT-000038",
+        "IDEA-000017",
+        "IDEA-000035"
+      ],
+      "checkpoints": [
+        "v0.0.9.3"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 50,
+      "title": "[Red Team] Give archived source blobs restrictive permissions by default",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/50",
+      "updated_at": "2026-11-19T22:48:32Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000006",
+        "IDEA-000017"
+      ],
+      "checkpoints": [
+        "v0.0.9.3"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 51,
+      "title": "[Red Team Dev] Use one repository casing policy for archive keys and verification",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/51",
+      "updated_at": "2026-11-19T23:48:53Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000002",
+        "IDEA-000010",
+        "IDEA-000017"
+      ],
+      "checkpoints": [
+        "v0.0.9.3"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 52,
+      "title": "Reject out-of-range palette indices in indexed brand PNGs",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/52",
+      "updated_at": "2026-11-19T23:49:15Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000013",
+        "FEAT-000023",
+        "IDEA-000021"
+      ],
+      "checkpoints": [
+        "v0.0.9.9"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 53,
+      "title": "Require a completed successful unittest run during Vault replay",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/53",
+      "updated_at": "2026-11-20T00:02:17Z",
+      "category": "vault_paused",
+      "records": [
+        "FEAT-000009",
+        "FEAT-000021",
+        "FEAT-000030",
+        "IDEA-000016",
+        "IDEA-000029"
+      ],
+      "checkpoints": [
+        "v0.0.9.8"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 54,
+      "title": "Require source-file links for inventoried evidence anchors",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/54",
+      "updated_at": "2026-11-20T00:02:16Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000010",
+        "FEAT-000018",
+        "IDEA-000006",
+        "IDEA-000017"
+      ],
+      "checkpoints": [
+        "v0.0.9.3",
+        "v0.0.9.4",
+        "v0.0.9.7"
+      ],
+      "disposition": "Existing linked obligation; inspect current evidence before closure."
+    },
+    {
+      "number": 57,
+      "title": "Bind archive import to the checkout explicitly selected by the caller",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/57",
+      "updated_at": "2026-11-20T01:47:21Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000001",
+        "FEAT-000027",
+        "IDEA-000027"
+      ],
+      "checkpoints": [
+        "v0.0.9.3"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 58,
+      "title": "Require successful PowerShell suite completion during standalone Vault replay",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/58",
+      "updated_at": "2026-11-20T01:47:22Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000008",
+        "FEAT-000009",
+        "FEAT-000030",
+        "IDEA-000029"
+      ],
+      "checkpoints": [
+        "v0.0.9.3",
+        "v0.0.9.8"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 59,
+      "title": "Document Veraphify's archive size limit before adopters build a map",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/59",
+      "updated_at": "2026-11-20T01:47:19Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000006",
+        "FEAT-000007",
+        "FEAT-000012",
+        "FEAT-000029",
+        "FEAT-000033",
+        "IDEA-000028"
+      ],
+      "checkpoints": [
+        "v0.0.9.3",
+        "v0.0.9.7",
+        "v0.0.9.9"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 60,
+      "title": "Reject conflicting CLI flags that select an archive or project version",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/60",
+      "updated_at": "2026-11-20T01:47:24Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000001",
+        "FEAT-000002",
+        "FEAT-000028",
+        "IDEA-000027"
+      ],
+      "checkpoints": [
+        "v0.0.9.3"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 61,
+      "title": "Allow dot-prefixed repository names in the Veraphify CLI",
+      "state": "closed",
+      "url": "https://github.com/vixttha/Veraphify/issues/61",
+      "updated_at": "2026-11-20T01:47:25Z",
+      "category": "historical_closed",
+      "records": [
+        "FEAT-000002"
+      ],
+      "checkpoints": [
+        "v0.0.9.3"
+      ],
+      "disposition": "Historical closed issue, retain evidence; current regression not independently replayed."
+    },
+    {
+      "number": 63,
+      "title": "Restore Brand Identity to its permanent branch and remove the workspace from main",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/63",
+      "updated_at": "2026-11-20T03:56:12Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000013",
+        "FEAT-000041"
+      ],
+      "checkpoints": [
+        "v0.0.9.2",
+        "v0.0.9.9"
+      ],
+      "disposition": "Corrective architecture; preserve brand evidence and approval under existing artwork records."
+    },
+    {
+      "number": 64,
+      "title": "Restore the Test Vault branch boundary and decouple the product CLI from test tooling",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/64",
+      "updated_at": "2026-11-20T04:47:20Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000041"
+      ],
+      "checkpoints": [
+        "v0.0.9.2"
+      ],
+      "disposition": "Corrective runtime decoupling; no Vault expansion."
+    },
+    {
+      "number": 65,
+      "title": "Consolidate Veraphify into one permanent Lydite-Test-Vault branch",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/65",
+      "updated_at": "2026-11-20T04:37:02Z",
+      "category": "vault_paused",
+      "records": [
+        "FEAT-000026",
+        "FEAT-000041"
+      ],
+      "checkpoints": [
+        "v0.0.9.2"
+      ],
+      "disposition": "Existing consolidation obligation; paused expansion."
+    },
+    {
+      "number": 66,
+      "title": "Publish Veraphify README output without merging the README HQ workspace",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/66",
+      "updated_at": "2026-11-20T03:55:51Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000012",
+        "FEAT-000041"
+      ],
+      "checkpoints": [
+        "v0.0.9.2",
+        "v0.0.9.9"
+      ],
+      "disposition": "Scoped README output; relates to existing documentation/release records."
+    },
+    {
+      "number": 67,
+      "title": "Keep the Provenistem idea and feature library on its permanent branch",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/67",
+      "updated_at": "2026-11-20T03:55:52Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000025",
+        "FEAT-000032",
+        "FEAT-000041"
+      ],
+      "checkpoints": [
+        "v0.0.9.1",
+        "v0.0.9.2"
+      ],
+      "disposition": "Existing owner branch rule; current catalog ref migration is separate."
+    },
+    {
+      "number": 68,
+      "title": "Prevent Graphify HQ template imports from landing on product main",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/68",
+      "updated_at": "2026-11-20T03:55:52Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000041"
+      ],
+      "checkpoints": [
+        "v0.0.9.2"
+      ],
+      "disposition": "Shared isolation incident; no cross-repository implementation."
+    },
+    {
+      "number": 69,
+      "title": "Enforce one permanent named branch for every adopted template",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/69",
+      "updated_at": "2026-11-20T04:33:45Z",
+      "category": "owner_decision",
+      "records": [
+        "FEAT-000041"
+      ],
+      "checkpoints": [
+        "v0.0.9.2"
+      ],
+      "disposition": "Owner rule context; no new enforcement authorization."
+    },
+    {
+      "number": 77,
+      "title": "Owner decision: ENGINEERING-ECOSYSTEM-LAWS-001 — six architectural laws",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/77",
+      "updated_at": "2026-11-24T06:08:51Z",
+      "category": "owner_decision",
+      "records": [
+        "FEAT-000041"
+      ],
+      "checkpoints": [
+        "v0.0.9.2"
+      ],
+      "disposition": "Authority record, not a product idea; existing ENGINEERING-LAWS.md remains authoritative."
+    },
+    {
+      "number": 80,
+      "title": "Plan prospective PolyForm Strict licensing transition — preserve existing rights",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/80",
+      "updated_at": "2026-11-24T14:36:05Z",
+      "category": "prospective_licensing",
+      "records": [
+        "FEAT-000014",
+        "FEAT-000022"
+      ],
+      "checkpoints": [
+        "v0.0.9.9"
+      ],
+      "disposition": "Prospective licensing review; do not rewrite historical rights or imply approval."
+    },
+    {
+      "number": 81,
+      "title": "Feature: permanent Relationship Discoveries library for version-bound Graphify findings",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/81",
+      "updated_at": "2026-11-26T01:07:54Z",
+      "category": "proposed_requirement",
+      "records": [
+        "FEAT-000042"
+      ],
+      "checkpoints": [
+        "v0.0.9.6"
+      ],
+      "disposition": "New proposed capability."
+    },
+    {
+      "number": 82,
+      "title": "RDL #81: define stable discovery identity, graph scope and cross-version matching",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/82",
+      "updated_at": "2026-11-26T01:07:15Z",
+      "category": "proposed_requirement",
+      "records": [
+        "FEAT-000042"
+      ],
+      "checkpoints": [
+        "v0.0.9.6"
+      ],
+      "disposition": "Identity and matching requirement."
+    },
+    {
+      "number": 83,
+      "title": "RDL #81: enforce transactional append-only revisions and concurrent writer recovery",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/83",
+      "updated_at": "2026-11-26T01:07:17Z",
+      "category": "proposed_requirement",
+      "records": [
+        "FEAT-000042",
+        "FEAT-000040"
+      ],
+      "checkpoints": [
+        "v0.0.9.3",
+        "v0.0.9.6"
+      ],
+      "disposition": "Concurrency and transaction requirement."
+    },
+    {
+      "number": 84,
+      "title": "RDL #81: separate provenance, verification, lifecycle and trusted evidence",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/84",
+      "updated_at": "2026-11-26T01:07:19Z",
+      "category": "proposed_requirement",
+      "records": [
+        "FEAT-000042",
+        "FEAT-000004",
+        "FEAT-000038"
+      ],
+      "checkpoints": [
+        "v0.0.9.3",
+        "v0.0.9.6"
+      ],
+      "disposition": "Independent evidence and epistemic state requirement."
+    },
+    {
+      "number": 85,
+      "title": "RDL #81: bound untrusted discovery ingestion, rendering and export",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/85",
+      "updated_at": "2026-11-26T01:07:20Z",
+      "category": "proposed_requirement",
+      "records": [
+        "FEAT-000042",
+        "FEAT-000006"
+      ],
+      "checkpoints": [
+        "v0.0.9.3",
+        "v0.0.9.6"
+      ],
+      "disposition": "Untrusted ingestion and safe export requirement."
+    },
+    {
+      "number": 86,
+      "title": "RDL #81: versioned interoperability contract and bounded discovery indexing",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/86",
+      "updated_at": "2026-11-26T01:07:22Z",
+      "category": "proposed_requirement",
+      "records": [
+        "FEAT-000042",
+        "FEAT-000036"
+      ],
+      "checkpoints": [
+        "v0.0.9.4",
+        "v0.0.9.6"
+      ],
+      "disposition": "Interoperability and bounded index requirement."
+    },
+    {
+      "number": 87,
+      "title": "Qualify shared adoption verifier beyond disposable single-version receipts",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/87",
+      "updated_at": "2026-11-26T01:07:24Z",
+      "category": "open_obligation",
+      "records": [
+        "FEAT-000008",
+        "FEAT-000024",
+        "FEAT-000034",
+        "FEAT-000035"
+      ],
+      "checkpoints": [
+        "v0.0.9.3",
+        "v0.0.9.7"
+      ],
+      "disposition": "Extend existing adopter proof and durable replay scope; also IDEA-000033 and FEAT-000035. No duplicate."
+    },
+    {
+      "number": 88,
+      "title": "Feature: append-only development graph snapshots, separate from finalized version archives",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/88",
+      "updated_at": "2026-11-27T11:53:22Z",
+      "category": "proposed_requirement",
+      "records": [
+        "FEAT-000043",
+        "FEAT-000017"
+      ],
+      "checkpoints": [
+        "v0.0.9.5"
+      ],
+      "disposition": "New proposed capability, separate from finalized archives."
+    },
+    {
+      "number": 89,
+      "title": "Agent-ready read-only workflow for the current Veraphify v0.0.9 installation",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/89",
+      "updated_at": "2026-11-30T06:51:05Z",
+      "category": "proposed_requirement",
+      "records": [
+        "FEAT-000044",
+        "FEAT-000018",
+        "FEAT-000036"
+      ],
+      "checkpoints": [
+        "v0.0.9.4"
+      ],
+      "disposition": "Bounded agent workflow for current v0.0.9; not multi-version search."
+    },
+    {
+      "number": 90,
+      "title": "Provenistem adoption record — historical feature reconciliation and comprehensive production evidence map",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/90",
+      "updated_at": "2026-11-30T16:38:55Z",
+      "category": "adopter_context",
+      "records": [
+        "FEAT-000024",
+        "FEAT-000034"
+      ],
+      "checkpoints": [
+        "v0.0.9.7"
+      ],
+      "disposition": "Adopter-side evidence only; also IDEA-000030 and FEAT-000034; no upstream implementation."
+    },
+    {
+      "number": 91,
+      "title": "Provenistem adoption lifecycle — accepted graph freeze, future synchronization and v0.0.3 readiness handoff",
+      "state": "open",
+      "url": "https://github.com/vixttha/Veraphify/issues/91",
+      "updated_at": "2026-11-30T16:38:41Z",
+      "category": "adopter_context",
+      "records": [
+        "FEAT-000024",
+        "FEAT-000043"
+      ],
+      "checkpoints": [
+        "v0.0.9.5",
+        "v0.0.9.7"
+      ],
+      "disposition": "Adopter freeze and synchronization decision only; no upstream release or change authorization."
+    }
+  ],
+  "architecture": [
+    {
+      "id": "A1",
+      "title": "Runtime coupled to Vault",
+      "assessment": "confirmed",
+      "source": "veraphifiy.mjs:5–9; test-vault/javascript/inspect-evidence.mjs:5–8",
+      "next": "Extract existing production parser/profile without copying whole test tooling; reuse PR #73 after rebasing/review; .9.2."
+    },
+    {
+      "id": "A2",
+      "title": "Workspace duplication",
+      "assessment": "confirmed",
+      "source": "main tree: 38 test-vault files, 18 brand-identity files",
+      "next": "Keep existing permanent refs and history; remove only redundant workspace copies in approved product candidate .9.2."
+    },
+    {
+      "id": "A3",
+      "title": "CI triggers target old branch names",
+      "assessment": "confirmed",
+      "source": "main:.github/workflows/test-vault.yml",
+      "next": "Align product and permanent Vault checkout pins/triggers without adding mandatory gates; .9.2."
+    },
+    {
+      "id": "A4",
+      "title": "Documentation parity is not runtime proof",
+      "assessment": "confirmed",
+      "source": "main:.github/workflows/engineering-laws.yml; docs/verification.md",
+      "next": "Keep six owner laws; reduce repeated generated prose only if exact parity remains; no new enforcement; .9.2/.9.9."
+    },
+    {
+      "id": "A5",
+      "title": "Independent pins optional",
+      "assessment": "confirmed",
+      "source": "veraphifiy.mjs:164–185",
+      "next": "Keep integrity-only mode useful but label trust boundary; do not force external services; .9.3."
+    },
+    {
+      "id": "A6",
+      "title": "Archive key cannot store multiple candidate SHAs",
+      "assessment": "confirmed",
+      "source": "veraphifiy.mjs:19–31,125–161",
+      "next": "Separate append-only snapshot namespace with backward compatibility; .9.5."
+    },
+    {
+      "id": "A7",
+      "title": "No feature enumeration",
+      "assessment": "confirmed",
+      "source": "veraphifiy.mjs:164–188",
+      "next": "Add bounded read-only discovery before broader graph comparison; .9.4."
+    },
+    {
+      "id": "A8",
+      "title": "Source-size and fixed producer constraints",
+      "assessment": "design_tradeoff",
+      "source": "veraphifiy.mjs:12–17,44–80; test-vault/javascript/inspect-evidence.mjs:5–8",
+      "next": "Keep safety limits; add transparent preflight and evaluate compatible producer versions; no unbounded ingestion; .9.7."
+    },
+    {
+      "id": "A9",
+      "title": "Old preview evidence not current main evidence",
+      "assessment": "confirmed",
+      "source": "README.md; docs/verification.md",
+      "next": "Preserve 66e822b historical proof and obtain exact candidate tests; no implied release; .9.9."
+    }
+  ],
+  "pipeline": [
+    {
+      "version": "v0.0.9.1",
+      "features": [
+        "FEAT-000011",
+        "FEAT-000025",
+        "FEAT-000032"
+      ],
+      "ideas": [
+        "IDEA-000014",
+        "IDEA-000032"
+      ]
+    },
+    {
+      "version": "v0.0.9.2",
+      "features": [
+        "FEAT-000026",
+        "FEAT-000041"
+      ],
+      "ideas": [
+        "IDEA-000024",
+        "IDEA-000026",
+        "IDEA-000038"
+      ]
+    },
+    {
+      "version": "v0.0.9.3",
+      "features": [
+        "FEAT-000001",
+        "FEAT-000002",
+        "FEAT-000003",
+        "FEAT-000004",
+        "FEAT-000005",
+        "FEAT-000006",
+        "FEAT-000008",
+        "FEAT-000019",
+        "FEAT-000027",
+        "FEAT-000028",
+        "FEAT-000029",
+        "FEAT-000038",
+        "FEAT-000040"
+      ],
+      "ideas": [
+        "IDEA-000008",
+        "IDEA-000009",
+        "IDEA-000010",
+        "IDEA-000012",
+        "IDEA-000013",
+        "IDEA-000017",
+        "IDEA-000027",
+        "IDEA-000035",
+        "IDEA-000037"
+      ]
+    },
+    {
+      "version": "v0.0.9.4",
+      "features": [
+        "FEAT-000016",
+        "FEAT-000018",
+        "FEAT-000036",
+        "FEAT-000044"
+      ],
+      "ideas": [
+        "IDEA-000001",
+        "IDEA-000005",
+        "IDEA-000006",
+        "IDEA-000007",
+        "IDEA-000025",
+        "IDEA-000034",
+        "IDEA-000041"
+      ]
+    },
+    {
+      "version": "v0.0.9.5",
+      "features": [
+        "FEAT-000017",
+        "FEAT-000043"
+      ],
+      "ideas": [
+        "IDEA-000003",
+        "IDEA-000040"
+      ]
+    },
+    {
+      "version": "v0.0.9.6",
+      "features": [
+        "FEAT-000042"
+      ],
+      "ideas": [
+        "IDEA-000039"
+      ]
+    },
+    {
+      "version": "v0.0.9.7",
+      "features": [
+        "FEAT-000007",
+        "FEAT-000010",
+        "FEAT-000015",
+        "FEAT-000020",
+        "FEAT-000024",
+        "FEAT-000033",
+        "FEAT-000034",
+        "FEAT-000035"
+      ],
+      "ideas": [
+        "IDEA-000011",
+        "IDEA-000015",
+        "IDEA-000018",
+        "IDEA-000023",
+        "IDEA-000028",
+        "IDEA-000030",
+        "IDEA-000033"
+      ]
+    },
+    {
+      "version": "v0.0.9.8",
+      "features": [
+        "FEAT-000009",
+        "FEAT-000021",
+        "FEAT-000030",
+        "FEAT-000031",
+        "FEAT-000037",
+        "FEAT-000039"
+      ],
+      "ideas": [
+        "IDEA-000002",
+        "IDEA-000004",
+        "IDEA-000016",
+        "IDEA-000029",
+        "IDEA-000031",
+        "IDEA-000036"
+      ]
+    },
+    {
+      "version": "v0.0.9.9",
+      "features": [
+        "FEAT-000012",
+        "FEAT-000013",
+        "FEAT-000014",
+        "FEAT-000022",
+        "FEAT-000023"
+      ],
+      "ideas": [
+        "IDEA-000019",
+        "IDEA-000020",
+        "IDEA-000021",
+        "IDEA-000022"
+      ]
+    }
+  ],
+  "missing_concepts": [
+    {
+      "concept": "Repository rename/transfer continuity",
+      "existing": [
+        "FEAT-000002",
+        "IDEA-000010"
+      ],
+      "action": "Expand design at .9.3, no new identity record."
+    },
+    {
+      "concept": "Integrity-only vs independently pinned verification",
+      "existing": [
+        "FEAT-000004",
+        "FEAT-000042",
+        "FEAT-000044"
+      ],
+      "action": "Explicit result semantics, no mandatory pin policy on ordinary read."
+    },
+    {
+      "concept": "Public/private archive handling and retention",
+      "existing": [
+        "FEAT-000006",
+        "FEAT-000020",
+        "FEAT-000035",
+        "FEAT-000043"
+      ],
+      "action": "Specify storage boundary, expiry and retention; no forced upload."
+    },
+    {
+      "concept": "Compatibility and source budget preflight",
+      "existing": [
+        "FEAT-000010",
+        "FEAT-000019",
+        "FEAT-000033",
+        "FEAT-000036"
+      ],
+      "action": "Document version compatibility and consistent budgets."
+    }
+  ],
+  "codecatch": {
+    "status": "blocked_identity",
+    "detail": "No identified repository or plugin; public exact-name search returned unrelated authentication-code utility and snippet-mining research. No CodeCatch execution or finding claimed."
+  },
+  "limitations": [
+    "Static product review, not reproduced defects or new product qualification.",
+    "Prior issue reconciliation reused; current issue titles/state and record associations checked. Comments and all historical runs not replayed.",
+    "Vault frozen, VIB paused; no cross-repo writes."
+  ]
+}

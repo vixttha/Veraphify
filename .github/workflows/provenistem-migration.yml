@@ -2,7 +2,7 @@ name: Provenistem migration validation
 
 on:
   push:
-    branches: [Provenistem-v0.0.2.23]
+    branches: [Provenistem-v0.0.2.23, Provenistem]
   workflow_dispatch:
 
 permissions:
@@ -25,3 +25,6 @@ jobs:
         run: python -B tools/library.py check
       - name: Verify migration preservation
         run: python -B migration/verify.py
+      - name: Check bounded reconciliation coverage
+        if: github.ref == 'refs/heads/Provenistem'
+        run: python -B -c "import json,pathlib; p=pathlib.Path('audit/2026-12-09/reconciliation.json'); a=json.loads(p.read_text(encoding='utf-8')); expected={f.stem for d in ('ideas','features') for f in pathlib.Path(d,'records').glob('*.json')}; rows=a['ideas']+a['features']; ids=[r['id'] for r in rows]; assert len(ids)==len(set(ids))==85 and set(ids)==expected; assert len(a['issues'])==len({r['number'] for r in a['issues']})==78; assert all(r['records'] and set(r['records'])<=expected for r in a['issues']); assert all(set(r['feature_links'])<=expected for r in a['ideas']); assert sorted(x for v in a['pipeline'] for x in v['features'])==sorted(r['id'] for r in a['features']); assert sorted(x for v in a['pipeline'] for x in v['ideas'])==sorted(r['id'] for r in a['ideas']); print('85 records, 78 issues and all pipeline assignments reconciled')"
