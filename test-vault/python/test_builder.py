@@ -323,7 +323,7 @@ class BuilderTests(unittest.TestCase):
                              (project, version, source))
             self.assertEqual(looked_up["citations"], [{"path": "src/feature.py", "line": line}])
             self.assertEqual(looked_up["archive_sha256"], digest)
-            self.assertEqual((looked_up["veraphifiy_version"], looked_up["format"]), ("v0.0.9", 1))
+            self.assertEqual((looked_up["veraphifiy_version"], looked_up["format"]), ("v0.0.9.1", 1))
             self.assertEqual(result("verify", version)["graph_sha256"], looked_up["graph_sha256"])
 
         missing = call("verify", "v1.2.0")

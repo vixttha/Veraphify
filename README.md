@@ -2,11 +2,11 @@
 
 **Code memory for each project version.** Archive a project’s evidence graph and look up the exact Git commit, file, and line that implemented a feature in a selected version.
 
-**v0.0.9 preview** · [Try the two-version walkthrough](https://github.com/vixttha/Veraphify/blob/66e822b56528c5f3e7b7730709d4b472ae2d5f1e/docs/adopter-walkthrough.md) · [Verification evidence](docs/verification.md) · [Release tracker](https://github.com/vixttha/Veraphify/issues/21)
+**v0.0.9.1 — Product Reconciliation & Foundation (development checkpoint)** · [Product foundation](docs/product-foundation.md) · [Try the historical two-version walkthrough](https://github.com/vixttha/Veraphify/blob/66e822b56528c5f3e7b7730709d4b472ae2d5f1e/docs/adopter-walkthrough.md) · [Verification evidence](docs/verification.md) · [Release tracker](https://github.com/vixttha/Veraphify/issues/21)
 
 ## Quickstart
 
-Use Git, Bash, and Node.js 24 to open the CLI at the tested preview commit.
+Use Git, Bash, and Node.js 24 to open the CLI. The following command selects the **historical v0.0.9 preview** checkout whose fixture evidence is documented below. To use this checkpoint, select its reviewed full commit instead. The CLI reports its own version with `--version`.
 
 ```bash
 git clone --no-checkout https://github.com/vixttha/Veraphify.git Veraphify-preview
@@ -38,7 +38,7 @@ Archive entries preserve the graph, receipt, and verified source bytes. Keep arc
 
 ## Verification
 
-The public Test Vault ran the documented walkthrough on Ubuntu. Separate Ubuntu and Windows jobs independently replayed both versions from the retained archive handoff. [Exact push run, attempt 1](https://github.com/vixttha/Veraphify/actions/runs/44644119066/attempts/1) · [Evidence and rerun instructions](docs/verification.md) · [Test Vault](https://github.com/vixttha/Veraphify/blob/66e822b56528c5f3e7b7730709d4b472ae2d5f1e/test-vault/README.md)
+At the historical v0.0.9 preview revision, the public Test Vault ran the documented walkthrough on Ubuntu. Separate Ubuntu and Windows jobs independently replayed both versions from the retained archive handoff. [Exact push run, attempt 1](https://github.com/vixttha/Veraphify/actions/runs/44644119066/attempts/1) · [Evidence and rerun instructions](docs/verification.md) · [Test Vault](https://github.com/vixttha/Veraphify/blob/66e822b56528c5f3e7b7730709d4b472ae2d5f1e/test-vault/README.md)
 
 ## License and attribution
 
@@ -51,6 +51,8 @@ Veraphify-authored code and tests are available under the [MIT license](https://
 We use and support the open-source [Graphify project](https://github.com/Graphify-Labs/graphify). Veraphify is developed and maintained independently of Graphify Labs.
 
 ## Engineering ecosystem
+
+The [product foundation](docs/product-foundation.md) distinguishes runtime capabilities, independent engineering workspaces and evidence obligations. The current product archive format remains 1; the checkpoint is not a published release.
 
 [Owner-approved six architectural laws](ENGINEERING-LAWS.md) apply to this product. Standalone operation and owner authority remain unchanged. The product has no mandatory coordination-tool dependency.
 
