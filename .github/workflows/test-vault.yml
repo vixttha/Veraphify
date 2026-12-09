@@ -2,7 +2,7 @@ name: Veraphify public verification
 
 on:
   push:
-    branches: [main, work/veraphify-v0.0.9.2]
+    branches: [main, work/veraphify-v0.0.9.3]
   pull_request:
     branches: [main]
 
@@ -10,9 +10,10 @@ permissions:
   contents: read
 
 env:
-  VERAPHIFY_VAULT_SHA: 6913bf172a96da044d6b257da5f40ee573e5dde4
+  VERAPHIFY_VAULT_SHA: 194567b700799a70183a1aec44192d058e44fade
   VERAPHIFY_PRODUCT_SHA: ${{ github.sha }}
-  VERAPHIFY_EXPECTED_VERSION: v0.0.9.2
+  VERAPHIFY_EXPECTED_VERSION: v0.0.9.3
+  VERAPHIFY_EXPECTED_FORMAT: '2'
   VERAPHIFY_PRODUCT_ROOT: ${{ github.workspace }}/product-under-test
 
 jobs:
@@ -77,6 +78,9 @@ jobs:
           done
           test "$(node "$VERAPHIFY_PRODUCT_ROOT/veraphifiy.mjs" --version)" = "$VERAPHIFY_EXPECTED_VERSION"
           node "$VERAPHIFY_PRODUCT_ROOT/veraphifiy.mjs" --help
+      - name: Test product archive integrity and overlapping publication
+        shell: bash
+        run: node --test "$VERAPHIFY_PRODUCT_ROOT/tests/archive-integrity.test.mjs"
       - name: Confirm unchanged existing case catalog
         run: test "$(git hash-object test-vault/cases.md)" = "77dfdf58dc095129c029a2436714c387a4b42b67"
       - name: Run the documented adopter walkthrough
@@ -230,6 +234,9 @@ jobs:
           done
           test "$(node "$VERAPHIFY_PRODUCT_ROOT/veraphifiy.mjs" --version)" = "$VERAPHIFY_EXPECTED_VERSION"
           node "$VERAPHIFY_PRODUCT_ROOT/veraphifiy.mjs" --help
+      - name: Test product archive integrity and overlapping publication
+        shell: bash
+        run: node --test "$VERAPHIFY_PRODUCT_ROOT/tests/archive-integrity.test.mjs"
       - name: Check native paths, exit codes, and evidence receipts
         shell: pwsh
         run: |

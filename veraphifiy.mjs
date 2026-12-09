@@ -7,8 +7,8 @@ import {
   parseEvidenceObject, readBytes, repositoryPath, sha256,
 } from "./lib/inspect-evidence.mjs";
 
-const ARCHIVE_FORMAT = 1;
-const TOOL_VERSION = "v0.0.9.2";
+const ARCHIVE_FORMAT = 2;
+const TOOL_VERSION = "v0.0.9.3";
 const SOURCE_BYTES = 8 * 1024 * 1024;
 const ENTRY_BYTES = 40 * 1024 * 1024;
 const COMMIT = /^[a-f0-9]{40}$/;
@@ -32,7 +32,7 @@ function entryPath(archive, project, version) {
 
 function readArchiveFile(path) {
   if (!lstatSync(path).isFile()) throw new Error("Archive entry must be a regular file");
-  return readBytes(path, ENTRY_BYTES);
+  return readBytes(path, ENTRY_BYTES, Infinity, { noFollow: true });
 }
 
 function git(checkout, args, env, maxBuffer = 32 * 1024) {
@@ -60,11 +60,12 @@ function readGitBlobs(checkout, commit, manifest) {
     throw new Error("Invalid source inventory");
   }
   const blobs = [];
+  const source_modes = [];
   let total = 0;
   for (const path of Object.keys(manifest).sort()) {
     if (!repositoryPath(path)) throw new Error("Invalid source path: " + path);
     const listing = git(checkout, ["ls-tree", "-r", "-z", "--full-tree", commit, "--", ":(literal)" + path], env);
-    const match = /^(100644|100755) blob ([a-f0-9]{40})\t([^\0]+)\0$/.exec(listing.toString("utf8"));
+    const match = /^(100644|100755) blob ([a-f0-9]{40})\t([^\0]+)\0$/.exec(new TextDecoder("utf-8", { fatal: true }).decode(listing));
     if (!match || match[3] !== path) throw new Error("Not an ordinary committed source file: " + path);
     const size = Number(git(checkout, ["cat-file", "-s", match[2]], env).toString().trim());
     if (!Number.isSafeInteger(size) || size < 0) throw new Error("Invalid Git blob size: " + path);
@@ -72,10 +73,12 @@ function readGitBlobs(checkout, commit, manifest) {
       throw new Error(`Source inventory exceeds the ${SOURCE_BYTES}-byte archive limit at ${path}. Build a smaller map.`);
     }
     const bytes = git(checkout, ["cat-file", "blob", match[2]], env, Math.max(1, size));
+    if (bytes.length !== size) throw new Error("Git blob size changed: " + path);
     total += bytes.length;
     blobs.push([path, bytes.toString("base64")]);
+    source_modes.push([path, match[1]]);
   }
-  return blobs;
+  return { blobs, source_modes };
 }
 
 function decodeBytes(value, budget) {
@@ -90,7 +93,7 @@ function decodeBytes(value, budget) {
 }
 
 function verifyEntry(entry, project, version) {
-  if (entry.format !== ARCHIVE_FORMAT || projectKey(entry.project) !== projectKey(project) || entry.version !== version ||
+  if (![1, ARCHIVE_FORMAT].includes(entry.format) || projectKey(entry.project) !== projectKey(project) || entry.version !== version ||
       !COMMIT.test(entry.source ?? "") || !Array.isArray(entry.blobs)) {
     throw new Error("Archive entry does not match the selected project and version");
   }
@@ -107,6 +110,22 @@ function verifyEntry(entry, project, version) {
     sourceBlobs.set(item[0], bytes);
     remaining -= bytes.length;
   }
+  if (entry.format === 1 && Object.hasOwn(entry, "source_modes")) {
+    throw new Error("Legacy archive cannot claim recorded source modes");
+  }
+  if (entry.format === 2) {
+    if (!Array.isArray(entry.source_modes) || entry.source_modes.length !== sourceBlobs.size) {
+      throw new Error("Invalid source mode inventory");
+    }
+    const modes = new Set();
+    for (const item of entry.source_modes) {
+      if (!Array.isArray(item) || item.length !== 2 || !sourceBlobs.has(item[0]) ||
+          modes.has(item[0]) || !["100644", "100755"].includes(item[1])) {
+        throw new Error("Invalid source mode inventory");
+      }
+      modes.add(item[0]);
+    }
+  }
   const inventory = parseEvidenceObject(receipt, "receipt.json").source_sha256;
   if (!inventory || Object.keys(inventory).length !== sourceBlobs.size ||
       [...sourceBlobs].some(([path, bytes]) => !Object.hasOwn(inventory, path) || sha256(bytes) !== inventory[path])) {
@@ -116,7 +135,8 @@ function verifyEntry(entry, project, version) {
     repository: entry.project, producerVersion: PINNED_PRODUCER, sourceBlobs,
   });
   return { evidence, summary: {
-    project: entry.project, version, source: entry.source, format: ARCHIVE_FORMAT,
+    project: entry.project, version, source: entry.source, format: entry.format,
+    source_modes: entry.format === 2 ? entry.source_modes : null,
     veraphifiy_version: TOOL_VERSION, producer: PINNED_PRODUCER,
     graph_sha256: evidence.digest, receipt_sha256: entry.receipt_sha256,
   } };
@@ -136,10 +156,10 @@ function importVersion(options) {
   const entry = {
     format: ARCHIVE_FORMAT, project: repository, version, source,
     graph: graph.toString("base64"), receipt: receipt.toString("base64"), receipt_sha256: sha256(receipt),
-    blobs: readGitBlobs(checkout, source, inventory),
+    ...readGitBlobs(checkout, source, inventory),
   };
-  const { summary } = verifyEntry(entry, project, version);
-  const bytes = Buffer.from(JSON.stringify(entry) + "\n");
+  let { summary } = verifyEntry(entry, project, version);
+  let bytes = Buffer.from(JSON.stringify(entry) + "\n");
   if (bytes.length > ENTRY_BYTES) throw new Error("Archive entry exceeds the total byte budget");
   mkdirSync(archive, { recursive: true, mode: 0o700 });
   const staging = mkdtempSync(join(archive, ".import-"));
@@ -151,14 +171,23 @@ function importVersion(options) {
       linkSync(staged, destination);
     } catch (error) {
       if (error.code !== "EEXIST") throw error;
-      if (!readArchiveFile(destination).equals(bytes)) {
-        throw new Error("An existing project version cannot be replaced");
+      const existing = readArchiveFile(destination);
+      if (!existing.equals(bytes)) {
+        // An exact format-1 retry remains idempotent. Do not rewrite history
+        // or imply that the legacy archive retained Git modes.
+        const { source_modes, ...legacy } = entry;
+        legacy.format = 1;
+        if (!existing.equals(Buffer.from(JSON.stringify(legacy) + "\n"))) {
+          throw new Error("An existing project version cannot be replaced");
+        }
+        ({ summary } = verifyEntry(legacy, project, version));
+        bytes = existing;
       }
     }
   } finally {
     rmSync(staging, { recursive: true, force: true });
   }
-  return { ...summary, archive_sha256: sha256(bytes) };
+  return { ...summary, archive_sha256: sha256(bytes), verification: "checkout_validated" };
 }
 
 function readVersion(command, { archive, project, version, feature, source, "archive-sha256": expectedDigest }) {
@@ -177,12 +206,15 @@ function readVersion(command, { archive, project, version, feature, source, "arc
   if (expectedDigest !== undefined && digest !== expectedDigest) throw new Error("Archive SHA-256 mismatch");
   const { evidence, summary } = verifyEntry(parseEvidenceObject(bytes, "archive entry"), project, version);
   if (source !== undefined && summary.source !== source) throw new Error("Archive source commit mismatch");
-  const result = { ...summary, archive_sha256: digest };
+  const verification = source !== undefined && expectedDigest !== undefined ? "source_and_archive_pinned"
+    : source !== undefined ? "source_pinned" : expectedDigest !== undefined ? "archive_pinned" : "integrity_only";
+  const result = { ...summary, archive_sha256: digest, verification };
   if (command === "verify") return result;
   if (!feature?.startsWith("feature:") || !evidence.nodes.has(feature)) {
     throw new Error("Feature is not present in the selected version");
   }
-  return { ...result, feature, citations: implementationLocations(evidence, feature) };
+  return { ...result, feature, citations: implementationLocations(evidence, feature),
+    citation_coordinates: { line: "git-lf-one-based", producer_line: "python-splitlines-one-based-when-different" } };
 }
 
 const usage = "Usage: node veraphifiy.mjs <import|verify|lookup> --archive DIR --project OWNER/REPO --version vX.Y.Z\n"
@@ -190,7 +222,8 @@ const usage = "Usage: node veraphifiy.mjs <import|verify|lookup> --archive DIR -
   + "  lookup requires --feature feature:ID\n"
   + "  specify each option at most once\n"
   + "  project casing is ignored for selection; results keep the receipt spelling\n"
-  + "  verify and lookup accept --source SHA and --archive-sha256 HASH to check independently recorded pins";
+  + "  verify and lookup accept --source SHA and --archive-sha256 HASH to check independently recorded pins\n"
+  + "  new archives record Git file modes (format 2); format 1 remains readable";
 
 try {
   const [command, ...args] = process.argv.slice(2);

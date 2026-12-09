@@ -2,7 +2,7 @@
 
 **Code memory for each project version.** Archive a project’s evidence graph and look up the exact Git commit, file, and line that implemented a feature in a selected version.
 
-**v0.0.9.2 — Architecture & Product Independence (development checkpoint)** · [Architecture](docs/architecture.md) · [Product foundation (.9.1)](docs/product-foundation.md) · [Try the historical two-version walkthrough](https://github.com/vixttha/Veraphify/blob/66e822b56528c5f3e7b7730709d4b472ae2d5f1e/docs/adopter-walkthrough.md) · [Verification evidence](docs/verification.md) · [Release tracker](https://github.com/vixttha/Veraphify/issues/21)
+**v0.0.9.3 — Archive & Evidence Integrity (development checkpoint)** · [Architecture](docs/architecture.md) · [Product foundation (.9.1)](docs/product-foundation.md) · [Try the historical two-version walkthrough](https://github.com/vixttha/Veraphify/blob/66e822b56528c5f3e7b7730709d4b472ae2d5f1e/docs/adopter-walkthrough.md) · [Verification evidence](docs/verification.md) · [Release tracker](https://github.com/vixttha/Veraphify/issues/21)
 
 ## Quickstart
 
@@ -34,7 +34,7 @@ Before building the evidence, keep the combined size of inventoried and cited Gi
 2. **Verify** the entry for that project and version. Store the source commit and archive SHA-256 from a trusted import separately. Pass them as `--source` and `--archive-sha256` to verify the exact entry.
 3. **Look up** a feature in that version. Pass the same trusted `--source` and `--archive-sha256` pins to `lookup`. Citations give one-based physical line numbers in the pinned Git source.
 
-Archive entries preserve the graph, receipt, and verified source bytes. Keep archives built from private repositories in private storage.
+Archive entries preserve the graph, receipt, and verified source bytes. Format 2 also records regular Git blob modes. `verify` and `lookup` distinguish integrity-only checks from supplied source and archive pins; pin provenance remains the caller's responsibility. Keep archives built from private repositories in private storage. On Windows use a directory with appropriate inherited ACLs; POSIX imports request 0700 directories and 0600 entries without changing existing directory permissions.
 
 ## Verification
 
@@ -52,7 +52,7 @@ We use and support the open-source [Graphify project](https://github.com/Graphif
 
 ## Engineering ecosystem
 
-The [architecture](docs/architecture.md) keeps runtime code in `lib/` and independent engineering workspaces on their own branches. The product archive format remains 1; this checkpoint is not a published release. The [v0.0.9.1 foundation](docs/product-foundation.md) is historical.
+The [architecture](docs/architecture.md) keeps runtime code in `lib/` and independent engineering workspaces on their own branches. New archives use format 2 with committed Git modes; format 1 remains readable and exact retries preserve its bytes. See [archive integrity](docs/archive-integrity.md). This checkpoint is not a published release. The [v0.0.9.1 foundation](docs/product-foundation.md) is historical.
 
 [Owner-approved six architectural laws](ENGINEERING-LAWS.md) apply to this product. Standalone operation and owner authority remain unchanged. The product has no mandatory coordination-tool dependency. Running the CLI requires neither a Test Vault nor a Brand Identity checkout.
 
