@@ -1,0 +1,78 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "befb043e8b0859e76b6eeae20b1178c1900f6d6e",
+  "title": "v0.0.9.5 Development Snapshots & Comparison",
+  "source_files": [
+    ".github/workflows/test-vault.yml",
+    "docs/development-snapshots.md",
+    "lib/archive.mjs",
+    "lib/compare.mjs",
+    "lib/snapshots.mjs",
+    "tests/build-snapshot-handoff.py",
+    "tests/replay-snapshot-handoff.mjs",
+    "tests/snapshots.test.mjs",
+    "veraphifiy.mjs"
+  ],
+  "features": [
+    {
+      "id": "development-snapshots",
+      "label": "Immutable development snapshot storage and discovery",
+      "implemented_in": [
+        {
+          "path": "lib/snapshots.mjs",
+          "anchor": "function importSnapshot(o){"
+        },
+        {
+          "path": "lib/snapshots.mjs",
+          "anchor": "function listSnapshots(o){"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "tests/snapshots.test.mjs",
+          "anchor": "test(\"G3: exact same-source conflicting and identical snapshot writers overlap\", {timeout:90000},async t=>{"
+        }
+      ],
+      "documented_in": [
+        {
+          "path": "docs/development-snapshots.md",
+          "anchor": "# Development snapshots and comparison — v0.0.9.5 candidate"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "lib/snapshots.mjs",
+          "anchor": "export function loadSnapshot(o){"
+        }
+      ]
+    },
+    {
+      "id": "exact-comparison",
+      "label": "Exact independently pinned evidence comparison",
+      "implemented_in": [
+        {
+          "path": "lib/compare.mjs",
+          "anchor": "export function compareCommand(args){"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "tests/snapshots.test.mjs",
+          "anchor": "test(\"G6: source inventory additions and removals are evidence scope, not repository deletions\",t=>{"
+        }
+      ],
+      "documented_in": [
+        {
+          "path": "docs/development-snapshots.md",
+          "anchor": "# Development snapshots and comparison — v0.0.9.5 candidate"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "lib/compare.mjs",
+          "anchor": "function inventory(v){"
+        }
+      ]
+    }
+  ]
+}

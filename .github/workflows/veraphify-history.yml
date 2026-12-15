@@ -128,3 +128,42 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python -B history/checkpoints/main-evidence.py
+
+  v95-evidence:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: befb043e8b0859e76b6eeae20b1178c1900f6d6e
+          path: v95-reader
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12'
+      - name: Transfer approved public evidence or verify retained bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if python -c 'import json,sys; sys.exit(0 if json.load(open("history/checkpoints/v0.0.9.5-evidence.json"))["materialized"] else 1)'; then
+            python -B history/checkpoints/v0.0.9.5-evidence.py offline v95-reader
+          else
+            kit="$RUNNER_TEMP/graphify-v95"
+            git init -q "$kit"
+            git -C "$kit" fetch -q --no-tags --depth=1 https://github.com/vixttha/Blender-Agent-Refinement-Toolkit.git 6af3c2025be3f51e02dca4e4502088c526aae6d1
+            git -C "$kit" checkout -q --detach FETCH_HEAD
+            test "$(git -C "$kit" rev-parse HEAD)" = "6af3c2025be3f51e02dca4e4502088c526aae6d1"
+            python -m pip install --require-hashes --no-cache-dir --only-binary=:all: --no-deps -r "$kit/versions/v0.0.8/requirements.txt"
+            python -B history/checkpoints/v0.0.9.5-evidence.py transfer v95-reader "$kit/versions/v0.0.8"
+          fi
