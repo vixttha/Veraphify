@@ -77,9 +77,9 @@ test("G1 G2 G4 G5 G6 G7: immutable identity, pins, review, root, index and expor
  assert.equal(ok(s.cmd("search","--query","second")).discoveries[0].id,ID2);
  const html=join(s.root,"index.html");ok(s.cmd("index","--format","html","--output",html));assert(!readFileSync(html,"utf8").includes("<script>"));
  const out=join(s.root,"export.json"),ex=ok(s.cmd("export",...sel,...s.flags(),"--output",out,"--include-evidence","yes"));
- const replay=()=>run(["discovery","verify-export","--project",project,"--input",out,"--export-sha256",ex.export_sha256,...s.flags().slice(2)]);
+ const replay=()=>run(["discovery","verify-export","--project",project,"--input",out,"--export-sha256",ex.export_sha256,"--root-sha256",ex.selected_root_sha256,...s.flags().slice(2)]);
  assert.equal(ok(replay()).focused.length,2);const original=readFileSync(out);writeFileSync(out,Buffer.concat([original,Buffer.from(" ")]));bad(replay(),/Export digest mismatch/);writeFileSync(out,original);
- const ref=join(s.root,"ref.json"),e=ok(s.cmd("export",...sel,...s.flags(),"--output",ref));assert.equal(ok(run(["discovery","verify-export","--project",project,"--input",ref,"--export-sha256",e.export_sha256,...s.flags().slice(2)])).verification,"reference_inventory_only");
+ const ref=join(s.root,"ref.json"),e=ok(s.cmd("export",...sel,...s.flags(),"--output",ref));assert.equal(ok(run(["discovery","verify-export","--project",project,"--input",ref,"--export-sha256",e.export_sha256,"--root-sha256",e.selected_root_sha256,...s.flags().slice(2)])).verification,"reference_inventory_only");
  const slot=join(s.dir(ID1),"00000005.json"),raw=readFileSync(slot);rmSync(slot);bad(s.cmd("verify","--id",ID1,"--revision",h,...s.flags(),"--root-manifest",mp,"--root-sha256",root),/inventory root mismatch/);writeFileSync(slot,raw);
  const invalid=record(project,"RD-"+"3".repeat(32),{...s.a,edges:[s.a.edges[0].slice().reverse()]},"reverse");bad(run(s.write(invalid)),/Missing directed edge/);
  const wrong=structuredClone(invalid);wrong.observation=s.a;wrong.observation={...s.a,citations:[{...s.a.citations[0],line_sha256:"0".repeat(64)}]};bad(run(s.write(wrong)),/Citation digest mismatch/);
