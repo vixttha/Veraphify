@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "repository": "vixttha/Veraphify",
+  "materialized": false,
+  "records": [
+    {
+      "version": "v0.0.9.3",
+      "source": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+      "run_id": 49480340353,
+      "attempt": 1,
+      "adapter_sha": "194567b700799a70183a1aec44192d058e44fade",
+      "artifact": {
+        "id": 16851042827,
+        "sha256": "2c414e6c929551d37bb6422b477dfb35936986630bd55f878d2f72279b5a3fa0",
+        "bytes": 11712
+      }
+    },
+    {
+      "version": "v0.0.9.4",
+      "source": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+      "run_id": 49486141757,
+      "attempt": 1,
+      "adapter_sha": "194567b700799a70183a1aec44192d058e44fade"
+    }
+  ]
+}

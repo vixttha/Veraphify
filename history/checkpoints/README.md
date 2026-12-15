@@ -20,3 +20,7 @@ The [public reconstruction job](https://github.com/vixttha/Veraphify/actions/run
 ## Subsequent integration — v0.0.9.3
 
 PR [#92](https://github.com/vixttha/Veraphify/pull/92) was fast-forward integrated at the exact original candidate SHA. The [actual main push run](https://github.com/vixttha/Veraphify/actions/runs/49480340353) passed all three public jobs. The [integration receipt](integrations/v0.0.9.3.json) binds the new main CI and separately downloaded, checksum-verified main fixture ZIP. The previous recovery-time inventory, original candidate ZIP, maps and pins remain unchanged. v0.0.9.4 is unmerged; no release is asserted.
+
+## Main-run evidence retention
+
+The integration receipt and actual main-run fixture ZIP are distinct from the original candidate evidence. The [main evidence inventory](main-evidence.json) and verification script retain both .9.3 and .9.4 main-run artifacts. During the bounded recovery stage, a read-only public runner obtains and verifies the exact public fixture ZIPs; the reviewed bytes are committed separately. Once materialized, replay uses committed bytes only and requires no Actions artifact download. This does not change any of the 56 maps or the earlier candidate artifacts.
