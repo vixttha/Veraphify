@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
   "baseline_catalog": "45763bc622e0afc637cfb0179a9cc27eaa08fc40",
-  "main": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+  "main": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
   "scope": "Evidence reconciliation only; no release membership, integration or issue closure asserted. Historical migration assertions freeze preexisting record status fields; append evidence and use current observation overlay rather than weaken migration verification.",
   "counts": {
     "ideas": 41,
@@ -34,7 +34,7 @@
       "run_id": 48295417694,
       "attempt": 1,
       "recorded_ci": "success",
-      "status": "integrated_main_verified",
+      "status": "integrated_ancestry_verified",
       "main_ci": {
         "run_id": 49480340353,
         "attempt": 1,
@@ -49,7 +49,14 @@
       "run_id": 48297623405,
       "attempt": 1,
       "recorded_ci": "success",
-      "status": "candidate_not_integrated"
+      "status": "integrated_main_verified",
+      "main_ci": {
+        "run_id": 49486141757,
+        "attempt": 1,
+        "event": "push",
+        "conclusion": "success",
+        "receipt": "https://github.com/vixttha/Veraphify/blob/5db70174cf2628e026b559be5e4b3f8cfa57d675/history/checkpoints/integrations/v0.0.9.4.json"
+      }
     }
   ],
   "ideas": [
@@ -358,10 +365,12 @@
       "id": "FEAT-000016",
       "title": "Graph-guided implementation brief",
       "checkpoint": "v0.0.9.4",
-      "checkpoint_state": "candidate_not_integrated",
+      "checkpoint_state": "integrated_main_verified",
       "observation": "Candidate brief returns caller-supplied change and pinned inspection targets; no patch generation or authority asserted. Scope is partial relative to proposed change traceability.",
       "source_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
-      "run_id": 48297623405
+      "run_id": 48297623405,
+      "main_run_id": 49486141757,
+      "integration_observation": "Actual main Ubuntu/Windows native tests passed caller-supplied change and bounded source-backed inspection targets. This is a read-only brief, not proposed patch generation or full change traceability."
     },
     {
       "id": "FEAT-000017",
@@ -374,10 +383,12 @@
       "id": "FEAT-000018",
       "title": "Feature code-to-test and document navigation",
       "checkpoint": "v0.0.9.4",
-      "checkpoint_state": "candidate_not_integrated",
+      "checkpoint_state": "integrated_main_verified",
       "observation": "Candidate real historical Provenistem archive verified implementation, test, documentation and change relations against retained source hashes.",
       "source_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
-      "run_id": 48297623405
+      "run_id": 48297623405,
+      "main_run_id": 49486141757,
+      "integration_observation": "Actual main native tests passed all four extracted source-backed relations on the pinned real Provenistem archive, including implementation, test and documentation paths and source hashes. Extracted test edges are not test execution proof."
     },
     {
       "id": "FEAT-000019",
@@ -524,10 +535,12 @@
       "id": "FEAT-000036",
       "title": "Versioned CLI and archive format reference",
       "checkpoint": "v0.0.9.4",
-      "checkpoint_state": "candidate_not_integrated",
+      "checkpoint_state": "integrated_main_verified",
       "observation": "Candidate versioned command, option, archive and coordinate reference is grounded by native navigation and integrity tests.",
       "source_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
-      "run_id": 48297623405
+      "run_id": 48297623405,
+      "main_run_id": 49486141757,
+      "integration_observation": "Integrated versioned CLI reference distinguishes setup, options, archive formats and physical versus producer coordinates. Actual main native navigation and integrity tests passed on Ubuntu and Windows."
     },
     {
       "id": "FEAT-000037",
@@ -592,10 +605,12 @@
       "id": "FEAT-000044",
       "title": "Read-only single-version agent workflow",
       "checkpoint": "v0.0.9.4",
-      "checkpoint_state": "candidate_not_integrated",
+      "checkpoint_state": "integrated_main_verified",
       "observation": "Candidate read-only single real adopter version passed discovery, exact pins, all four source-backed relations, wrong selector/pin and tamper controls; archive bytes unchanged. Not integrated or universal adoption.",
       "source_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
-      "run_id": 48297623405
+      "run_id": 48297623405,
+      "main_run_id": 49486141757,
+      "integration_observation": "Actual main run passed single-version real Provenistem v0.0.2.5 discovery, independently held source/archive pins, exact citations, wrong selector/pin, unknown feature and tamper rejection, and unchanged format-1 bytes on Ubuntu and Windows. No adopter writes or universal qualification."
     }
   ],
   "record_updates": [
@@ -1536,6 +1551,20 @@
     "receipt": "https://github.com/vixttha/Veraphify/blob/9ecc4fdb6d7777c726cb0820e8b88e533268c243/history/checkpoints/integrations/v0.0.9.3.json",
     "archive_commit": "9ecc4fdb6d7777c726cb0820e8b88e533268c243",
     "legacy_status_fields_preserved": true,
-    "next_candidate_integrated": false
+    "next_candidate_integrated": false,
+    "main_zip_retention_supplement": "https://github.com/vixttha/Veraphify/blob/5db70174cf2628e026b559be5e4b3f8cfa57d675/history/checkpoints/main-evidence.json"
+  },
+  "integration_v0_0_9_4": {
+    "pr": 93,
+    "source": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+    "previous_main": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+    "main_ci": 49486141757,
+    "receipt": "https://github.com/vixttha/Veraphify/blob/5db70174cf2628e026b559be5e4b3f8cfa57d675/history/checkpoints/integrations/v0.0.9.4.json",
+    "archive_commit": "5db70174cf2628e026b559be5e4b3f8cfa57d675",
+    "main_evidence_inventory": "https://github.com/vixttha/Veraphify/blob/5db70174cf2628e026b559be5e4b3f8cfa57d675/history/checkpoints/main-evidence.json",
+    "retained_main_zips": 2,
+    "original_candidate_zips_preserved": 3,
+    "legacy_status_fields_preserved": true,
+    "next_checkpoint_started": false
   }
 }

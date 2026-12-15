@@ -42,6 +42,13 @@
       "source_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
       "source_path": "tests/navigation.test.mjs",
       "receipt": "https://github.com/vixttha/Veraphify/actions/runs/48297623405"
+    },
+    {
+      "kind": "test",
+      "claim": "Actual main native tests passed all four extracted source-backed relations on the pinned real Provenistem archive, including implementation, test and documentation paths and source hashes. Extracted test edges are not test execution proof.",
+      "source_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+      "source_path": "tests/navigation.test.mjs",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/49486141757"
     }
   ],
   "testing": {

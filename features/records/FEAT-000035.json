@@ -51,6 +51,13 @@
       "source_sha": "003d4cec6efc034fcfe8f153f314541ee5e80aa0",
       "source_path": "history/checkpoints/recovery-receipt.json",
       "receipt": "https://github.com/vixttha/Veraphify/blob/003d4cec6efc034fcfe8f153f314541ee5e80aa0/history/checkpoints/recovery-receipt.json"
+    },
+    {
+      "kind": "audit",
+      "claim": "Both exact .9.3 and .9.4 main-run fixture ZIPs are retained in Git alongside the three original candidate ZIPs. Independent SHA-256/CRC/context/graph/source verification and Git blob identity matched. Broader after-expiry and adopter evidence remain future work.",
+      "source_sha": "5db70174cf2628e026b559be5e4b3f8cfa57d675",
+      "source_path": "history/checkpoints/main-evidence.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/5db70174cf2628e026b559be5e4b3f8cfa57d675/history/checkpoints/main-evidence.json"
     }
   ],
   "testing": {
