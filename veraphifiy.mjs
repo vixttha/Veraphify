@@ -2,6 +2,7 @@ import { parseArgs } from "node:util";
 import { TOOL_VERSION, requireIdentity, importVersion, readVersion } from "./lib/archive.mjs";
 import { snapshotCommand } from "./lib/snapshots.mjs";
 import { compareCommand } from "./lib/compare.mjs";
+import { discoveryCommand } from "./lib/discoveries.mjs";
 
 const usage = "Usage: node veraphifiy.mjs <import|verify|lookup|discover|navigate|brief> --archive DIR --project OWNER/REPO --version vX.Y.Z\n"
   + "  import requires --source SHA --checkout DIR --evidence DIR\n"
@@ -11,7 +12,7 @@ const usage = "Usage: node veraphifiy.mjs <import|verify|lookup|discover|navigat
   + "  project casing is ignored for selection; results keep the receipt spelling\n"
   + "  all read commands accept --source SHA and --archive-sha256 HASH to check independently recorded pins\n"
   + "  new archives record Git file modes (format 2); format 1 remains readable\n"
-  + "  snapshot <import|list|verify|discover|navigate> and compare: see docs/development-snapshots.md";
+  + "  snapshot <import|list|verify|discover|navigate> and compare: see docs/development-snapshots.md\n  discovery: see docs/relationship-discoveries.md";
 
 try {
   const [command, ...args] = process.argv.slice(2);
@@ -19,6 +20,8 @@ try {
     console.log(usage);
   } else if (command === "--version") {
     console.log(TOOL_VERSION);
+  } else if (command === "discovery") {
+    console.log(JSON.stringify(discoveryCommand(args)));
   } else if (command === "snapshot" || command === "compare") {
     console.log(JSON.stringify(command === "snapshot" ? snapshotCommand(args) : compareCommand(args)));
   } else {
