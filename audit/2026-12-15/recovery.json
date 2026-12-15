@@ -1521,11 +1521,17 @@
     },
     {
       "number": 92,
-      "disposition": ".9.3 exact candidate integration review, owner approval pending"
+      "disposition": "Merged by owner-approved exact fast-forward; actual main run passed. PR #92 is historical integration evidence.",
+      "disposition_at_recovery": ".9.3 exact candidate integration review, owner approval pending",
+      "current_state": "merged",
+      "merge_commit_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1"
     },
     {
       "number": 93,
-      "disposition": ".9.4 stacked draft; predecessor integration required"
+      "disposition": "Merged by owner-approved exact fast-forward; actual main run passed. PR #93 is historical integration evidence.",
+      "disposition_at_recovery": ".9.4 stacked draft; predecessor integration required",
+      "current_state": "merged",
+      "merge_commit_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad"
     }
   ],
   "limitations": [
@@ -1566,5 +1572,137 @@
     "original_candidate_zips_preserved": 3,
     "legacy_status_fields_preserved": true,
     "next_checkpoint_started": false
+  },
+  "current_inventory": {
+    "main": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+    "ordinary_issues": 78,
+    "open_issues": 46,
+    "closed_issues": 32,
+    "pull_requests": [
+      {
+        "number": 93,
+        "state": "merged",
+        "head": "work/veraphify-v0.0.9.4",
+        "base": "main",
+        "head_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+        "merge_commit_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad"
+      },
+      {
+        "number": 92,
+        "state": "merged",
+        "head": "work/veraphify-v0.0.9.3",
+        "base": "main",
+        "head_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+        "merge_commit_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1"
+      },
+      {
+        "number": 79,
+        "state": "merged",
+        "head": "policy/capability-discovery-v1",
+        "base": "main",
+        "head_sha": "35ae726dde904c92f3b26f953f2d6688b442ecf6",
+        "merge_commit_sha": "add4a029312c958a5e126990fc49e802c0112c27"
+      },
+      {
+        "number": 78,
+        "state": "merged",
+        "head": "policy/six-engineering-laws",
+        "base": "main",
+        "head_sha": "45b4eedd1436cac55d9698422f387397320c1ef4",
+        "merge_commit_sha": "ac9dfa3f0c5968b5d4609545327070ba57112628"
+      },
+      {
+        "number": 76,
+        "state": "open",
+        "head": "adopt/provenistem-readme-hq",
+        "base": "readme-hq",
+        "head_sha": "69a4411e54352849091631e1a8649be3cf89d9fb",
+        "merge_commit_sha": null
+      },
+      {
+        "number": 75,
+        "state": "open",
+        "head": "adopt/provenistem-brand-identity",
+        "base": "Brand-Identity",
+        "head_sha": "08c7553516448706c3a2fe4b8b9cdcdb1b9a6510",
+        "merge_commit_sha": null
+      },
+      {
+        "number": 74,
+        "state": "open",
+        "head": "adopt/provenistem-lydite-test-vault",
+        "base": "Lydite-Test-Vault",
+        "head_sha": "f5a7f52f7f18507952a64342b9f9fab24136cd02",
+        "merge_commit_sha": null
+      },
+      {
+        "number": 73,
+        "state": "open",
+        "head": "fix/product-vault-boundary",
+        "base": "main",
+        "head_sha": "2f6c9bbaa94d6784cd9cd59f276f8d8b366a5f60",
+        "merge_commit_sha": null
+      },
+      {
+        "number": 72,
+        "state": "open",
+        "head": "pilot/approved-docs-only",
+        "base": "pilot/template-boundary",
+        "head_sha": "5e3cbcc4c1f576fdd82d3860f05ad7d888a7ff97",
+        "merge_commit_sha": null
+      },
+      {
+        "number": 71,
+        "state": "open",
+        "head": "pilot/replay-pr-56",
+        "base": "pilot/template-boundary",
+        "head_sha": "1fb1a4dae9517b51e1906a4b37520ccd65ea60fe",
+        "merge_commit_sha": null
+      },
+      {
+        "number": 70,
+        "state": "merged",
+        "head": "work/lydite-vault-consolidation",
+        "base": "Lydite-Test-Vault",
+        "head_sha": "bd4b13dbf0bacec24630bd198335fecedc61ca88",
+        "merge_commit_sha": "bd4b13dbf0bacec24630bd198335fecedc61ca88"
+      },
+      {
+        "number": 62,
+        "state": "merged",
+        "head": "chore/veraphify-v0.0.9",
+        "base": "branchwell-adoption",
+        "head_sha": "7cba4000fd91aa97667220d07e463f4da0aa0549",
+        "merge_commit_sha": "935192343bb5649ffbaa8d58339003c4294bc18d"
+      },
+      {
+        "number": 56,
+        "state": "merged",
+        "head": "integration/veraphify-v0.0.9-mechanical",
+        "base": "main",
+        "head_sha": "fdef4867c87148bdf0782e16de372b584d51588e",
+        "merge_commit_sha": "ed5650085e33cf142a37de695757a4df999a7cf3"
+      },
+      {
+        "number": 55,
+        "state": "merged",
+        "head": "docs/veraphify-v0.0.9-readme",
+        "base": "main",
+        "head_sha": "e42e9ff321432619a6004a59164f51b002ff6055",
+        "merge_commit_sha": "0ff057ce08bf20a45da6154000417c02652418c2"
+      },
+      {
+        "number": 48,
+        "state": "open",
+        "head": "work/veraphifiy-v0.0.9",
+        "base": "graphify-hq-test-vault",
+        "head_sha": "66e822b56528c5f3e7b7730709d4b472ae2d5f1e",
+        "merge_commit_sha": null
+      }
+    ],
+    "merged_prs": 8,
+    "open_prs": 7,
+    "as_of": "2026-12-15",
+    "scope": "Current issue and PR metadata; prior recovery counts retain their original meaning."
   }
 }

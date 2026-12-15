@@ -1,0 +1,67 @@
+"""Ordinary read-only catalog audit, not release or advanced qualification."""
+import collections, json, os, subprocess, urllib.request, urllib.error
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[2]
+REPO="vixttha/Veraphify"
+UPSTREAM="vixttha/Provenistem"
+SOURCE="9b8d94d744e54ee43d64a59becfa90a0459b2dd0"
+ORIGINAL="9e0308b01b1276869eeb3021b748da3677ff4ce5"
+def api(repo, route):
+    req=urllib.request.Request("https://api.github.com/repos/"+repo+"/"+route,headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json","User-Agent":"Veraphify-read-only-catalog-audit"})
+    with urllib.request.urlopen(req,timeout=30) as res:return json.load(res)
+def require(ok,msg):
+    if not ok:raise RuntimeError(msg)
+def tree(repo,commit):
+    result=api(repo,"git/trees/"+commit+"?recursive=1")
+    require(not result.get("truncated"),"tree coverage truncated")
+    return {x["path"]:x for x in result["tree"]}
+def git(*args):
+    return subprocess.check_output(["git",*args],cwd=ROOT).decode().strip()
+def read(p):return json.loads(p.read_text(encoding="utf-8"))
+require(git("rev-parse","HEAD")==os.environ["GITHUB_SHA"],"checkout drift")
+u=tree(UPSTREAM,SOURCE);old=tree(UPSTREAM,ORIGINAL)
+pkg={k.removeprefix("packages/provenistem/"):v["sha"] for k,v in u.items() if k.startswith("packages/provenistem/") and v["type"]=="blob"}
+require(len(pkg)==35 and all(old["packages/provenistem/"+k]["sha"]==v for k,v in pkg.items()),"upstream distribution changed")
+require(all(git("rev-parse","HEAD:"+k)==v for k,v in pkg.items() if k not in ("ideas/INDEX.md","features/INDEX.md")),"installed distribution mismatch")
+manifest=read(ROOT/"DISTRIBUTION-MANIFEST.json")
+require(manifest["version"]=="v0.0.2.32","wrong version")
+import hashlib
+for item in manifest["files"]:
+    p=item["path"]
+    if p in ("ideas/INDEX.md","features/INDEX.md"):continue
+    raw=(ROOT/p).read_bytes()
+    require(len(raw)==item["size_bytes"] and hashlib.sha256(raw).hexdigest()==item["sha256"],"manifest byte mismatch "+p)
+ledger=read(ROOT/"audit/2026-12-15/recovery.json")
+original_ledger=read(ROOT/"audit/2026-12-09/reconciliation.json")
+rows={};refs=collections.defaultdict(set)
+for section,count in (("ideas",41),("features",44)):
+    records=[read(p) for p in sorted((ROOT/section/"records").glob("*.json"))]
+    require(len(records)==count,"record count")
+    for row in records:
+        require(row["id"] not in rows,"duplicate ID")
+        rows[row["id"]]=row
+        for e in row["evidence"]:
+            key=(e["repository"],e["commit"],e["path"]) if section=="ideas" else (REPO,e["source_sha"],e["source_path"])
+            refs[key].add(row["id"])
+require(set(rows)=={x["id"] for x in ledger["ideas"]+ledger["features"]},"current ledger coverage")
+require(set(rows)=={x["id"] for x in original_ledger["ideas"]+original_ledger["features"]},"original ledger coverage")
+for group in ("ideas","features"):
+    assigned=[x for p in original_ledger["pipeline"] for x in p[group]]
+    require(len(assigned)==len(set(assigned)) and set(assigned)=={x["id"] for x in original_ledger[group]},"pipeline coverage")
+cache={};outcomes=collections.Counter();exceptions=[]
+for (repo,sha,path),ids in sorted(refs.items()):
+    key=(repo,sha)
+    if key not in cache:
+        try:cache[key]=(tree(repo,sha),None)
+        except Exception as exc:cache[key]=({},getattr(exc,"code",type(exc).__name__))
+    paths,err=cache[key];status="unavailable" if err is not None else "resolved" if path in paths else "missing_path"
+    outcomes[status]+=1
+    if status!="resolved":exceptions.append({"repository":repo,"sha":sha,"path":path,"records":sorted(ids),"status":status,"error":err})
+actual=[x for x in api(REPO,"issues?state=all&per_page=100") if "pull_request" not in x]
+require(len(actual)==78 and all(any(y["number"]==x["number"] and y["title"]==x["title"] and y["state"]==x["state_at_recovery"] for y in actual) for x in ledger["issues"]),"issue metadata drift")
+prs=api(REPO,"pulls?state=all&per_page=100")
+require(len(prs)==15 and sum(x["merged_at"] is not None for x in prs)==8 and sum(x["state"]=="open" for x in prs)==7,"PR inventory drift")
+for p in ledger["current_inventory"]["pull_requests"]:
+    require(any(y["number"]==p["number"] and ("merged" if y["merged_at"] else y["state"])==p["state"] for y in prs),"PR state mismatch")
+print("CATALOG_TOOL_AUDIT "+json.dumps({"version":manifest["version"],"installed_exact_distribution_files":33,"generated_indexes":2,"ideas":41,"features":44,"issues":78,"open_issues":46,"merged_prs":8,"open_prs":7,"distinct_source_paths":len(refs),"reference_outcomes":dict(outcomes),"exceptions":exceptions,"scope":"source existence and structural/current metadata only; not semantic authentication of historical claims"},sort_keys=True),flush=True)

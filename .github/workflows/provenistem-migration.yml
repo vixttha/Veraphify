@@ -28,3 +28,35 @@ jobs:
       - name: Check bounded reconciliation coverage
         if: github.ref == 'refs/heads/Provenistem'
         run: python -B -c "import json,pathlib; p=pathlib.Path('audit/2026-12-09/reconciliation.json'); a=json.loads(p.read_text(encoding='utf-8')); expected={f.stem for d in ('ideas','features') for f in pathlib.Path(d,'records').glob('*.json')}; rows=a['ideas']+a['features']; ids=[r['id'] for r in rows]; assert len(ids)==len(set(ids))==85 and set(ids)==expected; assert len(a['issues'])==len({r['number'] for r in a['issues']})==78; assert all(r['records'] and set(r['records'])<=expected for r in a['issues']); assert all(set(r['feature_links'])<=expected for r in a['ideas']); assert sorted(x for v in a['pipeline'] for x in v['features'])==sorted(r['id'] for r in a['features']); assert sorted(x for v in a['pipeline'] for x in v['ideas'])==sorted(r['id'] for r in a['ideas']); print('85 records, 78 issues and all pipeline assignments reconciled')"
+
+  tool-catalog-audit:
+    if: github.ref == 'refs/heads/Provenistem'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Audit actual distribution, complete catalog and exact evidence paths
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B audit/2026-12-15/tool-catalog-audit.py
+  arch-initial-install:
+    needs: [validate, tool-catalog-audit]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/Provenistem' && github.event.before == '74136c17e0862189461231033acc7c9504f2d862' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    concurrency:
+      group: veraphify-arch-initial-install
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: One-time owner-scoped canonical installation and initial observation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_BEFORE: ${{ github.event.before }}
+        run: python -B audit/2026-12-15/arch-initial-install.py
