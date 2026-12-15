@@ -44,6 +44,13 @@
       "source_sha": "b69be94753a29b885e7fe96bf673683a37565d05",
       "source_path": ".github/workflows/test-vault.yml",
       "receipt": "https://github.com/vixttha/Veraphify/actions/runs/48293355184"
+    },
+    {
+      "kind": "audit",
+      "claim": "Three original fixture CI ZIPs are retained as durable Git blobs, with independently recomputed SHA-256 and exact Git blob identity. Four reconstructed product maps are separately pinned. The committed archive recovery job passed; actual replay after Actions expiry and broader adoption remain future work.",
+      "source_sha": "003d4cec6efc034fcfe8f153f314541ee5e80aa0",
+      "source_path": "history/checkpoints/recovery-receipt.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/003d4cec6efc034fcfe8f153f314541ee5e80aa0/history/checkpoints/recovery-receipt.json"
     }
   ],
   "testing": {

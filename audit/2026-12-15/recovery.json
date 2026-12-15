@@ -1484,5 +1484,15 @@
     "No bulk closure, no branch retirement, no new tests or advanced qualification.",
     "Legacy validator enforces original lifecycle/testing/implementation fields for migrated 40 feature records. Only nonlegacy 41 and 44 canonical statuses advanced; other affected legacy records receive append-only evidence and this overlay.",
     "Candidate evidence is not release or exact-main evidence. Fresh public post-integration CI mandatory."
-  ]
+  ],
+  "archive_recovery": {
+    "archive_commit": "003d4cec6efc034fcfe8f153f314541ee5e80aa0",
+    "original_maps_preserved": 52,
+    "new_reconstructed_maps": 4,
+    "retained_original_ci_zips": 3,
+    "receipt": "https://github.com/vixttha/Veraphify/blob/003d4cec6efc034fcfe8f153f314541ee5e80aa0/history/checkpoints/recovery-receipt.json",
+    "source_run": 49478420988,
+    "committed_byte_reconstruction_run": 49478743453,
+    "scope": "Original fixture ZIPs are distinct from reconstructed product self-maps; no release or merge claim. The original 52 graph tree, original inventory and pins are byte-preserved."
+  }
 }

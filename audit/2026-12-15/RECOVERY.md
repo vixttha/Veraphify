@@ -38,3 +38,7 @@ This is an evidence-backed supplement to the immutable [December 9 reconciliatio
 - [#76](https://github.com/vixttha/Veraphify/pull/76): Independent README HQ adoption proposal; recheck need/version
 - [#92](https://github.com/vixttha/Veraphify/pull/92): .9.3 exact candidate integration review, owner approval pending
 - [#93](https://github.com/vixttha/Veraphify/pull/93): .9.4 stacked draft; predecessor integration required
+
+## Permanent self-archive recovery
+
+[Exact archive commit](https://github.com/vixttha/Veraphify/commit/003d4cec6efc034fcfe8f153f314541ee5e80aa0) retains all 52 original maps and adds four reconstructed exact-source maps and three original fixture CI ZIPs. [Recovery receipt](https://github.com/vixttha/Veraphify/blob/003d4cec6efc034fcfe8f153f314541ee5e80aa0/history/checkpoints/recovery-receipt.json) binds all 19 transferred files to byte digests. Original ZIP SHA-256 and Git blob identities were independently matched. FEAT-000035 receives this new durable evidence; broader after-expiry and adopter replay obligations remain open. No source integration or release is asserted.
