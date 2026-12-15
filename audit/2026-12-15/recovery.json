@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
   "baseline_catalog": "45763bc622e0afc637cfb0179a9cc27eaa08fc40",
-  "main": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+  "main": "befb043e8b0859e76b6eeae20b1178c1900f6d6e",
   "scope": "Evidence reconciliation only; no release membership, integration or issue closure asserted. Historical migration assertions freeze preexisting record status fields; append evidence and use current observation overlay rather than weaken migration verification.",
   "counts": {
     "ideas": 41,
@@ -56,6 +56,21 @@
         "event": "push",
         "conclusion": "success",
         "receipt": "https://github.com/vixttha/Veraphify/blob/5db70174cf2628e026b559be5e4b3f8cfa57d675/history/checkpoints/integrations/v0.0.9.4.json"
+      }
+    },
+    {
+      "version": "v0.0.9.5",
+      "sha": "befb043e8b0859e76b6eeae20b1178c1900f6d6e",
+      "run_id": 49490758432,
+      "attempt": 1,
+      "recorded_ci": "success",
+      "status": "integrated_main_verified",
+      "main_ci": {
+        "run_id": 49492613434,
+        "attempt": 1,
+        "event": "push",
+        "conclusion": "success",
+        "receipt": "https://github.com/vixttha/Veraphify/blob/24e1009801aaeb42c680f33370d45f863cf17451/history/checkpoints/integrations/v0.0.9.5.json"
       }
     }
   ],
@@ -376,8 +391,13 @@
       "id": "FEAT-000017",
       "title": "Exact-ref comparison and graph discovery",
       "checkpoint": "v0.0.9.5",
-      "checkpoint_state": "future_checkpoint",
-      "observation": "No exact-ref compare command; build on .9.5 snapshots and .9.4 bounded discovery; avoid duplicate index."
+      "checkpoint_state": "integrated_main_verified",
+      "observation": "Exact main public Ubuntu and Windows tests passed explicit left/right source and digest selection, same-version snapshots, historical archive comparisons, directional source/mode/label/evidence changes, full-scope coordinate and normalized-collision controls; manual ref observation is caller-supplied, not live authority. Real pinned producer fixture: two changed source files, two added and two removed extracted relationships; no complete repository diff or test verdict inference.",
+      "observation_at_recovery": "No exact-ref compare command; build on .9.5 snapshots and .9.4 bounded discovery; avoid duplicate index.",
+      "source_sha": "befb043e8b0859e76b6eeae20b1178c1900f6d6e",
+      "run_id": 49490758432,
+      "main_run_id": 49492613434,
+      "integration_observation": "Exact main public Ubuntu and Windows tests passed explicit left/right source and digest selection, same-version snapshots, historical archive comparisons, directional source/mode/label/evidence changes, full-scope coordinate and normalized-collision controls; manual ref observation is caller-supplied, not live authority. Real pinned producer fixture: two changed source files, two added and two removed extracted relationships; no complete repository diff or test verdict inference."
     },
     {
       "id": "FEAT-000018",
@@ -598,8 +618,13 @@
       "id": "FEAT-000043",
       "title": "Append-only development graph snapshots",
       "checkpoint": "v0.0.9.5",
-      "checkpoint_state": "future_checkpoint",
-      "observation": "Archive key is project+version, conflicting same-version bytes rejected. History workspace is separate, not general snapshot CLI."
+      "checkpoint_state": "integrated_main_verified",
+      "observation": "Exact main public Ubuntu and Windows tests passed multiple immutable same-version source snapshots, checkout tree and evidence digests, canonical envelope, bounded discovery, wrong pins/tamper/duplicate controls and actual concurrent identical/conflicting publication. Both platforms independently replayed same-attempt real pinned producer snapshots. Caller-supplied CI provenance is not attestation; no automatic finalization or VIB dependency.",
+      "observation_at_recovery": "Archive key is project+version, conflicting same-version bytes rejected. History workspace is separate, not general snapshot CLI.",
+      "source_sha": "befb043e8b0859e76b6eeae20b1178c1900f6d6e",
+      "run_id": 49490758432,
+      "main_run_id": 49492613434,
+      "integration_observation": "Exact main public Ubuntu and Windows tests passed multiple immutable same-version source snapshots, checkout tree and evidence digests, canonical envelope, bounded discovery, wrong pins/tamper/duplicate controls and actual concurrent identical/conflicting publication. Both platforms independently replayed same-attempt real pinned producer snapshots. Caller-supplied CI provenance is not attestation; no automatic finalization or VIB dependency."
     },
     {
       "id": "FEAT-000044",
@@ -1532,6 +1557,12 @@
       "disposition_at_recovery": ".9.4 stacked draft; predecessor integration required",
       "current_state": "merged",
       "merge_commit_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad"
+    },
+    {
+      "number": 94,
+      "disposition": "Merged by explicit owner approval; exact main run passed; retained evidence in historical archive.",
+      "current_state": "merged",
+      "merge_commit_sha": "befb043e8b0859e76b6eeae20b1178c1900f6d6e"
     }
   ],
   "limitations": [
@@ -1574,11 +1605,19 @@
     "next_checkpoint_started": false
   },
   "current_inventory": {
-    "main": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+    "main": "befb043e8b0859e76b6eeae20b1178c1900f6d6e",
     "ordinary_issues": 78,
     "open_issues": 46,
     "closed_issues": 32,
     "pull_requests": [
+      {
+        "number": 94,
+        "state": "merged",
+        "head": "work/veraphify-v0.0.9.5",
+        "base": "main",
+        "head_sha": "befb043e8b0859e76b6eeae20b1178c1900f6d6e",
+        "merge_commit_sha": "befb043e8b0859e76b6eeae20b1178c1900f6d6e"
+      },
       {
         "number": 93,
         "state": "merged",
@@ -1700,9 +1739,26 @@
         "merge_commit_sha": null
       }
     ],
-    "merged_prs": 8,
+    "merged_prs": 9,
     "open_prs": 7,
     "as_of": "2026-12-15",
     "scope": "Current issue and PR metadata; prior recovery counts retain their original meaning."
+  },
+  "integration_v0_0_9_5": {
+    "source": "befb043e8b0859e76b6eeae20b1178c1900f6d6e",
+    "prior_main": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+    "pr": 94,
+    "main_run": 49492613434,
+    "archive_source": "24e1009801aaeb42c680f33370d45f863cf17451",
+    "receipt": "https://github.com/vixttha/Veraphify/blob/24e1009801aaeb42c680f33370d45f863cf17451/history/checkpoints/integrations/v0.0.9.5.json",
+    "history_verification_run": 49493383304,
+    "history_verification_status_at_recording": "in_progress",
+    "feature_records": [
+      "FEAT-000017",
+      "FEAT-000043"
+    ],
+    "ideas_preserved": 41,
+    "legacy_status_fields_preserved": true,
+    "release_membership": "NOT_ASSERTED"
   }
 }

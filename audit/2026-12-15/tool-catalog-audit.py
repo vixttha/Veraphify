@@ -61,7 +61,7 @@ for (repo,sha,path),ids in sorted(refs.items()):
 actual=[x for x in api(REPO,"issues?state=all&per_page=100") if "pull_request" not in x]
 require(len(actual)==78 and all(any(y["number"]==x["number"] and y["title"]==x["title"] and y["state"]==x["state_at_recovery"] for y in actual) for x in ledger["issues"]),"issue metadata drift")
 prs=api(REPO,"pulls?state=all&per_page=100")
-require(len(prs)==15 and sum(x["merged_at"] is not None for x in prs)==8 and sum(x["state"]=="open" for x in prs)==7,"PR inventory drift")
+require(len(prs)==len(ledger["current_inventory"]["pull_requests"]) and sum(x["merged_at"] is not None for x in prs)==ledger["current_inventory"]["merged_prs"] and sum(x["state"]=="open" for x in prs)==ledger["current_inventory"]["open_prs"],"PR inventory drift")
 for p in ledger["current_inventory"]["pull_requests"]:
     require(any(y["number"]==p["number"] and ("merged" if y["merged_at"] else y["state"])==p["state"] for y in prs),"PR state mismatch")
-print("CATALOG_TOOL_AUDIT "+json.dumps({"version":manifest["version"],"installed_exact_distribution_files":33,"generated_indexes":2,"ideas":41,"features":44,"issues":78,"open_issues":46,"merged_prs":8,"open_prs":7,"distinct_source_paths":len(refs),"reference_outcomes":dict(outcomes),"exceptions":exceptions,"scope":"source existence and structural/current metadata only; not semantic authentication of historical claims"},sort_keys=True),flush=True)
+print("CATALOG_TOOL_AUDIT "+json.dumps({"version":manifest["version"],"installed_exact_distribution_files":33,"generated_indexes":2,"ideas":41,"features":44,"issues":78,"open_issues":46,"merged_prs":ledger["current_inventory"]["merged_prs"],"open_prs":ledger["current_inventory"]["open_prs"],"distinct_source_paths":len(refs),"reference_outcomes":dict(outcomes),"exceptions":exceptions,"scope":"source existence and structural/current metadata only; not semantic authentication of historical claims"},sort_keys=True),flush=True)

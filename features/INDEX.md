@@ -46,5 +46,5 @@
 | [FEAT-000040](records/FEAT-000040.json) | Concurrent archive publication and readback proof | planned | planned |
 | [FEAT-000041](records/FEAT-000041.json) | Standalone runtime and scoped template consumption | implemented | implemented |
 | [FEAT-000042](records/FEAT-000042.json) | Relationship Discoveries library | proposed | not\_planned |
-| [FEAT-000043](records/FEAT-000043.json) | Append-only development graph snapshots | proposed | not\_planned |
+| [FEAT-000043](records/FEAT-000043.json) | Append-only development graph snapshots | implemented | implemented |
 | [FEAT-000044](records/FEAT-000044.json) | Read-only single-version agent workflow | implemented | implemented |

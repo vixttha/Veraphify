@@ -29,6 +29,20 @@
       "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
       "source_path": "features/records/FEAT-000017.json",
       "receipt": "https://github.com/vixttha/Veraphify/blob/046697b9babf215b8cf1950644c5d8b8d9ba0d65/features/records/FEAT-000017.json"
+    },
+    {
+      "kind": "test",
+      "claim": "Exact main public Ubuntu and Windows tests passed explicit left/right source and digest selection, same-version snapshots, historical archive comparisons, directional source/mode/label/evidence changes, full-scope coordinate and normalized-collision controls; manual ref observation is caller-supplied, not live authority. Real pinned producer fixture: two changed source files, two added and two removed extracted relationships; no complete repository diff or test verdict inference.",
+      "source_sha": "befb043e8b0859e76b6eeae20b1178c1900f6d6e",
+      "source_path": "tests/snapshots.test.mjs",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/49492613434"
+    },
+    {
+      "kind": "other",
+      "claim": "Exact integrated checkpoint receipt and retained candidate/main fixture evidence; release membership not asserted.",
+      "source_sha": "24e1009801aaeb42c680f33370d45f863cf17451",
+      "source_path": "history/checkpoints/integrations/v0.0.9.5.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/24e1009801aaeb42c680f33370d45f863cf17451/history/checkpoints/integrations/v0.0.9.5.json"
     }
   ],
   "testing": {

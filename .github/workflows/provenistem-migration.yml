@@ -60,3 +60,20 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EXPECTED_BEFORE: ${{ github.event.before }}
         run: python -B audit/2026-12-15/arch-initial-install.py
+
+  arch-v95-observation:
+    needs: [validate, tool-catalog-audit]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/Provenistem' && github.event.before == 'e8ecbdb87590fde3834e84820ab076f39b182f94' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Owner-authorized one-time manual observation after integration
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_BEFORE: ${{ github.event.before }}
+        run: python -B audit/2026-12-15/v95-arch-observation.py
