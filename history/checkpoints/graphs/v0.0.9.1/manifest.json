@@ -1,0 +1,36 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "3e4400ec0c4da02d8eb13e888905058471c7b417",
+  "title": "v0.0.9.1 Product Reconciliation & Foundation",
+  "source_files": [
+    ".github/workflows/test-vault.yml",
+    "ENGINEERING-LAWS.md",
+    "README.md",
+    "docs/product-foundation.md",
+    "veraphifiy.mjs"
+  ],
+  "features": [
+    {
+      "id": "product-foundation",
+      "label": "Product identity and reconciled catalog",
+      "documented_in": [
+        {
+          "path": "docs/product-foundation.md",
+          "anchor": "## Product identity"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": ".github/workflows/test-vault.yml",
+          "anchor": "- name: Reconcile pinned catalog and inspect source references"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "docs/product-foundation.md",
+          "anchor": "# v0.0.9.1 — Product Reconciliation & Foundation"
+        }
+      ]
+    }
+  ]
+}

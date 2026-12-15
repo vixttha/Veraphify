@@ -1,0 +1,73 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+  "title": "v0.0.9.4 Agent Discovery & Navigation",
+  "source_files": [
+    ".github/workflows/test-vault.yml",
+    "README.md",
+    "docs/agent-navigation.md",
+    "docs/archive-integrity.md",
+    "lib/inspect-evidence.mjs",
+    "lib/navigation.mjs",
+    "tests/navigation.test.mjs",
+    "veraphifiy.mjs"
+  ],
+  "features": [
+    {
+      "id": "agent-discovery",
+      "label": "Bounded feature discovery",
+      "implemented_in": [
+        {
+          "path": "lib/navigation.mjs",
+          "anchor": "export function discoverFeatures({ nodes }, query, options) {"
+        }
+      ],
+      "documented_in": [
+        {
+          "path": "docs/agent-navigation.md",
+          "anchor": "## Setup and command reference"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "tests/navigation.test.mjs",
+          "anchor": "test(\"bounded discovery, deterministic pagination and invalid relation coordinates\", () => {"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "lib/navigation.mjs",
+          "anchor": "export function discoverFeatures({ nodes }, query, options) {"
+        }
+      ]
+    },
+    {
+      "id": "agent-navigation",
+      "label": "Source-backed feature navigation",
+      "implemented_in": [
+        {
+          "path": "lib/navigation.mjs",
+          "anchor": "export function navigateFeature({ nodes, links }, sourceBlobs, feature, options) {"
+        }
+      ],
+      "documented_in": [
+        {
+          "path": "docs/agent-navigation.md",
+          "anchor": "## Read-only agent example"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "tests/navigation.test.mjs",
+          "anchor": "test(\"real Provenistem historical adopter archive, exact old pins, read-only agent navigation\", {timeout:180000}, t => {"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "lib/navigation.mjs",
+          "anchor": "export function navigateFeature({ nodes, links }, sourceBlobs, feature, options) {"
+        }
+      ]
+    }
+  ]
+}

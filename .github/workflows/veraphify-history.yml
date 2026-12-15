@@ -73,6 +73,16 @@ jobs:
           done
           test -z "$(git status --porcelain)"
 
+      - name: Independently replay four retained checkpoint maps and check recovered ZIP bytes
+        shell: bash
+        run: |
+          reader="$RUNNER_TEMP/checkpoint-replay-reader"
+          git init -q "$reader"
+          git -C "$reader" fetch -q --no-tags --depth=1 https://github.com/vixttha/Veraphify.git b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad
+          git -C "$reader" checkout -q --detach FETCH_HEAD
+          python -B history/checkpoints/build.py --replay "$reader" "$RUNNER_TEMP/checkpoint-replay"
+          test -z "$(git status --porcelain)"
+
   checkpoint-recovery:
     if: github.event.repository.private == false
     runs-on: ubuntu-24.04

@@ -227,5 +227,8 @@
         "adapter_sha": "194567b700799a70183a1aec44192d058e44fade"
       }
     }
-  ]
+  ],
+  "materialized": true,
+  "reconstruction_run": 49478420988,
+  "reconstruction_job": 152315612757
 }

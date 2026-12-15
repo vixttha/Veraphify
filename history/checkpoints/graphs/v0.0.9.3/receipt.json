@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "template_version": "v0.0.8",
+  "repository": "vixttha/Veraphify",
+  "source_commit": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+  "pull_request": null,
+  "scope": "feature-evidence",
+  "graphify_version": "0.9.109",
+  "graph_sha256": "367d8b3c38f8ceca8a87e55acae18b6df7523aa99e2d337cf12cbb2b4426c416",
+  "nodes": 12,
+  "edges": 15,
+  "feature_links": {
+    "feature:archive-integrity": {
+      "documented_in": 1,
+      "changed_in": 1,
+      "tested_by": 1,
+      "implemented_in": 1
+    }
+  },
+  "source_files": [
+    ".github/workflows/test-vault.yml",
+    "README.md",
+    "docs/archive-integrity.md",
+    "lib/inspect-evidence.mjs",
+    "tests/archive-integrity.test.mjs",
+    "veraphifiy.mjs"
+  ],
+  "source_sha256": {
+    ".github/workflows/test-vault.yml": "13fff626c470b962de1117b40ddc6f34e86a33e578dda3a75bfac4abbc4f02da",
+    "README.md": "25f8eac3bc44fe81900a85dbcd796c420637c425d6a4b87252bf11402e59cc0c",
+    "docs/archive-integrity.md": "e8d3b394fe5f7351f10d9c1baa95278692f03ba958e86111728e57ba6262924b",
+    "lib/inspect-evidence.mjs": "419bea83457f4f135b746189d4aa4921d532f52cc941961cb319ad87c1f48fec",
+    "tests/archive-integrity.test.mjs": "e4ca6a9ff106ff00805eee729b00801458a261ef5fe5b080907e23ab4ce870b0",
+    "veraphifiy.mjs": "6639deed9472580bde47d4929cebc9db6bb9f1c14b17df4a07732a739cec12c4"
+  },
+  "mcp_verified": true
+}

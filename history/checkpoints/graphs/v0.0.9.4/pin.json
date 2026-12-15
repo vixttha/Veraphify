@@ -1,0 +1,10 @@
+{
+  "source": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+  "format": 2,
+  "archive_sha256": "e9e7ae3e7b567285890f8e8ff7f768db8f61243b40e23cf2b484f37293aeb365",
+  "graph_sha256": "def591f6ea91d74e6c877f268548f5e63510af6767893ae4984cf614e6d14fef",
+  "receipt_sha256": "d9389fc556483024ec17247216f7c9b3a500735b3798eec73b19bb9f942769a6",
+  "reader_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+  "producer_sha": "6af3c2025be3f51e02dca4e4502088c526aae6d1",
+  "reconstructed": true
+}

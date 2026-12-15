@@ -23,6 +23,7 @@ def emit(rel, data):
     if existing.exists():
         require(existing.read_bytes() == data, str(rel) + ": committed bytes differ")
         return
+    require(not INDEX.get("materialized"), str(rel) + ": required committed recovery bytes missing")
     encoded = base64.b64encode(data).decode("ascii")
     chunks = [encoded[i:i+1800] for i in range(0, len(encoded), 1800)]
     for i, chunk in enumerate(chunks):
@@ -102,5 +103,48 @@ def main():
             emit(rel,raw)
         print("CHECKPOINT VERIFIED",version,commit,digest,flush=True)
     print("CHECKPOINT RECOVERY PASS",len(INDEX["records"]),flush=True)
+
+def replay():
+    """Independent reconstruction from committed graph/receipt and exact Git source; no producer or artifact download."""
+    reader, work = map(lambda x: Path(x).resolve(), sys.argv[2:4])
+    require(INDEX.get("materialized"), "checkpoint evidence not materialized")
+    require(run(["git","-C",reader,"rev-parse","HEAD"]).decode().strip()==INDEX["reconstruction_reader_sha"],"reader drift")
+    require(run(["node",reader/"veraphifiy.mjs","--version"]).decode().strip()==INDEX["reconstruction_reader_version"],"reader version")
+    work.mkdir(parents=True,exist_ok=False)
+    source=work/"source"; source.mkdir()
+    run(["git","init","-q",source])
+    archive=work/"archive"
+    proof=json.loads((ROOT/"recovery-receipt.json").read_text(encoding="utf-8"))
+    expected={str(Path("graphs")/row["version"]/name).replace("\\","/") for row in INDEX["records"] for name in ("manifest.json","graph.json","receipt.json","pin.json")}
+    expected.update("verification/"+row["version"]+".zip" for row in INDEX["records"] if row.get("artifact"))
+    require({f["path"] for f in proof["files"]}==expected and len(proof["files"])==len(expected),"receipt file coverage")
+    for f in proof["files"]:
+        data=(ROOT/f["path"]).read_bytes()
+        require(len(data)==f["bytes"] and sha(data)==f["sha256"],"retained file digest: "+f["path"])
+    for row in INDEX["records"]:
+        version,commit=row["version"],row["source"]
+        evidence=ROOT/"graphs"/version
+        manifest=json.loads((evidence/"manifest.json").read_text(encoding="utf-8"))
+        pin=json.loads((evidence/"pin.json").read_text(encoding="utf-8"))
+        require(manifest["source_commit"]==pin["source"]==commit and manifest["repository"]==PROJECT,"source identity")
+        require(pin["reader_sha"]==INDEX["reconstruction_reader_sha"] and pin["producer_sha"]==INDEX["producer_sha"] and pin["reconstructed"] is True,"reconstruction provenance")
+        require(sha((evidence/"graph.json").read_bytes())==pin["graph_sha256"] and sha((evidence/"receipt.json").read_bytes())==pin["receipt_sha256"],"graph and receipt pins")
+        run(["git","-C",source,"fetch","-q","--no-tags","--depth=1","https://github.com/"+PROJECT+".git",commit])
+        require(run(["git","-C",source,"rev-parse","FETCH_HEAD"]).decode().strip()==commit,"pinned source")
+        before={p.name:sha(p.read_bytes()) for p in archive.glob("*.json")}
+        args=["--archive",archive,"--project",PROJECT,"--version",version,"--source",commit]
+        def cli(command,more=()):
+            return json.loads(run(["node",reader/"veraphifiy.mjs",command,*args,*more]))
+        created=cli("import",["--checkout",source,"--evidence",evidence])
+        verified=cli("verify",["--archive-sha256",pin["archive_sha256"]])
+        require(verified["verification"]=="source_and_archive_pinned" and all(created[k]==verified[k]==pin[k] for k in ("source","format","graph_sha256","receipt_sha256","archive_sha256")),"independent replay pin")
+        require(all(sha((archive/name).read_bytes())==digest for name,digest in before.items()),"prior archive mutation")
+        print("INDEPENDENT CHECKPOINT REPLAY PASS",version,commit,pin["archive_sha256"],flush=True)
+    require(len(list(archive.glob("*.json")))==len(INDEX["records"]),"archive count")
+    print("INDEPENDENT RECOVERY REPLAY PASS",len(INDEX["records"]),flush=True)
+
 if __name__=="__main__":
-    main()
+    if len(sys.argv)>1 and sys.argv[1]=="--replay":
+        replay()
+    else:
+        main()

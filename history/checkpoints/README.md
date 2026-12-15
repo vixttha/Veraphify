@@ -5,3 +5,14 @@ Existing 52 historical maps, pins and original build/replay pipeline remain unch
 The public recovery job has contents/actions read only. It compares committed bytes when present and otherwise transfers generated files for explicit agent review and commit. No automatic push, release, external writes, advanced qualification or new Vault cases. `inventory.json` pins the source commits, original run IDs, original artifact digests, selected feature anchors, producer and reconstruction reader. `graphs/` and `verification/` are populated only after successful reconstruction and byte checks.
 
 Current candidate reviews: [#92](https://github.com/vixttha/Veraphify/pull/92), [#93](https://github.com/vixttha/Veraphify/pull/93).
+
+## Materialized recovery evidence
+
+The [public reconstruction job](https://github.com/vixttha/Veraphify/actions/runs/49478420988/job/152315612757) passed all four exact source reconstructions. The committed [recovery receipt](recovery-receipt.json) records SHA-256 and size for all 19 transferred files. The original three fixture ZIPs are now durable Git blobs and do not depend on GitHub Actions retention. The recovery job checks all retained bytes; independent Ubuntu/Windows replay reconstructs the four format-2 entries from committed graph/receipt bytes and exact source commits without using the producer or expired artifacts. Original 52 maps and format-1 pin inventory remain separate.
+
+| Checkpoint | Graph evidence | Original CI fixture ZIP |
+| --- | --- | --- |
+| v0.0.9.1 | [manifest](graphs/v0.0.9.1/manifest.json) · [graph](graphs/v0.0.9.1/graph.json) · [receipt](graphs/v0.0.9.1/receipt.json) · [pins](graphs/v0.0.9.1/pin.json) | Not part of expiring three-artifact recovery |
+| v0.0.9.2 | [manifest](graphs/v0.0.9.2/manifest.json) · [graph](graphs/v0.0.9.2/graph.json) · [receipt](graphs/v0.0.9.2/receipt.json) · [pins](graphs/v0.0.9.2/pin.json) | [original ZIP](verification/v0.0.9.2.zip) |
+| v0.0.9.3 | [manifest](graphs/v0.0.9.3/manifest.json) · [graph](graphs/v0.0.9.3/graph.json) · [receipt](graphs/v0.0.9.3/receipt.json) · [pins](graphs/v0.0.9.3/pin.json) | [original ZIP](verification/v0.0.9.3.zip) |
+| v0.0.9.4 | [manifest](graphs/v0.0.9.4/manifest.json) · [graph](graphs/v0.0.9.4/graph.json) · [receipt](graphs/v0.0.9.4/receipt.json) · [pins](graphs/v0.0.9.4/pin.json) | [original ZIP](verification/v0.0.9.4.zip) |

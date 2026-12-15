@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "template_version": "v0.0.8",
+  "repository": "vixttha/Veraphify",
+  "source_commit": "b69be94753a29b885e7fe96bf673683a37565d05",
+  "pull_request": null,
+  "scope": "feature-evidence",
+  "graphify_version": "0.9.109",
+  "graph_sha256": "adc9f97bf75de82fca45dd0618654e3fa1a2cea190bf355870b42cb2591183d1",
+  "nodes": 12,
+  "edges": 15,
+  "feature_links": {
+    "feature:standalone-runtime": {
+      "documented_in": 1,
+      "changed_in": 1,
+      "tested_by": 1,
+      "implemented_in": 1
+    }
+  },
+  "source_files": [
+    ".github/workflows/test-vault.yml",
+    "README.md",
+    "docs/architecture.md",
+    "lib/handoff-profile.json",
+    "lib/inspect-evidence.mjs",
+    "veraphifiy.mjs"
+  ],
+  "source_sha256": {
+    ".github/workflows/test-vault.yml": "b11fef7aba596ddfdef8d83e6e74be2fd5a1766487c8238fb49ee59469ec027a",
+    "README.md": "c606a2c7344eebf9fe9f411bbc47261d7691b46f25996c000f297b679c891dcd",
+    "docs/architecture.md": "bd8b3875795fc97f2ee4943d0c53f802ebcf627b0ca71c4e2f1685c94e5f0c12",
+    "lib/handoff-profile.json": "e578871a565c2e61c678fed1010135d88aa1d036b800fcf2ff1159a2c6614017",
+    "lib/inspect-evidence.mjs": "f2127660f13561c84decc6fea225033a6f2a67c41165bed0cef123f24a86c495",
+    "veraphifiy.mjs": "b08b13ff4fa2bd2aa3bd48932a2d30230b76090f7b9fd6556e298362f02ea31b"
+  },
+  "mcp_verified": true
+}

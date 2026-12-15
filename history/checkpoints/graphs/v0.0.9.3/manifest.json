@@ -1,0 +1,43 @@
+{
+  "repository": "vixttha/Veraphify",
+  "source_commit": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+  "title": "v0.0.9.3 Archive & Evidence Integrity",
+  "source_files": [
+    ".github/workflows/test-vault.yml",
+    "README.md",
+    "docs/archive-integrity.md",
+    "lib/inspect-evidence.mjs",
+    "tests/archive-integrity.test.mjs",
+    "veraphifiy.mjs"
+  ],
+  "features": [
+    {
+      "id": "archive-integrity",
+      "label": "Git modes, historical readback and exact pins",
+      "implemented_in": [
+        {
+          "path": "veraphifiy.mjs",
+          "anchor": "function verifyEntry(entry, project, version) {"
+        }
+      ],
+      "documented_in": [
+        {
+          "path": "docs/archive-integrity.md",
+          "anchor": "## Format and trust"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "tests/archive-integrity.test.mjs",
+          "anchor": "test(\"mode-only changes, legacy read/retry, typed coordinates and independent pins\", t => {"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "veraphifiy.mjs",
+          "anchor": "const ARCHIVE_FORMAT = 2;"
+        }
+      ]
+    }
+  ]
+}
