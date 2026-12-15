@@ -34,6 +34,12 @@
               "path": ".github/workflows/test-vault.yml",
               "anchor": "- name: Reconcile pinned catalog and inspect source references"
             }
+          ],
+          "changed_in": [
+            {
+              "path": "docs/product-foundation.md",
+              "anchor": "# v0.0.9.1 — Product Reconciliation & Foundation"
+            }
           ]
         }
       ]
@@ -72,7 +78,13 @@
           "tested_by": [
             {
               "path": ".github/workflows/test-vault.yml",
-              "anchor": "- name: Verify standalone product checkout"
+              "anchor": "- name: Run the documented adopter walkthrough"
+            }
+          ],
+          "changed_in": [
+            {
+              "path": "docs/architecture.md",
+              "anchor": "# v0.0.9.2 — Architecture & Product Independence"
             }
           ]
         }
@@ -118,6 +130,12 @@
             {
               "path": "tests/archive-integrity.test.mjs",
               "anchor": "test(\"mode-only changes, legacy read/retry, typed coordinates and independent pins\", t => {"
+            }
+          ],
+          "changed_in": [
+            {
+              "path": "veraphifiy.mjs",
+              "anchor": "const ARCHIVE_FORMAT = 2;"
             }
           ]
         }
@@ -166,6 +184,12 @@
               "path": "tests/navigation.test.mjs",
               "anchor": "test(\"bounded discovery, deterministic pagination and invalid relation coordinates\", () => {"
             }
+          ],
+          "changed_in": [
+            {
+              "path": "lib/navigation.mjs",
+              "anchor": "export function discoverFeatures({ nodes }, query, options) {"
+            }
           ]
         },
         {
@@ -187,6 +211,12 @@
             {
               "path": "tests/navigation.test.mjs",
               "anchor": "test(\"real Provenistem historical adopter archive, exact old pins, read-only agent navigation\", {timeout:180000}, t => {"
+            }
+          ],
+          "changed_in": [
+            {
+              "path": "lib/navigation.mjs",
+              "anchor": "export function navigateFeature({ nodes, links }, sourceBlobs, feature, options) {"
             }
           ]
         }
