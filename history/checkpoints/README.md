@@ -16,3 +16,7 @@ The [public reconstruction job](https://github.com/vixttha/Veraphify/actions/run
 | v0.0.9.2 | [manifest](graphs/v0.0.9.2/manifest.json) · [graph](graphs/v0.0.9.2/graph.json) · [receipt](graphs/v0.0.9.2/receipt.json) · [pins](graphs/v0.0.9.2/pin.json) | [original ZIP](verification/v0.0.9.2.zip) |
 | v0.0.9.3 | [manifest](graphs/v0.0.9.3/manifest.json) · [graph](graphs/v0.0.9.3/graph.json) · [receipt](graphs/v0.0.9.3/receipt.json) · [pins](graphs/v0.0.9.3/pin.json) | [original ZIP](verification/v0.0.9.3.zip) |
 | v0.0.9.4 | [manifest](graphs/v0.0.9.4/manifest.json) · [graph](graphs/v0.0.9.4/graph.json) · [receipt](graphs/v0.0.9.4/receipt.json) · [pins](graphs/v0.0.9.4/pin.json) | [original ZIP](verification/v0.0.9.4.zip) |
+
+## Subsequent integration — v0.0.9.3
+
+PR [#92](https://github.com/vixttha/Veraphify/pull/92) was fast-forward integrated at the exact original candidate SHA. The [actual main push run](https://github.com/vixttha/Veraphify/actions/runs/49480340353) passed all three public jobs. The [integration receipt](integrations/v0.0.9.3.json) binds the new main CI and separately downloaded, checksum-verified main fixture ZIP. The previous recovery-time inventory, original candidate ZIP, maps and pins remain unchanged. v0.0.9.4 is unmerged; no release is asserted.
