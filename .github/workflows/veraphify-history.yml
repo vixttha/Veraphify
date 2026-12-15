@@ -83,6 +83,9 @@ jobs:
           python -B history/checkpoints/build.py --replay "$reader" "$RUNNER_TEMP/checkpoint-replay"
           test -z "$(git status --porcelain)"
 
+      - name: Verify committed main-run ZIPs without Actions artifact downloads
+        run: python -B history/checkpoints/main-evidence.py
+
   checkpoint-recovery:
     if: github.event.repository.private == false
     runs-on: ubuntu-24.04
@@ -124,4 +127,4 @@ jobs:
       - name: Retain and verify exact main-run fixture ZIPs
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python -B history/checkpoints/main-evidence.py --transfer
+        run: python -B history/checkpoints/main-evidence.py

@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "repository": "vixttha/Veraphify",
+  "version": "v0.0.9.4",
+  "status": "integrated_main_verified",
+  "prior_main": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+  "source": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+  "merge": {
+    "pr": 93,
+    "method": "non_forced_fast_forward",
+    "merged_at": "2026-12-15T07:14:04Z",
+    "merge_commit_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad"
+  },
+  "candidate": {
+    "run_id": 48297623405,
+    "attempt": 1
+  },
+  "main_ci": {
+    "run_id": 49486141757,
+    "attempt": 1,
+    "event": "push",
+    "branch": "main",
+    "source": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+    "conclusion": "success",
+    "adapter_sha": "194567b700799a70183a1aec44192d058e44fade",
+    "frozen_catalog_blob": "77dfdf58dc095129c029a2436714c387a4b42b67",
+    "jobs": [
+      {
+        "id": 152341221085,
+        "name": "Graph build, consumers, and Bash workflow",
+        "runner": [
+          "ubuntu-24.04"
+        ],
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check out the pinned product in a separate directory",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify the product checkout and record both commits",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-go@4b73464bb391d4059bd26b0524d20df3927bd417",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify standalone product checkout",
+            "conclusion": "success"
+          },
+          {
+            "name": "Test product archive integrity and overlapping publication",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify bounded navigation against a pinned real adopter archive",
+            "conclusion": "success"
+          },
+          {
+            "name": "Confirm unchanged existing case catalog",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run the documented adopter walkthrough",
+            "conclusion": "success"
+          },
+          {
+            "name": "Validate the Lydite case catalog",
+            "conclusion": "success"
+          },
+          {
+            "name": "Fetch the pinned BART candidate and workflow",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check typed citation navigation",
+            "conclusion": "success"
+          },
+          {
+            "name": "Install pinned Graphify dependencies",
+            "conclusion": "success"
+          },
+          {
+            "name": "Query Graphify over MCP",
+            "conclusion": "success"
+          },
+          {
+            "name": "Build a fresh graph and verify the pinned candidate",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check the fresh export with an independent Node consumer",
+            "conclusion": "success"
+          },
+          {
+            "name": "Exercise the pinned Bash workflow steps",
+            "conclusion": "success"
+          },
+          {
+            "name": "Match the Linux run to the catalog",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify the shared graph with Lydite v2 receipts",
+            "conclusion": "success"
+          },
+          {
+            "name": "Retain the exact plan and evidence context",
+            "conclusion": "success"
+          },
+          {
+            "name": "Record the public handoff attempt",
+            "conclusion": "success"
+          },
+          {
+            "name": "Retain the verified public fixture handoff",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-go@4b73464bb391d4059bd26b0524d20df3927bd417",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Check out the pinned product in a separate directory",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 152342527398,
+        "name": "Independent version archive replay on Ubuntu",
+        "runner": [
+          "ubuntu-24.04"
+        ],
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check out the pinned product in a separate directory",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify the product checkout and record both commits",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e",
+            "conclusion": "success"
+          },
+          {
+            "name": "Require evidence from this attempt",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify both selected archive versions without the builder",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Check out the pinned product in a separate directory",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 152342527466,
+        "name": "PowerShell receipt verifier on Windows",
+        "runner": [
+          "windows-2025"
+        ],
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check out the pinned product in a separate directory",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify the product checkout and record both commits",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify standalone product checkout",
+            "conclusion": "success"
+          },
+          {
+            "name": "Test product archive integrity and overlapping publication",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify bounded navigation against a pinned real adopter archive",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check native paths, exit codes, and evidence receipts",
+            "conclusion": "success"
+          },
+          {
+            "name": "Require a Linux handoff from this attempt",
+            "conclusion": "success"
+          },
+          {
+            "name": "Download the Linux handoff by artifact ID",
+            "conclusion": "success"
+          },
+          {
+            "name": "Reverify the same bundle on Windows",
+            "conclusion": "success"
+          },
+          {
+            "name": "Match the Windows run to the catalog",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Check out the pinned product in a separate directory",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ]
+  },
+  "main_artifact": {
+    "id": 16853452680,
+    "sha256": "314dbf16a004f899beba940a44c588b261595046990fdecfb0f0fb0ae10c1528",
+    "bytes": 11708,
+    "git_blob": "6a63e8e7fa13f57e90362109b5b17733796716d7",
+    "path": "verification/v0.0.9.4-main-49486141757-attempt-1.zip",
+    "retained": true
+  },
+  "historical_map": {
+    "path": "graphs/v0.0.9.4/pin.json",
+    "source": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+    "archive_sha256": "e9e7ae3e7b567285890f8e8ff7f768db8f61243b40e23cf2b484f37293aeb365",
+    "unchanged": true
+  },
+  "real_adopter": {
+    "repository": "vixttha/Provenistem",
+    "version": "v0.0.2.5",
+    "source": "45d0d7a7bf55650d8f71cbfbf1fec656c99c319e",
+    "archive_sha256": "87e1bc64661f786b2e28758c0a7cca451223d6ce371c461cb2236b7e419b464b",
+    "scope": "Read-only navigation, four extracted source-backed relationships, negative controls, unchanged format-1 bytes; not universal adopter or test-execution proof."
+  },
+  "release_membership": "NOT_ASSERTED",
+  "next_checkpoint": "v0.0.9.5 not started"
+}

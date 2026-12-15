@@ -24,3 +24,10 @@ PR [#92](https://github.com/vixttha/Veraphify/pull/92) was fast-forward integrat
 ## Main-run evidence retention
 
 The integration receipt and actual main-run fixture ZIP are distinct from the original candidate evidence. The [main evidence inventory](main-evidence.json) and verification script retain both .9.3 and .9.4 main-run artifacts. During the bounded recovery stage, a read-only public runner obtains and verifies the exact public fixture ZIPs; the reviewed bytes are committed separately. Once materialized, replay uses committed bytes only and requires no Actions artifact download. This does not change any of the 56 maps or the earlier candidate artifacts.
+
+## Subsequent integration — v0.0.9.4
+
+[PR #93](https://github.com/vixttha/Veraphify/pull/93) integrated the exact candidate by non-forced fast-forward. [Actual main run 49486141757](https://github.com/vixttha/Veraphify/actions/runs/49486141757) passed all three jobs. [Integration receipt](integrations/v0.0.9.4.json) and [main evidence inventory](main-evidence.json) now pin the retained main-run ZIPs for .9.3 and .9.4. Both exact ZIPs were independently downloaded and SHA-256/CRC/context/graph/source verified; their committed Git blob identities match. This supplements, rather than rewrites, the earlier .9.3 integration receipt and recovery-time candidate inventory. All original 56 maps and three candidate ZIPs remain unchanged. No release or .9.5 implementation.
+
+- [v0.0.9.3 main ZIP](verification/v0.0.9.3-main-49480340353-attempt-1.zip)
+- [v0.0.9.4 main ZIP](verification/v0.0.9.4-main-49486141757-attempt-1.zip)

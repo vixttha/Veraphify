@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "vixttha/Veraphify",
-  "materialized": false,
+  "materialized": true,
   "records": [
     {
       "version": "v0.0.9.3",
@@ -13,14 +13,64 @@
         "id": 16851042827,
         "sha256": "2c414e6c929551d37bb6422b477dfb35936986630bd55f878d2f72279b5a3fa0",
         "bytes": 11712
-      }
+      },
+      "case_plan_sha256": "11d5f1945176a76a2d71abe93d4c6d31181d8cefffb33fd471d95558498d62c7",
+      "verified": {
+        "bytes": 11712,
+        "case_plan_sha256": "11d5f1945176a76a2d71abe93d4c6d31181d8cefffb33fd471d95558498d62c7",
+        "context": {
+          "checkout_sha": "194567b700799a70183a1aec44192d058e44fade",
+          "github_event_name": "push",
+          "github_ref": "refs/heads/main",
+          "github_run_attempt": "1",
+          "github_run_id": "49480340353",
+          "github_workflow_ref": "vixttha/Veraphify/.github/workflows/test-vault.yml@refs/heads/main",
+          "github_workflow_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+          "product_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1"
+        },
+        "fixture_graph_sha256": "13063b25e029ab32e2b183445dcfa3553dfb582e61572d908275c972a0bbeecd",
+        "fixture_source_files": 3,
+        "git_blob": "a2f4594cbfde1d4f7fa04a23532b1c6ba489ce67",
+        "id": 16851042827,
+        "sha256": "2c414e6c929551d37bb6422b477dfb35936986630bd55f878d2f72279b5a3fa0"
+      },
+      "path": "verification/v0.0.9.3-main-49480340353-attempt-1.zip"
     },
     {
       "version": "v0.0.9.4",
       "source": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
       "run_id": 49486141757,
       "attempt": 1,
-      "adapter_sha": "194567b700799a70183a1aec44192d058e44fade"
+      "adapter_sha": "194567b700799a70183a1aec44192d058e44fade",
+      "artifact": {
+        "id": 16853452680,
+        "sha256": "314dbf16a004f899beba940a44c588b261595046990fdecfb0f0fb0ae10c1528",
+        "bytes": 11708
+      },
+      "case_plan_sha256": "11d5f1945176a76a2d71abe93d4c6d31181d8cefffb33fd471d95558498d62c7",
+      "verified": {
+        "bytes": 11708,
+        "case_plan_sha256": "11d5f1945176a76a2d71abe93d4c6d31181d8cefffb33fd471d95558498d62c7",
+        "context": {
+          "checkout_sha": "194567b700799a70183a1aec44192d058e44fade",
+          "github_event_name": "push",
+          "github_ref": "refs/heads/main",
+          "github_run_attempt": "1",
+          "github_run_id": "49486141757",
+          "github_workflow_ref": "vixttha/Veraphify/.github/workflows/test-vault.yml@refs/heads/main",
+          "github_workflow_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+          "product_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad"
+        },
+        "fixture_graph_sha256": "1e76d755230399b32e7ec3c2f89ce8824884fc7dcfb1895cd0e0e2194c8ab661",
+        "fixture_source_files": 3,
+        "git_blob": "6a63e8e7fa13f57e90362109b5b17733796716d7",
+        "id": 16853452680,
+        "sha256": "314dbf16a004f899beba940a44c588b261595046990fdecfb0f0fb0ae10c1528"
+      },
+      "path": "verification/v0.0.9.4-main-49486141757-attempt-1.zip"
     }
-  ]
+  ],
+  "transfer_run": 49486313211,
+  "transfer_job": 152341783552,
+  "independent_download_check": "Both downloaded ZIPs independently matched SHA-256, CRC, context, source and graph hashes; Git blob identities matched transferred bytes."
 }
