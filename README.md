@@ -84,3 +84,7 @@ Installation convention: human or agent selects a reviewed exact source SHA, che
 ## Current checkpoint recovery
 
 This is the historical self-archive branch, not the current product runtime. Use [main](https://github.com/vixttha/Veraphify/tree/main) for the integrated product and [checkpoint recovery](history/checkpoints/README.md) for exact current and candidate pins. The historical quickstart above remains historical; v0.0.9.3 and .4 are not integrated.
+
+## v0.0.9.5 integrated checkpoint
+
+The selected self-map and four original candidate/main fixture ZIPs are retained in [the evidence supplement](history/checkpoints/v0.0.9.5-evidence.json). [Integration receipt](history/checkpoints/integrations/v0.0.9.5.json). Prior 56 maps and five ZIPs are unchanged. Self-map reconstruction is distinct from public fixture CI; no release or universal adopter qualification is asserted.

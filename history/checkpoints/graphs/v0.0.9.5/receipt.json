@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "template_version": "v0.0.8",
+  "repository": "vixttha/Veraphify",
+  "source_commit": "befb043e8b0859e76b6eeae20b1178c1900f6d6e",
+  "pull_request": null,
+  "scope": "feature-evidence",
+  "graphify_version": "0.9.109",
+  "graph_sha256": "0c40837162f45cc725ff774efee88960976c2d558b3a9634e73bb670a2606a3a",
+  "nodes": 20,
+  "edges": 28,
+  "feature_links": {
+    "feature:development-snapshots": {
+      "documented_in": 1,
+      "changed_in": 1,
+      "tested_by": 1,
+      "implemented_in": 2
+    },
+    "feature:exact-comparison": {
+      "documented_in": 1,
+      "changed_in": 1,
+      "tested_by": 1,
+      "implemented_in": 1
+    }
+  },
+  "source_files": [
+    ".github/workflows/test-vault.yml",
+    "docs/development-snapshots.md",
+    "lib/archive.mjs",
+    "lib/compare.mjs",
+    "lib/snapshots.mjs",
+    "tests/build-snapshot-handoff.py",
+    "tests/replay-snapshot-handoff.mjs",
+    "tests/snapshots.test.mjs",
+    "veraphifiy.mjs"
+  ],
+  "source_sha256": {
+    ".github/workflows/test-vault.yml": "787443d03dc0eccd3845f74959d273383e5b089ae8443e6bdafc88074618b84d",
+    "docs/development-snapshots.md": "6cd51819dab0c7be2591859a16f7dee098b3464043124381e7714c86068cf6ea",
+    "lib/archive.mjs": "b80c865656e4b2a38df893949d3a308a6d6776679971f501dfa33a9b5552ed08",
+    "lib/compare.mjs": "cea227e6cd8892824f793b5c085d6e56187e429e1f2aa6c98cbf11e42a98a658",
+    "lib/snapshots.mjs": "96fc049461d9e27b745febcc94f044ccda92d30b8bfb488dd4d23d7d3d0cf436",
+    "tests/build-snapshot-handoff.py": "fdb63fee7ecf914928cb32caaabb214a45851c85df94af098f89489e6f948dc4",
+    "tests/replay-snapshot-handoff.mjs": "54d5db2410268a8f82d196f13b3a4f57228fe41c01f68833eb88a133c9e27d64",
+    "tests/snapshots.test.mjs": "1a9381fcbc042ee4405d01536da2b46e895b576e9a6d2f5b00acfea7d9efbdcf",
+    "veraphifiy.mjs": "ff758d525f77eda0f76260dfff2e087051975c20decd055f9ae96c66fb795e7a"
+  },
+  "mcp_verified": true
+}

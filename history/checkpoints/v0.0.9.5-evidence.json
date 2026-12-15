@@ -20,5 +20,142 @@
       "scope": "main"
     }
   ],
-  "materialized": false
+  "materialized": true,
+  "artifacts": [
+    {
+      "bytes": 11711,
+      "detail": {
+        "graph_sha256": "0f4499a4554634d6867c63c7acd7a4c687baecf9365ff7ef06224e5979aa60ec",
+        "source_files": 3
+      },
+      "git_blob": "12c0084630e7be61e1554de6ef8d3ffa2840b432",
+      "id": 16855018665,
+      "kind": "vault",
+      "path": "verification/v0.0.9.5-candidate-49490758432-attempt-1-vault.zip",
+      "run": 49490758432,
+      "sha256": "aa816abcbef54e014783a7d113096f28da4ffa5bfd733f657d8a0711efb1ca93"
+    },
+    {
+      "bytes": 8183,
+      "detail": {
+        "comparison_sha256": "25dd75c6a8a28221968148b079bcea8655c2912506f74f906f0a9593eca2fbea",
+        "pins": [
+          {
+            "path": "archive/development-v1/eabd426b6ef1e634917a7108e334836158c49a015b05b0b615056d967b8bbfac/6c64bfbfd8b0e291d209d821d591448067a16824.json",
+            "snapshot_sha256": "94e700e93d60dc97142b874941df69a0b289cbcc26dfe04cbd92cb5843e8cf76",
+            "source": "6c64bfbfd8b0e291d209d821d591448067a16824",
+            "tree": "3de31b429665f14f66909d94fd320fe6e4d12d08"
+          },
+          {
+            "path": "archive/development-v1/eabd426b6ef1e634917a7108e334836158c49a015b05b0b615056d967b8bbfac/bff9c66a8df883e325207f63cf22ffb7aa038348.json",
+            "snapshot_sha256": "2eec2b6661bedf2f87868c256799e8c37146b55e6ea57b9497907ce255bad1d6",
+            "source": "bff9c66a8df883e325207f63cf22ffb7aa038348",
+            "tree": "8fa3ec74cb3c538ecbcc014f318be02c12faccff"
+          }
+        ],
+        "pins_sha256": "0431d4b75f7094d53bff9c2cc1fd113a2a7a08a0cf533bc4ff2d8c102070fbf6"
+      },
+      "git_blob": "a2df92c6af59d80b0a02b9ccae7b1dd638cbe1a1",
+      "id": 16855756022,
+      "kind": "snapshots",
+      "path": "verification/v0.0.9.5-candidate-49490758432-attempt-1-snapshots.zip",
+      "run": 49490758432,
+      "sha256": "419f56d53345b6107cb3926418ea17a9ce5dd4c06128435eaf59b06c217bee86"
+    },
+    {
+      "bytes": 11711,
+      "detail": {
+        "graph_sha256": "82b538b9f54a2be38ed00a5bacf5494efadb2cb10c732758f34358ebbb64a226",
+        "source_files": 3
+      },
+      "git_blob": "5e799ddd47c1b5e75cf63cd7e96de29b1f882f5b",
+      "id": 16856760688,
+      "kind": "vault",
+      "path": "verification/v0.0.9.5-main-49492613434-attempt-1-vault.zip",
+      "run": 49492613434,
+      "sha256": "be167e9e91da1b49d32eb208e938ece78ddf44b4758973d95319f863d71f4b28"
+    },
+    {
+      "bytes": 8187,
+      "detail": {
+        "comparison_sha256": "e5c773ec9048528738819ba03a10716ea83eb364aa7dfcd7ee84906b039669f7",
+        "pins": [
+          {
+            "path": "archive/development-v1/eabd426b6ef1e634917a7108e334836158c49a015b05b0b615056d967b8bbfac/13be02fe34c26310813ab3982b0e48a35b734abc.json",
+            "snapshot_sha256": "a97730855c2f5cb5373a4747d562c0a1e8446dbc430a202c5f2c37c7a00c4f5c",
+            "source": "13be02fe34c26310813ab3982b0e48a35b734abc",
+            "tree": "3de31b429665f14f66909d94fd320fe6e4d12d08"
+          },
+          {
+            "path": "archive/development-v1/eabd426b6ef1e634917a7108e334836158c49a015b05b0b615056d967b8bbfac/f001272a71103570fc251e3b2f4e557758af534b.json",
+            "snapshot_sha256": "97ee1185c8a8eda3f54bfa2a42ed1c73fade49920fa4708e6cbef5198cb4e8f3",
+            "source": "f001272a71103570fc251e3b2f4e557758af534b",
+            "tree": "8fa3ec74cb3c538ecbcc014f318be02c12faccff"
+          }
+        ],
+        "pins_sha256": "0b1fb5f8cc71735d5a93ad06a8ef86cb97c2c5e1c1d975a9136d0177e9829d32"
+      },
+      "git_blob": "f4af168fdec217fc139b267e0d48fca95abeecf7",
+      "id": 16856760432,
+      "kind": "snapshots",
+      "path": "verification/v0.0.9.5-main-49492613434-attempt-1-snapshots.zip",
+      "run": 49492613434,
+      "sha256": "8eec0ecb8473d34519b230d37c960f1ee3229355a10ec14088d7ddb17f74e6da"
+    }
+  ],
+  "run_jobs": [
+    {
+      "id": 49490758432,
+      "jobs": [
+        {
+          "id": 152356587159,
+          "name": "Graph build, consumers, and Bash workflow",
+          "conclusion": "success"
+        },
+        {
+          "id": 152358007409,
+          "name": "PowerShell receipt verifier on Windows",
+          "conclusion": "success"
+        },
+        {
+          "id": 152358007494,
+          "name": "Independent version archive replay on Ubuntu",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 49492613434,
+      "jobs": [
+        {
+          "id": 152362723716,
+          "name": "Graph build, consumers, and Bash workflow",
+          "conclusion": "success"
+        },
+        {
+          "id": 152363966491,
+          "name": "Independent version archive replay on Ubuntu",
+          "conclusion": "success"
+        },
+        {
+          "id": 152363966526,
+          "name": "PowerShell receipt verifier on Windows",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "self_map": {
+    "archive_sha256": "7f29d396c31fd160d35602ca477ce3b018943f195524964a7966314b8a2a541a",
+    "format": 2,
+    "graph_sha256": "0c40837162f45cc725ff774efee88960976c2d558b3a9634e73bb670a2606a3a",
+    "producer_sha": "6af3c2025be3f51e02dca4e4502088c526aae6d1",
+    "reader_sha": "befb043e8b0859e76b6eeae20b1178c1900f6d6e",
+    "receipt_sha256": "d1b0a33b5b7d1144de554bf7d06ee1d1745d44d90e8182ac4579efa5cce6fc4f",
+    "reconstructed": true,
+    "source": "befb043e8b0859e76b6eeae20b1178c1900f6d6e"
+  },
+  "transfer_run": 49492844422,
+  "transfer_job": 152363497859,
+  "independent_download_check": "All four original ZIPs independently downloaded; SHA-256, CRC, embedded hashes and Git blob identity matched the public runner transfer."
 }

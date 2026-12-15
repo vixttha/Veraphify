@@ -86,6 +86,16 @@ jobs:
       - name: Verify committed main-run ZIPs without Actions artifact downloads
         run: python -B history/checkpoints/main-evidence.py
 
+
+      - name: Verify retained v0.0.9.5 fixture ZIPs and selected self map offline
+        shell: bash
+        run: |
+          reader="$RUNNER_TEMP/v95-offline-reader"
+          git init -q "$reader"
+          git -C "$reader" fetch -q --no-tags --depth=1 https://github.com/vixttha/Veraphify.git befb043e8b0859e76b6eeae20b1178c1900f6d6e
+          git -C "$reader" checkout -q --detach FETCH_HEAD
+          python -B history/checkpoints/v0.0.9.5-evidence.py offline "$reader"
+
   checkpoint-recovery:
     if: github.event.repository.private == false
     runs-on: ubuntu-24.04

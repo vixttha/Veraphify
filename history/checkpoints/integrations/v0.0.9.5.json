@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "repository": "vixttha/Veraphify",
+  "version": "v0.0.9.5",
+  "status": "integrated_main_verified",
+  "prior_main": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+  "source": "befb043e8b0859e76b6eeae20b1178c1900f6d6e",
+  "merge": {
+    "pr": 94,
+    "method": "non_forced_fast_forward",
+    "merged_at": "2026-12-15T07:56:54Z",
+    "merge_commit_sha": "befb043e8b0859e76b6eeae20b1178c1900f6d6e"
+  },
+  "plan": "0c9df5acfd4e2fae7da16c481c3ec7ee1ae5c17a",
+  "candidate": {
+    "run_id": 49490758432,
+    "attempt": 1
+  },
+  "main_ci": {
+    "run_id": 49492613434,
+    "attempt": 1,
+    "event": "push",
+    "branch": "main",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 152362723716,
+        "name": "Graph build, consumers, and Bash workflow",
+        "conclusion": "success"
+      },
+      {
+        "id": 152363966491,
+        "name": "Independent version archive replay on Ubuntu",
+        "conclusion": "success"
+      },
+      {
+        "id": 152363966526,
+        "name": "PowerShell receipt verifier on Windows",
+        "conclusion": "success"
+      }
+    ],
+    "adapter_sha": "194567b700799a70183a1aec44192d058e44fade",
+    "frozen_catalog_blob": "77dfdf58dc095129c029a2436714c387a4b42b67"
+  },
+  "evidence_index": "../v0.0.9.5-evidence.json",
+  "historical_map": {
+    "path": "graphs/v0.0.9.5/pin.json",
+    "archive_sha256": "7f29d396c31fd160d35602ca477ce3b018943f195524964a7966314b8a2a541a",
+    "format": 2,
+    "graph_sha256": "0c40837162f45cc725ff774efee88960976c2d558b3a9634e73bb670a2606a3a",
+    "producer_sha": "6af3c2025be3f51e02dca4e4502088c526aae6d1",
+    "reader_sha": "befb043e8b0859e76b6eeae20b1178c1900f6d6e",
+    "receipt_sha256": "d1b0a33b5b7d1144de554bf7d06ee1d1745d44d90e8182ac4579efa5cce6fc4f",
+    "reconstructed": true,
+    "source": "befb043e8b0859e76b6eeae20b1178c1900f6d6e",
+    "scope": "reconstructed selected feature anchors, not original CI fixture or exhaustive repository map"
+  },
+  "release_membership": "NOT_ASSERTED",
+  "next_checkpoint": "v0.0.9.6 not started"
+}
