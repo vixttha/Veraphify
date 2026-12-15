@@ -12,7 +12,7 @@ const args=["compare"];
 for(const [i,s] of p.pins.entries()){
   assert.equal(hash(readFileSync(join(dir,s.path))),s.snapshot_sha256);
   const result=cmd("snapshot","verify","--version","v1.0.0","--source",s.source,"--snapshot-sha256",s.snapshot_sha256);
-  assert.equal(result.source_tree,s.tree);assert.equal(result.capture.run_id,p.run_id);assert.equal(result.capture.attempt,p.attempt);assert.deepEqual(result.producer_pin,p.producer);
+  assert.equal(result.source_tree,s.tree);assert.equal(result.capture.run_id,p.run_id);assert.equal(result.capture.attempt,p.attempt);assert.deepEqual(result.producer_pin,p.producer);assert.equal(result.capture.run_source,process.env.GITHUB_SHA);assert.equal(result.capture.workflow_sha,process.env.GITHUB_WORKFLOW_SHA);assert.equal(result.capture.repository,process.env.GITHUB_REPOSITORY.toLowerCase());assert.equal(result.capture.artifact_id,null);
   const side=i?"right":"left";args.push("--"+side+"-kind","snapshot","--"+side+"-version","v1.0.0","--"+side+"-source",s.source,"--"+side+"-sha256",s.snapshot_sha256);
 }
 const result=cmd(...args);assert.deepEqual(result,JSON.parse(readFileSync(join(dir,"comparison.json"))));
