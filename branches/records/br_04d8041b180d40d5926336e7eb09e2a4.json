@@ -1,0 +1,22 @@
+{
+  "activity": "Unknown",
+  "completion": "Unknown",
+  "disposition": "Unknown",
+  "first_seen": "2026-12-15T07:27:29.382583+00:00",
+  "historical_role": "Unknown",
+  "id": "br_04d8041b180d40d5926336e7eb09e2a4",
+  "identity_state": "observed",
+  "integration": "Unknown",
+  "last_observation": "obs_44e6426f86b24a658572002c9d74bd7e",
+  "last_seen": "2026-12-15T07:27:29.382583+00:00",
+  "name": "adopt/provenistem-readme-hq",
+  "possible_predecessors": [],
+  "presence": "present",
+  "previous_names": [],
+  "purpose": "Unknown",
+  "repository_id": "repo_1e842cef0bb5477ba9c8ba015f13bd55",
+  "restrictions": "Unknown",
+  "schema_version": 1,
+  "system_branch": false,
+  "tip": "69a4411e54352849091631e1a8649be3cf89d9fb"
+}

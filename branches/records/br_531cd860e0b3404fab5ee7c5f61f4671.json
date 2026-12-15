@@ -1,0 +1,22 @@
+{
+  "activity": "Unknown",
+  "completion": "Unknown",
+  "disposition": "Unknown",
+  "first_seen": "2026-12-15T07:27:29.382583+00:00",
+  "historical_role": "Unknown",
+  "id": "br_531cd860e0b3404fab5ee7c5f61f4671",
+  "identity_state": "observed",
+  "integration": "Unknown",
+  "last_observation": "obs_44e6426f86b24a658572002c9d74bd7e",
+  "last_seen": "2026-12-15T07:27:29.382583+00:00",
+  "name": "Brand-Identity",
+  "possible_predecessors": [],
+  "presence": "present",
+  "previous_names": [],
+  "purpose": "Unknown",
+  "repository_id": "repo_1e842cef0bb5477ba9c8ba015f13bd55",
+  "restrictions": "Unknown",
+  "schema_version": 1,
+  "system_branch": false,
+  "tip": "63c10e8797a1803f3198387d74c59ddc10056ae1"
+}

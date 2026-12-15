@@ -1,0 +1,22 @@
+{
+  "activity": "Unknown",
+  "completion": "Unknown",
+  "disposition": "Unknown",
+  "first_seen": "2026-12-15T07:27:29.382583+00:00",
+  "historical_role": "Unknown",
+  "id": "br_0c6c64f424e3492781c82918e4dd3b40",
+  "identity_state": "observed",
+  "integration": "Unknown",
+  "last_observation": "obs_44e6426f86b24a658572002c9d74bd7e",
+  "last_seen": "2026-12-15T07:27:29.382583+00:00",
+  "name": "pilot/replay-pr-56",
+  "possible_predecessors": [],
+  "presence": "present",
+  "previous_names": [],
+  "purpose": "Unknown",
+  "repository_id": "repo_1e842cef0bb5477ba9c8ba015f13bd55",
+  "restrictions": "Unknown",
+  "schema_version": 1,
+  "system_branch": false,
+  "tip": "1fb1a4dae9517b51e1906a4b37520ccd65ea60fe"
+}

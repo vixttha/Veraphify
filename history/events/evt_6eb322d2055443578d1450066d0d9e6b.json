@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "adopt/provenistem-brand-identity",
+    "presence": "present",
+    "tip": "08c7553516448706c3a2fe4b8b9cdcdb1b9a6510"
+  },
+  "before": null,
+  "branch_id": "br_73bc9718586745dfaa1a30a864224f1d",
+  "id": "evt_6eb322d2055443578d1450066d0d9e6b",
+  "kind": "discovered",
+  "observation_id": "obs_44e6426f86b24a658572002c9d74bd7e",
+  "recorded_at": "2026-12-15T07:27:29.382583+00:00",
+  "repository_id": "repo_1e842cef0bb5477ba9c8ba015f13bd55",
+  "schema_version": 1
+}

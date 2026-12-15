@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "review/provenistem-032-release-adoption",
+    "presence": "present",
+    "tip": "79e4b4e8a6b867a7c5c661b12257874044aef962"
+  },
+  "before": null,
+  "branch_id": "br_8dfbd4d3dfde4004afb2e7e463a28688",
+  "id": "evt_7ad6136cfa194eac8e7450d9a05b74cd",
+  "kind": "discovered",
+  "observation_id": "obs_44e6426f86b24a658572002c9d74bd7e",
+  "recorded_at": "2026-12-15T07:27:29.382583+00:00",
+  "repository_id": "repo_1e842cef0bb5477ba9c8ba015f13bd55",
+  "schema_version": 1
+}

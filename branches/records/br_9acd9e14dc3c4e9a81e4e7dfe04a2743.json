@@ -1,0 +1,22 @@
+{
+  "activity": "Unknown",
+  "completion": "Unknown",
+  "disposition": "Unknown",
+  "first_seen": "2026-12-15T07:27:29.382583+00:00",
+  "historical_role": "Unknown",
+  "id": "br_9acd9e14dc3c4e9a81e4e7dfe04a2743",
+  "identity_state": "observed",
+  "integration": "Unknown",
+  "last_observation": "obs_44e6426f86b24a658572002c9d74bd7e",
+  "last_seen": "2026-12-15T07:27:29.382583+00:00",
+  "name": "Version-Issues-Hub-Legacy",
+  "possible_predecessors": [],
+  "presence": "present",
+  "previous_names": [],
+  "purpose": "Unknown",
+  "repository_id": "repo_1e842cef0bb5477ba9c8ba015f13bd55",
+  "restrictions": "Unknown",
+  "schema_version": 1,
+  "system_branch": false,
+  "tip": "4ff974cbb0eb9bb611dcc4b66a41b39ef29c1f66"
+}

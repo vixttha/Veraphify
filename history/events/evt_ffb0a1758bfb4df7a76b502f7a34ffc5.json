@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "Version-Issues-Hub",
+    "presence": "present",
+    "tip": "4ff974cbb0eb9bb611dcc4b66a41b39ef29c1f66"
+  },
+  "before": null,
+  "branch_id": "br_1d6e131432ac4d608b44b184f7b9931a",
+  "id": "evt_ffb0a1758bfb4df7a76b502f7a34ffc5",
+  "kind": "discovered",
+  "observation_id": "obs_44e6426f86b24a658572002c9d74bd7e",
+  "recorded_at": "2026-12-15T07:27:29.382583+00:00",
+  "repository_id": "repo_1e842cef0bb5477ba9c8ba015f13bd55",
+  "schema_version": 1
+}

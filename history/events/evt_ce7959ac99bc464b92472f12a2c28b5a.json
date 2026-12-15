@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "integration/veraphify-v0.0.9-mechanical",
+    "presence": "present",
+    "tip": "fdef4867c87148bdf0782e16de372b584d51588e"
+  },
+  "before": null,
+  "branch_id": "br_dd021293364d4773a12aeec768c16d81",
+  "id": "evt_ce7959ac99bc464b92472f12a2c28b5a",
+  "kind": "discovered",
+  "observation_id": "obs_44e6426f86b24a658572002c9d74bd7e",
+  "recorded_at": "2026-12-15T07:27:29.382583+00:00",
+  "repository_id": "repo_1e842cef0bb5477ba9c8ba015f13bd55",
+  "schema_version": 1
+}

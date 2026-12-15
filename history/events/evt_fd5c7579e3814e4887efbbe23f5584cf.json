@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "graphify-hq-test-vault",
+    "presence": "present",
+    "tip": "6c87250f8d40bad7f6847b65ee35f2cf2d1ea111"
+  },
+  "before": null,
+  "branch_id": "br_db8ec27005594977823f41ab5974f3d2",
+  "id": "evt_fd5c7579e3814e4887efbbe23f5584cf",
+  "kind": "discovered",
+  "observation_id": "obs_44e6426f86b24a658572002c9d74bd7e",
+  "recorded_at": "2026-12-15T07:27:29.382583+00:00",
+  "repository_id": "repo_1e842cef0bb5477ba9c8ba015f13bd55",
+  "schema_version": 1
+}

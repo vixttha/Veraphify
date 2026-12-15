@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "pilot/approved-docs-only",
+    "presence": "present",
+    "tip": "5e3cbcc4c1f576fdd82d3860f05ad7d888a7ff97"
+  },
+  "before": null,
+  "branch_id": "br_450a5446cd684b7094767cb2cbbcc485",
+  "id": "evt_932c5160438c484f8166c26529ff3fc3",
+  "kind": "discovered",
+  "observation_id": "obs_44e6426f86b24a658572002c9d74bd7e",
+  "recorded_at": "2026-12-15T07:27:29.382583+00:00",
+  "repository_id": "repo_1e842cef0bb5477ba9c8ba015f13bd55",
+  "schema_version": 1
+}

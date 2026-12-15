@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "adopt/provenistem-readme-hq",
+    "presence": "present",
+    "tip": "69a4411e54352849091631e1a8649be3cf89d9fb"
+  },
+  "before": null,
+  "branch_id": "br_04d8041b180d40d5926336e7eb09e2a4",
+  "id": "evt_6b512c2d1c2843fc808d1c5f157c5e33",
+  "kind": "discovered",
+  "observation_id": "obs_44e6426f86b24a658572002c9d74bd7e",
+  "recorded_at": "2026-12-15T07:27:29.382583+00:00",
+  "repository_id": "repo_1e842cef0bb5477ba9c8ba015f13bd55",
+  "schema_version": 1
+}

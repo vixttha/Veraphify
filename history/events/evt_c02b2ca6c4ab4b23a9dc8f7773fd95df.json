@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "fix/product-vault-boundary",
+    "presence": "present",
+    "tip": "2f6c9bbaa94d6784cd9cd59f276f8d8b366a5f60"
+  },
+  "before": null,
+  "branch_id": "br_f557619f61624e16a3a2e3a5dc539940",
+  "id": "evt_c02b2ca6c4ab4b23a9dc8f7773fd95df",
+  "kind": "discovered",
+  "observation_id": "obs_44e6426f86b24a658572002c9d74bd7e",
+  "recorded_at": "2026-12-15T07:27:29.382583+00:00",
+  "repository_id": "repo_1e842cef0bb5477ba9c8ba015f13bd55",
+  "schema_version": 1
+}

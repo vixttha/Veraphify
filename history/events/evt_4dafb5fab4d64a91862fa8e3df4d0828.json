@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "qa/provenistem-map-preview",
+    "presence": "present",
+    "tip": "2ebd1cf71cd2ec8ad7950dae47883194690fd9fd"
+  },
+  "before": null,
+  "branch_id": "br_b88ff9052673408f9d34178ee6e0addf",
+  "id": "evt_4dafb5fab4d64a91862fa8e3df4d0828",
+  "kind": "discovered",
+  "observation_id": "obs_44e6426f86b24a658572002c9d74bd7e",
+  "recorded_at": "2026-12-15T07:27:29.382583+00:00",
+  "repository_id": "repo_1e842cef0bb5477ba9c8ba015f13bd55",
+  "schema_version": 1
+}

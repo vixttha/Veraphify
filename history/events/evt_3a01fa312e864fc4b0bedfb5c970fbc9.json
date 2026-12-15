@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "Provenistem-Legacy",
+    "presence": "present",
+    "tip": "046697b9babf215b8cf1950644c5d8b8d9ba0d65"
+  },
+  "before": null,
+  "branch_id": "br_06f923d0ef134ad3a3be5d5649f2944f",
+  "id": "evt_3a01fa312e864fc4b0bedfb5c970fbc9",
+  "kind": "discovered",
+  "observation_id": "obs_44e6426f86b24a658572002c9d74bd7e",
+  "recorded_at": "2026-12-15T07:27:29.382583+00:00",
+  "repository_id": "repo_1e842cef0bb5477ba9c8ba015f13bd55",
+  "schema_version": 1
+}

@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "work/lydite-vault-consolidation",
+    "presence": "present",
+    "tip": "bd4b13dbf0bacec24630bd198335fecedc61ca88"
+  },
+  "before": null,
+  "branch_id": "br_d129b96d4745489f86726db9827b3d65",
+  "id": "evt_481c070bb3cf4ec08fd092bbc97394df",
+  "kind": "discovered",
+  "observation_id": "obs_44e6426f86b24a658572002c9d74bd7e",
+  "recorded_at": "2026-12-15T07:27:29.382583+00:00",
+  "repository_id": "repo_1e842cef0bb5477ba9c8ba015f13bd55",
+  "schema_version": 1
+}
