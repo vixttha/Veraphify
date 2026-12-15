@@ -42,6 +42,13 @@
       "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
       "source_path": "features/records/FEAT-000028.json",
       "receipt": "https://github.com/vixttha/Veraphify/blob/046697b9babf215b8cf1950644c5d8b8d9ba0d65/features/records/FEAT-000028.json"
+    },
+    {
+      "kind": "test",
+      "claim": "Integrated explicit, unambiguous selector contract retained; actual main CLI and fixture regression passed. This receipt does not separately certify every selector permutation.",
+      "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+      "source_path": "docs/archive-integrity.md",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/49480340353"
     }
   ],
   "testing": {

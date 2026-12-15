@@ -44,6 +44,13 @@
       "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
       "source_path": "tests/archive-integrity.test.mjs",
       "receipt": "https://github.com/vixttha/Veraphify/actions/runs/48295417694"
+    },
+    {
+      "kind": "test",
+      "claim": "Actual main native tests observed overlapping identical and conflicting writers, absence before link and complete entries while both writers remained blocked, on Ubuntu and Windows.",
+      "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+      "source_path": "tests/archive-integrity.test.mjs",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/49480340353"
     }
   ],
   "testing": {

@@ -43,6 +43,13 @@
       "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
       "source_path": "tests/archive-integrity.test.mjs",
       "receipt": "https://github.com/vixttha/Veraphify/actions/runs/48295417694"
+    },
+    {
+      "kind": "test",
+      "claim": "Actual main native tests explicitly checked physical Git LF line 3 versus producer line 4 with Unicode separator on both operating systems.",
+      "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+      "source_path": "tests/archive-integrity.test.mjs",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/49480340353"
     }
   ],
   "testing": {

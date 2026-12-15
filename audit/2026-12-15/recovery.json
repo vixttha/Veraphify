@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
   "baseline_catalog": "45763bc622e0afc637cfb0179a9cc27eaa08fc40",
-  "main": "b69be94753a29b885e7fe96bf673683a37565d05",
+  "main": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
   "scope": "Evidence reconciliation only; no release membership, integration or issue closure asserted. Historical migration assertions freeze preexisting record status fields; append evidence and use current observation overlay rather than weaken migration verification.",
   "counts": {
     "ideas": 41,
@@ -34,7 +34,14 @@
       "run_id": 48295417694,
       "attempt": 1,
       "recorded_ci": "success",
-      "status": "candidate_not_integrated"
+      "status": "integrated_main_verified",
+      "main_ci": {
+        "run_id": 49480340353,
+        "attempt": 1,
+        "event": "push",
+        "conclusion": "success",
+        "receipt": "https://github.com/vixttha/Veraphify/blob/9ecc4fdb6d7777c726cb0820e8b88e533268c243/history/checkpoints/integrations/v0.0.9.3.json"
+      }
     },
     {
       "version": "v0.0.9.4",
@@ -216,55 +223,67 @@
       "id": "FEAT-000001",
       "title": "Version archive CLI",
       "checkpoint": "v0.0.9.3",
-      "checkpoint_state": "candidate_not_integrated",
+      "checkpoint_state": "integrated_main_verified",
       "observation": "Existing scope retained; checkpoint CI passed, not individual acceptance certification.",
       "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
-      "run_id": 48295417694
+      "run_id": 48295417694,
+      "main_run_id": 49480340353,
+      "integration_observation": "Actual main run passed standalone CLI startup and documented fixture import, verification and lookup walkthrough."
     },
     {
       "id": "FEAT-000002",
       "title": "Canonical project and version identity",
       "checkpoint": "v0.0.9.3",
-      "checkpoint_state": "candidate_not_integrated",
+      "checkpoint_state": "integrated_main_verified",
       "observation": "Existing scope retained; checkpoint CI passed, not individual acceptance certification.",
       "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
-      "run_id": 48295417694
+      "run_id": 48295417694,
+      "main_run_id": 49480340353,
+      "integration_observation": "Integrated runtime retains explicit project/version selection and documented case-alias/rename boundaries. Actual main fixture regression passed; rename continuity is not claimed."
     },
     {
       "id": "FEAT-000003",
       "title": "Immutable evidence import",
       "checkpoint": "v0.0.9.3",
-      "checkpoint_state": "candidate_not_integrated",
+      "checkpoint_state": "integrated_main_verified",
       "observation": "Existing scope retained; checkpoint CI passed, not individual acceptance certification.",
       "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
-      "run_id": 48295417694
+      "run_id": 48295417694,
+      "main_run_id": 49480340353,
+      "integration_observation": "Actual main Ubuntu and Windows jobs demonstrated overlapping identical/conflicting publication; absent/complete reader observations and immutable retry passed."
     },
     {
       "id": "FEAT-000004",
       "title": "Independent source and archive pins",
       "checkpoint": "v0.0.9.3",
-      "checkpoint_state": "candidate_not_integrated",
+      "checkpoint_state": "integrated_main_verified",
       "observation": "Existing scope retained; checkpoint CI passed, not individual acceptance certification.",
       "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
-      "run_id": 48295417694
+      "run_id": 48295417694,
+      "main_run_id": 49480340353,
+      "integration_observation": "Actual main native tests passed independent source/archive pin comparisons and distinguished integrity-only, single-pin and dual-pin outcomes."
     },
     {
       "id": "FEAT-000005",
       "title": "Physical source citation readback",
       "checkpoint": "v0.0.9.3",
-      "checkpoint_state": "candidate_not_integrated",
+      "checkpoint_state": "integrated_main_verified",
       "observation": "Existing scope retained; checkpoint CI passed, not individual acceptance certification.",
       "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
-      "run_id": 48295417694
+      "run_id": 48295417694,
+      "main_run_id": 49480340353,
+      "integration_observation": "Actual main native tests passed physical Git LF versus producer Unicode-separator coordinates; existing typed citation and consumer checks passed."
     },
     {
       "id": "FEAT-000006",
       "title": "Archive input and storage safeguards",
       "checkpoint": "v0.0.9.3",
-      "checkpoint_state": "candidate_not_integrated",
+      "checkpoint_state": "integrated_main_verified",
       "observation": "Existing scope retained; checkpoint CI passed, not individual acceptance certification.",
       "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
-      "run_id": 48295417694
+      "run_id": 48295417694,
+      "main_run_id": 49480340353,
+      "integration_observation": "Integrated bounded ordinary-file storage safeguards and POSIX permissions are documented; actual main native integrity regression passed, without claiming universal filesystem or Windows ACL guarantees."
     },
     {
       "id": "FEAT-000007",
@@ -277,10 +296,12 @@
       "id": "FEAT-000008",
       "title": "Cross-platform retained evidence replay",
       "checkpoint": "v0.0.9.3",
-      "checkpoint_state": "candidate_not_integrated",
+      "checkpoint_state": "integrated_main_verified",
       "observation": "Existing scope retained; checkpoint CI passed, not individual acceptance certification.",
       "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
-      "run_id": 48295417694
+      "run_id": 48295417694,
+      "main_run_id": 49480340353,
+      "integration_observation": "Actual main attempt 1 passed same-attempt handoff verification on Windows and independent two-version archive replay on Ubuntu."
     },
     {
       "id": "FEAT-000009",
@@ -362,10 +383,12 @@
       "id": "FEAT-000019",
       "title": "Git mode-aware archive drift checks",
       "checkpoint": "v0.0.9.3",
-      "checkpoint_state": "candidate_not_integrated",
+      "checkpoint_state": "integrated_main_verified",
       "observation": "Candidate mode-only commit, Git mode inventory and byte-preserving format-1 retry assertions passed on Ubuntu and Windows.",
       "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
-      "run_id": 48295417694
+      "run_id": 48295417694,
+      "main_run_id": 49480340353,
+      "integration_observation": "Actual main native tests passed mode-only commit visibility, format-2 mode inventory and byte-preserving format-1 read/retry on Ubuntu and Windows."
     },
     {
       "id": "FEAT-000020",
@@ -424,28 +447,34 @@
       "id": "FEAT-000027",
       "title": "Checkout-bound archive import",
       "checkpoint": "v0.0.9.3",
-      "checkpoint_state": "candidate_not_integrated",
+      "checkpoint_state": "integrated_main_verified",
       "observation": "Existing scope retained; checkpoint CI passed, not individual acceptance certification.",
       "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
-      "run_id": 48295417694
+      "run_id": 48295417694,
+      "main_run_id": 49480340353,
+      "integration_observation": "Integrated checkout-bound import contract retained; actual main documented fixture walkthrough and archive integrity checks passed. No broader checkout qualification asserted."
     },
     {
       "id": "FEAT-000028",
       "title": "Unambiguous archive CLI options",
       "checkpoint": "v0.0.9.3",
-      "checkpoint_state": "candidate_not_integrated",
+      "checkpoint_state": "integrated_main_verified",
       "observation": "Existing scope retained; checkpoint CI passed, not individual acceptance certification.",
       "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
-      "run_id": 48295417694
+      "run_id": 48295417694,
+      "main_run_id": 49480340353,
+      "integration_observation": "Integrated explicit, unambiguous selector contract retained; actual main CLI and fixture regression passed. This receipt does not separately certify every selector permutation."
     },
     {
       "id": "FEAT-000029",
       "title": "Documented archive source and input limits",
       "checkpoint": "v0.0.9.3",
-      "checkpoint_state": "candidate_not_integrated",
+      "checkpoint_state": "integrated_main_verified",
       "observation": "Existing scope retained; checkpoint CI passed, not individual acceptance certification.",
       "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
-      "run_id": 48295417694
+      "run_id": 48295417694,
+      "main_run_id": 49480340353,
+      "integration_observation": "Integrated source/graph/receipt/entry bounds documented; actual main fixture import and integrity checks passed. No new exhaustive resource-limit qualification asserted."
     },
     {
       "id": "FEAT-000030",
@@ -511,10 +540,12 @@
       "id": "FEAT-000038",
       "title": "Typed citation coordinate contract",
       "checkpoint": "v0.0.9.3",
-      "checkpoint_state": "candidate_not_integrated",
+      "checkpoint_state": "integrated_main_verified",
       "observation": "Candidate Unicode separator fixture verified physical Git LF line 3 and producer line 4 on Ubuntu and Windows.",
       "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
-      "run_id": 48295417694
+      "run_id": 48295417694,
+      "main_run_id": 49480340353,
+      "integration_observation": "Actual main native tests explicitly checked physical Git LF line 3 versus producer line 4 with Unicode separator on both operating systems."
     },
     {
       "id": "FEAT-000039",
@@ -527,10 +558,12 @@
       "id": "FEAT-000040",
       "title": "Concurrent archive publication and readback proof",
       "checkpoint": "v0.0.9.3",
-      "checkpoint_state": "candidate_not_integrated",
+      "checkpoint_state": "integrated_main_verified",
       "observation": "Candidate subprocess barriers demonstrated overlapping identical/conflicting writers and absent/complete reader states on Ubuntu and Windows.",
       "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
-      "run_id": 48295417694
+      "run_id": 48295417694,
+      "main_run_id": 49480340353,
+      "integration_observation": "Actual main native tests observed overlapping identical and conflicting writers, absence before link and complete entries while both writers remained blocked, on Ubuntu and Windows."
     },
     {
       "id": "FEAT-000041",
@@ -1494,5 +1527,15 @@
     "source_run": 49478420988,
     "committed_byte_reconstruction_run": 49478743453,
     "scope": "Original fixture ZIPs are distinct from reconstructed product self-maps; no release or merge claim. The original 52 graph tree, original inventory and pins are byte-preserved."
+  },
+  "integration_v0_0_9_3": {
+    "pr": 92,
+    "source": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+    "previous_main": "b69be94753a29b885e7fe96bf673683a37565d05",
+    "main_ci": 49480340353,
+    "receipt": "https://github.com/vixttha/Veraphify/blob/9ecc4fdb6d7777c726cb0820e8b88e533268c243/history/checkpoints/integrations/v0.0.9.3.json",
+    "archive_commit": "9ecc4fdb6d7777c726cb0820e8b88e533268c243",
+    "legacy_status_fields_preserved": true,
+    "next_candidate_integrated": false
   }
 }

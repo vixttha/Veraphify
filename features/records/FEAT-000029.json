@@ -57,6 +57,13 @@
       "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
       "source_path": "features/records/FEAT-000029.json",
       "receipt": "https://github.com/vixttha/Veraphify/blob/046697b9babf215b8cf1950644c5d8b8d9ba0d65/features/records/FEAT-000029.json"
+    },
+    {
+      "kind": "test",
+      "claim": "Integrated source/graph/receipt/entry bounds documented; actual main fixture import and integrity checks passed. No new exhaustive resource-limit qualification asserted.",
+      "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+      "source_path": "docs/archive-integrity.md",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/49480340353"
     }
   ],
   "testing": {
