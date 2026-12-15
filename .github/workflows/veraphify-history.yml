@@ -72,3 +72,41 @@ jobs:
             python history/build.py replay "$batch" "$RUNNER_TEMP/history/veraphify-history-$batch" || exit 1
           done
           test -z "$(git status --porcelain)"
+
+  checkpoint-recovery:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad
+          path: checkpoint-reader
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12'
+      - name: Install the existing pinned Graphify producer
+        run: |
+          kit="$RUNNER_TEMP/graphify-kit"
+          producer=6af3c2025be3f51e02dca4e4502088c526aae6d1
+          git init -q "$kit"
+          git -C "$kit" fetch -q --no-tags --depth=1 https://github.com/vixttha/Blender-Agent-Refinement-Toolkit.git "$producer"
+          git -C "$kit" checkout -q --detach "$producer"
+          test "$(git -C "$kit" rev-parse HEAD)" = "$producer"
+          python -m pip install --require-hashes --no-cache-dir --only-binary=:all: --no-deps -r "$kit/versions/v0.0.8/requirements.txt"
+          python -m pip check
+      - name: Reconstruct and verify four checkpoint maps and recover original fixture ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B history/checkpoints/build.py "$RUNNER_TEMP/graphify-kit/versions/v0.0.8" "$GITHUB_WORKSPACE/checkpoint-reader" "$RUNNER_TEMP/checkpoint-recovery"

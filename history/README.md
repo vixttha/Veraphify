@@ -150,3 +150,8 @@ All 52 graph/receipt/manifest/pin groups are retained in Git. The six corrected 
 ## Strict verification
 
 The temporary collection path is removed. Every run rebuilds each graph twice, imports it using the current pinned v0.0.9 runtime, verifies all graph and receipt bytes against Git, checks all 52 durable archive pins, replays available exact feature lookups, refuses wrong source and archive pins, and checks read-only preservation independently on public Ubuntu and Windows. No product release, issue closure or merge to main is authorized by this work.
+
+
+## December 15 checkpoint recovery
+
+See the [v0.0.9.1–v0.0.9.4 reconstruction supplement](checkpoints/README.md) for current exact product pins, candidate/integrated status and separately recovered original fixture evidence. The 52 historical maps above remain unchanged.

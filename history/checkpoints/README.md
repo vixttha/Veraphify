@@ -1,0 +1,7 @@
+# v0.0.9.1–v0.0.9.4 checkpoint recovery
+
+Existing 52 historical maps, pins and original build/replay pipeline remain unchanged. This separate supplement uses the same pinned Graphify producer and exact v0.0.9.4 reader to reconstruct selected source-backed graphs from four immutable product commits. These are reconstructed observations, not original release artifacts, not exhaustive dependency analysis, and not integration or publication claims. The original GitHub CI ZIPs for .9.2–.9.4 are synthetic test-fixture evidence, not product self-maps; they are independently verified and stored separately after recovery. .9.1 is integrated ancestry, .9.2 is current main at recovery, .9.3 and .9.4 are unmerged candidates. No historical runtime or archive format is rewritten.
+
+The public recovery job has contents/actions read only. It compares committed bytes when present and otherwise transfers generated files for explicit agent review and commit. No automatic push, release, external writes, advanced qualification or new Vault cases. `inventory.json` pins the source commits, original run IDs, original artifact digests, selected feature anchors, producer and reconstruction reader. `graphs/` and `verification/` are populated only after successful reconstruction and byte checks.
+
+Current candidate reviews: [#92](https://github.com/vixttha/Veraphify/pull/92), [#93](https://github.com/vixttha/Veraphify/pull/93).
