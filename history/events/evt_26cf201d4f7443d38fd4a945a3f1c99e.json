@@ -1,0 +1,19 @@
+{
+  "after": {
+    "name": "Veraphify",
+    "presence": "present",
+    "tip": "24e1009801aaeb42c680f33370d45f863cf17451"
+  },
+  "before": {
+    "name": "Veraphify",
+    "presence": "present",
+    "tip": "5db70174cf2628e026b559be5e4b3f8cfa57d675"
+  },
+  "branch_id": "br_2a4ff0dc1ea8421ca400b13f6ba72b8d",
+  "id": "evt_26cf201d4f7443d38fd4a945a3f1c99e",
+  "kind": "tip_changed",
+  "observation_id": "obs_e6b617e27f9d45b68109ae4b2e8f2f60",
+  "recorded_at": "2026-12-15T08:03:56.598527+00:00",
+  "repository_id": "repo_1e842cef0bb5477ba9c8ba015f13bd55",
+  "schema_version": 1
+}
