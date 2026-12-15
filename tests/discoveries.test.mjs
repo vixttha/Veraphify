@@ -109,3 +109,53 @@ fs.linkSync=(...args)=>{fs.writeFileSync(dir+"/ready-"+id,"ready");wait(dir+"/pu
  }
  const stage=join(s.dir(ID1),".stage-crash");mkdirSync(stage);writeFileSync(join(stage,"record"),"partial");assert.equal(ok(s.cmd("list")).pagination.total,1);assert(existsSync(stage));
 });
+
+test("G1/G2/G4: legacy entry, same-version snapshot, exact scope and evidence binding",t=>{
+ const s=setup(t),f=fixture; // use the retained checkout from setup, not an external adopter
+ const raw=JSON.parse(readFileSync(s.paths[0]));delete raw.source_modes;raw.format=1;
+ const legacy=Buffer.from(JSON.stringify(raw)+"\n");writeFileSync(s.paths[0],legacy);
+ const a=obs(legacy,"v1.0.0","version");s.trusted.entries=[a.selector,s.b.selector];
+ const p=s.put(record(project,ID1,a));assert.equal(p.focused[0].citations[0].line,3);
+ const checkout=join(s.root,"checkout"),meta=join(s.root,"meta.json");
+ save(meta,{producer:{repository:"vixttha/Blender-Agent-Refinement-Toolkit",commit:"6af3c2025be3f51e02dca4e4502088c526aae6d1",path:"versions/v0.0.8",version:"0.9.109"},capture:{kind:"local",repository:null,run_id:null,attempt:null,artifact_id:null,workflow_sha:null,run_source:null},association:null});
+ const version="v1.0.0",source=s.b.selector.source,snap=ok(run(["snapshot","import","--archive",s.archive,"--project",project,"--version",version,"--source",source,"--checkout",checkout,"--evidence",join(s.root,"evidence-b"),"--metadata",meta]));
+ const path=join(s.archive,"development-v1",hash(JSON.stringify([project,version])),source+".json"),b=obs(readFileSync(path),version,"snapshot",oid(a));assert.equal(b.selector.entry_sha256,snap.snapshot_sha256);s.trusted.entries.push(b.selector);
+ const next=record(project,ID1,b,"Same version, distinct source",p.revision_sha256,2),n=s.put(next);s.trusted.revisions.push(n.revision_sha256);
+ assert.equal(ok(s.cmd("verify","--id",ID1,"--revision",n.revision_sha256,...s.flags())).focused.length,2);
+ const out=join(s.root,"mixed.json"),e=ok(s.cmd("export","--id",ID1,"--revision",n.revision_sha256,...s.flags(),"--output",out,"--include-evidence","yes"));assert.equal(ok(run(["discovery","verify-export","--project",project,"--input",out,"--export-sha256",e.export_sha256,"--root-sha256",e.selected_root_sha256,...s.flags().slice(2)])).focused.length,2);
+ assert.deepEqual(readFileSync(s.paths[0]),legacy);
+ for(const [change,re] of [
+  [o=>o.selector.project="example/other",/selector/],
+  [o=>o.selector.producer="0.0.1",/selector/],
+  [o=>o.selector.scope="code",/selector/],
+  [o=>o.nodes=ordered([...o.nodes,"feature:renamed"]),/Missing selected node/],
+  [o=>o.edges.push(o.edges[0]),/duplicate selection/],
+  [o=>o.citations[0].line=1000,/coordinate mismatch|outside source/]
+ ]){const q=structuredClone(b);q.prior=null;q.continuity=null;change(q);bad(run(s.write(record(project,ID2,q))),re);}
+});
+test("G3/G5/G6: whole discovery deletion, index escaping, gap, symlink and bounds",t=>{
+ const s=setup(t),a=record(project,ID1,s.a,"<script>alert(1)</script>"),h=s.put(a).revision_sha256;
+ const b=record(project,ID2,s.a,"Other");s.put(b);
+ const root=ok(s.cmd("index")),mp=join(s.root,"root.json");save(mp,root.manifest);
+ const html=join(s.root,"safe.html");ok(s.cmd("index","--format","html","--output",html));const markup=readFileSync(html,"utf8");assert(markup.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));assert(!markup.includes("<script>"));bad(s.cmd("index","--format","html","--output",html),/EEXIST/);
+ rmSync(s.dir(ID2),{recursive:true});bad(s.cmd("list","--root-manifest",mp,"--root-sha256",root.root_sha256),/root mismatch/);
+ const slot=join(s.dir(ID1),"00000001.json"),data=readFileSync(slot);rmSync(slot);writeFileSync(join(s.dir(ID1),"00000002.json"),data);bad(s.cmd("list"),/chain gap/);
+ rmSync(join(s.dir(ID1),"00000002.json"));writeFileSync(slot,data);
+ const target=join(s.root,"outside");mkdirSync(target);const alias=join(s.dir(ID1),"00000002.json");symlinkSync(target,alias,process.platform==="win32"?"junction":"dir");bad(s.cmd("list"),/Malformed discovery revision path/);rmSync(alias,{recursive:true,force:true});
+ const dir=join(s.library,"v1",hash(project),"records");for(let i=0;i<1000;i++)mkdirSync(join(dir,"RD-"+(i+100).toString(16).padStart(32,"0")));bad(s.cmd("list"),/Directory scan budget/);
+});
+test("G4: explicit review receipts, stale bindings and per-observation transition",t=>{
+ const s=setup(t),a=record(project,ID1,s.a),h=s.put(a).revision_sha256;
+ const q=review(a,h,s.a,"supported"),qh=s.put(q).revision_sha256;
+ const hashTest=s.a.citations[0].source_sha256;
+ const receipt=grant(s.trusted,q,s.a,fixturePath,hashTest,"2","1",1);
+ const c=review(q,qh,s.a,"confirmed_runtime_defect",receipt);
+ const g=s.trusted.authority.pop();bad(run(s.write(c)),/Missing independent reviewer grant/);s.trusted.authority.push(g);
+ const ch=s.put(c).revision_sha256;
+ const n=record(project,ID1,s.b,"New observation",ch,4),nh=s.put(n).revision_sha256;
+ const support=review(n,nh,s.b,"supported"),sh=s.put(support).revision_sha256;
+ const stale=review(support,sh,s.b,"confirmed_runtime_defect",receipt);bad(run(s.write(stale)),/Review receipt binding mismatch/);
+ const wrong=grant(s.trusted,support,s.b,fixturePath,hashTest,"3","3",0);
+ const repair=review(support,sh,s.b,"repair_verified",wrong,ch);bad(run(s.write(repair)),/Repair regression must match/);
+ const correct=grant(s.trusted,support,s.b,fixturePath,hashTest,"2","2",0);repair.review.receipt_sha256=correct;const done=s.put(repair).revision_sha256;s.trusted.revisions.push(done);assert.equal(ok(s.cmd("verify","--id",ID1,"--revision",done,...s.flags())).review_receipts_checked,2);
+});

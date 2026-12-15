@@ -28,6 +28,7 @@ jobs:
       snapshot-pins: ${{ steps.snapshot-build.outputs.pins-sha256 }}
       discovery-id: ${{ steps.discovery-handoff.outputs.artifact-id }}
       discovery-pins: ${{ steps.discovery-build.outputs.pins-sha256 }}
+      product-discovery-pins: ${{ steps.product-discovery-build.outputs.product-pins-sha256 }}
     timeout-minutes: 10
     defaults:
       run:
@@ -148,6 +149,9 @@ jobs:
       - name: Generate real relationship discoveries and actual fixture fail/pass evidence
         id: discovery-build
         run: python -B product-under-test/tests/build-discovery-handoff.py "$GITHUB_WORKSPACE/_archive" "$RUNNER_TEMP/discovery-handoff"
+      - name: Reconstruct exact historical Veraphify discovery examples
+        id: product-discovery-build
+        run: python -B product-under-test/tests/build-product-discoveries.py "$RUNNER_TEMP/discovery-handoff/product"
       - name: Retain discovery evidence handoff
         id: discovery-handoff
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -324,7 +328,10 @@ jobs:
         shell: bash
         env:
           DISCOVERY_PINS: ${{ needs.graph-consumers.outputs.discovery-pins }}
-        run: node "$VERAPHIFY_PRODUCT_ROOT/tests/replay-discovery-handoff.mjs" "$RUNNER_TEMP/discovery-handoff" "$DISCOVERY_PINS"
+          PRODUCT_DISCOVERY_PINS: ${{ needs.graph-consumers.outputs.product-discovery-pins }}
+        run: |
+          node "$VERAPHIFY_PRODUCT_ROOT/tests/replay-discovery-handoff.mjs" "$RUNNER_TEMP/discovery-handoff" "$DISCOVERY_PINS"
+          node "$VERAPHIFY_PRODUCT_ROOT/tests/replay-product-discoveries.mjs" "$RUNNER_TEMP/discovery-handoff/product" "$PRODUCT_DISCOVERY_PINS"
       - name: Reverify the same bundle on Windows
         if: ${{ needs.graph-consumers.result == 'success' }}
         shell: pwsh
@@ -431,7 +438,10 @@ jobs:
         shell: bash
         env:
           DISCOVERY_PINS: ${{ needs.graph-consumers.outputs.discovery-pins }}
-        run: node "$VERAPHIFY_PRODUCT_ROOT/tests/replay-discovery-handoff.mjs" "$RUNNER_TEMP/discovery-handoff" "$DISCOVERY_PINS"
+          PRODUCT_DISCOVERY_PINS: ${{ needs.graph-consumers.outputs.product-discovery-pins }}
+        run: |
+          node "$VERAPHIFY_PRODUCT_ROOT/tests/replay-discovery-handoff.mjs" "$RUNNER_TEMP/discovery-handoff" "$DISCOVERY_PINS"
+          node "$VERAPHIFY_PRODUCT_ROOT/tests/replay-product-discoveries.mjs" "$RUNNER_TEMP/discovery-handoff/product" "$PRODUCT_DISCOVERY_PINS"
       - name: Verify both selected archive versions without the builder
         shell: bash
         env:
