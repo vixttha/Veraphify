@@ -1,0 +1,12 @@
+{
+  "canonical_branch": "A.R.C.H",
+  "default_branch": "main",
+  "id": "repo_1e842cef0bb5477ba9c8ba015f13bd55",
+  "installed_at": "2026-12-15T07:27:26.789345+00:00",
+  "provider": "github",
+  "provider_id": 1463996788,
+  "repository": "vixttha/Veraphify",
+  "schema_version": 1,
+  "source_revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf",
+  "workspace_id": "ws_eeaac5ea075e482aa04b71e971c6c35d"
+}

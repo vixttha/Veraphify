@@ -1,0 +1,39 @@
+{
+  "branches": [],
+  "canonical_digest": "13a63398a66901552cf44f0181f93e0b90e521110f149d4bed88dae7a07f5070",
+  "counts": {
+    "absent": 0,
+    "present": 0,
+    "total": 0,
+    "unresolved": 0
+  },
+  "coverage": "unavailable",
+  "freshness": "unavailable",
+  "generated_at": "2026-12-15T07:27:26.789345+00:00",
+  "last_observed_at": null,
+  "last_successful_observation_at": null,
+  "last_successful_observation_id": null,
+  "limitations": [
+    "no observation recorded"
+  ],
+  "observation_configuration": {
+    "host_schedule_activation": "unverified",
+    "interval_seconds": null,
+    "mode": "manual"
+  },
+  "observation_id": null,
+  "observation_path": null,
+  "observation_provenance": null,
+  "observation_source": null,
+  "operational_status": {
+    "latest_attempt_complete": false,
+    "live_inventory": "unverified",
+    "live_schedule": "unverified",
+    "pending_operations": 0
+  },
+  "repository": "vixttha/Veraphify",
+  "repository_id": "repo_1e842cef0bb5477ba9c8ba015f13bd55",
+  "source_head": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+  "stale_after_seconds": 604800,
+  "view_version": 1
+}
