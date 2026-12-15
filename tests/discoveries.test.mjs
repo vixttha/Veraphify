@@ -35,7 +35,7 @@ export function fixture(root) {
     const rootId = "source:" + source, fileId = "file:" + fixturePath, anchor = "implemented_in:" + fixturePath + ":L4";
     const edge = (source, target, relation, extra = {}) => ({ source, target, relation, confidence: "EXTRACTED", confidence_score: 1, weight: 1, ...extra });
     const graph = { directed: true, multigraph: false, built_at_commit: source, graph: { scope: "feature-evidence", template_version: "fixture", graphify_version: PINNED_PRODUCER },
-      nodes: [{ id: rootId, label: "root" }, { id: feature, label: "export" }, { id: fileId, label: "source", source_file: fixturePath }, { id: anchor, label: "return", file_type: "code", source_file: fixturePath, source_location: "L4" }],
+      nodes: [{ id: rootId, label: "root" }, { id: feature, label: "export", file_type: "concept", source_file: "", source_location: null }, { id: fileId, label: "source", source_file: fixturePath }, { id: anchor, label: "return", file_type: "code", source_file: fixturePath, source_location: "L4" }],
       links: [edge(rootId, feature, "contains_feature"), edge(rootId, fileId, "contains_source", { source_file: fixturePath }), edge(feature, anchor, "implemented_in", { source_file: fixturePath, source_location: "L4" }), edge(anchor, fileId, "located_in", { source_file: fixturePath })] };
     const graphBytes = Buffer.from(JSON.stringify(graph));
     const receipt = { schema_version: 1, source_commit: source, graph_sha256: hash(graphBytes), nodes: graph.nodes.length, edges: graph.links.length, mcp_verified: true, scope: "feature-evidence", repository: project, template_version: "fixture", graphify_version: PINNED_PRODUCER, source_files: [fixturePath], source_sha256: { [fixturePath]: hash(bytes) }, feature_links: { [feature]: { implemented_in: 1 } } };
@@ -62,7 +62,7 @@ function setup(t){
  return {root,archive,library,a,b,trusted,tp,ip,flags,write,put,cmd,dir,common,paths};
 }
 test("G1 G2 G4 G5 G6 G7: immutable identity, pins, review, root, index and export",t=>{
- const s=setup(t),a=record(project,ID1,s.a,"<script>not executable</script>"),p=s.put(a),h=p.revision_sha256;s.trusted.revisions.push(h);assert.equal(p.focused[0].citations[0].line,3);assert.equal(p.focused[0].citations[0].producer_line,4);
+ const s=setup(t),a=record(project,ID1,s.a,"<script>not executable</script>"),p=s.put(a),h=p.revision_sha256;s.trusted.revisions.push(h);assert.equal(p.focused[0].nodes.find(n=>n.id===feature).source_file,"");assert.equal(p.focused[0].citations[0].line,3);assert.equal(p.focused[0].citations[0].producer_line,4);
  const before=readFileSync(join(s.dir(ID1),"00000001.json"));assert.equal(s.put(a).revision_sha256,h);
  bad(run(s.write({...a,title:"conflict"})),/Conflicting immutable/);
  const rev=review(a,h,s.a,"needs_investigation"),r=s.put(rev);s.trusted.revisions.push(r.revision_sha256);
