@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { spawn, spawnSync, execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, readdirSync, rmSync, existsSync, statSync, symlinkSync, truncateSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, readdirSync, rmSync, existsSync, statSync, symlinkSync, truncateSync, rmdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import { PINNED_PRODUCER } from "../lib/inspect-evidence.mjs";
+import { checkCapacity,inventory as storeInventory,load as storeLoad,revisionCharge } from "../lib/discovery-store.mjs";
+import { SCAN_BYTES } from "../lib/discovery-schema.mjs";
 
 export const cli = fileURLToPath(new URL("../veraphifiy.mjs", import.meta.url));
 export const hash = b => createHash("sha256").update(b).digest("hex");
@@ -97,17 +99,34 @@ test("G1 G2 G4 G5 G6 G7: immutable identity, pins, review, root, index and expor
 test("G3: simultaneous independent writers and interrupted staging", {timeout:90000},async t=>{
  const s=setup(t),a=record(project,ID1,s.a);const hook=join(s.root,"barrier.mjs");
  writeFileSync(hook,`import fs from "node:fs";import {syncBuiltinESMExports} from "node:module";
-const old=fs.linkSync,dir=process.env.BARRIER_ROOT,id=process.env.BARRIER_ID;
+const old=fs.linkSync,oldMkdir=fs.mkdirSync,dir=process.env.BARRIER_ROOT,id=process.env.BARRIER_ID;
+fs.mkdirSync=(p,...args)=>{if(String(p).endsWith(".publication-lock"))fs.writeFileSync(dir+"/attempt-"+id,"attempt");return oldMkdir(p,...args);};
 function wait(p){const end=Date.now()+20000;while(!fs.existsSync(p)){if(Date.now()>end)throw Error("barrier timeout");Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,10);}}
 fs.linkSync=(...args)=>{fs.writeFileSync(dir+"/ready-"+id,"ready");wait(dir+"/publish");let error;try{old(...args);}catch(e){error=e;}fs.writeFileSync(dir+"/done-"+id,error?.code??"linked");wait(dir+"/finish");if(error)throw error;};syncBuiltinESMExports();`);
  async function wait(paths){const end=Date.now()+20000;while(!paths.every(existsSync)){if(Date.now()>end)throw Error("barrier timeout");await pause(20);}}
- for(const phase of [0,1]){
-   const gate=join(s.root,"gate-"+phase);mkdirSync(gate);const a0=phase===0?a:review(a,hash(bytes(a)),s.a,"supported"),a1=phase===0?a:{...a0,title:"different"};
+ for(const phase of [0,1,2]){
+   const gate=join(s.root,"gate-"+phase);mkdirSync(gate);
+   if(phase===2){const dir=join(s.library,"v1",hash(project),"records");for(let i=0;i<998;i++)mkdirSync(join(dir,"RD-"+(i+100).toString(16).padStart(32,"0")));}
+   const a0=phase===0?a:phase===1?review(a,hash(bytes(a)),s.a,"supported"):record(project,ID2,s.a),a1=phase===0?a:phase===1?{...a0,title:"different"}:record(project,"RD-"+"3".repeat(32),s.a);
    const commands=[s.write(a0),s.write(a1)].map((cmd,i)=>{const path=join(gate,"input-"+i+".json");save(path,i?a1:a0);cmd[cmd.indexOf("--input")+1]=path;return cmd;});
    const children=[],runs=commands.map((cmd,i)=>new Promise((res,rej)=>{const c=spawn(process.execPath,["--import",pathToFileURL(hook).href,cli,...cmd],{env:{...process.env,BARRIER_ROOT:gate,BARRIER_ID:String(i)}});children.push(c);let out="",err="";c.stdout.on("data",b=>out+=b);c.stderr.on("data",b=>err+=b);c.on("error",rej);c.on("close",status=>res({status,stdout:out,stderr:err}));}));
-   try{await wait([join(gate,"ready-0"),join(gate,"ready-1")]);assert.equal(ok(s.cmd("list")).discoveries.length,phase?1:0);writeFileSync(join(gate,"publish"),"go");await wait([join(gate,"done-0"),join(gate,"done-1")]);assert.equal(ok(s.cmd("list")).discoveries.length,1);assert(children.every(c=>c.exitCode===null));writeFileSync(join(gate,"finish"),"go");const results=await Promise.all(runs);assert.equal(results.filter(x=>x.status===0).length,phase?1:2);if(phase)bad(results.find(x=>x.status!==0),/Conflicting immutable/);console.log("RDL CONCURRENCY PASS",phase?"next-parent-conflict":"genesis-identical");}finally{for(const c of children)if(c.exitCode===null)c.kill();await Promise.allSettled(runs);}
+   try{
+     await wait([join(gate,"attempt-0"),join(gate,"attempt-1")]);
+     const end=Date.now()+20000;while(![0,1].some(i=>existsSync(join(gate,"ready-"+i)))){assert(Date.now()<end,"publication barrier missing");await pause(20);}
+     const winner=[0,1].find(i=>existsSync(join(gate,"ready-"+i))),loser=1-winner;
+     assert(!existsSync(join(gate,"ready-"+loser)),"second writer reached publication while first held lock");
+     assert.equal(ok(s.cmd("list")).pagination.total,phase?1:0);
+     writeFileSync(join(gate,"publish"),"go");await wait([join(gate,"done-"+winner)]);
+     assert.equal(ok(s.cmd("list")).pagination.total,phase===2?2:1);
+     assert(!existsSync(join(gate,"ready-"+loser)));assert(children.every(c=>c.exitCode===null));
+     writeFileSync(join(gate,"finish"),"go");const results=await Promise.all(runs);
+     assert.equal(results.filter(x=>x.status===0).length,phase?1:2);
+     if(phase)bad(results.find(x=>x.status!==0),phase===1?/Conflicting immutable/:/Discovery count budget/);
+     console.log("RDL CONCURRENCY PASS",["genesis-identical","next-parent-conflict","aggregate-namespace-capacity"][phase]);
+   }finally{for(const c of children)if(c.exitCode===null)c.kill();await Promise.allSettled(runs);}
  }
- const stage=join(s.dir(ID1),".stage-crash");mkdirSync(stage);writeFileSync(join(stage,"record"),"partial");assert.equal(ok(s.cmd("list")).pagination.total,1);assert(existsSync(stage));
+ const stage=join(s.dir(ID1),".stage-crash");mkdirSync(stage);writeFileSync(join(stage,"record"),"partial");assert.equal(ok(s.cmd("list")).pagination.total,2);assert(existsSync(stage));
+ const empty="RD-"+(100).toString(16).padStart(32,"0");s.put(record(project,empty,s.a));assert.equal(ok(s.cmd("list")).pagination.total,3);bad(run(s.write(record(project,"RD-"+"4".repeat(32),s.a))),/Discovery count budget/);
 });
 
 test("G1/G2/G4: legacy entry, same-version snapshot, exact scope and evidence binding",t=>{
@@ -171,7 +190,12 @@ fs.linkSync=(...a)=>{if(process.env.CRASH_AFTER==="yes")original(...a);fs.writeF
   const stopped=new Promise((resolve,reject)=>{c.once("close",resolve);c.once("error",reject);});
   try{const end=Date.now()+20000;while(!existsSync(flag)){assert(Date.now()<end,"crash barrier missing");await pause(20);}
    const published=join(s.dir(id),"00000001.json");assert.equal(existsSync(published),after);if(after)assert.deepEqual(readFileSync(published),bytes(r));c.kill("SIGKILL");await stopped;
-   assert.equal(ok(s.cmd("list")).discoveries.some(x=>x.id===id),after);assert.equal(s.put(r).revision_sha256,hash(bytes(r)));assert.deepEqual(readFileSync(published),bytes(r));
+   assert.equal(ok(s.cmd("list")).discoveries.some(x=>x.id===id),after);
+   const lock=join(s.library,"v1",hash(project),".publication-lock");assert(existsSync(lock));
+   if(after){assert.equal(s.put(r).revision_sha256,hash(bytes(r)));assert(existsSync(lock),"exact retry must not steal interrupted lock");}
+   else bad(run(s.write(r)),/Publication lock busy/);
+   // The only writer is demonstrably stopped; explicitly remove the known empty lock.
+   rmdirSync(lock);assert.equal(s.put(r).revision_sha256,hash(bytes(r)));assert.deepEqual(readFileSync(published),bytes(r));
    assert(readdirSync(s.dir(id)).some(n=>n.startsWith(".stage-")));
    console.log("RDL INTERRUPTED WRITER PASS",after?"after-link":"before-link");
   }finally{if(c.exitCode===null&&c.signalCode===null)c.kill();await stopped;}
@@ -201,4 +225,19 @@ test("G6: bounded large synthetic chain and deterministic index rebuild",t=>{
  const idx=ok(s.cmd("index"));assert.equal(idx.manifest.records[0].revisions.length,200);assert.equal(ok(s.cmd("show","--id",ID1,"--revision",h)).history.length,1);
  const cache=join(s.root,"derived.json");ok(s.cmd("index","--output",cache));writeFileSync(cache,"corrupt cache");assert.equal(ok(s.cmd("index")).root_sha256,idx.root_sha256);const rebuilt=join(s.root,"rebuilt.json");ok(s.cmd("index","--output",rebuilt));assert.equal(JSON.parse(readFileSync(rebuilt)).root_sha256,idx.root_sha256);
  writeFileSync(join(s.dir(ID1),"00000201.json"),"{}");bad(s.cmd("index"),/Revision count budget/);
+});
+
+test("G3/G6: common framed byte boundary and physical staging admission",t=>{
+ const s=setup(t),r=record(project,ID1,s.a),raw=bytes(r),charge=revisionCharge(raw.length);
+ s.put(r);const o={project,library:s.library},current=storeInventory(o);
+ assert.equal(current.bytes,charge);assert.equal(current.count,1);assert(current.namespaces.has(ID1));
+ const budget={bytes:SCAN_BYTES-charge,count:0};assert.equal(storeLoad(o,ID1,budget).length,1);assert.equal(budget.bytes,SCAN_BYTES);
+ assert.throws(()=>storeLoad(o,ID1,{bytes:SCAN_BYTES-charge+1,count:0}),/Remaining handoff byte budget/);
+ assert.doesNotThrow(()=>checkCapacity({...current,bytes:SCAN_BYTES-charge,count:9999},r,raw));
+ assert.throws(()=>checkCapacity({...current,bytes:SCAN_BYTES-charge+1},r,raw),/Inventory byte budget/);
+ assert.throws(()=>checkCapacity({...current,count:10000},r,raw),/Inventory revision budget/);
+ // A killed write can leave a stage; reserve its physical scan slot before creating it.
+ for(let i=0;i<399;i++)mkdirSync(join(s.dir(ID1),".stage-"+i.toString(36)));
+ const next=review(r,hash(raw),s.a,"supported");bad(run(s.write(next)),/Directory scan budget/);
+ assert.equal(ok(s.cmd("list")).pagination.total,1);assert.equal(s.put(r).revision_sha256,hash(raw));
 });
