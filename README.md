@@ -2,7 +2,7 @@
 
 **Code memory for each project version.** Archive a project’s evidence graph and look up the exact Git commit, file, and line that implemented a feature in a selected version.
 
-**v0.0.9.4 — Agent Discovery & Navigation (development checkpoint)** · [Architecture](docs/architecture.md) · [Product foundation (.9.1)](docs/product-foundation.md) · [Try the historical two-version walkthrough](https://github.com/vixttha/Veraphify/blob/66e822b56528c5f3e7b7730709d4b472ae2d5f1e/docs/adopter-walkthrough.md) · [Verification evidence](docs/verification.md) · [Release tracker](https://github.com/vixttha/Veraphify/issues/21)
+**v0.0.9.5 — Development Snapshots & Comparison (development candidate)** · [Architecture](docs/architecture.md) · [Product foundation (.9.1)](docs/product-foundation.md) · [Try the historical two-version walkthrough](https://github.com/vixttha/Veraphify/blob/66e822b56528c5f3e7b7730709d4b472ae2d5f1e/docs/adopter-walkthrough.md) · [Verification evidence](docs/verification.md) · [Release tracker](https://github.com/vixttha/Veraphify/issues/21)
 
 ## Quickstart
 
@@ -29,6 +29,10 @@ Each result identifies a different source commit. Importing `v1.1.0` leaves the 
 ## Navigate an archived project
 
 Use `discover` to enumerate or search feature IDs, `navigate` to inspect implementation, test, documentation and change relationships, and `brief` to prepare a source-backed inspection plan for a requested change. All operate on one selected archive version without writes. See the [v0.0.9.4 CLI and archive reference](docs/agent-navigation.md) for exact options, verification and evidence boundaries.
+
+## Preserve development revisions
+
+Use `snapshot import`, `snapshot list`, `snapshot verify`, `snapshot discover`, `snapshot navigate` and `compare` to preserve and compare exact development revisions separately from version archives. See [development snapshots](docs/development-snapshots.md). These commands do not establish release, integration or test verdicts.
 
 ## Archive your own project
 

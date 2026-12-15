@@ -2,7 +2,7 @@ name: Veraphify public verification
 
 on:
   push:
-    branches: [main, work/veraphify-v0.0.9.4]
+    branches: [main, work/veraphify-v0.0.9.5]
   pull_request:
     branches: [main]
 
@@ -12,7 +12,7 @@ permissions:
 env:
   VERAPHIFY_VAULT_SHA: 194567b700799a70183a1aec44192d058e44fade
   VERAPHIFY_PRODUCT_SHA: ${{ github.sha }}
-  VERAPHIFY_EXPECTED_VERSION: v0.0.9.4
+  VERAPHIFY_EXPECTED_VERSION: v0.0.9.5
   VERAPHIFY_EXPECTED_FORMAT: '2'
   VERAPHIFY_PRODUCT_ROOT: ${{ github.workspace }}/product-under-test
 
@@ -24,6 +24,8 @@ jobs:
     outputs:
       artifact-id: ${{ steps.handoff.outputs.artifact-id }}
       handoff-attempt: ${{ steps.handoff-context.outputs.attempt }}
+      snapshot-id: ${{ steps.snapshot-handoff.outputs.artifact-id }}
+      snapshot-pins: ${{ steps.snapshot-build.outputs.pins-sha256 }}
     timeout-minutes: 10
     defaults:
       run:
@@ -81,6 +83,9 @@ jobs:
       - name: Test product archive integrity and overlapping publication
         shell: bash
         run: node --test "$VERAPHIFY_PRODUCT_ROOT/tests/archive-integrity.test.mjs"
+      - name: Verify development snapshot and comparison controls
+        shell: bash
+        run: node --test "$VERAPHIFY_PRODUCT_ROOT/tests/snapshots.test.mjs"
       - name: Verify bounded navigation against a pinned real adopter archive
         shell: bash
         run: node --test "$VERAPHIFY_PRODUCT_ROOT/tests/navigation.test.mjs"
@@ -124,6 +129,17 @@ jobs:
         run: |
           python -m pip install --require-hashes --no-cache-dir --no-deps --only-binary=:all: -r _archive/versions/v0.0.8/requirements.txt
           python -m pip check
+      - name: Generate real development graphs and independent expected comparison
+        id: snapshot-build
+        run: python -B product-under-test/tests/build-snapshot-handoff.py "$GITHUB_WORKSPACE/_archive" "$RUNNER_TEMP/snapshot-handoff"
+      - name: Retain exact snapshot fixture handoff
+        id: snapshot-handoff
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: veraphify-snapshots-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/snapshot-handoff
+          if-no-files-found: error
+          retention-days: 7
       - name: Query Graphify over MCP
         working-directory: test-vault/go
         run: go test -json -count=1 -mod=readonly ./... | tee "$VAULT_LOGS/go.log"
@@ -240,6 +256,9 @@ jobs:
       - name: Test product archive integrity and overlapping publication
         shell: bash
         run: node --test "$VERAPHIFY_PRODUCT_ROOT/tests/archive-integrity.test.mjs"
+      - name: Verify development snapshot and comparison controls
+        shell: bash
+        run: node --test "$VERAPHIFY_PRODUCT_ROOT/tests/snapshots.test.mjs"
       - name: Verify bounded navigation against a pinned real adopter archive
         shell: bash
         run: node --test "$VERAPHIFY_PRODUCT_ROOT/tests/navigation.test.mjs"
@@ -265,6 +284,17 @@ jobs:
           artifact-ids: ${{ needs.graph-consumers.outputs.artifact-id }}
           path: ${{ runner.temp }}/linux-handoff
           digest-mismatch: error
+      - name: Download same-attempt snapshot fixture
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.graph-consumers.outputs.snapshot-id }}
+          path: ${{ runner.temp }}/snapshot-handoff
+          digest-mismatch: error
+      - name: Independently verify snapshot bytes and comparison without producer
+        shell: bash
+        env:
+          SNAPSHOT_PINS: ${{ needs.graph-consumers.outputs.snapshot-pins }}
+        run: node "$VERAPHIFY_PRODUCT_ROOT/tests/replay-snapshot-handoff.mjs" "$RUNNER_TEMP/snapshot-handoff" "$SNAPSHOT_PINS"
       - name: Reverify the same bundle on Windows
         if: ${{ needs.graph-consumers.result == 'success' }}
         shell: pwsh
@@ -350,6 +380,17 @@ jobs:
           artifact-ids: ${{ needs.graph-consumers.outputs.artifact-id }}
           path: ${{ runner.temp }}/linux-handoff
           digest-mismatch: error
+      - name: Download same-attempt snapshot fixture
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.graph-consumers.outputs.snapshot-id }}
+          path: ${{ runner.temp }}/snapshot-handoff
+          digest-mismatch: error
+      - name: Independently verify snapshot bytes and comparison without producer
+        shell: bash
+        env:
+          SNAPSHOT_PINS: ${{ needs.graph-consumers.outputs.snapshot-pins }}
+        run: node "$VERAPHIFY_PRODUCT_ROOT/tests/replay-snapshot-handoff.mjs" "$RUNNER_TEMP/snapshot-handoff" "$SNAPSHOT_PINS"
       - name: Verify both selected archive versions without the builder
         shell: bash
         env:
