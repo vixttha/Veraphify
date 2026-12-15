@@ -2,7 +2,7 @@ name: Veraphify public verification
 
 on:
   push:
-    branches: [main, work/veraphify-v0.0.9.5]
+    branches: [main, work/veraphify-v0.0.9.6]
   pull_request:
     branches: [main]
 
@@ -12,7 +12,7 @@ permissions:
 env:
   VERAPHIFY_VAULT_SHA: 194567b700799a70183a1aec44192d058e44fade
   VERAPHIFY_PRODUCT_SHA: ${{ github.sha }}
-  VERAPHIFY_EXPECTED_VERSION: v0.0.9.5
+  VERAPHIFY_EXPECTED_VERSION: v0.0.9.6
   VERAPHIFY_EXPECTED_FORMAT: '2'
   VERAPHIFY_PRODUCT_ROOT: ${{ github.workspace }}/product-under-test
 
@@ -26,6 +26,8 @@ jobs:
       handoff-attempt: ${{ steps.handoff-context.outputs.attempt }}
       snapshot-id: ${{ steps.snapshot-handoff.outputs.artifact-id }}
       snapshot-pins: ${{ steps.snapshot-build.outputs.pins-sha256 }}
+      discovery-id: ${{ steps.discovery-handoff.outputs.artifact-id }}
+      discovery-pins: ${{ steps.discovery-build.outputs.pins-sha256 }}
     timeout-minutes: 10
     defaults:
       run:
@@ -86,6 +88,9 @@ jobs:
       - name: Verify development snapshot and comparison controls
         shell: bash
         run: node --test "$VERAPHIFY_PRODUCT_ROOT/tests/snapshots.test.mjs"
+      - name: Verify relationship discovery controls
+        shell: bash
+        run: node --test "$VERAPHIFY_PRODUCT_ROOT/tests/discoveries.test.mjs"
       - name: Verify bounded navigation against a pinned real adopter archive
         shell: bash
         run: node --test "$VERAPHIFY_PRODUCT_ROOT/tests/navigation.test.mjs"
@@ -138,6 +143,17 @@ jobs:
         with:
           name: veraphify-snapshots-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/snapshot-handoff
+          if-no-files-found: error
+          retention-days: 7
+      - name: Generate real relationship discoveries and actual fixture fail/pass evidence
+        id: discovery-build
+        run: python -B product-under-test/tests/build-discovery-handoff.py "$GITHUB_WORKSPACE/_archive" "$RUNNER_TEMP/discovery-handoff"
+      - name: Retain discovery evidence handoff
+        id: discovery-handoff
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: veraphify-discoveries-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/discovery-handoff
           if-no-files-found: error
           retention-days: 7
       - name: Query Graphify over MCP
@@ -259,6 +275,9 @@ jobs:
       - name: Verify development snapshot and comparison controls
         shell: bash
         run: node --test "$VERAPHIFY_PRODUCT_ROOT/tests/snapshots.test.mjs"
+      - name: Verify relationship discovery controls
+        shell: bash
+        run: node --test "$VERAPHIFY_PRODUCT_ROOT/tests/discoveries.test.mjs"
       - name: Verify bounded navigation against a pinned real adopter archive
         shell: bash
         run: node --test "$VERAPHIFY_PRODUCT_ROOT/tests/navigation.test.mjs"
@@ -295,6 +314,17 @@ jobs:
         env:
           SNAPSHOT_PINS: ${{ needs.graph-consumers.outputs.snapshot-pins }}
         run: node "$VERAPHIFY_PRODUCT_ROOT/tests/replay-snapshot-handoff.mjs" "$RUNNER_TEMP/snapshot-handoff" "$SNAPSHOT_PINS"
+      - name: Download same-attempt discovery evidence
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.graph-consumers.outputs.discovery-id }}
+          path: ${{ runner.temp }}/discovery-handoff
+          digest-mismatch: error
+      - name: Independently replay relationship discovery exports
+        shell: bash
+        env:
+          DISCOVERY_PINS: ${{ needs.graph-consumers.outputs.discovery-pins }}
+        run: node "$VERAPHIFY_PRODUCT_ROOT/tests/replay-discovery-handoff.mjs" "$RUNNER_TEMP/discovery-handoff" "$DISCOVERY_PINS"
       - name: Reverify the same bundle on Windows
         if: ${{ needs.graph-consumers.result == 'success' }}
         shell: pwsh
@@ -391,6 +421,17 @@ jobs:
         env:
           SNAPSHOT_PINS: ${{ needs.graph-consumers.outputs.snapshot-pins }}
         run: node "$VERAPHIFY_PRODUCT_ROOT/tests/replay-snapshot-handoff.mjs" "$RUNNER_TEMP/snapshot-handoff" "$SNAPSHOT_PINS"
+      - name: Download same-attempt discovery evidence
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.graph-consumers.outputs.discovery-id }}
+          path: ${{ runner.temp }}/discovery-handoff
+          digest-mismatch: error
+      - name: Independently replay relationship discovery exports
+        shell: bash
+        env:
+          DISCOVERY_PINS: ${{ needs.graph-consumers.outputs.discovery-pins }}
+        run: node "$VERAPHIFY_PRODUCT_ROOT/tests/replay-discovery-handoff.mjs" "$RUNNER_TEMP/discovery-handoff" "$DISCOVERY_PINS"
       - name: Verify both selected archive versions without the builder
         shell: bash
         env:
