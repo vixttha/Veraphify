@@ -182,6 +182,9 @@ test("G2 G4 G5 G6: malformed off-page citations, normalized collisions, feature 
   assert.equal(ok(run(snap("navigate",a,[...pins(badPin),"--feature",feature,"--limit","1"],"v1.2.0"))).pagination.total,2);
   bad(run(snap("navigate",a,[...pins(badPin),"--feature",feature,"--limit","1","--offset","1"],"v1.2.0")),/outside the pinned source/);
   bad(run(compareArgs(a,baseline,badPin,["--limit","1"])),/outside the pinned source/);
+  const malformedType=modifiedEvidence(root,f,"malformed-type",g=>{extraEdge(g,1);g.nodes.find(n=>n.id==="tested_by:"+fixturePath+":L1").file_type={bad:"object"};});
+  const invalidType=ok(run(imp(a,malformedType,meta,"a",[],"v1.6.0")));
+  bad(run(compareArgs(a,invalidType,invalidType)),/Invalid comparison relationship file type/);
   const collision=modifiedEvidence(root,f,"collision",g=>{extraEdge(g,1);extraEdge(g,2);});
   const dup=ok(run(imp(a,collision,meta,"a",[],"v1.3.0")));bad(run(compareArgs(a,baseline,dup)),/Ambiguous normalized/);
   const incompatible=modifiedEvidence(root,f,"template",(g,receipt)=>{g.graph.template_version="other";receipt.template_version="other";});
@@ -210,4 +213,26 @@ test("G3 G5: directory boundaries and bounded discovery fail closed",t=>{
   const big=join(root,"big");mkdirSync(big);mkdirSync(join(big,"development-v1"));mkdirSync(bucket(big));
   for(let i=0;i<1001;i++)writeFileSync(file(big,i.toString(16).padStart(40,"0")),"");
   bad(run(snap("list",big,["--limit","1"])),/entry budget/);
+});
+
+test("G6: source inventory additions and removals are evidence scope, not repository deletions",t=>{
+  const root=mkdtempSync(join(tmpdir(),"snapshot-inventory-"));t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const f=fixture(root),a=join(root,"archive"),meta=makeMeta(root),baseline=ok(run(imp(a,f,meta)));
+  const extra="notes.md",contents=Buffer.from("# Selected notes\n");writeFileSync(join(f.checkout,extra),contents);
+  git(f.checkout,"add",extra);git(f.checkout,"-c","commit.gpgsign=false","commit","-qm","Additional source");
+  const source=git(f.checkout,"rev-parse","HEAD");
+  const changed=modifiedEvidence(root,f,"added-inventory",(g,r)=>{
+    g.built_at_commit=source;r.source_commit=source;
+    g.nodes.find(n=>n.id==="source:"+f.first).id="source:"+source;
+    for(const e of g.links)if(e.source==="source:"+f.first)e.source="source:"+source;
+    g.nodes.push({id:"file:"+extra,label:"Notes",source_file:extra});
+    g.links.push({source:"source:"+source,target:"file:"+extra,relation:"contains_source",confidence:"EXTRACTED",confidence_score:1,weight:1,source_file:extra});
+    r.source_files.push(extra);r.source_sha256[extra]=hash(contents);
+  });
+  const right=ok(run(imp(a,{...changed,first:source},meta,"a",[],"v1.1.0")));
+  const forward=ok(run(compareArgs(a,baseline,right)));
+  assert.equal(forward.counts.file.added,1);assert.equal(forward.changes.find(x=>x.category==="file"&&x.change==="added").after.path,extra);
+  const reverse=ok(run(compareArgs(a,right,baseline)));
+  assert.equal(reverse.counts.file.removed,1);assert.equal(reverse.scope,"selected_feature_evidence_not_repository_diff");
+  assert.equal(reverse.changes.find(x=>x.category==="file"&&x.change==="removed").before.path,extra);
 });
