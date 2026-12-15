@@ -4,8 +4,8 @@
   "title": "Read-only single-version agent workflow",
   "summary": "A provider-neutral read-only procedure for the existing v0.0.9 runtime covers bounded feature discovery or an explicit workaround, exact selection and verification, citation lookup and optional distinct Graphify traversal.",
   "kind": "capability",
-  "lifecycle_status": "proposed",
-  "implementation_status": "not_planned",
+  "lifecycle_status": "implemented",
+  "implementation_status": "implemented",
   "idea_ids": [
     "IDEA-000041",
     "IDEA-000005",
@@ -22,7 +22,11 @@
     "Keep workflow provider-neutral and read-only, test current runtime on ordinary public Ubuntu and Windows; no multi-version index, release or adopter writes."
   ],
   "testing": {
-    "status": "untested"
+    "status": "tested",
+    "outcome": "pass",
+    "refs": [
+      "https://github.com/vixttha/Veraphify/actions/runs/48297623405"
+    ]
   },
   "evidence": [
     {
@@ -31,6 +35,13 @@
       "source_sha": "a32a9045637a8a630de910d9e5f65981667471ca",
       "source_path": "audit/2026-12-02/issue-sources.json",
       "receipt": "https://github.com/vixttha/Veraphify/issues/89"
+    },
+    {
+      "kind": "test",
+      "claim": "Candidate read-only single real adopter version passed discovery, exact pins, all four source-backed relations, wrong selector/pin and tamper controls; archive bytes unchanged. Not integrated or universal adoption.",
+      "source_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+      "source_path": "tests/navigation.test.mjs",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/48297623405"
     }
   ],
   "release_membership": "NOT_ASSERTED"

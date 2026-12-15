@@ -37,6 +37,13 @@
       "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
       "source_path": "features/records/FEAT-000035.json",
       "receipt": "https://github.com/vixttha/Veraphify/blob/046697b9babf215b8cf1950644c5d8b8d9ba0d65/features/records/FEAT-000035.json"
+    },
+    {
+      "kind": "audit",
+      "claim": "Recovery on 2026-12-15 downloaded three original CI ZIPs and matched GitHub SHA-256; repository-side durable bytes and post-expiry replay are separate remaining work.",
+      "source_sha": "b69be94753a29b885e7fe96bf673683a37565d05",
+      "source_path": ".github/workflows/test-vault.yml",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/48293355184"
     }
   ],
   "testing": {

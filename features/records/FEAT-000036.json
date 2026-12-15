@@ -36,6 +36,13 @@
       "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
       "source_path": "features/records/FEAT-000036.json",
       "receipt": "https://github.com/vixttha/Veraphify/blob/046697b9babf215b8cf1950644c5d8b8d9ba0d65/features/records/FEAT-000036.json"
+    },
+    {
+      "kind": "test",
+      "claim": "Candidate versioned command, option, archive and coordinate reference is grounded by native navigation and integrity tests.",
+      "source_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+      "source_path": "docs/agent-navigation.md",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/48297623405"
     }
   ],
   "testing": {

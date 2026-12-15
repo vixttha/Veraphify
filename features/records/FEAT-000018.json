@@ -35,6 +35,13 @@
       "source_sha": "046697b9babf215b8cf1950644c5d8b8d9ba0d65",
       "source_path": "features/records/FEAT-000018.json",
       "receipt": "https://github.com/vixttha/Veraphify/blob/046697b9babf215b8cf1950644c5d8b8d9ba0d65/features/records/FEAT-000018.json"
+    },
+    {
+      "kind": "test",
+      "claim": "Candidate real historical Provenistem archive verified implementation, test, documentation and change relations against retained source hashes.",
+      "source_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+      "source_path": "tests/navigation.test.mjs",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/48297623405"
     }
   ],
   "testing": {

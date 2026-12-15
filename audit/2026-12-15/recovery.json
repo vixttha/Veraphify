@@ -1,0 +1,1488 @@
+{
+  "date": "2026-12-15",
+  "baseline_catalog": "45763bc622e0afc637cfb0179a9cc27eaa08fc40",
+  "main": "b69be94753a29b885e7fe96bf673683a37565d05",
+  "scope": "Evidence reconciliation only; no release membership, integration or issue closure asserted. Historical migration assertions freeze preexisting record status fields; append evidence and use current observation overlay rather than weaken migration verification.",
+  "counts": {
+    "ideas": 41,
+    "features": 44,
+    "ordinary_issues": 78,
+    "open_ordinary_issues": 46,
+    "prior_open_prs": 7,
+    "new_review_prs": 2
+  },
+  "checkpoints": [
+    {
+      "version": "v0.0.9.1",
+      "sha": "3e4400ec0c4da02d8eb13e888905058471c7b417",
+      "run_id": 48287894358,
+      "attempt": 1,
+      "recorded_ci": "success",
+      "status": "integrated_ancestry"
+    },
+    {
+      "version": "v0.0.9.2",
+      "sha": "b69be94753a29b885e7fe96bf673683a37565d05",
+      "run_id": 48293355184,
+      "attempt": 1,
+      "recorded_ci": "success",
+      "status": "integrated_ancestry"
+    },
+    {
+      "version": "v0.0.9.3",
+      "sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+      "run_id": 48295417694,
+      "attempt": 1,
+      "recorded_ci": "success",
+      "status": "candidate_not_integrated"
+    },
+    {
+      "version": "v0.0.9.4",
+      "sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+      "run_id": 48297623405,
+      "attempt": 1,
+      "recorded_ci": "success",
+      "status": "candidate_not_integrated"
+    }
+  ],
+  "ideas": [
+    {
+      "id": "IDEA-000001",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000002",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000003",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000004",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000005",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000006",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000007",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000008",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000009",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000010",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000011",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000012",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000013",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000014",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000015",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000016",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000017",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000018",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000019",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000020",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000021",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000022",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000023",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000024",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000025",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000026",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000027",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000028",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000029",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000030",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000031",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000032",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000033",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000034",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000035",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000036",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000037",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000038",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000039",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000040",
+      "disposition": "preserved_unchanged"
+    },
+    {
+      "id": "IDEA-000041",
+      "disposition": "preserved_unchanged"
+    }
+  ],
+  "features": [
+    {
+      "id": "FEAT-000001",
+      "title": "Version archive CLI",
+      "checkpoint": "v0.0.9.3",
+      "checkpoint_state": "candidate_not_integrated",
+      "observation": "Existing scope retained; checkpoint CI passed, not individual acceptance certification.",
+      "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+      "run_id": 48295417694
+    },
+    {
+      "id": "FEAT-000002",
+      "title": "Canonical project and version identity",
+      "checkpoint": "v0.0.9.3",
+      "checkpoint_state": "candidate_not_integrated",
+      "observation": "Existing scope retained; checkpoint CI passed, not individual acceptance certification.",
+      "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+      "run_id": 48295417694
+    },
+    {
+      "id": "FEAT-000003",
+      "title": "Immutable evidence import",
+      "checkpoint": "v0.0.9.3",
+      "checkpoint_state": "candidate_not_integrated",
+      "observation": "Existing scope retained; checkpoint CI passed, not individual acceptance certification.",
+      "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+      "run_id": 48295417694
+    },
+    {
+      "id": "FEAT-000004",
+      "title": "Independent source and archive pins",
+      "checkpoint": "v0.0.9.3",
+      "checkpoint_state": "candidate_not_integrated",
+      "observation": "Existing scope retained; checkpoint CI passed, not individual acceptance certification.",
+      "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+      "run_id": 48295417694
+    },
+    {
+      "id": "FEAT-000005",
+      "title": "Physical source citation readback",
+      "checkpoint": "v0.0.9.3",
+      "checkpoint_state": "candidate_not_integrated",
+      "observation": "Existing scope retained; checkpoint CI passed, not individual acceptance certification.",
+      "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+      "run_id": 48295417694
+    },
+    {
+      "id": "FEAT-000006",
+      "title": "Archive input and storage safeguards",
+      "checkpoint": "v0.0.9.3",
+      "checkpoint_state": "candidate_not_integrated",
+      "observation": "Existing scope retained; checkpoint CI passed, not individual acceptance certification.",
+      "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+      "run_id": 48295417694
+    },
+    {
+      "id": "FEAT-000007",
+      "title": "Copyable two-version adopter walkthrough",
+      "checkpoint": "v0.0.9.7",
+      "checkpoint_state": "future_checkpoint",
+      "observation": "Two-version walkthrough and exact older fixture run present; not current-head or real-adopter proof."
+    },
+    {
+      "id": "FEAT-000008",
+      "title": "Cross-platform retained evidence replay",
+      "checkpoint": "v0.0.9.3",
+      "checkpoint_state": "candidate_not_integrated",
+      "observation": "Existing scope retained; checkpoint CI passed, not individual acceptance certification.",
+      "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+      "run_id": 48295417694
+    },
+    {
+      "id": "FEAT-000009",
+      "title": "Six-lane Test Vault catalog",
+      "checkpoint": "v0.0.9.8",
+      "checkpoint_state": "future_checkpoint",
+      "observation": "Catalog exists; record states 206 cases at its pin; do not expand or claim current count without runner reconciliation."
+    },
+    {
+      "id": "FEAT-000010",
+      "title": "Pinned producer build and MCP compatibility",
+      "checkpoint": "v0.0.9.7",
+      "checkpoint_state": "future_checkpoint",
+      "observation": "Producer pinned through handoff profile; graph verifier exists. MCP is producer integration, not an implemented Veraphify MCP server."
+    },
+    {
+      "id": "FEAT-000011",
+      "title": "Exact-release evidence rule",
+      "checkpoint": "v0.0.9.1",
+      "checkpoint_state": "integrated_ancestry",
+      "observation": "Existing scope retained; checkpoint CI passed, not individual acceptance certification.",
+      "source_sha": "3e4400ec0c4da02d8eb13e888905058471c7b417",
+      "run_id": 48287894358
+    },
+    {
+      "id": "FEAT-000012",
+      "title": "Candidate README and reproducible verification guide",
+      "checkpoint": "v0.0.9.9",
+      "checkpoint_state": "future_checkpoint",
+      "observation": "README and verification guide exist, but quickstart pins older 66e822b; clarify historical vs current proof."
+    },
+    {
+      "id": "FEAT-000013",
+      "title": "Brand inventory and approval checks",
+      "checkpoint": "v0.0.9.9",
+      "checkpoint_state": "future_checkpoint",
+      "observation": "Brand checks and workspace exist; #46/#52 unresolved and approved artwork not established."
+    },
+    {
+      "id": "FEAT-000014",
+      "title": "First-party MIT and imported notices",
+      "checkpoint": "v0.0.9.9",
+      "checkpoint_state": "future_checkpoint",
+      "observation": "MIT and imported notices present; #80 prospective transition separate, preserve existing rights."
+    },
+    {
+      "id": "FEAT-000015",
+      "title": "Public and local operation",
+      "checkpoint": "v0.0.9.7",
+      "checkpoint_state": "future_checkpoint",
+      "observation": "Local CLI and public CI documented; current head lacks direct run, private mode separate."
+    },
+    {
+      "id": "FEAT-000016",
+      "title": "Graph-guided implementation brief",
+      "checkpoint": "v0.0.9.4",
+      "checkpoint_state": "candidate_not_integrated",
+      "observation": "Candidate brief returns caller-supplied change and pinned inspection targets; no patch generation or authority asserted. Scope is partial relative to proposed change traceability.",
+      "source_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+      "run_id": 48297623405
+    },
+    {
+      "id": "FEAT-000017",
+      "title": "Exact-ref comparison and graph discovery",
+      "checkpoint": "v0.0.9.5",
+      "checkpoint_state": "future_checkpoint",
+      "observation": "No exact-ref compare command; build on .9.5 snapshots and .9.4 bounded discovery; avoid duplicate index."
+    },
+    {
+      "id": "FEAT-000018",
+      "title": "Feature code-to-test and document navigation",
+      "checkpoint": "v0.0.9.4",
+      "checkpoint_state": "candidate_not_integrated",
+      "observation": "Candidate real historical Provenistem archive verified implementation, test, documentation and change relations against retained source hashes.",
+      "source_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+      "run_id": 48297623405
+    },
+    {
+      "id": "FEAT-000019",
+      "title": "Git mode-aware archive drift checks",
+      "checkpoint": "v0.0.9.3",
+      "checkpoint_state": "candidate_not_integrated",
+      "observation": "Candidate mode-only commit, Git mode inventory and byte-preserving format-1 retry assertions passed on Ubuntu and Windows.",
+      "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+      "run_id": 48295417694
+    },
+    {
+      "id": "FEAT-000020",
+      "title": "Optional private execution mode",
+      "checkpoint": "v0.0.9.7",
+      "checkpoint_state": "future_checkpoint",
+      "observation": "No dedicated private execution workflow; local use/private storage may already suffice. No private data on public runners."
+    },
+    {
+      "id": "FEAT-000021",
+      "title": "Remaining Vault adoption and protocol tests",
+      "checkpoint": "v0.0.9.8",
+      "checkpoint_state": "future_checkpoint",
+      "observation": "Remaining adoption/protocol test proposals retained; do not promote new Vault cases."
+    },
+    {
+      "id": "FEAT-000022",
+      "title": "Canonical landing and release publication",
+      "checkpoint": "v0.0.9.9",
+      "checkpoint_state": "future_checkpoint",
+      "observation": "Default README exists; preview not final publication; owner approval remains required."
+    },
+    {
+      "id": "FEAT-000023",
+      "title": "Approved final artwork handoff",
+      "checkpoint": "v0.0.9.9",
+      "checkpoint_state": "future_checkpoint",
+      "observation": "No approved final artwork handoff established. Keep independent from runtime release unless owner requires it."
+    },
+    {
+      "id": "FEAT-000024",
+      "title": "Checkpoints and cross-project adoption record",
+      "checkpoint": "v0.0.9.7",
+      "checkpoint_state": "future_checkpoint",
+      "observation": "Adopter records and history exist; scope and exact-source coverage vary. #90–91 context only."
+    },
+    {
+      "id": "FEAT-000025",
+      "title": "Standalone ideas and features library",
+      "checkpoint": "v0.0.9.1",
+      "checkpoint_state": "integrated_ancestry",
+      "observation": "Existing scope retained; checkpoint CI passed, not individual acceptance certification.",
+      "source_sha": "3e4400ec0c4da02d8eb13e888905058471c7b417",
+      "run_id": 48287894358
+    },
+    {
+      "id": "FEAT-000026",
+      "title": "Standalone Lydite v0.0.4 template branch",
+      "checkpoint": "v0.0.9.2",
+      "checkpoint_state": "integrated_ancestry",
+      "observation": "Existing scope retained; checkpoint CI passed, not individual acceptance certification.",
+      "source_sha": "b69be94753a29b885e7fe96bf673683a37565d05",
+      "run_id": 48293355184
+    },
+    {
+      "id": "FEAT-000027",
+      "title": "Checkout-bound archive import",
+      "checkpoint": "v0.0.9.3",
+      "checkpoint_state": "candidate_not_integrated",
+      "observation": "Existing scope retained; checkpoint CI passed, not individual acceptance certification.",
+      "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+      "run_id": 48295417694
+    },
+    {
+      "id": "FEAT-000028",
+      "title": "Unambiguous archive CLI options",
+      "checkpoint": "v0.0.9.3",
+      "checkpoint_state": "candidate_not_integrated",
+      "observation": "Existing scope retained; checkpoint CI passed, not individual acceptance certification.",
+      "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+      "run_id": 48295417694
+    },
+    {
+      "id": "FEAT-000029",
+      "title": "Documented archive source and input limits",
+      "checkpoint": "v0.0.9.3",
+      "checkpoint_state": "candidate_not_integrated",
+      "observation": "Existing scope retained; checkpoint CI passed, not individual acceptance certification.",
+      "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+      "run_id": 48295417694
+    },
+    {
+      "id": "FEAT-000030",
+      "title": "Standalone suite completion reconciliation",
+      "checkpoint": "v0.0.9.8",
+      "checkpoint_state": "future_checkpoint",
+      "observation": "Suite completion reconciler exists; #53 remains open; existing harness repair only when needed."
+    },
+    {
+      "id": "FEAT-000031",
+      "title": "Vault assertions that isolate their failure condition",
+      "checkpoint": "v0.0.9.8",
+      "checkpoint_state": "future_checkpoint",
+      "observation": "Distinct intended-failure assertion quality; no new Vault case expansion."
+    },
+    {
+      "id": "FEAT-000032",
+      "title": "Read-only Provenistem inventory validation",
+      "checkpoint": "v0.0.9.1",
+      "checkpoint_state": "integrated_ancestry",
+      "observation": "Catalog and source-reference reconciliation passed at the integrated foundation; native validator checks structure, not external authenticity.",
+      "source_sha": "3e4400ec0c4da02d8eb13e888905058471c7b417",
+      "run_id": 48287894358
+    },
+    {
+      "id": "FEAT-000033",
+      "title": "Preflight an adopter map against the import budget",
+      "checkpoint": "v0.0.9.7",
+      "checkpoint_state": "future_checkpoint",
+      "observation": "No preflight command; use same inventory accounting as importer, avoid divergent budget."
+    },
+    {
+      "id": "FEAT-000034",
+      "title": "Clean-checkout proof for downstream adopters",
+      "checkpoint": "v0.0.9.7",
+      "checkpoint_state": "future_checkpoint",
+      "observation": "Historical fixture/adopter evidence is not current end-to-end real-adopter replay. Use public pinned fixture or already-authorized sources, no external writes."
+    },
+    {
+      "id": "FEAT-000035",
+      "title": "Replay evidence beyond the Actions artifact lifetime",
+      "checkpoint": "v0.0.9.7",
+      "checkpoint_state": "future_checkpoint",
+      "observation": "Recovery on 2026-12-15 downloaded three original CI ZIPs and matched GitHub SHA-256; repository-side durable bytes and post-expiry replay are separate remaining work."
+    },
+    {
+      "id": "FEAT-000036",
+      "title": "Versioned CLI and archive format reference",
+      "checkpoint": "v0.0.9.4",
+      "checkpoint_state": "candidate_not_integrated",
+      "observation": "Candidate versioned command, option, archive and coordinate reference is grounded by native navigation and integrity tests.",
+      "source_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+      "run_id": 48297623405
+    },
+    {
+      "id": "FEAT-000037",
+      "title": "Graph-guided discovery benchmark",
+      "checkpoint": "v0.0.9.8",
+      "checkpoint_state": "future_checkpoint",
+      "observation": "No controlled benchmark established; optional measurement, not release gate."
+    },
+    {
+      "id": "FEAT-000038",
+      "title": "Typed citation coordinate contract",
+      "checkpoint": "v0.0.9.3",
+      "checkpoint_state": "candidate_not_integrated",
+      "observation": "Candidate Unicode separator fixture verified physical Git LF line 3 and producer line 4 on Ubuntu and Windows.",
+      "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+      "run_id": 48295417694
+    },
+    {
+      "id": "FEAT-000039",
+      "title": "First-party Veraphify mechanical proof across Lydite languages",
+      "checkpoint": "v0.0.9.8",
+      "checkpoint_state": "future_checkpoint",
+      "observation": "14-language proof plan retained; frozen library, use only existing applicable cases."
+    },
+    {
+      "id": "FEAT-000040",
+      "title": "Concurrent archive publication and readback proof",
+      "checkpoint": "v0.0.9.3",
+      "checkpoint_state": "candidate_not_integrated",
+      "observation": "Candidate subprocess barriers demonstrated overlapping identical/conflicting writers and absent/complete reader states on Ubuntu and Windows.",
+      "source_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+      "run_id": 48295417694
+    },
+    {
+      "id": "FEAT-000041",
+      "title": "Standalone runtime and scoped template consumption",
+      "checkpoint": "v0.0.9.2",
+      "checkpoint_state": "integrated_ancestry",
+      "observation": "Exact main standalone checkout, existing catalog, Ubuntu/Windows and independent replay passed; architecture removed bundled workspaces without erasing history.",
+      "source_sha": "b69be94753a29b885e7fe96bf673683a37565d05",
+      "run_id": 48293355184
+    },
+    {
+      "id": "FEAT-000042",
+      "title": "Relationship Discoveries library",
+      "checkpoint": "v0.0.9.6",
+      "checkpoint_state": "future_checkpoint",
+      "observation": "Relationship Discoveries not exposed; #81–86 are requirements not six separate features."
+    },
+    {
+      "id": "FEAT-000043",
+      "title": "Append-only development graph snapshots",
+      "checkpoint": "v0.0.9.5",
+      "checkpoint_state": "future_checkpoint",
+      "observation": "Archive key is project+version, conflicting same-version bytes rejected. History workspace is separate, not general snapshot CLI."
+    },
+    {
+      "id": "FEAT-000044",
+      "title": "Read-only single-version agent workflow",
+      "checkpoint": "v0.0.9.4",
+      "checkpoint_state": "candidate_not_integrated",
+      "observation": "Candidate read-only single real adopter version passed discovery, exact pins, all four source-backed relations, wrong selector/pin and tamper controls; archive bytes unchanged. Not integrated or universal adoption.",
+      "source_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+      "run_id": 48297623405
+    }
+  ],
+  "record_updates": [
+    {
+      "id": "FEAT-000016",
+      "canonical_lifecycle": "proposed",
+      "canonical_implementation": "not_planned",
+      "observation": "Candidate brief returns caller-supplied change and pinned inspection targets; no patch generation or authority asserted. Scope is partial relative to proposed change traceability."
+    },
+    {
+      "id": "FEAT-000018",
+      "canonical_lifecycle": "proposed",
+      "canonical_implementation": "not_planned",
+      "observation": "Candidate real historical Provenistem archive verified implementation, test, documentation and change relations against retained source hashes."
+    },
+    {
+      "id": "FEAT-000019",
+      "canonical_lifecycle": "proposed",
+      "canonical_implementation": "not_planned",
+      "observation": "Candidate mode-only commit, Git mode inventory and byte-preserving format-1 retry assertions passed on Ubuntu and Windows."
+    },
+    {
+      "id": "FEAT-000032",
+      "canonical_lifecycle": "proposed",
+      "canonical_implementation": "not_planned",
+      "observation": "Catalog and source-reference reconciliation passed at the integrated foundation; native validator checks structure, not external authenticity."
+    },
+    {
+      "id": "FEAT-000035",
+      "canonical_lifecycle": "proposed",
+      "canonical_implementation": "not_planned",
+      "observation": "Recovery on 2026-12-15 downloaded three original CI ZIPs and matched GitHub SHA-256; repository-side durable bytes and post-expiry replay are separate remaining work."
+    },
+    {
+      "id": "FEAT-000036",
+      "canonical_lifecycle": "proposed",
+      "canonical_implementation": "not_planned",
+      "observation": "Candidate versioned command, option, archive and coordinate reference is grounded by native navigation and integrity tests."
+    },
+    {
+      "id": "FEAT-000038",
+      "canonical_lifecycle": "proposed",
+      "canonical_implementation": "not_planned",
+      "observation": "Candidate Unicode separator fixture verified physical Git LF line 3 and producer line 4 on Ubuntu and Windows."
+    },
+    {
+      "id": "FEAT-000040",
+      "canonical_lifecycle": "planned",
+      "canonical_implementation": "planned",
+      "observation": "Candidate subprocess barriers demonstrated overlapping identical/conflicting writers and absent/complete reader states on Ubuntu and Windows."
+    },
+    {
+      "id": "FEAT-000041",
+      "canonical_lifecycle": "implemented",
+      "canonical_implementation": "implemented",
+      "observation": "Exact main standalone checkout, existing catalog, Ubuntu/Windows and independent replay passed; architecture removed bundled workspaces without erasing history."
+    },
+    {
+      "id": "FEAT-000044",
+      "canonical_lifecycle": "implemented",
+      "canonical_implementation": "implemented",
+      "observation": "Candidate read-only single real adopter version passed discovery, exact pins, all four source-backed relations, wrong selector/pin and tamper controls; archive bytes unchanged. Not integrated or universal adoption."
+    }
+  ],
+  "issues": [
+    {
+      "number": 1,
+      "title": "Fail Vault validation when a registered Graphify assertion disappears",
+      "state_at_recovery": "open",
+      "disposition": "existing_vault_frozen",
+      "records": [
+        "FEAT-000009",
+        "IDEA-000016"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "[Red Team] Retain the Graphify handoff files and Lydite verdict from public CI",
+      "state_at_recovery": "open",
+      "disposition": "existing_vault_frozen",
+      "records": [
+        "FEAT-000008",
+        "IDEA-000009",
+        "IDEA-000019",
+        "IDEA-000033"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "[Red Team] Bind the Graphify handoff receipt to both graph and provenance bytes",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000003",
+        "IDEA-000009"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "[Red Team] Validate the Graphify source-root identity and inventory digests in Node",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000010"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "[Red Team] Reject contradictory graph direction and duplicate logical edges",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000010"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "[Red Team] Reject ambiguous or invalid UTF-8 Graphify JSON in the Node consumer",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000010"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "[Red Team] Make Node and TypeScript reject malformed implementation citations",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000010"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "[Red Team] Validate Graphify node label types and finite graph numbers",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000010"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "[Red Team] Run the Graphify Vault on pull requests to its dedicated branch",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000015",
+        "IDEA-000012",
+        "IDEA-000024"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "[Red Team] Reject contradictory terminal case outcomes in standalone run reconciliation",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000009"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "[Red Team] Refuse invalid environment metadata before writing a passing handoff receipt",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000010"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "[Red Team] Bind compile-time Vault cases to their intended TypeScript diagnostics",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000009"
+      ]
+    },
+    {
+      "number": 13,
+      "title": "[Blue Team] Reconcile available Graphify case results when a runner step fails",
+      "state_at_recovery": "open",
+      "disposition": "existing_vault_frozen",
+      "records": [
+        "FEAT-000009",
+        "IDEA-000016"
+      ]
+    },
+    {
+      "number": 14,
+      "title": "Require terminal Go package success in standalone Vault reconciliation",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000009",
+        "FEAT-000030",
+        "IDEA-000029"
+      ]
+    },
+    {
+      "number": 15,
+      "title": "Complete and track the remaining Vault test proposals",
+      "state_at_recovery": "open",
+      "disposition": "existing_vault_frozen",
+      "records": [
+        "FEAT-000021",
+        "IDEA-000002",
+        "IDEA-000016"
+      ]
+    },
+    {
+      "number": 16,
+      "title": "Use a stable UTF-8 rejection contract in the frozen-builder test",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000010"
+      ]
+    },
+    {
+      "number": 17,
+      "title": "[Purple Team] Use the canonical Veraphifiy repository in maintained evidence references",
+      "state_at_recovery": "open",
+      "disposition": "branding_unresolved",
+      "records": [
+        "IDEA-000010",
+        "FEAT-000002",
+        "FEAT-000024"
+      ]
+    },
+    {
+      "number": 18,
+      "title": "[Purple Team] Bind Graphify observer records to the run attempt that produced them",
+      "state_at_recovery": "open",
+      "disposition": "existing_vault_frozen",
+      "records": [
+        "FEAT-000008",
+        "IDEA-000012",
+        "IDEA-000019"
+      ]
+    },
+    {
+      "number": 19,
+      "title": "[Purple Team] Reject catalog case IDs that no Graphify runner will reconcile",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000009"
+      ]
+    },
+    {
+      "number": 20,
+      "title": "[Purple Team] Reject malformed source revisions in typed implementation navigation",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000010",
+        "IDEA-000017"
+      ]
+    },
+    {
+      "number": 21,
+      "title": "Veraphify v0.0.9 — first-party release and Test Vault",
+      "state_at_recovery": "open",
+      "disposition": "release_and_license_unresolved",
+      "records": [
+        "FEAT-000011",
+        "FEAT-000022",
+        "FEAT-000035",
+        "IDEA-000019",
+        "IDEA-000033"
+      ]
+    },
+    {
+      "number": 22,
+      "title": "Put the approved Veraphify identity on the default README and About",
+      "state_at_recovery": "open",
+      "disposition": "branding_unresolved",
+      "records": [
+        "FEAT-000012",
+        "FEAT-000022",
+        "IDEA-000020"
+      ]
+    },
+    {
+      "number": 23,
+      "title": "Reconcile the Veraphifiy naming decision with current branding records",
+      "state_at_recovery": "open",
+      "disposition": "branding_unresolved",
+      "records": [
+        "FEAT-000022",
+        "IDEA-000010"
+      ]
+    },
+    {
+      "number": 24,
+      "title": "Rebrand Test Vault workflow labels and coordinate any branch ref migration",
+      "state_at_recovery": "open",
+      "disposition": "existing_vault_frozen",
+      "records": [
+        "FEAT-000015",
+        "IDEA-000020",
+        "IDEA-000024"
+      ]
+    },
+    {
+      "number": 25,
+      "title": "Document and verify Test Vault identifier compatibility through the rebrand",
+      "state_at_recovery": "open",
+      "disposition": "existing_vault_frozen",
+      "records": [
+        "FEAT-000022",
+        "IDEA-000010",
+        "IDEA-000020",
+        "IDEA-000024"
+      ]
+    },
+    {
+      "number": 26,
+      "title": "Complete and verify the Veraphify logo and wordmark handoff",
+      "state_at_recovery": "open",
+      "disposition": "branding_unresolved",
+      "records": [
+        "FEAT-000013",
+        "FEAT-000023",
+        "IDEA-000021"
+      ]
+    },
+    {
+      "number": 27,
+      "title": "Align the Branchwell adoption branch with Veraphifiy and clarify its CI coverage",
+      "state_at_recovery": "open",
+      "disposition": "runtime_and_adoption_followup",
+      "records": [
+        "FEAT-000024",
+        "FEAT-000034",
+        "IDEA-000023",
+        "IDEA-000030"
+      ]
+    },
+    {
+      "number": 28,
+      "title": "Distinguish invalid MCP node-selector types from valid no-match queries",
+      "state_at_recovery": "open",
+      "disposition": "runtime_and_adoption_followup",
+      "records": [
+        "FEAT-000010",
+        "FEAT-000021",
+        "IDEA-000018"
+      ]
+    },
+    {
+      "number": 29,
+      "title": "[White Team] State reuse terms for Veraphify-authored code and tests",
+      "state_at_recovery": "open",
+      "disposition": "release_and_license_unresolved",
+      "records": [
+        "FEAT-000014",
+        "FEAT-000022",
+        "IDEA-000022"
+      ]
+    },
+    {
+      "number": 30,
+      "title": "Preserve exact Lydite case-plan bytes across Ubuntu and Windows checkouts",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000008"
+      ]
+    },
+    {
+      "number": 31,
+      "title": "Reject duplicate evidence in typed graph intake and citation lookup",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000010",
+        "IDEA-000017"
+      ]
+    },
+    {
+      "number": 32,
+      "title": "Bind the published Vault verdict to tracked inputs and copied verifier modules",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000008"
+      ]
+    },
+    {
+      "number": 33,
+      "title": "Catch missing and invisible case rows in the copied Vault catalog parser",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000009"
+      ]
+    },
+    {
+      "number": 34,
+      "title": "Explain or handle Windows-only Vault reruns with a prior-attempt handoff",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000008",
+        "FEAT-000011",
+        "IDEA-000012",
+        "IDEA-000019"
+      ]
+    },
+    {
+      "number": 35,
+      "title": "Scope four-part checkpoints by repository and exact source revision",
+      "state_at_recovery": "open",
+      "disposition": "runtime_and_adoption_followup",
+      "records": [
+        "FEAT-000024",
+        "IDEA-000013"
+      ]
+    },
+    {
+      "number": 36,
+      "title": "Provide a clean-checkout entry point for the Veraphifiy release",
+      "state_at_recovery": "open",
+      "disposition": "runtime_and_adoption_followup",
+      "records": [
+        "FEAT-000001",
+        "FEAT-000007",
+        "FEAT-000015",
+        "IDEA-000011"
+      ]
+    },
+    {
+      "number": 37,
+      "title": "Prove feature navigation across two independently pinned project versions",
+      "state_at_recovery": "open",
+      "disposition": "runtime_and_adoption_followup",
+      "records": [
+        "FEAT-000001",
+        "FEAT-000007",
+        "IDEA-000006",
+        "IDEA-000011"
+      ]
+    },
+    {
+      "number": 38,
+      "title": "Preserve native failure logs at literal PowerShell paths",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000008"
+      ]
+    },
+    {
+      "number": 39,
+      "title": "[Full-stack audit] Make standalone Vault reconciliation reject failures outside the case catalog",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000009"
+      ]
+    },
+    {
+      "number": 40,
+      "title": "Make receipt extension matching consistent across runners",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000008"
+      ]
+    },
+    {
+      "number": 41,
+      "title": "[Integration audit] Correct the installed-file provenance for the adapted Lydite verifier",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000014"
+      ]
+    },
+    {
+      "number": 42,
+      "title": "[Red Team] Bind the public handoff to independently replayable source evidence",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000003",
+        "FEAT-000004",
+        "FEAT-000008",
+        "IDEA-000009"
+      ]
+    },
+    {
+      "number": 43,
+      "title": "[Red Team] Reject nonexistent source lines and non-code implementation citations",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000005",
+        "FEAT-000010",
+        "IDEA-000017"
+      ]
+    },
+    {
+      "number": 44,
+      "title": "[Red Team] Enforce artifact read limits on the normal Vault replay path",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000006",
+        "IDEA-000017"
+      ]
+    },
+    {
+      "number": 45,
+      "title": "[Red Team] Keep PR-generated Vault receipts distinct from release evidence",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000008",
+        "FEAT-000011",
+        "IDEA-000012",
+        "IDEA-000019",
+        "IDEA-000024"
+      ]
+    },
+    {
+      "number": 46,
+      "title": "[Red Team] Apply upstream brand-approval and PNG integrity checks before artwork handoff",
+      "state_at_recovery": "open",
+      "disposition": "branding_unresolved",
+      "records": [
+        "FEAT-000013",
+        "FEAT-000023",
+        "IDEA-000021"
+      ]
+    },
+    {
+      "number": 47,
+      "title": "[Red Team] Bind version lookup to the selected project and archive identity",
+      "state_at_recovery": "open",
+      "disposition": "historical_corrective_source_present_regression_closure_pending",
+      "records": [
+        "FEAT-000001",
+        "FEAT-000002",
+        "FEAT-000004",
+        "IDEA-000013"
+      ]
+    },
+    {
+      "number": 49,
+      "title": "[Red Team] Preserve physical Git line numbers in archived citations",
+      "state_at_recovery": "open",
+      "disposition": "historical_corrective_source_present_regression_closure_pending",
+      "records": [
+        "FEAT-000005",
+        "FEAT-000038",
+        "IDEA-000017",
+        "IDEA-000035"
+      ]
+    },
+    {
+      "number": 50,
+      "title": "[Red Team] Give archived source blobs restrictive permissions by default",
+      "state_at_recovery": "open",
+      "disposition": "historical_corrective_source_present_regression_closure_pending",
+      "records": [
+        "FEAT-000006",
+        "IDEA-000017"
+      ]
+    },
+    {
+      "number": 51,
+      "title": "[Red Team Dev] Use one repository casing policy for archive keys and verification",
+      "state_at_recovery": "open",
+      "disposition": "historical_corrective_source_present_regression_closure_pending",
+      "records": [
+        "FEAT-000002",
+        "IDEA-000010",
+        "IDEA-000017"
+      ]
+    },
+    {
+      "number": 52,
+      "title": "Reject out-of-range palette indices in indexed brand PNGs",
+      "state_at_recovery": "open",
+      "disposition": "historical_corrective_source_present_regression_closure_pending",
+      "records": [
+        "FEAT-000013",
+        "FEAT-000023",
+        "IDEA-000021"
+      ]
+    },
+    {
+      "number": 53,
+      "title": "Require a completed successful unittest run during Vault replay",
+      "state_at_recovery": "open",
+      "disposition": "historical_corrective_source_present_regression_closure_pending",
+      "records": [
+        "FEAT-000009",
+        "FEAT-000021",
+        "FEAT-000030",
+        "IDEA-000016",
+        "IDEA-000029"
+      ]
+    },
+    {
+      "number": 54,
+      "title": "Require source-file links for inventoried evidence anchors",
+      "state_at_recovery": "open",
+      "disposition": "historical_corrective_source_present_regression_closure_pending",
+      "records": [
+        "FEAT-000010",
+        "FEAT-000018",
+        "IDEA-000006",
+        "IDEA-000017"
+      ]
+    },
+    {
+      "number": 57,
+      "title": "Bind archive import to the checkout explicitly selected by the caller",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000001",
+        "FEAT-000027",
+        "IDEA-000027"
+      ]
+    },
+    {
+      "number": 58,
+      "title": "Require successful PowerShell suite completion during standalone Vault replay",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000008",
+        "FEAT-000009",
+        "FEAT-000030",
+        "IDEA-000029"
+      ]
+    },
+    {
+      "number": 59,
+      "title": "Document Veraphify's archive size limit before adopters build a map",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000006",
+        "FEAT-000007",
+        "FEAT-000012",
+        "FEAT-000029",
+        "FEAT-000033",
+        "IDEA-000028"
+      ]
+    },
+    {
+      "number": 60,
+      "title": "Reject conflicting CLI flags that select an archive or project version",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000001",
+        "FEAT-000002",
+        "FEAT-000028",
+        "IDEA-000027"
+      ]
+    },
+    {
+      "number": 61,
+      "title": "Allow dot-prefixed repository names in the Veraphify CLI",
+      "state_at_recovery": "closed",
+      "disposition": "historical_closed_record_preserve",
+      "records": [
+        "FEAT-000002"
+      ]
+    },
+    {
+      "number": 63,
+      "title": "Restore Brand Identity to its permanent branch and remove the workspace from main",
+      "state_at_recovery": "open",
+      "disposition": "architecture_integrated_in_part_enforcement_not_authorized",
+      "records": [
+        "FEAT-000013",
+        "FEAT-000041"
+      ]
+    },
+    {
+      "number": 64,
+      "title": "Restore the Test Vault branch boundary and decouple the product CLI from test tooling",
+      "state_at_recovery": "open",
+      "disposition": "architecture_integrated_in_part_enforcement_not_authorized",
+      "records": [
+        "FEAT-000041"
+      ]
+    },
+    {
+      "number": 65,
+      "title": "Consolidate Veraphify into one permanent Lydite-Test-Vault branch",
+      "state_at_recovery": "open",
+      "disposition": "architecture_integrated_in_part_enforcement_not_authorized",
+      "records": [
+        "FEAT-000026",
+        "FEAT-000041"
+      ]
+    },
+    {
+      "number": 66,
+      "title": "Publish Veraphify README output without merging the README HQ workspace",
+      "state_at_recovery": "open",
+      "disposition": "architecture_integrated_in_part_enforcement_not_authorized",
+      "records": [
+        "FEAT-000012",
+        "FEAT-000041"
+      ]
+    },
+    {
+      "number": 67,
+      "title": "Keep the Provenistem idea and feature library on its permanent branch",
+      "state_at_recovery": "open",
+      "disposition": "architecture_integrated_in_part_enforcement_not_authorized",
+      "records": [
+        "FEAT-000025",
+        "FEAT-000032",
+        "FEAT-000041"
+      ]
+    },
+    {
+      "number": 68,
+      "title": "Prevent Graphify HQ template imports from landing on product main",
+      "state_at_recovery": "open",
+      "disposition": "architecture_integrated_in_part_enforcement_not_authorized",
+      "records": [
+        "FEAT-000041"
+      ]
+    },
+    {
+      "number": 69,
+      "title": "Enforce one permanent named branch for every adopted template",
+      "state_at_recovery": "open",
+      "disposition": "architecture_integrated_in_part_enforcement_not_authorized",
+      "records": [
+        "FEAT-000041"
+      ]
+    },
+    {
+      "number": 77,
+      "title": "Owner decision: ENGINEERING-ECOSYSTEM-LAWS-001 — six architectural laws",
+      "state_at_recovery": "open",
+      "disposition": "architecture_integrated_in_part_enforcement_not_authorized",
+      "records": [
+        "FEAT-000041"
+      ]
+    },
+    {
+      "number": 80,
+      "title": "Plan prospective PolyForm Strict licensing transition — preserve existing rights",
+      "state_at_recovery": "open",
+      "disposition": "release_and_license_unresolved",
+      "records": [
+        "FEAT-000014",
+        "FEAT-000022"
+      ]
+    },
+    {
+      "number": 81,
+      "title": "Feature: permanent Relationship Discoveries library for version-bound Graphify findings",
+      "state_at_recovery": "open",
+      "disposition": "relationship_discoveries_planned",
+      "records": [
+        "FEAT-000042"
+      ]
+    },
+    {
+      "number": 82,
+      "title": "RDL #81: define stable discovery identity, graph scope and cross-version matching",
+      "state_at_recovery": "open",
+      "disposition": "relationship_discoveries_planned",
+      "records": [
+        "FEAT-000042"
+      ]
+    },
+    {
+      "number": 83,
+      "title": "RDL #81: enforce transactional append-only revisions and concurrent writer recovery",
+      "state_at_recovery": "open",
+      "disposition": "relationship_discoveries_planned",
+      "records": [
+        "FEAT-000042",
+        "FEAT-000040"
+      ]
+    },
+    {
+      "number": 84,
+      "title": "RDL #81: separate provenance, verification, lifecycle and trusted evidence",
+      "state_at_recovery": "open",
+      "disposition": "relationship_discoveries_planned",
+      "records": [
+        "FEAT-000042",
+        "FEAT-000004",
+        "FEAT-000038"
+      ]
+    },
+    {
+      "number": 85,
+      "title": "RDL #81: bound untrusted discovery ingestion, rendering and export",
+      "state_at_recovery": "open",
+      "disposition": "relationship_discoveries_planned",
+      "records": [
+        "FEAT-000042",
+        "FEAT-000006"
+      ]
+    },
+    {
+      "number": 86,
+      "title": "RDL #81: versioned interoperability contract and bounded discovery indexing",
+      "state_at_recovery": "open",
+      "disposition": "relationship_discoveries_planned",
+      "records": [
+        "FEAT-000042",
+        "FEAT-000036"
+      ]
+    },
+    {
+      "number": 87,
+      "title": "Qualify shared adoption verifier beyond disposable single-version receipts",
+      "state_at_recovery": "open",
+      "disposition": "runtime_and_adoption_followup",
+      "records": [
+        "FEAT-000008",
+        "FEAT-000024",
+        "FEAT-000034",
+        "FEAT-000035"
+      ]
+    },
+    {
+      "number": 88,
+      "title": "Feature: append-only development graph snapshots, separate from finalized version archives",
+      "state_at_recovery": "open",
+      "disposition": "snapshots_planned",
+      "records": [
+        "FEAT-000043",
+        "FEAT-000017"
+      ]
+    },
+    {
+      "number": 89,
+      "title": "Agent-ready read-only workflow for the current Veraphify v0.0.9 installation",
+      "state_at_recovery": "open",
+      "disposition": "runtime_and_adoption_followup",
+      "records": [
+        "FEAT-000044",
+        "FEAT-000018",
+        "FEAT-000036"
+      ]
+    },
+    {
+      "number": 90,
+      "title": "Provenistem adoption record — historical feature reconciliation and comprehensive production evidence map",
+      "state_at_recovery": "open",
+      "disposition": "adopter_history_preserve",
+      "records": [
+        "FEAT-000024",
+        "FEAT-000034"
+      ]
+    },
+    {
+      "number": 91,
+      "title": "Provenistem adoption lifecycle — accepted graph freeze, future synchronization and v0.0.3 readiness handoff",
+      "state_at_recovery": "open",
+      "disposition": "adopter_history_preserve",
+      "records": [
+        "FEAT-000024",
+        "FEAT-000043"
+      ]
+    }
+  ],
+  "pull_requests": [
+    {
+      "number": 48,
+      "disposition": "Historical preview targets legacy Vault; do not integrate"
+    },
+    {
+      "number": 71,
+      "disposition": "Expected negative-control pilot; preserve proof; no production merge"
+    },
+    {
+      "number": 72,
+      "disposition": "Expected positive-control pilot; preserve proof; no production merge"
+    },
+    {
+      "number": 73,
+      "disposition": "Superseded approach to Vault separation by integrated .9.2; do not merge; retain until owner disposition"
+    },
+    {
+      "number": 74,
+      "disposition": "Independent Vault adoption proposal; recheck need/version before any integration"
+    },
+    {
+      "number": 75,
+      "disposition": "Independent branding adoption proposal; recheck need/version"
+    },
+    {
+      "number": 76,
+      "disposition": "Independent README HQ adoption proposal; recheck need/version"
+    },
+    {
+      "number": 92,
+      "disposition": ".9.3 exact candidate integration review, owner approval pending"
+    },
+    {
+      "number": 93,
+      "disposition": ".9.4 stacked draft; predecessor integration required"
+    }
+  ],
+  "limitations": [
+    "No bulk closure, no branch retirement, no new tests or advanced qualification.",
+    "Legacy validator enforces original lifecycle/testing/implementation fields for migrated 40 feature records. Only nonlegacy 41 and 44 canonical statuses advanced; other affected legacy records receive append-only evidence and this overlay.",
+    "Candidate evidence is not release or exact-main evidence. Fresh public post-integration CI mandatory."
+  ]
+}

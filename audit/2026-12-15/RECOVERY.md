@@ -1,0 +1,40 @@
+# Recovery reconciliation — 2026-12-15
+
+This is an evidence-backed supplement to the immutable [December 9 reconciliation](../2026-12-09/reconciliation.json). Main remains v0.0.9.2. v0.0.9.3 and .4 are candidates, reviewed in [#92](https://github.com/vixttha/Veraphify/pull/92) and [#93](https://github.com/vixttha/Veraphify/pull/93). No releases, merges or closures are asserted.
+
+[Machine-readable reconciliation](recovery.json) covers 41 ideas, 44 features, 78 historical ordinary issues, 46 open ordinary issues and the seven prior open PRs plus two candidate reviews. Ten feature records receive source-bound evidence; only nonlegacy FEAT-000041 and FEAT-000044 status fields advance. The latter is candidate implementation, not main. Historical migration validation fixes original statuses for the older forty features; do not weaken it or overwrite the original records. The overlay is the current engineering observation, while canonical JSON remains the record authority. Release membership remains NOT_ASSERTED.
+
+## Candidate observations
+
+- FEAT-000016: Candidate brief returns caller-supplied change and pinned inspection targets; no patch generation or authority asserted. Scope is partial relative to proposed change traceability.
+- FEAT-000018: Candidate real historical Provenistem archive verified implementation, test, documentation and change relations against retained source hashes.
+- FEAT-000019: Candidate mode-only commit, Git mode inventory and byte-preserving format-1 retry assertions passed on Ubuntu and Windows.
+- FEAT-000032: Catalog and source-reference reconciliation passed at the integrated foundation; native validator checks structure, not external authenticity.
+- FEAT-000035: Recovery on 2026-12-15 downloaded three original CI ZIPs and matched GitHub SHA-256; repository-side durable bytes and post-expiry replay are separate remaining work.
+- FEAT-000036: Candidate versioned command, option, archive and coordinate reference is grounded by native navigation and integrity tests.
+- FEAT-000038: Candidate Unicode separator fixture verified physical Git LF line 3 and producer line 4 on Ubuntu and Windows.
+- FEAT-000040: Candidate subprocess barriers demonstrated overlapping identical/conflicting writers and absent/complete reader states on Ubuntu and Windows.
+- FEAT-000041: Exact main standalone checkout, existing catalog, Ubuntu/Windows and independent replay passed; architecture removed bundled workspaces without erasing history.
+- FEAT-000044: Candidate read-only single real adopter version passed discovery, exact pins, all four source-backed relations, wrong selector/pin and tamper controls; archive bytes unchanged. Not integrated or universal adoption.
+
+## Issue and PR dispositions
+
+- historical_corrective_source_present_regression_closure_pending: [#47](https://github.com/vixttha/Veraphify/issues/47), [#49](https://github.com/vixttha/Veraphify/issues/49), [#50](https://github.com/vixttha/Veraphify/issues/50), [#51](https://github.com/vixttha/Veraphify/issues/51), [#52](https://github.com/vixttha/Veraphify/issues/52), [#53](https://github.com/vixttha/Veraphify/issues/53), [#54](https://github.com/vixttha/Veraphify/issues/54)
+- architecture_integrated_in_part_enforcement_not_authorized: [#63](https://github.com/vixttha/Veraphify/issues/63), [#64](https://github.com/vixttha/Veraphify/issues/64), [#65](https://github.com/vixttha/Veraphify/issues/65), [#66](https://github.com/vixttha/Veraphify/issues/66), [#67](https://github.com/vixttha/Veraphify/issues/67), [#68](https://github.com/vixttha/Veraphify/issues/68), [#69](https://github.com/vixttha/Veraphify/issues/69), [#77](https://github.com/vixttha/Veraphify/issues/77)
+- existing_vault_frozen: [#1](https://github.com/vixttha/Veraphify/issues/1), [#2](https://github.com/vixttha/Veraphify/issues/2), [#13](https://github.com/vixttha/Veraphify/issues/13), [#15](https://github.com/vixttha/Veraphify/issues/15), [#18](https://github.com/vixttha/Veraphify/issues/18), [#24](https://github.com/vixttha/Veraphify/issues/24), [#25](https://github.com/vixttha/Veraphify/issues/25)
+- runtime_and_adoption_followup: [#27](https://github.com/vixttha/Veraphify/issues/27), [#28](https://github.com/vixttha/Veraphify/issues/28), [#35](https://github.com/vixttha/Veraphify/issues/35), [#36](https://github.com/vixttha/Veraphify/issues/36), [#37](https://github.com/vixttha/Veraphify/issues/37), [#87](https://github.com/vixttha/Veraphify/issues/87), [#89](https://github.com/vixttha/Veraphify/issues/89)
+- branding_unresolved: [#17](https://github.com/vixttha/Veraphify/issues/17), [#22](https://github.com/vixttha/Veraphify/issues/22), [#23](https://github.com/vixttha/Veraphify/issues/23), [#26](https://github.com/vixttha/Veraphify/issues/26), [#46](https://github.com/vixttha/Veraphify/issues/46)
+- release_and_license_unresolved: [#21](https://github.com/vixttha/Veraphify/issues/21), [#29](https://github.com/vixttha/Veraphify/issues/29), [#80](https://github.com/vixttha/Veraphify/issues/80)
+- relationship_discoveries_planned: [#81](https://github.com/vixttha/Veraphify/issues/81), [#82](https://github.com/vixttha/Veraphify/issues/82), [#83](https://github.com/vixttha/Veraphify/issues/83), [#84](https://github.com/vixttha/Veraphify/issues/84), [#85](https://github.com/vixttha/Veraphify/issues/85), [#86](https://github.com/vixttha/Veraphify/issues/86)
+- snapshots_planned: [#88](https://github.com/vixttha/Veraphify/issues/88)
+- adopter_history_preserve: [#90](https://github.com/vixttha/Veraphify/issues/90), [#91](https://github.com/vixttha/Veraphify/issues/91)
+
+- [#48](https://github.com/vixttha/Veraphify/pull/48): Historical preview targets legacy Vault; do not integrate
+- [#71](https://github.com/vixttha/Veraphify/pull/71): Expected negative-control pilot; preserve proof; no production merge
+- [#72](https://github.com/vixttha/Veraphify/pull/72): Expected positive-control pilot; preserve proof; no production merge
+- [#73](https://github.com/vixttha/Veraphify/pull/73): Superseded approach to Vault separation by integrated .9.2; do not merge; retain until owner disposition
+- [#74](https://github.com/vixttha/Veraphify/pull/74): Independent Vault adoption proposal; recheck need/version before any integration
+- [#75](https://github.com/vixttha/Veraphify/pull/75): Independent branding adoption proposal; recheck need/version
+- [#76](https://github.com/vixttha/Veraphify/pull/76): Independent README HQ adoption proposal; recheck need/version
+- [#92](https://github.com/vixttha/Veraphify/pull/92): .9.3 exact candidate integration review, owner approval pending
+- [#93](https://github.com/vixttha/Veraphify/pull/93): .9.4 stacked draft; predecessor integration required
