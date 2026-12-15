@@ -159,3 +159,46 @@ test("G4: explicit review receipts, stale bindings and per-observation transitio
  const repair=review(support,sh,s.b,"repair_verified",wrong,ch);bad(run(s.write(repair)),/Repair regression must match/);
  const correct=grant(s.trusted,support,s.b,fixturePath,hashTest,"2","2",0);repair.review.receipt_sha256=correct;const done=s.put(repair).revision_sha256;s.trusted.revisions.push(done);assert.equal(ok(s.cmd("verify","--id",ID1,"--revision",done,...s.flags())).review_receipts_checked,2);
 });
+
+test("G3: actual terminated writer before and after publication, exact retry", {timeout:90000},async t=>{
+ const s=setup(t),hook=join(s.root,"crash.mjs");
+ writeFileSync(hook,`import fs from "node:fs";import {syncBuiltinESMExports} from "node:module";
+const original=fs.linkSync,flag=process.env.CRASH_FLAG;
+fs.linkSync=(...a)=>{if(process.env.CRASH_AFTER==="yes")original(...a);fs.writeFileSync(flag,"ready");const end=Date.now()+20000;while(Date.now()<end)Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,20);throw Error("crash barrier timeout");};syncBuiltinESMExports();`);
+ for(const [i,after] of [false,true].entries()){
+  const id=i?ID2:ID1,r=record(project,id,s.a),args=s.write(r),flag=join(s.root,"flag-"+i);
+  const c=spawn(process.execPath,["--import",pathToFileURL(hook).href,cli,...args],{env:{...process.env,CRASH_FLAG:flag,CRASH_AFTER:after?"yes":"no"},stdio:"ignore"});
+  const stopped=new Promise((resolve,reject)=>{c.once("close",resolve);c.once("error",reject);});
+  try{const end=Date.now()+20000;while(!existsSync(flag)){assert(Date.now()<end,"crash barrier missing");await pause(20);}
+   const published=join(s.dir(id),"00000001.json");assert.equal(existsSync(published),after);if(after)assert.deepEqual(readFileSync(published),bytes(r));c.kill("SIGKILL");await stopped;
+   assert.equal(ok(s.cmd("list")).discoveries.some(x=>x.id===id),after);assert.equal(s.put(r).revision_sha256,hash(bytes(r)));assert.deepEqual(readFileSync(published),bytes(r));
+   assert(readdirSync(s.dir(id)).some(n=>n.startsWith(".stage-")));
+   console.log("RDL INTERRUPTED WRITER PASS",after?"after-link":"before-link");
+  }finally{if(c.exitCode===null&&c.signalCode===null)c.kill();await stopped;}
+ }
+});
+test("G2 G4 G6 G7: explicit identity links, stale observation, missing archive and export omissions",t=>{
+ const s=setup(t),a=record(project,ID1,s.a),h=s.put(a).revision_sha256,b=record(project,ID2,s.b);
+ b.observation={...s.b,prior:null,continuity:null};const bh=s.put(b).revision_sha256;s.trusted.revisions.push(h,bh);
+ const link={...a,sequence:2,parent_sha256:h,operation:"link",observation:null,observation_ref:oid(s.a),links:[{kind:"merge",id:ID2,revision:bh,reference:null}]};
+ const lh=s.put(link).revision_sha256;s.trusted.revisions.push(lh);
+ const split={...link,sequence:3,parent_sha256:lh,links:[{kind:"split",id:ID2,revision:bh,reference:null}]};const sh=s.put(split).revision_sha256;s.trusted.revisions.push(sh);
+ const sel=["--id",ID1,"--revision",sh],ref=join(s.root,"ref-observation.json");
+ save(ref,{repository:project,ref:"refs/heads/example",source:s.b.selector.source,provenance:"controlled fixture observation"});const v=ok(s.cmd("show",...sel,"--ref-observation",ref));assert.equal(v.observations[0].freshness,"stale_relative_to_caller_observed_ref");assert.equal(ok(s.cmd("show",...sel)).observations[0].freshness,"unknown_no_ref_observation");
+ const out=join(s.root,"x.json"),e=ok(s.cmd("export",...sel,...s.flags(),"--output",out,"--include-evidence","yes"));const original=readFileSync(out),x=JSON.parse(original);
+ const replay=(ex,root=e.selected_root_sha256)=>run(["discovery","verify-export","--project",project,"--input",out,"--export-sha256",ex,"--root-sha256",root,...s.flags().slice(2)]);
+ bad(replay(e.export_sha256,"0".repeat(64)),/Independent export root mismatch/);
+ x.entries.pop();bad(replay(save(out,x)),/entry coverage/);
+ const redacted=JSON.parse(original);redacted.focused=[];bad(replay(save(out,redacted)),/focused view mismatch/);
+ writeFileSync(out,original);assert.equal(ok(replay(e.export_sha256)).focused.length,1);
+ const raw=readFileSync(s.paths[0]);rmSync(s.paths[0]);bad(s.cmd("verify",...sel,...s.flags()),/not archived/);assert.equal(ok(s.cmd("show",...sel)).verification,"integrity_only");writeFileSync(s.paths[0],raw);
+ const unknown={...a,discovery_id:"RD-"+"a".repeat(32),schema_version:2};bad(run(s.write(unknown)),/identity\/schema/);
+ const sourceOnly=record(project,"RD-"+"b".repeat(32),{...s.a,edges:[]},"Source context");sourceOnly.interpretation.provenance="source_only_context";assert.equal(s.put(sourceOnly).focused[0].edges.length,0);
+});
+test("G6: bounded large synthetic chain and deterministic index rebuild",t=>{
+ const s=setup(t),a=record(project,ID1,s.a),h=s.put(a).revision_sha256;let prior=h;
+ for(let i=2;i<=200;i++){const r={...a,sequence:i,parent_sha256:prior,operation:"review",observation:null,observation_ref:oid(s.a),review:{disposition:"needs_investigation",reviewer:"fixture-reviewer",rationale:"Synthetic history "+i,receipt_sha256:null,repair_of:null},actor:"fixture-recorder"};const raw=bytes(r);writeFileSync(join(s.dir(ID1),String(i).padStart(8,"0")+".json"),raw);prior=hash(raw);}
+ const idx=ok(s.cmd("index"));assert.equal(idx.manifest.records[0].revisions.length,200);assert.equal(ok(s.cmd("show","--id",ID1,"--revision",h)).history.length,1);
+ const cache=join(s.root,"derived.json");ok(s.cmd("index","--output",cache));writeFileSync(cache,"corrupt cache");assert.equal(ok(s.cmd("index")).root_sha256,idx.root_sha256);const rebuilt=join(s.root,"rebuilt.json");ok(s.cmd("index","--output",rebuilt));assert.equal(JSON.parse(readFileSync(rebuilt)).root_sha256,idx.root_sha256);
+ writeFileSync(join(s.dir(ID1),"00000201.json"),"{}");bad(s.cmd("index"),/Revision count budget/);
+});
