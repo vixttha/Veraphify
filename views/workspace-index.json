@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "6aca11a1b48948d219bfe110550357a5c46c1e03c239ce66a8a31b0e58571a2b",
+  "canonical_digest": "2cef8ec583a57d0593a00c4f6ca181daf01a465356751bafd2cb19e7439938f3",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,17 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-15T08:03:56.598527+00:00",
+  "generated_at": "2026-12-16T20:48:27.787089+00:00",
+  "installed_source_revision": "bb83501c4519a69084a02c4f88edb57e5949c197",
+  "investigation": {
+    "history_count": 44,
+    "latest_event_path": "history/events/evt_efbace64f21547fe8fc46d09e5d260bc.json",
+    "latest_receipt_path": null,
+    "latest_request_path": null,
+    "pending": [],
+    "receipt_count": 0,
+    "request_count": 0
+  },
   "last_observed_at": "2026-12-15T08:03:56.598527+00:00",
   "last_successful_observation_at": "2026-12-15T08:03:56.598527+00:00",
   "last_successful_observation_id": "obs_e6b617e27f9d45b68109ae4b2e8f2f60",
@@ -44,7 +54,7 @@
   "participating": [],
   "repository": "vixttha/Veraphify",
   "repository_id": "repo_1e842cef0bb5477ba9c8ba015f13bd55",
-  "source_head": "6557c116ff95400b1f1db6349f3b0f86583990e1",
+  "source_head": "e30d7a07e802503d880e50735ef71f71d9a9d2c2",
   "stale_after_seconds": 604800,
   "unresolved": [
     {

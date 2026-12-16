@@ -4,9 +4,11 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 6557c116ff95400b1f1db6349f3b0f86583990e1
+Projection input head: e30d7a07e802503d880e50735ef71f71d9a9d2c2
 
-Generated: 2026&#45;12&#45;15T08&#58;03&#58;56&#46;598527&#43;00&#58;00
+Installed source revision: bb83501c4519a69084a02c4f88edb57e5949c197
+
+Generated: 2026&#45;12&#45;16T20&#58;48&#58;27&#46;787089&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -19,6 +21,16 @@ Observation source: git&#58;ls&#45;remote
 Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
+
+
+## Start here
+
+- [Installed package and repository identity](../manifest.json) · [Observation policy](../config/policy.json)
+- In a full installation, the README and tools/README.md explain evidence and optional helpers.
+- Read, report, accept decisions and execute are separate authority boundaries. Reading grants no write authority.
+- Pin the actual A.R.C.H branch head through the host. The projection input below is not the containing output commit; observation freshness is evaluated at generation time, not live.
+
+- [Latest recorded event](../history/events/evt_efbace64f21547fe8fc46d09e5d260bc.json) — use the branch record and machine-readable index to select other events.
 
 ## Lifecycle investigation
 

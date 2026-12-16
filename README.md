@@ -1,4 +1,4 @@
-# A.R.C.H — v0.0.1.4 consumer candidate
+# A.R.C.H — v0.0.1.7 consumer candidate
 
 This is an unreleased candidate, not a supported public distribution. A manifest with verified repository identity and canonical branch readback distinguishes an authorized trial installation from the uninitialized source template.
 
@@ -7,6 +7,17 @@ The shared record foundation prepares a Repository Branch Library and Workspace 
 This candidate supports in-memory initialization, normalized paginated branch observation, evidence history, partial coverage, identity uncertainty and derived views. A caller must independently authenticate authority and verify provider identity and coverage. It must publish an entire candidate as one expected-head non-force Git update, with readback; the internal bare-Git publisher does not provide a live GitHub adapter. Workspace decisions can be staged and published to an isolated bare Git store after independent owner-authority verification; report intake and bounded dependency analysis are implemented. Isolated native Git rename execution/reconciliation, read-only GitHub REST observation and rename risk inspection, and a guarded native GitHub dispatch interface are implemented. Native provider dispatch has isolated tests and a separately authorized dedicated live GitHub witness; generalized live writes remain gated. Isolated installation, exact pinned predecessor upgrades and derived-view recovery are available; consult the helper guide for supported source revisions.
 
 An uninitialized source template is not an installation. No consumer record may be copied from a different repository. Only use reviewed files under applicable rights. Product license is PolyForm Strict 1.0.0; additional permissions may be needed for adoption. No source code backup or automatic lifecycle decision is implied.
+
+## Start here — no Python required
+
+Use the host's branch selector or authorized branch listing to locate the exact `A.R.C.H` ref. Pin the actual head, then read [manifest](manifest.json) and [policy](config/policy.json). Missing access is not evidence of absence. An uninitialized source template has no installed records.
+
+- **Understand a branch:** [Branch Library](views/REPOSITORY-OVERVIEW.md) → branch identity → context, observation and history.
+- **Resume work:** [Workspace](views/WORKSPACE.md) → Resume work → exact scope and evidence. Completed checkpoints are not new assignments; reconcile earlier obligations separately.
+- **Investigate history or operations:** open the relevant linked event, request or receipt; both views link the latest records and pending chains when populated. The [optional helper guide](tools/README.md) provides selective searches.
+- **Check reliability:** the manifest source revision is the package identity; projection input head is the generation input (normally the containing commit's parent); the actual canonical head is resolved independently through the host. Observation coverage and freshness at generation time do not establish live inventory.
+
+Reading, reporting, accepting decisions and executing operations are separate authority boundaries. Unknown, unresolved and unavailable are not negative proof. No search, report or view authorizes execution. Integration is not release. No tool or provider is required to browse the saved views.
 
 ## Read first in an installed instance
 
@@ -68,3 +79,8 @@ Use `arch_core.lifecycle_preflight(state, operation=..., **proposal)` with the s
 Use `dependency_review_context(state, source_head, generated_at, branch_id, tree=..., review=..., pull_requests=..., git_evidence=...)` to compare the nine existing evidence categories with formal review claims. Collected observations, declarations and coverage limitations remain distinct; no result establishes clearance. A malformed, incomplete or revision-mismatched review is blocked.
 
 Use `operation_history(state, source_head, generated_at, branch_id=..., request_id=..., outcomes=[...], offset=0, limit=100)` to navigate existing requests and receipt chains. Pending or unresolved outcomes require readback and reconciliation, not automatic retry. Terminal outcomes are historical, not current provider state. The timeline exposes retirement withdrawal membership links. Provider risk explanations explicitly identify unavailable required checks; native dispatch authority and one-use claim remain unchanged.
+
+
+## Operational investigation
+
+Use the existing optional storage helpers for exact pinned, read-only diagnosis: `inspect_metadata_reconciliation` locates an exact metadata intent/effect in available Git ancestry; `inspect_adoption_progress` distinguishes the previous package, installed package requiring observation, recorded observation requiring further readback, and unresolved state. None grants authority, proves live provider state or authorizes a retry. Reconcile pending operations before upgrade or view recovery. See tools/README.md.

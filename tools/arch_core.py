@@ -746,6 +746,8 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
     freshness = ("unavailable" if latest is None else
                  "stale" if (at - instant(latest["recorded_at"])).total_seconds() >= stale_after_seconds else "fresh")
     return {"view_version": 1, "repository": manifest["repository"], "repository_id": manifest["id"],
+            "installed_source_revision": manifest["source_revision"],
+            "investigation": _investigation_navigation(state),
             "source_head": source_head, "generated_at": generated_at, "canonical_digest": library_digest(state),
             "coverage": coverage, "freshness": freshness, "stale_after_seconds": stale_after_seconds,
             "observation_id": latest["id"] if latest else None,
@@ -764,6 +766,27 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
                        **{key: sum(r["current_presence"] == key for r in rows)
                           for key in ("present", "absent", "unresolved")}},
             "branches": rows}
+
+def _investigation_navigation(state):
+    """Derived paths only; no decision, authority or provider readback."""
+    requests = list(entries(state, "operations/requests/"))
+    receipts = {}
+    for path, row in entries(state, "operations/receipts/"):
+        receipts.setdefault(row["request_id"], []).append((path, row))
+    pending = []
+    for path, row in requests:
+        chain = sorted(receipts.get(row["id"], []), key=lambda p: (instant(p[1]["recorded_at"]), p[0]))
+        outcome = chain[-1][1]["outcome"] if chain else "pending"
+        if outcome in ("pending", "unresolved"):
+            pending.append({"request_path": path, "outcome": outcome,
+                            "receipt_paths": [p for p, _ in chain]})
+    return {"request_count": len(requests), "receipt_count": sum(map(len, receipts.values())),
+            "pending": sorted(pending, key=lambda r: r["request_path"]),
+            "history_count": len(list(entries(state, "history/events/"))),
+            "latest_event_path": max(entries(state, "history/events/"), key=lambda p: (instant(p[1]["recorded_at"]), p[0]), default=(None, None))[0],
+            "latest_request_path": max(requests, key=lambda p: (instant(p[1]["recorded_at"]), p[0]), default=(None, None))[0],
+            "latest_receipt_path": max((pair for chain in receipts.values() for pair in chain), key=lambda p: (instant(p[1]["recorded_at"]), p[0]), default=(None, None))[0]}
+
 
 def repository_library(state, source_head, generated_at, stale_after_seconds=604800):
     """Read-only inventory at explicit evaluation time; seven-day default is advisory."""
@@ -932,11 +955,34 @@ def check_library_views(state, source_head, as_of, stored_index, stored_markdown
         any(row["freshness"] != by_id[row["id"]]["freshness"] or row["reports"] != by_id[row["id"]]["reports"] or row["attention"] != by_id[row["id"]]["attention"] for row in current["branches"]))
     return result
 
+def _reader_navigation(view):
+    """Safe relative links to existing validated paths; no runtime dependency."""
+    lines = ["", "## Start here", "",
+             "- [Installed package and repository identity](../manifest.json) · [Observation policy](../config/policy.json)",
+             "- In a full installation, the README and tools/README.md explain evidence and optional helpers.",
+             "- Read, report, accept decisions and execute are separate authority boundaries. Reading grants no write authority.",
+             "- Pin the actual A.R.C.H branch head through the host. The projection input below is not the containing output commit; observation freshness is evaluated at generation time, not live.",
+             ""]
+    nav = view.get("investigation", {})
+    if nav.get("latest_event_path"):
+        lines.append("- [Latest recorded event](../" + nav["latest_event_path"] + ") — use the branch record and machine-readable index to select other events.")
+    if nav.get("latest_request_path"):
+        lines.append("- [Latest operation request](../" + nav["latest_request_path"] + ") — " + str(nav["request_count"]) + " recorded requests; use operations/requests/ or operation_history for others.")
+    if nav.get("latest_receipt_path"):
+        lines.append("- Operation receipts: " + str(nav["receipt_count"]) + " · [Latest recorded receipt](../" + nav["latest_receipt_path"] + "); historical outcomes are not current host proof.")
+    for row in nav.get("pending", []):
+        lines.append("- [Request requiring reconciliation](../" + row["request_path"] + ") — " + row["outcome"] +
+                     "; inspect actual readback; never redispatch automatically." +
+                     "".join(" · [Receipt](../" + p + ")" for p in row["receipt_paths"]))
+    return lines + [""]
+
+
 def render_repository_library(index):
     lines = ["# Repository Branch Library", "",
              "Derived navigation only. Canonical records remain authoritative.", "",
              "Repository: " + markdown_literal(index["repository"]),
-             "", "Source head: " + index["source_head"],
+             "", "Projection input head: " + index["source_head"],
+             "", "Installed source revision: " + index.get("installed_source_revision", "see manifest"),
              "", "Generated: " + markdown_literal(index["generated_at"]),
              "", "Coverage: " + index["coverage"] + " | Freshness: " + index["freshness"],
              "", "Observation source: " + markdown_literal(index["observation_source"] or "unavailable"),
@@ -946,6 +992,7 @@ def render_repository_library(index):
              "Recorded SHAs are references, not backups. Source reachability, dependencies and classification authority are not verified by this view.",
              "", "Known identities: " + str(index["counts"]["total"]) + " | Present: " + str(index["counts"]["present"]) +
              " | Absent: " + str(index["counts"]["absent"]) + " | Unresolved: " + str(index["counts"]["unresolved"]), ""]
+    lines += _reader_navigation(index)
     lines += ["## Lifecycle investigation", "", "Use lifecycle_preflight to explain recorded prerequisites, dependency_review_context for nine-category evidence and operation_history for request/receipt chains. No read-side result grants authority or provider clearance.", ""]
     lines += ["## Historical investigation", "", "Recorded branch events: " + str(sum(len(row["history"]) for row in index["branches"])) + ". Use the machine-readable index, historical_timeline (record-level search) and historical_revisions (exact observed revisions). Recorded time is not occurrence time; source availability remains unverified.", ""]
     if index["observation_path"]:
@@ -965,7 +1012,7 @@ def render_repository_library(index):
     lines += ["", "## Find branches", "",
               "Choose a purpose or historical role independently of disposition. Unknown means insufficient recorded evidence, not inactive work.",
               "", "Use compact, explained search results for selective inspection; follow the canonical record and exact context event. Search matches may come from prior revisions or scope evidence, not current instructions.", ""]
-    for dimension in ("purpose", "disposition", "historical_role", "completion"):
+    for dimension in ("purpose", "disposition", "historical_role", "activity", "completion", "integration", "restrictions"):
         counts = {}
         for row in index["branches"]:
             value = row[dimension]
@@ -974,8 +1021,7 @@ def render_repository_library(index):
                      ("; ".join(markdown_literal(k) + " " + str(v) for k,v in sorted(counts.items())) or "no recorded identities"))
     lines += ["", "## Inventory", "",
               "Search the JSON index or use the read-only library helper to filter independent dimensions. Attention labels are advisory.", "",
-              "| Branch / canonical record | Presence / freshness | Purpose / disposition / historical role | Activity / completion / integration / restrictions | Evidence / history |",
-              "| --- | --- | --- | --- | --- |"]
+              "Each identity appears once below. Open its record or context for detail; exact observations and history remain linked.", ""]
     for row in index["branches"]:
         label = "[" + markdown_literal(row["name"]) + "](../" + row["record_path"] + ")"
         if row["system_branch"]:
@@ -1002,7 +1048,10 @@ def render_repository_library(index):
             evidence += " · [Context](../history/events/" + row["context"]["event_id"] + ".json): " + markdown_literal(row["context"]["data"]["description"]) + " (" + row["context_status"] + ")"
         if row["reports"]:
             evidence += " · " + " · ".join("[report " + c["effective_status"] + "](../" + c["proposal_path"] + ")" for c in row["reports"])
-        lines.append("| " + " | ".join((label, status, lifecycle, condition, evidence)) + " |")
+        lines += ["- " + label + " — " + status,
+                  "  - Purpose / disposition / historical role: " + lifecycle,
+                  "  - Activity / completion / integration / restrictions: " + condition,
+                  "  - " + evidence]
     lines += ["", "Each row links to the latest branch receipt and most recent event; the machine-readable index lists every recorded event and its evidence. Recorded classifications are not authenticated decisions.", ""]
     return "\n".join(lines).rstrip() + "\n"
 
@@ -2545,7 +2594,8 @@ def _workspace_projection(state, library):
     return {**{k: deepcopy(library[k]) for k in ("repository", "repository_id", "source_head", "generated_at",
                      "canonical_digest", "coverage", "freshness", "stale_after_seconds", "observation_id",
                      "last_observed_at", "observation_source", "observation_path", "limitations", "observation_provenance",
-                     "last_successful_observation_id", "last_successful_observation_at", "observation_configuration", "operational_status")},
+                     "last_successful_observation_id", "last_successful_observation_at", "observation_configuration", "operational_status",
+                     "installed_source_revision", "investigation")},
             "view_version": 2, "workspace_id": state["manifest.json"]["workspace_id"],
             **groups, "counts": {k: len(v) for k, v in groups.items()},
             "dependency_coverage": "recorded_scope_relationships_only"}
@@ -2554,27 +2604,51 @@ def workspace_view(state, source_head, generated_at, stale_after_seconds=604800)
     return _workspace_projection(state, repository_library(state, source_head, generated_at, stale_after_seconds))
 
 def route_workspace(state, source_head, generated_at, *, query="", include_unresolved=False, offset=0, library_offset=0, limit=100,
-                    stale_after_seconds=604800):
+                    stale_after_seconds=604800, compact=False, explain=False):
     """Advisory route to current scope context; never grants authority."""
     require(type(query) is str and type(include_unresolved) is bool and type(limit) is int and 1 <= limit <= 1000
             and type(offset) is int and offset >= 0 and type(library_offset) is int and library_offset >= 0, "invalid route request")
+    require(type(compact) is bool and type(explain) is bool, "invalid route presentation options")
     library = repository_library(state, source_head, generated_at, stale_after_seconds)
     view = _workspace_projection(state,library)
     terms = query.casefold().split()
     candidates = view["participating"] + (view["unresolved"] if include_unresolved else [])
     matched = []
     for row in candidates:
-        values = [row["name"], row["branch_id"], row["purpose"], row["activity"]]
+        groups = [("branch", "recorded_projection", row["record_path"], [row["name"], row["branch_id"], row["purpose"], row["activity"]])]
         for scope in row["scopes"]:
             if scope["scope_status"] in ("current", "outstanding", "unresolved"):
-                values.extend(_scope_search_values(scope))
+                groups.append(("scope", scope["scope_status"], scope["path"], _scope_search_values(scope)))
         if row["branch_context"]:
-            values.extend(row["branch_context"]["data"][k] or "" for k in ("description","what_happened","remaining","next_context"))
+            groups.append(("context", row["context_status"], "history/events/" + row["branch_context"]["event_id"] + ".json",
+                           [row["branch_context"]["data"][k] or "" for k in ("description","what_happened","remaining","next_context")]))
         for claim in row["reports"]:
-            values.extend(claim["proposal"][k] for k in ("proposed_field", "proposed_value", "reason"))
+            groups.append(("report", "recorded_claim", claim["proposal_path"],
+                           [claim["proposal"][k] for k in ("proposed_field", "proposed_value", "reason")]))
+        values = [value for _, _, _, group in groups for value in group]
         if all(t in "\n".join(values).casefold() for t in terms):
-            matched.append(row)
-    historical = _search_projection(library,query=query,offset=library_offset,limit=limit,scope_rows=_scope_rows(view))
+            result = row
+            if compact:
+                result = {k: deepcopy(row[k]) for k in ("branch_id","name","record_path","tip","purpose","activity",
+                          "completion","disposition","integration","current_presence","freshness","recorded_membership",
+                          "effective_membership","uncertainty","decision_path","observation_path","context_status")}
+                result["context_path"] = "history/events/" + row["branch_context"]["event_id"] + ".json" if row["branch_context"] else None
+                result["description"] = row["branch_context"]["data"]["description"] if row["branch_context"] else None
+                result["scopes"] = [{k: deepcopy(sc[k]) for k in ("path","head","scope_status","release_condition","integration","scope_status_decision_path")} for sc in row["scopes"]]
+                result["historical_scope_paths"] = [sc["path"] for sc in row["historical_scopes"]]
+                result["continuation"] = [{k: deepcopy(e[k]) for k in ("status","revision","scope_path","decision_path","next_context","blockers","execution_authorized")} for e in row["continuation"]]
+                result["report_paths"] = [c["proposal_path"] for c in row["reports"]]
+                result["execution_authorized"] = False
+            if explain:
+                hits = []
+                for field,status,path,items in groups:
+                    found = list(dict.fromkeys(t for t in terms if t in "\n".join(items).casefold()))
+                    if found:
+                        hits.append({"field":field,"status":status,"path":path,"terms":found})
+                result = {**result, "match_explanation":{"terms":list(dict.fromkeys(terms)),
+                    "evidence":hits[:20],"evidence_count":len(hits),"truncated":len(hits)>20,"advisory_only":True}}
+            matched.append(result)
+    historical = _search_projection(library,query=query,offset=library_offset,limit=limit,scope_rows=_scope_rows(view), compact=compact, explain=explain)
     return {"advisory_only": True, "coverage": view["coverage"], "match_count": len(matched),
             "offset": offset, "limit": limit, "next_offset": offset + limit if offset + limit < len(matched) else None,
             "branches": matched[offset:offset+limit], "library_matches": historical["branches"],
@@ -2632,13 +2706,15 @@ def _workspace_relationships(view):
 def render_workspace(view):
     lines = ["# Workspace Branch Coordination", "", "Derived navigation; one current unreleased workspace per repository.",
              "", "[Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)",
-             "", "Source head: " + view["source_head"], "", "Generated: " + markdown_literal(view["generated_at"]),
+             "", "Projection input head: " + view["source_head"],
+             "", "Installed source revision: " + view.get("installed_source_revision", "see manifest"), "", "Generated: " + markdown_literal(view["generated_at"]),
              "", "Coverage: " + view["coverage"] + " | Freshness: " + view["freshness"],
              "", "Last attempted observation: " + markdown_literal(view["last_observed_at"] or "unavailable"),
              "", "Last complete observation: " + markdown_literal(view["last_successful_observation_at"] or "unavailable"),
              "", "Observation source: " + markdown_literal(view["observation_source"] or "unavailable"),
              "", "Live inventory: unverified by saved view | Observation mode: " + view["observation_configuration"]["mode"] + " | Pending operations: " + str(view["operational_status"]["pending_operations"]),
              "", "Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.", ""]
+    lines += _reader_navigation(view)
     lines += ["## Lifecycle investigation", "", "Follow retirement_withdrawal links in historical_timeline to the explicit membership decision; reinstatement does not restore participation. Use operation_history for recorded outcomes, never automatic retries.", ""]
     lines += ["## Historical investigation", "", "Follow canonical scope/decision and prior context links. Use historical_timeline for recorded events and historical_revisions for exact selectable source revisions; historical evidence is not a current assignment.", "", "## Resume work", "",
               "Start with a supported participating decision and its current scope. Confirm the exact observed tip against the host before acting.",
@@ -2649,7 +2725,7 @@ def render_workspace(view):
     if not actionable:
         lines += ["No actionable implementation continuation is established by current recorded scopes.", ""]
     for row in view["participating"]:
-        for entry in row.get("continuation", []):
+        for entry in sorted(row.get("continuation", []), key=lambda e: (e["status"] != "recorded_continuation", e["status"], e["scope_path"])):
             if entry["status"] in ("reconcile_prior_or_unresolved", "historical_only"):
                 continue
             lines.append("- [" + markdown_literal(row["name"]) + "](../" + row["record_path"] + ") — " +
@@ -2657,6 +2733,15 @@ def render_workspace(view):
                          "); exact recorded revision " + entry["revision"] + "; verify current host state and authority before acting.")
             if entry["next_context"]:
                 lines.append("  - Recorded context (not permission): " + markdown_literal(entry["next_context"]))
+    prior = [(row, entry) for group in ("participating", "unresolved", "not_participating")
+             for row in view[group] for entry in row.get("continuation", [])
+             if entry["status"] == "reconcile_prior_or_unresolved"]
+    if prior:
+        lines += ["", "### Earlier obligations requiring reconciliation", ""]
+        for row, entry in prior:
+            lines.append("- [" + markdown_literal(row["name"]) + "](../" + row["record_path"] +
+                         ") · [Earlier scope](../" + entry["scope_path"] + ") · revision " + entry["revision"] +
+                         " — not a current assignment.")
     lines += ["", "## Recorded relationships", "", "Current and historical claims only; no execution order or clearance.", ""]
     graph = _workspace_relationships(view)
     by_id = {r["branch_id"]: r for group in ("participating", "unresolved", "not_participating") for r in view[group]}
@@ -2680,12 +2765,17 @@ def render_workspace(view):
                       "; completion " + markdown_literal(row["completion"]) + "; integration " + markdown_literal(row["integration"]) + "; tip " + row["tip"]]
             if row["branch_context"]:
                 lines.append("  - [Branch context](../history/events/" + row["branch_context"]["event_id"] + ".json): " + markdown_literal(row["branch_context"]["data"]["description"]) + " (" + row["context_status"] + ")")
-            if row["branch_context"] and row["branch_context"]["data"].get("remaining"):
-                lines.append("  - Recorded remaining context (does not discharge scope obligations): " +
-                             markdown_literal(row["branch_context"]["data"]["remaining"]))
-            if row["branch_context"] and row["branch_context"]["data"]["next_context"]:
+            if row["branch_context"]:
+                data = row["branch_context"]["data"]
+                remaining, continuation = data.get("remaining"), data.get("next_context")
                 label = "Recorded continuation at current revision" if row["context_status"] == "recorded_current_revision" else "Prior-revision continuation (reconcile before use)"
-                lines.append("  - " + label + ": " + markdown_literal(row["branch_context"]["data"]["next_context"]))
+                if remaining and remaining == continuation:
+                    lines.append("  - " + label + " / recorded remaining context (does not discharge scope obligations): " + markdown_literal(remaining))
+                else:
+                    if remaining:
+                        lines.append("  - Recorded remaining context (does not discharge scope obligations): " + markdown_literal(remaining))
+                    if continuation:
+                        lines.append("  - " + label + ": " + markdown_literal(continuation))
             if row["decision_path"]:
                 lines.append("  - [Latest decision](../" + row["decision_path"] + ") · basis " + markdown_literal(row["decision"].get("basis", "legacy/unverified")))
             if row["uncertainty"]:

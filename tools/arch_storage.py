@@ -724,7 +724,47 @@ HISTORICAL_INTELLIGENCE_PREDECESSOR_BLOBS = {
     "tools/arch_storage.py": "12410d90f9a3cc3653c43a3ee680afaf62d522e1"
 }
 
+LIFECYCLE_MATURITY_PREDECESSOR = "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
+LIFECYCLE_MATURITY_PREDECESSOR_BLOBS = {
+    "LICENSE": "90abd0e6c64a135f42451762337a397bf27f4862",
+    "AGENTS.md": "ec9869471b30df882a687a2a9870ed42bee2ea9a",
+    "README.md": "d70085ddca8e533d4ff1cfde745879a9057279f7",
+    "schemas/v1/branch-record.schema.json": "956b392b3c42a06e3a904ae800a2da5938bcb6d5",
+    "schemas/v1/event.schema.json": "8798bd0a32a3c3c3ff6e6e17bfaf3727a312c72f",
+    "schemas/v1/observation.schema.json": "28c290c6d85c6c337ca86d24b2f1e3a834fa6d0f",
+    "schemas/v1/operation.schema.json": "cf1ad6862d9898532ccfcd16a1eaa7d24a73b46a",
+    "schemas/v1/policy.schema.json": "8112baf8a6212bd4d98bb998b1aa1916a63bec83",
+    "schemas/v1/report.schema.json": "1fd4665f459398931804f3e13c856441f1d3f510",
+    "schemas/v1/repository.schema.json": "bbf705691ffd89061c917273ef6c2bbdecb14c7c",
+    "schemas/v1/work-scope.schema.json": "e067985b687a4a2965e23787d08d5e248feb35d3",
+    "schemas/v1/workspace-membership.schema.json": "304d0fbc9802fc98eaea81f1582ab712857706f7",
+    "tools/README.md": "36a5d719cdc03702a2c929b619e7f483703ac3d0",
+    "tools/arch_core.py": "00d0b8c504763e0fe2a7f81bd2ea4c7150654d13",
+    "tools/arch_storage.py": "1cb987637049f8f5dd31ac727dce004ec60069da"
+}
+
+USABILITY_PREDECESSOR = "d0db55309d899c062eabe78b4e20bd6f1c1d0b83"
+USABILITY_PREDECESSOR_BLOBS = {
+    "LICENSE": "90abd0e6c64a135f42451762337a397bf27f4862",
+    "AGENTS.md": "ec9869471b30df882a687a2a9870ed42bee2ea9a",
+    "README.md": "e1eb121c6ff6c007a9f1348645854bab6727b265",
+    "schemas/v1/branch-record.schema.json": "956b392b3c42a06e3a904ae800a2da5938bcb6d5",
+    "schemas/v1/event.schema.json": "8798bd0a32a3c3c3ff6e6e17bfaf3727a312c72f",
+    "schemas/v1/observation.schema.json": "28c290c6d85c6c337ca86d24b2f1e3a834fa6d0f",
+    "schemas/v1/operation.schema.json": "cf1ad6862d9898532ccfcd16a1eaa7d24a73b46a",
+    "schemas/v1/policy.schema.json": "8112baf8a6212bd4d98bb998b1aa1916a63bec83",
+    "schemas/v1/report.schema.json": "1fd4665f459398931804f3e13c856441f1d3f510",
+    "schemas/v1/repository.schema.json": "bbf705691ffd89061c917273ef6c2bbdecb14c7c",
+    "schemas/v1/work-scope.schema.json": "e067985b687a4a2965e23787d08d5e248feb35d3",
+    "schemas/v1/workspace-membership.schema.json": "304d0fbc9802fc98eaea81f1582ab712857706f7",
+    "tools/README.md": "c308956f657852069aa674ace765d3332889eac0",
+    "tools/arch_core.py": "730d14ce91476db8c1849848facba951c7da631a",
+    "tools/arch_storage.py": "eccf046a8d529f8007cf2d6d36cf76930976bfc4"
+}
+
 SUPPORTED_PREDECESSOR_BLOBS = {
+    USABILITY_PREDECESSOR: USABILITY_PREDECESSOR_BLOBS,
+    LIFECYCLE_MATURITY_PREDECESSOR: LIFECYCLE_MATURITY_PREDECESSOR_BLOBS,
     HISTORICAL_INTELLIGENCE_PREDECESSOR: HISTORICAL_INTELLIGENCE_PREDECESSOR_BLOBS,
     WORKSPACE_INTELLIGENCE_PREDECESSOR: WORKSPACE_INTELLIGENCE_PREDECESSOR_BLOBS,
     LIBRARY_INTELLIGENCE_PREDECESSOR: LIBRARY_INTELLIGENCE_PREDECESSOR_BLOBS,
@@ -910,6 +950,7 @@ def upgrade_consumer(store, *, provider_id, repository, expected_head, expected_
     original = store.tree(expected_head)
     state = _read_predecessor(original, old_package)
     core.require(not core.pending_metadata_requests(state), "reconcile pending metadata before upgrade; preserve intent and receipt ancestry")
+    core.require(not core.pending_rename_requests(state), "reconcile pending native rename before upgrade")
     m = _bind_installed(state, before, provider_id, repository)
     # Exact pinned predecessor; additive observation contract reads old bytes unchanged.
     core.require(all(old_package[p] == package.get(p) for p in core.SCHEMA_PATHS if p not in ("schemas/v1/observation.schema.json", "schemas/v1/event.schema.json", "schemas/v1/operation.schema.json", "schemas/v1/branch-record.schema.json", "schemas/v1/policy.schema.json", "schemas/v1/repository.schema.json")), "schema migration unsupported")
@@ -944,6 +985,7 @@ def recover_views(store, *, provider_id, repository, expected_head, expected_inv
     original = store.tree(expected_head)
     state = load_tree(original)
     core.require(not core.pending_metadata_requests(state), "reconcile pending metadata before view recovery; reconciliation regenerates views")
+    core.require(not core.pending_rename_requests(state), "reconcile pending native rename before view recovery")
     m = _bind_installed(state, before, provider_id, repository)
     digest = verify_distribution(package, blobs, m["source_revision"])
     core.require(all(original[p] == package[p] for p in core.PACKAGE_PATHS), "installed package mismatch")
@@ -980,7 +1022,8 @@ def inspect_observation_health(store, *, provider_id, repository, expected_head,
     if any(n!="A.R.C.H" and (n.casefold()=="a.r.c.h" or n.casefold().startswith("a.r.c.h/")) for n in before["refs"]):
         restrictions.append("canonical name collision")
     core.require(inventory_heads(store)==before and store.head()==expected_head,"health input drift")
-    return {**health,"publication_restrictions":restrictions,"package_integrity":"not_independently_checked",
+    return {**health,"publication_restrictions":restrictions,"pending_operation_paths":core._investigation_navigation(state)["pending"],
+            "package_integrity":"not_independently_checked",
             "provider_permissions":"not_checked","live_provider_verified":False}
 
 
@@ -1051,6 +1094,52 @@ def _historical_input(store, source_head, branch_id, revision, recorded_at):
     known = core._historical_revision_paths(row)
     core.require(revision in known, "revision not recorded for selected identity")
     return state, row
+
+def inspect_adoption_progress(store, *, provider_id, repository, previous_head, expected_head,
+                              expected_inventory, source_revision, package, blobs, as_of):
+    """Read-only diagnosis of an exact one-time adoption, not closure or authority.
+
+    expected_inventory is the independently pinned intended host inventory
+    with its canonical ref at previous_head. No remote requests or writes.
+    """
+    core.require(isinstance(store,BareGitStore) and store.head()==expected_head,"adoption inspection head drift")
+    before=inventory_heads(store)
+    result={"head":expected_head,"previous_head":previous_head,"source_revision":source_revision,
+            "status":"unexpected_state","execution_authorized":False,"automatic_retry":False,"closure_verified":False}
+    try:
+        core.require(expected_inventory["refs"].get("A.R.C.H")==previous_head and
+                     before=={"default_branch":expected_inventory["default_branch"],
+                              "refs":{**expected_inventory["refs"],"A.R.C.H":expected_head}},"host inventory differs")
+        original=store.tree(previous_head)
+        prior=_read_predecessor(original,{p:original[p] for p in core.PACKAGE_PATHS})
+        core.require(prior["manifest.json"]["provider_id"]==provider_id and prior["manifest.json"]["repository"]==repository,
+                     "previous repository identity mismatch")
+        _bind_installed(prior,before,provider_id,repository)
+        if expected_head==previous_head:
+            # The exact predecessor is validated by its pinned package map, not
+            # by pretending it is the running successor runtime.
+            result["status"]="previous_package"
+        else:
+            files=store.tree(expected_head);state=load_tree(files)
+            store.git("merge-base","--is-ancestor",previous_head,expected_head)
+            core.require(state["manifest.json"]["source_revision"]==source_revision,"installed source mismatch")
+            verified=verify_consumer(store,provider_id=provider_id,repository=repository,expected_head=expected_head,
+                expected_inventory=before,source_revision=source_revision,package=package,blobs=blobs,as_of=as_of)
+            core.require(verified["status"]=="verified","views require reconciliation")
+            core.require(all(files.get(p)==v for p,v in original.items() if p.startswith(
+                ("history/","operations/","observations/","workspace/","reports/")) or p=="config/policy.json"),
+                "prior evidence or policy changed")
+            pending=[q["id"] for q in core.pending_metadata_requests(state)+core.pending_rename_requests(state)]
+            new_observations=[o for p,o in core.entries(state,"observations/runs/") if p not in prior]
+            complete=any(o["coverage"]=="complete" and {**o["refs"],"A.R.C.H":expected_head}==before["refs"] for o in new_observations)
+            result.update(status="operation_reconciliation_required" if pending else
+                          "observation_recorded_readback_required" if complete else "package_installed_observation_required",
+                          pending_request_ids=pending,operational_health=verified["operational_health"])
+    except (ValueError,KeyError,subprocess.CalledProcessError):
+        result["limitation"]="exact installed state, preservation or inventory could not be verified"
+    core.require(store.head()==expected_head and inventory_heads(store)==before,"adoption inspection input drift")
+    return result
+
 
 def _historical_commit(store, revision):
     try:
@@ -2052,22 +2141,18 @@ def _metadata_effect(store, q, intent_head, effect_head):
     return _actual_metadata_delta(intent,observed)
 
 
-def reconcile_metadata_operation(store, *, request_id, intent_head, expected_head):
-    """Append readback evidence only; never dispatch or repeat an operation."""
-    core.require(isinstance(store,BareGitStore) and store.head()==expected_head,"reconciliation head changed")
-    current_files=store.tree(expected_head)
-    current=load_tree(current_files)
-    q=current.get("operations/requests/"+str(request_id)+".json")
-    core.require(q is not None and q["kind"] in ("metadata","canonical_migration"),"unknown metadata request")
-    prior=core.latest_operation_receipts(current).get(request_id)
-    core.require(prior is None or prior["outcome"]=="unresolved","metadata result already terminal; no replay")
+def _inspect_metadata_effect(store, q, prior, intent_head, expected_head, *, max_commits=None):
+    request_id=q["id"]
     effect_head=expected_head
     if prior is not None:
         core.require(prior["intent_head"]==intent_head,"reconciliation intent mismatch")
         effect_head=prior["observed_head"]
         # Only receipt-only descendants of the original effect are eligible.
         cursor=expected_head
+        visited=0
         while cursor!=effect_head:
+            visited+=1
+            core.require(max_commits is None or visited<=max_commits,"receipt ancestry bound reached")
             parents=store.git("rev-list","--parents","-n","1",cursor).decode().split()
             core.require(len(parents)==2,"unexpected reconciliation ancestry")
             parent=parents[1]
@@ -2083,6 +2168,59 @@ def reconcile_metadata_operation(store, *, request_id, intent_head, expected_hea
                          "unrelated receipt after operation")
             cursor=parent
     changes=_metadata_effect(store,q,intent_head,effect_head)
+    return effect_head,changes
+
+
+def inspect_metadata_reconciliation(store, *, request_id, expected_head, max_commits=128):
+    """Read-only, bounded exact intent/effect investigation; never dispatch."""
+    core.require(isinstance(store,BareGitStore) and store.head()==expected_head,"reconciliation head changed")
+    core.require(type(max_commits) is int and 1<=max_commits<=10000,"invalid ancestry bound")
+    before=inventory_heads(store)
+    state=load_tree(store.tree(expected_head))
+    path="operations/requests/"+str(request_id)+".json"
+    q=state.get(path)
+    core.require(q is not None and q["kind"] in ("metadata","canonical_migration"),"unknown metadata request")
+    prior=core.latest_operation_receipts(state).get(request_id)
+    out={"request_path":path,"request_id":request_id,"canonical_head":expected_head,
+         "receipt_paths":[p for p,r in core.entries(state,"operations/receipts/") if r["request_id"]==request_id],
+         "intent_head":None,"effect_head":None,"status":"unresolved","execution_authorized":False,"automatic_retry":False}
+    try:
+        if prior is not None and prior["outcome"]!="unresolved":
+            verified=verify_metadata_receipt(store,expected_head=expected_head,request_id=request_id)
+            out.update(status="terminal",recorded_outcome=verified["status"],intent_head=prior["intent_head"],effect_head=prior["observed_head"])
+        else:
+            # Without a receipt, a supported effect is either the exact intent
+            # or its single direct child. Never search unrelated refs or guess.
+            if prior is None:
+                parents=store.git("rev-list","--parents","-n","1",expected_head).decode().split()
+                core.require(len(parents)==2,"unexpected intent ancestry")
+                intent=expected_head if parents[1]==q["expected_head"] else parents[1]
+            else:
+                intent=prior["intent_head"]
+            effect,changes=_inspect_metadata_effect(store,q,prior,intent,expected_head,max_commits=max_commits)
+            wanted={**q["expected_refs"],"A.R.C.H":expected_head}
+            if effect!=intent and q["kind"]=="canonical_migration":
+                wanted[q["preservation_ref"]]=q["expected_head"]
+            matches=before["refs"]==wanted
+            out.update(status="intent_verified",intent_head=intent,effect_head=effect,
+                       effect_state="intent_only" if effect==intent else "planned_effect" if changes==q["planned_changes"] else "unexpected_effect",
+                       current_refs_match=matches,changed_records=changes)
+    except (ValueError,KeyError,subprocess.CalledProcessError):
+        out["limitation"]="exact intent/effect evidence unavailable or inconsistent; inspect without replay"
+    core.require(store.head()==expected_head and inventory_heads(store)==before,"reconciliation inspection input drift")
+    return out
+
+
+def reconcile_metadata_operation(store, *, request_id, intent_head, expected_head):
+    """Append readback evidence only; never dispatch or repeat an operation."""
+    core.require(isinstance(store,BareGitStore) and store.head()==expected_head,"reconciliation head changed")
+    current_files=store.tree(expected_head)
+    current=load_tree(current_files)
+    q=current.get("operations/requests/"+str(request_id)+".json")
+    core.require(q is not None and q["kind"] in ("metadata","canonical_migration"),"unknown metadata request")
+    prior=core.latest_operation_receipts(current).get(request_id)
+    core.require(prior is None or prior["outcome"]=="unresolved","metadata result already terminal; no replay")
+    effect_head,changes=_inspect_metadata_effect(store,q,prior,intent_head,expected_head)
     actual=inventory_heads(store)
     # Receipt schema binds the historical effect head; the current canonical head
     # is separately lease-checked. Other refs are actual current readback.
