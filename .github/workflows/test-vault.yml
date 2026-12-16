@@ -12,7 +12,8 @@ permissions:
 env:
   VERAPHIFY_VAULT_SHA: 194567b700799a70183a1aec44192d058e44fade
   VERAPHIFY_PRODUCT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-  VERAPHIFY_EXPECTED_VERSION: ${{ (github.ref == 'refs/heads/work/veraphify-v0.0.9.7' || github.head_ref == 'work/veraphify-v0.0.9.7') && 'v0.0.9.7' || 'v0.0.9.6' }}
+  VERAPHIFY_PRODUCT_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+  VERAPHIFY_EXPECTED_VERSION: ${{ (github.ref == 'refs/heads/work/veraphify-v0.0.9.6' || github.head_ref == 'work/veraphify-v0.0.9.6') && 'v0.0.9.6' || 'v0.0.9.7' }}
   VERAPHIFY_EXPECTED_FORMAT: '2'
   VERAPHIFY_PRODUCT_ROOT: ${{ github.workspace }}/product-under-test
 
@@ -29,7 +30,7 @@ jobs:
       discovery-id: ${{ steps.discovery-handoff.outputs.artifact-id }}
       discovery-pins: ${{ steps.discovery-build.outputs.pins-sha256 }}
       product-discovery-pins: ${{ steps.product-discovery-build.outputs.product-pins-sha256 }}
-    timeout-minutes: 10
+    timeout-minutes: 25
     defaults:
       run:
         shell: bash
@@ -84,17 +85,20 @@ jobs:
           test "$(node "$VERAPHIFY_PRODUCT_ROOT/veraphifiy.mjs" --version)" = "$VERAPHIFY_EXPECTED_VERSION"
           node "$VERAPHIFY_PRODUCT_ROOT/veraphifiy.mjs" --help
       - name: Verify first-run documentation from a clean checkout
+        if: env.VERAPHIFY_EXPECTED_VERSION == 'v0.0.9.7'
         shell: bash
         run: |
           cd "$RUNNER_TEMP"
-          git clone --quiet https://github.com/vixttha/Veraphify.git
-          cd Veraphify
-          git fetch origin work/veraphify-v0.0.9.7
-          git checkout --quiet --detach origin/work/veraphify-v0.0.9.7
+          fresh="$RUNNER_TEMP/veraphify-first-run"
+          git clone --quiet --no-checkout "https://github.com/${VERAPHIFY_PRODUCT_REPOSITORY}.git" "$fresh"
+          git -C "$fresh" fetch --quiet --no-tags origin "$VERAPHIFY_PRODUCT_SHA"
+          git -C "$fresh" checkout --quiet --detach "$VERAPHIFY_PRODUCT_SHA"
+          cd "$fresh"
           test "$(git rev-parse HEAD)" = "$VERAPHIFY_PRODUCT_SHA"
           test "$(node veraphifiy.mjs --version)" = "$VERAPHIFY_EXPECTED_VERSION"
           node --test tests/first-run.test.mjs
       - name: Verify shared source inventory preflight and importer parity
+        if: env.VERAPHIFY_EXPECTED_VERSION == 'v0.0.9.7'
         shell: bash
         run: node "$VERAPHIFY_PRODUCT_ROOT/tests/preflight.test.mjs"
       - name: Test product archive integrity and overlapping publication

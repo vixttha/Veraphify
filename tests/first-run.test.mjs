@@ -47,6 +47,12 @@ test("first-run guides are complete, internally linked and honest about candidat
       assert.ok(existsSync(resolve(base, target)), `${file} has a broken local link: ${target}`);
     }
   }
+  const workflow = readFileSync(resolve(root, ".github/workflows/test-vault.yml"), "utf8");
+  assert.ok(workflow.includes("VERAPHIFY_PRODUCT_REPOSITORY"));
+  assert.ok(workflow.includes('git fetch --quiet --no-tags origin "$VERAPHIFY_PRODUCT_SHA"'));
+  assert.ok(workflow.includes("if: env.VERAPHIFY_EXPECTED_VERSION == 'v0.0.9.7'"));
+  assert.ok(workflow.includes("github.ref == 'refs/heads/work/veraphify-v0.0.9.6'"));
+
   const readme = readFileSync(resolve(root, "README.md"), "utf8");
   const quickstart = readme.split("## Quickstart")[1]?.split("## What Veraphify does")[0] ?? "";
   assert.ok(quickstart.length > 0);
