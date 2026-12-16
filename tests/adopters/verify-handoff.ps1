@@ -16,7 +16,8 @@ $Pins = Get-Content -LiteralPath $PinsPath -Raw | ConvertFrom-Json
 if ($Pins.schema -ne "veraphify-adopter-handoff/v1" -or $Pins.archive_root -ne "archive") {
   throw "Unsupported adopter handoff schema or archive root."
 }
-if ($Pins.run.run_id -ne $env:GITHUB_RUN_ID -or $Pins.run.attempt -ne $env:GITHUB_RUN_ATTEMPT) {
+if ($Pins.run.repository -ne $env:GITHUB_REPOSITORY -or
+    $Pins.run.run_id -ne $env:GITHUB_RUN_ID -or $Pins.run.attempt -ne $env:GITHUB_RUN_ATTEMPT) {
   throw "Adopter handoff run or attempt does not match this Windows replay."
 }
 if ($Pins.run.workflow_sha -ne $env:GITHUB_WORKFLOW_SHA -or $Pins.run.product_sha -ne $env:VERAPHIFY_PRODUCT_SHA) {
@@ -69,7 +70,12 @@ if ($Release.repository -ne $Prov.project -or $Release.version -ne $Prov.version
 }
 if ($Release.source_commit -ne $Targets.provenistem.source_commit -or
     $Release.distribution_manifest_sha256 -ne $Targets.provenistem.distribution_manifest_sha256 -or
+    $Release.distribution_manifest_git_blob -ne $Targets.provenistem.distribution_manifest_git_blob -or
     $Release.full_asset_name -ne $Targets.provenistem.full_asset.name -or
+    $Release.full_asset_sha256 -ne $Targets.provenistem.full_asset.sha256 -or
+    $Release.full_asset_bytes -ne $Targets.provenistem.full_asset.size -or
+    $Release.sha256sums_asset_sha256 -ne $Targets.provenistem.sha256sums_asset.sha256 -or
+    $Release.preparation_receipt_asset_sha256 -ne $Targets.provenistem.preparation_receipt_asset.sha256 -or
     $Release.basic_asset_sha256 -ne $Targets.provenistem.basic_asset.sha256 -or
     $Release.tools_asset_sha256 -ne $Targets.provenistem.tools_asset.sha256) {
   throw "Provenistem source, release asset or distribution manifest differs from the adopter target pins."
@@ -97,6 +103,14 @@ if ($Receipt.version -ne $Release.version -or $Receipt.source_commit -ne $Releas
 }
 if ($Receipt.distribution_authority -ne "NOT_ASSERTED") {
   throw "Preparation receipt authority semantics were changed or overstated."
+}
+if ($Receipt.archives.($Release.full_asset_name) -ne $Release.full_asset_sha256) {
+  throw "Preparation receipt does not pin the exact Full ZIP bytes."
+}
+if ($Release.manifest_file_count -ne 34 -or $Release.full_package_file_count -ne 35 -or
+    $Release.adoption_plan -ne "NEW_DESTINATION" -or $Release.adoption_plan_writes -ne $false -or
+    $Release.adoption_plan_entries -ne 35 -or $Release.package_tests -ne "passed") {
+  throw "Provenistem full distribution qualification report is incomplete."
 }
 $Results.Add([pscustomobject]@{
   id = "provenistem-v0.0.2.32-full-distribution"
@@ -136,6 +150,14 @@ foreach ($Entry in $Pins.snapshots) {
   if ($Verification.verification -ne "source_and_snapshot_pinned") { throw "Snapshot source and digest pins did not both verify" }
   if ($Verification.status -ne "development_only") { throw "A.R.C.H .1.8 lost development-only status" }
   if ($Verification.provenance -ne "caller_supplied_capture_not_ci_attestation") { throw "Snapshot provenance was overstated" }
+  if ($Verification.tree_verification -ne "recorded_only") { throw "Snapshot tree verification was overstated" }
+  $SnapshotEnvelope = Get-Content -LiteralPath $SnapshotFile -Raw | ConvertFrom-Json
+  if ($SnapshotEnvelope.capture.run_id -ne $env:GITHUB_RUN_ID -or
+      $SnapshotEnvelope.capture.attempt -ne $env:GITHUB_RUN_ATTEMPT -or
+      $SnapshotEnvelope.capture.workflow_sha -ne $env:GITHUB_WORKFLOW_SHA -or
+      $SnapshotEnvelope.capture.run_source -ne $Entry.source) {
+    throw "Snapshot capture provenance does not match this exact run and source."
+  }
   $Results.Add([pscustomobject]@{
     id = $Entry.id
     snapshot_sha256 = $ActualHash
@@ -182,7 +204,17 @@ $Workspace = Get-Content -LiteralPath $WorkspaceRecordPath -Raw | ConvertFrom-Js
 if ($Workspace.observation_commit -ne "6ea952716d6e43541179594082b04485fb0f7d31") { throw "Workspace observation commit mismatch" }
 if ($Workspace.installed_source_revision -ne $Arch17.source) { throw "Workspace source revision does not match A.R.C.H .1.7" }
 if ($Workspace.live_inventory -ne "unverified") { throw "Saved workspace observation was misrepresented as live inventory" }
-if ($Workspace.counts.unresolved -ne 31) { throw "Unresolved workspace membership count changed" }
+if ($Workspace.counts.unresolved -ne 31 -or $Workspace.counts.branch_records -ne 35 -or
+    $Workspace.counts.history_events -ne 175 -or $Workspace.counts.operation_requests -ne 116 -or
+    $Workspace.counts.operation_receipts -ne 117 -or $Workspace.counts.participating -ne 4 -or
+    $Workspace.counts.not_participating -ne 0) {
+  throw "Saved workspace observation counts changed."
+}
+if ($Workspace.coverage -ne "complete" -or $Workspace.freshness -ne "fresh" -or
+    $Workspace.observation_mode -ne "manual" -or $Workspace.host_schedule_activation -ne "unverified" -or
+    $Workspace.pending_operations -ne 0) {
+  throw "Saved workspace observation semantics changed."
+}
 $Results.Add([pscustomobject]@{
   id = "arch-workspace-observation"
   observation_commit = $Workspace.observation_commit

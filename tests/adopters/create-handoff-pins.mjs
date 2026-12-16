@@ -81,9 +81,46 @@ assert.equal(PRODUCER.version, targets.graphify.version, "snapshot producer vers
 assert.ok(!existsSync(entryPath(archiveRoot, targets.arch.repository, arch18.version)),
   ".1.8 must not be written as a regular integrated version archive");
 assert.equal(snapshotEntry.evidence.source, arch18.source_commit, "snapshot evidence source mismatch");
+assert.equal(snapshotEntry.capture.kind, "github_actions", "snapshot capture kind mismatch");
+assert.equal(snapshotEntry.capture.repository, process.env.GITHUB_REPOSITORY, "snapshot capture repository mismatch");
+assert.equal(snapshotEntry.capture.run_id, process.env.GITHUB_RUN_ID, "snapshot capture run ID mismatch");
+assert.equal(snapshotEntry.capture.attempt, process.env.GITHUB_RUN_ATTEMPT, "snapshot capture attempt mismatch");
+assert.equal(snapshotEntry.capture.workflow_sha, process.env.GITHUB_WORKFLOW_SHA, "snapshot workflow SHA mismatch");
+assert.equal(snapshotEntry.capture.run_source, arch18.source_commit, "snapshot capture source mismatch");
+assert.equal(snapshotEntry.capture.artifact_id, null, "snapshot must not invent an artifact ID");
+assert.equal(snapshotEntry.association, null, "snapshot association must remain unset");
 
 const releaseReport = readJson(releaseReportPath);
+assert.equal(releaseReport.repository, targets.provenistem.repository, "release report repository mismatch");
+assert.equal(releaseReport.version, targets.provenistem.version, "release report version mismatch");
+assert.equal(releaseReport.source_commit, targets.provenistem.source_commit, "release report source mismatch");
+assert.equal(releaseReport.full_asset_sha256, targets.provenistem.full_asset.sha256, "Full ZIP digest mismatch");
+assert.equal(releaseReport.sha256sums_asset_sha256, targets.provenistem.sha256sums_asset.sha256, "SHA256SUMS digest mismatch");
+assert.equal(releaseReport.preparation_receipt_asset_sha256, targets.provenistem.preparation_receipt_asset.sha256, "preparation receipt digest mismatch");
+assert.equal(releaseReport.distribution_manifest_sha256, targets.provenistem.distribution_manifest_sha256, "distribution manifest digest mismatch");
+assert.equal(releaseReport.distribution_manifest_git_blob, targets.provenistem.distribution_manifest_git_blob, "distribution manifest Git blob mismatch");
+assert.equal(releaseReport.manifest_file_count, targets.provenistem.manifest_file_count, "manifest file count mismatch");
+assert.equal(releaseReport.full_package_file_count, targets.provenistem.full_package_file_count, "Full package file count mismatch");
+assert.equal(releaseReport.adoption_plan, "NEW_DESTINATION", "adopter plan status mismatch");
+assert.equal(releaseReport.adoption_plan_writes, false, "adopter plan must be read-only");
+assert.equal(releaseReport.adoption_plan_entries, targets.provenistem.full_package_file_count, "adopter plan entry count mismatch");
+assert.equal(releaseReport.package_tests, "passed", "official package tests did not pass");
+for (const [field, digestField] of [
+  ["full_asset_file", "full_asset_sha256"],
+  ["sha256sums_asset_file", "sha256sums_asset_sha256"],
+  ["preparation_receipt_asset_file", "preparation_receipt_asset_sha256"],
+  ["distribution_manifest_file", "distribution_manifest_sha256"]
+]) {
+  const file = join(handoffRoot, releaseReport[field]);
+  assert.ok(existsSync(file), "release source asset missing: " + field);
+  assert.equal(hashFile(file), releaseReport[digestField], "release source asset digest mismatch: " + field);
+}
 const workspaceRecord = readJson(workspaceRecordPath);
+assert.equal(workspaceRecord.observation_commit, targets.arch.workspace_observation.observation_commit, "workspace observation commit mismatch");
+assert.equal(workspaceRecord.installed_source_revision, targets.arch.integrated.source_commit, "workspace installed source mismatch");
+assert.equal(workspaceRecord.live_inventory, "unverified", "workspace live inventory must remain unverified");
+assert.equal(workspaceRecord.counts.unresolved, 31, "workspace unresolved count mismatch");
+assert.equal(workspaceRecord.pending_operations, 0, "workspace pending operation count mismatch");
 const workspaceRecordSha256 = hashFile(workspaceRecordPath);
 const pins = {
   schema: "veraphify-adopter-handoff/v1",
