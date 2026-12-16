@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "plan/veraphify-v0.0.9.6",
+    "presence": "present",
+    "tip": "c22bef66be8a161df92656d0c9529a8d54515968"
+  },
+  "before": null,
+  "branch_id": "br_cd97a95616a643a5ac55f2f8a68b339a",
+  "id": "evt_c59c729a9d3c4e5594313f4e3e7a4802",
+  "kind": "discovered",
+  "observation_id": "obs_0296ad070a554e06aef0413d792c0813",
+  "recorded_at": "2026-12-16T20:48:30.654464+00:00",
+  "repository_id": "repo_1e842cef0bb5477ba9c8ba015f13bd55",
+  "schema_version": 1
+}

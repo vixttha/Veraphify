@@ -4,19 +4,19 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Projection input head: e30d7a07e802503d880e50735ef71f71d9a9d2c2
+Projection input head: 9bee4e876bc268ab3406efab5974ae36d93734bb
 
 Installed source revision: bb83501c4519a69084a02c4f88edb57e5949c197
 
-Generated: 2026&#45;12&#45;16T20&#58;48&#58;27&#46;787089&#43;00&#58;00
+Generated: 2026&#45;12&#45;16T20&#58;48&#58;30&#46;654464&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
-Last attempted observation: 2026&#45;12&#45;15T08&#58;03&#58;56&#46;598527&#43;00&#58;00
+Last attempted observation: 2026&#45;12&#45;16T20&#58;48&#58;30&#46;654464&#43;00&#58;00
 
-Last complete observation: 2026&#45;12&#45;15T08&#58;03&#58;56&#46;598527&#43;00&#58;00
+Last complete observation: 2026&#45;12&#45;16T20&#58;48&#58;30&#46;654464&#43;00&#58;00
 
-Observation source: git&#58;ls&#45;remote
+Observation source: git&#58;bare
 
 Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
 
@@ -30,7 +30,7 @@ Recorded acceptance references are not independently authenticated. Integration 
 - Read, report, accept decisions and execute are separate authority boundaries. Reading grants no write authority.
 - Pin the actual A.R.C.H branch head through the host. The projection input below is not the containing output commit; observation freshness is evaluated at generation time, not live.
 
-- [Latest recorded event](../history/events/evt_efbace64f21547fe8fc46d09e5d260bc.json) — use the branch record and machine-readable index to select other events.
+- [Latest recorded event](../history/events/evt_da0c2a1e9a4144f5bf16efc782e666a3.json) — use the branch record and machine-readable index to select other events.
 
 ## Lifecycle investigation
 
@@ -46,7 +46,7 @@ Start with a supported participating decision and its current scope. Confirm the
 
 Earlier outstanding scopes retain obligations at their recorded revision. Their blockers are not automatically current blockers; consult the latest branch context and authorized scope evidence. Unknown membership does not mean active work, retirement or exclusion.
 
-Participating: 0 | Recorded exclusions: 0 | Unresolved membership: 40
+Participating: 0 | Recorded exclusions: 0 | Unresolved membership: 43
 
 No actionable implementation continuation is established by current recorded scopes.
 
@@ -65,9 +65,9 @@ None recorded.
 
 None recorded.
 
-## Unresolved or requiring reconciliation (40)
+## Unresolved or requiring reconciliation (43)
 
-- [A&#46;R&#46;C&#46;H](../branches/records/br_5a9f54aaf5bc4d13946819eb5d5efea1.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 6557c116ff95400b1f1db6349f3b0f86583990e1
+- [A&#46;R&#46;C&#46;H](../branches/records/br_5a9f54aaf5bc4d13946819eb5d5efea1.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 9bee4e876bc268ab3406efab5974ae36d93734bb
   - Uncertainty: membership_not_evidenced
 - [adopt&#47;provenistem&#45;brand&#45;identity](../branches/records/br_73bc9718586745dfaa1a30a864224f1d.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 08c7553516448706c3a2fe4b8b9cdcdb1b9a6510
   - Uncertainty: membership_not_evidenced
@@ -76,6 +76,8 @@ None recorded.
 - [adopt&#47;provenistem&#45;readme&#45;hq](../branches/records/br_04d8041b180d40d5926336e7eb09e2a4.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 69a4411e54352849091631e1a8649be3cf89d9fb
   - Uncertainty: membership_not_evidenced
 - [adoption&#45;verification&#47;v0&#46;0&#46;9](../branches/records/br_6d41b869cade440c9da804ab63e442c9.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip ffbd1df937a0d11acc7edf391f289e877b4d48d8
+  - Uncertainty: membership_not_evidenced
+- [audit&#47;arch&#45;v0&#46;0&#46;1&#46;7&#45;veraphify&#45;install](../branches/records/br_63348d62515c4a248c0a2ad4b87609e8.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 9b2d58172ef609c1542e218844286381db8c5ee4
   - Uncertainty: membership_not_evidenced
 - [branchwell&#45;adoption](../branches/records/br_9a2f5a3f097141b7a5f4ada21877fdf7.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 935192343bb5649ffbaa8d58339003c4294bc18d
   - Uncertainty: membership_not_evidenced
@@ -97,7 +99,7 @@ None recorded.
   - Uncertainty: membership_not_evidenced
 - [Lydite&#45;Test&#45;Vault](../branches/records/br_e0eac06cc34e4584bcc9647d8dcd85bc.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 653aa5b1cfafdd842e34b8e99f18502d0769d598
   - Uncertainty: membership_not_evidenced
-- [main](../branches/records/br_c32d2bd523e745af8ecbb58db3f64e9a.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip befb043e8b0859e76b6eeae20b1178c1900f6d6e
+- [main](../branches/records/br_c32d2bd523e745af8ecbb58db3f64e9a.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 2ec33af2ed07168793f8ccd3f341596ae9260d54
   - Uncertainty: membership_not_evidenced
 - [pilot&#47;approved&#45;docs&#45;only](../branches/records/br_450a5446cd684b7094767cb2cbbcc485.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 5e3cbcc4c1f576fdd82d3860f05ad7d888a7ff97
   - Uncertainty: membership_not_evidenced
@@ -107,11 +109,13 @@ None recorded.
   - Uncertainty: membership_not_evidenced
 - [plan&#47;veraphify&#45;v0&#46;0&#46;9&#46;5](../branches/records/br_e66c405138a54005a79b6ea63a1adbc4.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 0c9df5acfd4e2fae7da16c481c3ec7ee1ae5c17a
   - Uncertainty: membership_not_evidenced
+- [plan&#47;veraphify&#45;v0&#46;0&#46;9&#46;6](../branches/records/br_cd97a95616a643a5ac55f2f8a68b339a.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip c22bef66be8a161df92656d0c9529a8d54515968
+  - Uncertainty: membership_not_evidenced
 - [policy&#47;capability&#45;discovery&#45;v1](../branches/records/br_8b21d4a48aa747ea8323fd10aa7e82d3.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 35ae726dde904c92f3b26f953f2d6688b442ecf6
   - Uncertainty: membership_not_evidenced
 - [policy&#47;six&#45;engineering&#45;laws](../branches/records/br_d7b3efa5b73d4419a724bf5a15caaffe.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 45b4eedd1436cac55d9698422f387397320c1ef4
   - Uncertainty: membership_not_evidenced
-- [Provenistem](../branches/records/br_e93326e23d32473a9ed6ca8d58a2bc4f.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 09db802c37086e799b460ff86f1fc61c50c853f3
+- [Provenistem](../branches/records/br_e93326e23d32473a9ed6ca8d58a2bc4f.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip be2bdcc615f50a40f9f3c17d43679250e6a94083
   - Uncertainty: membership_not_evidenced
 - [Provenistem&#45;Legacy](../branches/records/br_06f923d0ef134ad3a3be5d5649f2944f.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 046697b9babf215b8cf1950644c5d8b8d9ba0d65
   - Uncertainty: membership_not_evidenced
@@ -119,7 +123,7 @@ None recorded.
   - Uncertainty: membership_not_evidenced
 - [qa&#47;provenistem&#45;map&#45;preview](../branches/records/br_b88ff9052673408f9d34178ee6e0addf.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 2ebd1cf71cd2ec8ad7950dae47883194690fd9fd
   - Uncertainty: membership_not_evidenced
-- [readme&#45;hq](../branches/records/br_354b78f322f942f3aee04251b697e80a.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip bad0eea429fd78b5d216cf01e26bcbaacbeddcb3
+- [readme&#45;hq](../branches/records/br_354b78f322f942f3aee04251b697e80a.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 0e6eede232d088f95f52cff5cd25eaf953298108
   - Uncertainty: membership_not_evidenced
 - [review&#47;provenistem&#45;032&#45;qualified](../branches/records/br_71e8913d939a4f90baafc325c6416554.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 9fd31dee822f7aa324a43b7d3b6d2367e4c73648
   - Uncertainty: membership_not_evidenced
@@ -146,4 +150,6 @@ None recorded.
 - [work&#47;veraphify&#45;v0&#46;0&#46;9&#46;4](../branches/records/br_0ceafff2530141b29824c59a8e0a0665.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad
   - Uncertainty: membership_not_evidenced
 - [work&#47;veraphify&#45;v0&#46;0&#46;9&#46;5](../branches/records/br_64366b4404e544aebf01836bbb7f3c2b.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip befb043e8b0859e76b6eeae20b1178c1900f6d6e
+  - Uncertainty: membership_not_evidenced
+- [work&#47;veraphify&#45;v0&#46;0&#46;9&#46;6](../branches/records/br_dd4a9fd7f24545c4a687511429b25bba.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 2ec33af2ed07168793f8ccd3f341596ae9260d54
   - Uncertainty: membership_not_evidenced

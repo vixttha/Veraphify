@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "audit/arch-v0.0.1.7-veraphify-install",
+    "presence": "present",
+    "tip": "9b2d58172ef609c1542e218844286381db8c5ee4"
+  },
+  "before": null,
+  "branch_id": "br_63348d62515c4a248c0a2ad4b87609e8",
+  "id": "evt_195655dc43434ffca2db8eb6928bc256",
+  "kind": "discovered",
+  "observation_id": "obs_0296ad070a554e06aef0413d792c0813",
+  "recorded_at": "2026-12-16T20:48:30.654464+00:00",
+  "repository_id": "repo_1e842cef0bb5477ba9c8ba015f13bd55",
+  "schema_version": 1
+}
