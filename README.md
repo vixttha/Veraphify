@@ -1,73 +1,106 @@
 # Veraphify
 
-**Code memory for each project version.** Archive a project’s evidence graph and look up the exact Git commit, file, and line that implemented a feature in a selected version.
+**Code memory for each project version.** Preserve a project's evidence graph and retrieve exact source citations for a selected version, with explicit provenance and verification boundaries.
 
-**v0.0.9.6 — Relationship Discoveries (development candidate)** · [Architecture](docs/architecture.md) · [Product foundation (.9.1)](docs/product-foundation.md) · [Try the historical two-version walkthrough](https://github.com/vixttha/Veraphify/blob/66e822b56528c5f3e7b7730709d4b472ae2d5f1e/docs/adopter-walkthrough.md) · [Verification evidence](docs/verification.md) · [Release tracker](https://github.com/vixttha/Veraphify/issues/21)
+**v0.0.9.7 — Verified Adoption & First-Run Experience (development candidate; not released)** · [Getting started](docs/getting-started.md) · [CLI and archive reference](docs/agent-navigation.md) · [Transfer and replay](docs/transfer-and-replay.md) · [Troubleshooting](docs/troubleshooting.md) · [Verification](docs/verification.md) · [Issue #96](https://github.com/vixttha/Veraphify/issues/96) · [Release tracker](https://github.com/vixttha/Veraphify/issues/21)
 
 ## Quickstart
 
-Use Git, Bash, and Node.js 24 to open the CLI. The following command selects the **historical v0.0.9 preview** checkout whose fixture evidence is documented below. To use this checkpoint, select its reviewed full commit instead. The CLI reports its own version with `--version`.
+### Requirements
+
+| Task | Requirement |
+| --- | --- |
+| Read or verify an existing archive | Node.js 24 |
+| Discover, look up or navigate an archived feature | Node.js 24 |
+| Import evidence | Node.js 24 and Git |
+| Generate Graphify evidence | The pinned Graphify producer and Python 3.12 |
+| Use Graphify MCP exploration | Optional Graphify MCP environment |
+
+Veraphify has no package-manager installation step and no runtime dependency on Python, MCP, a database, an AI provider or a model. Git is needed when an operation must inspect committed source. Python 3.12 belongs to the pinned evidence-generation workflow, not ordinary archive reading.
+
+### One installation procedure
+
+Use the same source-checkout procedure on Windows, Linux and macOS. Install Git and Node.js 24 first.
 
 ```bash
-git clone --no-checkout https://github.com/vixttha/Veraphify.git Veraphify-preview
-cd Veraphify-preview
-git checkout --detach 66e822b56528c5f3e7b7730709d4b472ae2d5f1e
+git clone https://github.com/vixttha/Veraphify.git
+cd Veraphify
+git fetch origin work/veraphify-v0.0.9.7
+git checkout --detach origin/work/veraphify-v0.0.9.7
+git rev-parse HEAD
+node --version
+node veraphifiy.mjs --version
 node veraphifiy.mjs --help
 ```
 
-The help output lists `import`, `verify`, and `lookup`. The CLI filename retains its original spelling.
+The checked-out branch is a moving development ref. Record the full SHA printed by `git rev-parse HEAD`; for a reproducible review, use the exact candidate SHA recorded in [issue #96](https://github.com/vixttha/Veraphify/issues/96). The expected CLI version for this candidate is `v0.0.9.7`. The candidate is not a published release and must not be mistaken for the current `main` branch.
 
-To see an archive in use, follow the [two-version walkthrough](https://github.com/vixttha/Veraphify/blob/66e822b56528c5f3e7b7730709d4b472ae2d5f1e/docs/adopter-walkthrough.md) from that checkout. The walkthrough uses Linux x86-64 and CPython 3.12 with `venv`, in addition to the tools above. It builds disposable fixture evidence with the pinned Graphify producer and looks up the same feature twice.
+There are no Basic/Tools/Full Veraphify installation profiles. There is one product with task-specific optional tools.
 
-| Fixture version | Implementation citation for `feature:export` |
+## First archive check
+
+Use an archive that already exists and independently obtain the expected source and archive pins from a trusted record.
+
+```bash
+node veraphifiy.mjs verify \
+  --archive ./veraphify-archive \
+  --project OWNER/REPOSITORY \
+  --version v1.2.3 \
+  --source FULL_SOURCE_COMMIT_SHA \
+  --archive-sha256 TRUSTED_ARCHIVE_SHA256
+```
+
+For a human or agent, supplying both independently retained pins is the recommended read-only verification path. See [verification results](docs/agent-navigation.md#verification-results) before interpreting the output.
+
+## What Veraphify does
+
+| Capability | Command | Effect |
+| --- | --- | --- |
+| Create an immutable version archive | `import` | Writes a new entry or accepts an exact retry; never replaces conflicting history. |
+| Verify an archive | `verify` | Read-only identity, structure, digest and optional independent-pin checks. |
+| Retrieve exact implementation citations | `lookup` | Read-only feature lookup in one selected version. |
+| Find features | `discover` | Read-only bounded ID/label discovery in one selected version. |
+| Inspect relationships | `navigate` | Read-only source-backed implementation, test, documentation and change relationships. |
+| Prepare investigation targets | `brief` | Read-only evidence-backed inspection targets for a caller-supplied change. |
+| Preserve development revisions | `snapshot` | `import` writes a development-only snapshot; list/verify/discover/navigate read. |
+| Compare exact revisions | `compare` | Read-only comparison of two independently selected version/snapshot records. |
+| Preserve relationship observations | `discovery` | `add`/`append` write; review and verification commands read. |
+
+See the complete [CLI, result and trust reference](docs/agent-navigation.md). The [development snapshot guide](docs/development-snapshots.md) and [Relationship Discoveries guide](docs/relationship-discoveries.md) describe their separate contracts.
+
+## Verification results
+
+| Result | What it proves |
 | --- | --- |
-| `v1.0.0` | `src/feature.py:3` |
-| `v1.1.0` | `src/feature.py:4` |
+| `checkout_validated` | Import checked the selected committed source and built the archive from those Git blobs. |
+| `integrity_only` | The stored archive structure and its internal digests are consistent. |
+| `source_pinned` | The selected source SHA matches the caller-supplied source pin. |
+| `archive_pinned` | The archive SHA-256 matches the caller-supplied archive pin. |
+| `source_and_archive_pinned` | Both supplied pins match the selected entry. |
 
-Each result identifies a different source commit. Importing `v1.1.0` leaves the earlier archive entry byte-for-byte identical.
+These results are not interchangeable. An integrity-only pass does not establish that the caller's expected pins are trustworthy, that the software behaves correctly, or that a test actually ran. A graph relationship is not a test result.
 
-## Navigate an archived project
+## Generate evidence
 
-Use `discover` to enumerate or search feature IDs, `navigate` to inspect implementation, test, documentation and change relationships, and `brief` to prepare a source-backed inspection plan for a requested change. All operate on one selected archive version without writes. See the [v0.0.9.4 CLI and archive reference](docs/agent-navigation.md) for exact options, verification and evidence boundaries.
+Veraphify consumes evidence from the existing [pinned Graphify producer](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/tree/6af3c2025be3f51e02dca4e4502088c526aae6d1/versions/v0.0.8). The producer workflow uses Python 3.12 and its pinned dependencies. Scope the source manifest to the features and files needed before generation. The combined distinct committed source inventory must not exceed **8 MiB (8,388,608 bytes)**; graph, receipt and total archive entry have separate limits. See the [adopter walkthrough](docs/adopter-walkthrough.md).
 
-## Preserve relationship discoveries
+Keep archives from private repositories in private storage. Do not put private project source or evidence on public runners.
 
-Use the optional [Relationship Discoveries library](docs/relationship-discoveries.md) to retain exact version-bound findings and review history. Graph membership is not runtime defect confirmation.
+## Adoption and independence
 
-## Preserve development revisions
+The .9.7 candidate is being qualified against the official Provenistem v0.0.2.32 distribution and the exact A.R.C.H v0.0.1.7 integrated source baseline. These are independent adopters, not runtime dependencies. A.R.C.H v0.0.1.8 is a separate development-only comparison and must not be described as integrated or released. See [issue #96](https://github.com/vixttha/Veraphify/issues/96) for exact pins and candidate evidence.
 
-Use `snapshot import`, `snapshot list`, `snapshot verify`, `snapshot discover`, `snapshot navigate` and `compare` to preserve and compare exact development revisions separately from version archives. See [development snapshots](docs/development-snapshots.md). These commands do not establish release, integration or test verdicts.
+## Verification status
 
-## Archive your own project
+The .9.6 baseline passed its three-job public run [49719097624](https://github.com/vixttha/Veraphify/actions/runs/49719097624). This is baseline evidence, not a .9.7 candidate pass. The .9.7 candidate's own Ubuntu, Windows, Vault, adopter and transfer/replay results will be recorded in [verification.md](docs/verification.md) after the corresponding public runs complete.
 
-Before building the evidence, keep the combined size of inventoried and cited Git files within the [8 MiB source budget](docs/adopter-walkthrough.md).
+Historical preview evidence remains available at [the original preview commit](https://github.com/vixttha/Veraphify/tree/66e822b56528c5f3e7b7730709d4b472ae2d5f1e).
 
-1. **Import** a `graph.json` and `receipt.json` pair from the [pinned Graphify producer](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/tree/6af3c2025be3f51e02dca4e4502088c526aae6d1/versions/v0.0.8), using the project identity and source commit declared by the receipt.
-2. **Verify** the entry for that project and version. Store the source commit and archive SHA-256 from a trusted import separately. Pass them as `--source` and `--archive-sha256` to verify the exact entry.
-3. **Look up** a feature in that version. Pass the same trusted `--source` and `--archive-sha256` pins to `lookup`. Citations give one-based physical line numbers in the pinned Git source.
+## License and project links
 
-Archive entries preserve the graph, receipt, and verified source bytes. Format 2 also records regular Git blob modes. `verify` and `lookup` distinguish integrity-only checks from supplied source and archive pins; pin provenance remains the caller's responsibility. Keep archives built from private repositories in private storage. On Windows use a directory with appropriate inherited ACLs; POSIX imports request 0700 directories and 0600 entries without changing existing directory permissions.
-
-## Verification
-
-At the historical v0.0.9 preview revision, the public Test Vault ran the documented walkthrough on Ubuntu. Separate Ubuntu and Windows jobs independently replayed both versions from the retained archive handoff. [Exact push run, attempt 1](https://github.com/vixttha/Veraphify/actions/runs/44644119066/attempts/1) · [Evidence and rerun instructions](docs/verification.md) · [Test Vault](https://github.com/vixttha/Veraphify/blob/66e822b56528c5f3e7b7730709d4b472ae2d5f1e/test-vault/README.md)
-
-## License and attribution
-
-Veraphify-authored code and tests are available under the [MIT license](https://github.com/vixttha/Veraphify/blob/66e822b56528c5f3e7b7730709d4b472ae2d5f1e/LICENSE). The [reuse and attribution guide](https://github.com/vixttha/Veraphify/blob/66e822b56528c5f3e7b7730709d4b472ae2d5f1e/docs/reuse.md) identifies the separate notices for imported Lydite and Brand Identity material.
-
-## Project links
-
-[Report an issue](https://github.com/vixttha/Veraphify/issues/new/choose) · [Release tracker](https://github.com/vixttha/Veraphify/issues/21)
+Veraphify-authored code and tests are available under the [MIT license](LICENSE). Imported material and notices remain governed by their separately recorded attribution and reuse terms. [Report an issue](https://github.com/vixttha/Veraphify/issues/new/choose) · [Release tracker](https://github.com/vixttha/Veraphify/issues/21).
 
 We use and support the open-source [Graphify project](https://github.com/Graphify-Labs/graphify). Veraphify is developed and maintained independently of Graphify Labs.
-
-## Engineering ecosystem
-
-The [architecture](docs/architecture.md) keeps runtime code in `lib/` and independent engineering workspaces on their own branches. New archives use format 2 with committed Git modes; format 1 remains readable and exact retries preserve its bytes. See [archive integrity](docs/archive-integrity.md). This checkpoint is not a published release. The [v0.0.9.1 foundation](docs/product-foundation.md) is historical.
-
-[Owner-approved six architectural laws](ENGINEERING-LAWS.md) apply to this product. Standalone operation and owner authority remain unchanged. The product has no mandatory coordination-tool dependency. Running the CLI requires neither a Test Vault nor a Brand Identity checkout.
-
 
 ## Owner-approved engineering ecosystem laws
 
@@ -92,4 +125,4 @@ Remain standalone. Other tools are optional; their absence must not block normal
 
 A compatible agent may enumerate the target repository's branch refs, resolve this branch to a commit, and read its entry point at that exact commit. Read-only discovery confers no execution, write, integration or release authority. If this branch or marker is absent, the tool is absent or legacy/unverified; continue independently. Check the target's own instructions and owner scope before any action. The marker describes a capability, not a required registry or package version.
 
-Installation convention: human or agent selects a reviewed exact source SHA, checks the dedicated target branch and collisions, follows this product's own installation guide, and records source/target SHA and preserved product state. Never merge a template workspace wholesale into product source. Existing installations require explicit reviewed upgrades; preserve local records and prior receipts. Optional evidence links do not authorize writes. No mandatory coordinator or other ecosystem tool.
+Installation convention: select a reviewed exact source SHA, check the dedicated target branch and collisions, follow this product's own installation guide, and record source/target SHA and preserved product state. Never merge a template workspace wholesale into product source. Existing installations require explicit reviewed upgrades; preserve local records and prior receipts. Optional evidence links do not authorize writes. No mandatory coordinator or other ecosystem tool.
