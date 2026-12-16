@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="\${VERAPHIFY_PRODUCT_ROOT:?VERAPHIFY_PRODUCT_ROOT is required}"
+ROOT="${VERAPHIFY_PRODUCT_ROOT:?VERAPHIFY_PRODUCT_ROOT is required}"
 CLI="$ROOT/veraphifiy.mjs"
 TARGETS="$ROOT/tests/fixtures/adopters/targets.json"
 KIT="$GITHUB_WORKSPACE/_archive/versions/v0.0.8"
@@ -40,7 +40,7 @@ GRAPHIFY_SHA=$(jq -r '.graphify.commit' "$TARGETS")
 
 test "$(git -C "$ROOT" rev-parse HEAD)" = "$VERAPHIFY_PRODUCT_SHA"
 node_version=$(node "$CLI" --version)
-case "$node_version" in *"\${VERAPHIFY_EXPECTED_VERSION#v}"*) ;; *) echo "Unexpected Veraphify version: $node_version" >&2; exit 1 ;; esac
+case "$node_version" in *"${VERAPHIFY_EXPECTED_VERSION#v}"*) ;; *) echo "Unexpected Veraphify version: $node_version" >&2; exit 1 ;; esac
 test "$(git -C "$GITHUB_WORKSPACE/_archive" rev-parse HEAD)" = "$GRAPHIFY_SHA"
 test -f "$KIT/evidence_map.py"
 test -f "$KIT/requirements.txt"
