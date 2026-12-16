@@ -13,7 +13,22 @@ You do not need Python, MCP, a database, an AI provider, a model or a package-ma
 
 ## 2. Obtain the product
 
-Use one source-checkout procedure:
+Use the same source-checkout procedure on every operating system. The command spelling differs only where the shell requires it.
+
+### Windows PowerShell
+
+```powershell
+git clone https://github.com/vixttha/Veraphify.git
+Set-Location .\Veraphify
+git fetch origin work/veraphify-v0.0.9.7
+git checkout --detach origin/work/veraphify-v0.0.9.7
+git rev-parse HEAD
+node --version
+node .\veraphifiy.mjs --version
+node .\veraphifiy.mjs --help
+```
+
+### Linux/macOS Bash
 
 ```bash
 git clone https://github.com/vixttha/Veraphify.git
@@ -27,8 +42,6 @@ node veraphifiy.mjs --help
 ```
 
 Record the full SHA from `git rev-parse HEAD`. The branch is a moving ref; for a reproducible run use the exact candidate SHA in issue #96. No `npm install` is required.
-
-On Windows PowerShell, the same Git and Node commands work as written. Use the full command on one line or PowerShell's backtick for line continuation; do not use Bash backslashes as PowerShell continuation characters.
 
 ## 3. Read an existing archive first
 
