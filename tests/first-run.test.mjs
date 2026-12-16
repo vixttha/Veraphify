@@ -57,6 +57,13 @@ test("first-run guides are complete, internally linked and honest about candidat
   assert.ok(workflow.includes('git -C $fresh checkout --quiet --detach $env:VERAPHIFY_PRODUCT_SHA'));
   assert.ok(workflow.includes("if: env.VERAPHIFY_EXPECTED_VERSION == 'v0.0.9.7'"));
   assert.ok(workflow.includes("github.ref == 'refs/heads/work/veraphify-v0.0.9.6'"));
+  assert.ok(workflow.includes("$handoffRoot = Join-Path $env:RUNNER_TEMP 'adopter-handoff'"));
+  assert.ok(workflow.includes("$cliPath = Join-Path $env:VERAPHIFY_PRODUCT_ROOT 'veraphifiy.mjs'"));
+  assert.ok(workflow.includes("$verifierPath = Join-Path $env:VERAPHIFY_PRODUCT_ROOT 'tests/adopters/verify-handoff.ps1'"));
+  assert.ok(workflow.includes("id: windows-adopter-replay"));
+  assert.ok(workflow.includes("id: windows-handoff-replay"));
+  assert.ok(workflow.includes("steps.windows-adopter-replay.outcome == 'success'"));
+  assert.ok(workflow.includes("steps.windows-handoff-replay.outcome == 'success'"));
 
   const readme = readFileSync(resolve(root, "README.md"), "utf8");
   const quickstart = readme.split("## Quickstart")[1]?.split("## What Veraphify does")[0] ?? "";

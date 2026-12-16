@@ -393,13 +393,18 @@ jobs:
           path: ${{ runner.temp }}/adopter-handoff
           digest-mismatch: error
       - name: Independently replay adopter archives and snapshots on Windows
+        id: windows-adopter-replay
         if: ${{ needs.graph-consumers.result == 'success' }}
         shell: pwsh
         env:
           EXPECTED_PINS_SHA256: ${{ needs.graph-consumers.outputs.adopter-pins-sha256 }}
         run: |
-          & "$VERAPHIFY_PRODUCT_ROOT/tests/adopters/verify-handoff.ps1" -HandoffRoot "$RUNNER_TEMP/adopter-handoff" -CliPath "$VERAPHIFY_PRODUCT_ROOT/veraphifiy.mjs" -ExpectedPinsSha256 $env:EXPECTED_PINS_SHA256
+          $handoffRoot = Join-Path $env:RUNNER_TEMP 'adopter-handoff'
+          $cliPath = Join-Path $env:VERAPHIFY_PRODUCT_ROOT 'veraphifiy.mjs'
+          $verifierPath = Join-Path $env:VERAPHIFY_PRODUCT_ROOT 'tests/adopters/verify-handoff.ps1'
+          & $verifierPath -HandoffRoot $handoffRoot -CliPath $cliPath -ExpectedPinsSha256 $env:EXPECTED_PINS_SHA256
       - name: Reverify the same bundle on Windows
+        id: windows-handoff-replay
         if: ${{ needs.graph-consumers.result == 'success' }}
         shell: pwsh
         run: |
@@ -436,7 +441,7 @@ jobs:
           Write-Output $result
           Add-Content -LiteralPath (Join-Path $env:RUNNER_TEMP 'ps.log') -Value 'PowerShell Vault completed successfully'
       - name: Match the Windows run to the catalog
-        if: ${{ !cancelled() && needs.graph-consumers.result == 'success' }}
+        if: ${{ !cancelled() && needs.graph-consumers.result == 'success' && steps.windows-adopter-replay.outcome == 'success' && steps.windows-handoff-replay.outcome == 'success' }}
         shell: pwsh
         run: |
           python -B test-vault/verify_case_run.py windows $env:RUNNER_TEMP
