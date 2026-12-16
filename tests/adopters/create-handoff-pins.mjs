@@ -11,11 +11,17 @@ const [archiveRoot, handoffRoot, provenistemImportPath, arch17ImportPath, arch18
   releaseReportPath, workspaceRecordPath, targetsPath] = args;
 
 const { entryPath, projectKey } = await import(new URL("../../lib/archive.mjs", import.meta.url));
+const { PRODUCER } = await import(new URL("../../lib/snapshots.mjs", import.meta.url));
 const targets = JSON.parse(readFileSync(targetsPath, "utf8"));
 const readJson = path => JSON.parse(readFileSync(path, "utf8"));
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 const hashFile = path => sha256(readFileSync(path));
-const relativePath = path => relative(handoffRoot, path).split(sep).join("/");
+const relativePath = path => {
+  const value = relative(handoffRoot, path).split(sep).join("/");
+  assert.ok(value && value !== ".." && !value.startsWith("../") && !value.startsWith("/"),
+    "handoff path escapes the packet root");
+  return value;
+};
 const bucket = (project, version) => sha256(Buffer.from(JSON.stringify([projectKey(project), version])));
 
 const versionTargets = [
@@ -33,6 +39,10 @@ for (const item of versionTargets) {
   const entry = readJson(file);
   const actual = hashFile(file);
   assert.equal(importResult.source, item.source, item.id + ": import source mismatch");
+  assert.equal(importResult.verification, "checkout_validated", item.id + ": import was not checkout-validated");
+  assert.equal(entry.project.toLowerCase(), item.project.toLowerCase(), item.id + ": archive project mismatch");
+  assert.equal(entry.version, item.version, item.id + ": archive version mismatch");
+  assert.equal(entry.source, item.source, item.id + ": archive source mismatch");
   assert.equal(importResult.archive_sha256, actual, item.id + ": independent archive digest mismatch");
   assert.equal(entry.format, 2, item.id + ": unexpected archive format");
   const graphFile = join(item.evidencePath, "graph.json");
@@ -58,10 +68,18 @@ assert.ok(existsSync(snapshotFile), "A.R.C.H .1.8 development snapshot missing")
 const snapshotEntry = readJson(snapshotFile);
 const snapshotDigest = hashFile(snapshotFile);
 assert.equal(snapshotImport.source, arch18.source_commit, "snapshot source mismatch");
+assert.equal(snapshotImport.verification, "checkout_validated", "snapshot was not checkout-validated");
+assert.equal(snapshotImport.source_tree, snapshotEntry.source_tree, "snapshot source tree mismatch");
 assert.equal(snapshotImport.snapshot_sha256, snapshotDigest, "independent snapshot digest mismatch");
 assert.equal(snapshotEntry.snapshot_schema, 1, "unexpected snapshot schema");
 assert.equal(snapshotEntry.status, "development_only", ".1.8 snapshot must remain development-only");
-assert.equal(snapshotEntry.producer.version, targets.graphify.version, "snapshot producer version mismatch");
+assert.deepEqual(snapshotEntry.producer, PRODUCER, "snapshot producer differs from the CLI's exact producer pin");
+assert.equal(PRODUCER.repository, targets.graphify.repository, "snapshot producer repository mismatch");
+assert.equal(PRODUCER.commit, targets.graphify.commit, "snapshot producer commit mismatch");
+assert.equal(PRODUCER.path, targets.graphify.path, "snapshot producer path mismatch");
+assert.equal(PRODUCER.version, targets.graphify.version, "snapshot producer version mismatch");
+assert.ok(!existsSync(entryPath(archiveRoot, targets.arch.repository, arch18.version)),
+  ".1.8 must not be written as a regular integrated version archive");
 assert.equal(snapshotEntry.evidence.source, arch18.source_commit, "snapshot evidence source mismatch");
 
 const releaseReport = readJson(releaseReportPath);
@@ -76,7 +94,8 @@ const pins = {
     repository: process.env.GITHUB_REPOSITORY,
     run_id: process.env.GITHUB_RUN_ID,
     attempt: process.env.GITHUB_RUN_ATTEMPT,
-    workflow_sha: process.env.VERAPHIFY_PRODUCT_SHA
+    workflow_sha: process.env.GITHUB_WORKFLOW_SHA,
+    product_sha: process.env.VERAPHIFY_PRODUCT_SHA
   },
   version_archives: versionArchives,
   snapshots: [{
