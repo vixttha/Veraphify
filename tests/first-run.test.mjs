@@ -51,6 +51,12 @@ test("first-run guides are complete, internally linked and honest about candidat
   assert.ok(quickstart.length > 0);
   assert.ok(!quickstart.includes("66e822b56528c5f3e7b7730709d4b472ae2d5f1e"), "quickstart must not direct users to the historical preview");
   assert.ok(readme.includes("There are no Basic/Tools/Full Veraphify installation profiles."));
+  const gettingStarted = readFileSync(resolve(root, "docs/getting-started.md"), "utf8");
+  assert.ok(gettingStarted.includes("### Windows PowerShell"));
+  assert.ok(gettingStarted.includes("### Linux/macOS Bash"));
+  assert.ok(gettingStarted.includes("Set-Location .\\Veraphify"));
+  assert.ok(gettingStarted.includes("node .\\veraphifiy.mjs --version"));
+  assert.ok(gettingStarted.includes("git clone https://github.com/vixttha/Veraphify.git"));
   const verification = readFileSync(resolve(root, "docs/verification.md"), "utf8");
   assert.ok(verification.includes("no .9.7 candidate pass is claimed"));
   const transfer = readFileSync(resolve(root, "docs/transfer-and-replay.md"), "utf8");
