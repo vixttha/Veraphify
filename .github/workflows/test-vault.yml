@@ -94,15 +94,6 @@ jobs:
           test "$(git rev-parse HEAD)" = "$VERAPHIFY_PRODUCT_SHA"
           test "$(node veraphifiy.mjs --version)" = "$VERAPHIFY_EXPECTED_VERSION"
           node --test tests/first-run.test.mjs
-        shell: bash
-        run: |
-          clean="$RUNNER_TEMP/first-run"
-          git init -q "$clean"
-          git -C "$clean" fetch --no-tags --depth=1 "$VERAPHIFY_PRODUCT_ROOT" "$VERAPHIFY_PRODUCT_SHA"
-          git -C "$clean" checkout -q --detach FETCH_HEAD
-          test "$(git -C "$clean" rev-parse HEAD)" = "$VERAPHIFY_PRODUCT_SHA"
-          test "$(node "$clean/veraphifiy.mjs" --version)" = "$VERAPHIFY_EXPECTED_VERSION"
-          node --test "$clean/tests/first-run.test.mjs"
       - name: Test product archive integrity and overlapping publication
         shell: bash
         run: node --test "$VERAPHIFY_PRODUCT_ROOT/tests/archive-integrity.test.mjs"
@@ -306,15 +297,6 @@ jobs:
           $version = (node .\veraphifiy.mjs --version).Trim()
           if ($version -ne $env:VERAPHIFY_EXPECTED_VERSION) { throw "CLI version does not match the workflow candidate." }
           node --test .\tests\first-run.test.mjs
-        shell: bash
-        run: |
-          clean="$RUNNER_TEMP/first-run"
-          git init -q "$clean"
-          git -C "$clean" fetch --no-tags --depth=1 "$VERAPHIFY_PRODUCT_ROOT" "$VERAPHIFY_PRODUCT_SHA"
-          git -C "$clean" checkout -q --detach FETCH_HEAD
-          test "$(git -C "$clean" rev-parse HEAD)" = "$VERAPHIFY_PRODUCT_SHA"
-          test "$(node "$clean/veraphifiy.mjs" --version)" = "$VERAPHIFY_EXPECTED_VERSION"
-          node --test "$clean/tests/first-run.test.mjs"
       - name: Test product archive integrity and overlapping publication
         shell: bash
         run: node --test "$VERAPHIFY_PRODUCT_ROOT/tests/archive-integrity.test.mjs"
