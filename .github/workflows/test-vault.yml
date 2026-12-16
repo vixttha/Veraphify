@@ -30,7 +30,9 @@ jobs:
       discovery-id: ${{ steps.discovery-handoff.outputs.artifact-id }}
       discovery-pins: ${{ steps.discovery-build.outputs.pins-sha256 }}
       product-discovery-pins: ${{ steps.product-discovery-build.outputs.product-pins-sha256 }}
-    timeout-minutes: 25
+      adopter-id: ${{ steps.adopter-handoff.outputs.artifact-id }}
+      adopter-pins-sha256: ${{ steps.adopter-build.outputs.pins-sha256 }}
+    timeout-minutes: 45
     defaults:
       run:
         shell: bash
@@ -246,13 +248,27 @@ jobs:
             ${{ env.GRAPHIFY_HQ_HANDOFF }}/veraphifiy-archive-expectations.json
           if-no-files-found: error
           retention-days: 7
+      - name: Qualify real Provenistem and A.R.C.H adopters
+        id: adopter-build
+        run: |
+          bash "$VERAPHIFY_PRODUCT_ROOT/tests/adopters/run-real-adopters.sh"
+          pins_sha=$(sha256sum "$RUNNER_TEMP/adopter-handoff/pins.json" | awk '{print $1}')
+          echo "pins-sha256=$pins_sha" >> "$GITHUB_OUTPUT"
+      - name: Retain the real adopter handoff
+        id: adopter-handoff
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: veraphify-real-adopters-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/adopter-handoff
+          if-no-files-found: error
+          retention-days: 7
 
   windows-verifier:
     name: PowerShell receipt verifier on Windows
     needs: graph-consumers
     if: ${{ !cancelled() && toJSON(github.event.repository.private) == 'false' }}
     runs-on: windows-2025
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -295,10 +311,11 @@ jobs:
         shell: pwsh
         run: |
           Set-Location $env:RUNNER_TEMP
-          git clone https://github.com/vixttha/Veraphify.git
-          Set-Location .\Veraphify
-          git fetch origin work/veraphify-v0.0.9.7
-          git checkout --detach origin/work/veraphify-v0.0.9.7
+          $fresh = Join-Path $env:RUNNER_TEMP 'veraphify-first-run'
+          git clone --no-checkout "https://github.com/$env:VERAPHIFY_PRODUCT_REPOSITORY.git" $fresh
+          git -C $fresh fetch --no-tags origin $env:VERAPHIFY_PRODUCT_SHA
+          git -C $fresh checkout --quiet --detach $env:VERAPHIFY_PRODUCT_SHA
+          Set-Location $fresh
           $head = (git rev-parse HEAD).Trim()
           if ($head -ne $env:VERAPHIFY_PRODUCT_SHA) { throw "Clean checkout SHA does not match the workflow candidate." }
           $version = (node .\veraphifiy.mjs --version).Trim()
@@ -366,6 +383,20 @@ jobs:
         run: |
           node "$VERAPHIFY_PRODUCT_ROOT/tests/replay-discovery-handoff.mjs" "$RUNNER_TEMP/discovery-handoff" "$DISCOVERY_PINS"
           node "$VERAPHIFY_PRODUCT_ROOT/tests/replay-product-discoveries.mjs" "$RUNNER_TEMP/discovery-handoff/product" "$PRODUCT_DISCOVERY_PINS"
+      - name: Download same-attempt real adopter handoff
+        if: ${{ needs.graph-consumers.result == 'success' }}
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.graph-consumers.outputs.adopter-id }}
+          path: ${{ runner.temp }}/adopter-handoff
+          digest-mismatch: error
+      - name: Independently replay adopter archives and snapshots on Windows
+        if: ${{ needs.graph-consumers.result == 'success' }}
+        shell: pwsh
+        env:
+          EXPECTED_PINS_SHA256: ${{ needs.graph-consumers.outputs.adopter-pins-sha256 }}
+        run: |
+          & "$VERAPHIFY_PRODUCT_ROOT/tests/adopters/verify-handoff.ps1" -HandoffRoot "$RUNNER_TEMP/adopter-handoff" -CliPath "$VERAPHIFY_PRODUCT_ROOT/veraphifiy.mjs" -ExpectedPinsSha256 $env:EXPECTED_PINS_SHA256
       - name: Reverify the same bundle on Windows
         if: ${{ needs.graph-consumers.result == 'success' }}
         shell: pwsh

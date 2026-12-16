@@ -52,6 +52,9 @@ test("first-run guides are complete, internally linked and honest about candidat
   assert.ok(workflow.includes("VERAPHIFY_PRODUCT_REPOSITORY"));
   assert.ok(workflow.includes('git -C "$fresh" fetch --quiet --no-tags origin "$VERAPHIFY_PRODUCT_SHA"'));
   assert.ok(workflow.includes('git -C "$fresh" checkout --quiet --detach "$VERAPHIFY_PRODUCT_SHA"'));
+  assert.ok(workflow.includes('git clone --no-checkout "https://github.com/$env:VERAPHIFY_PRODUCT_REPOSITORY.git" $fresh'));
+  assert.ok(workflow.includes('git -C $fresh fetch --no-tags origin $env:VERAPHIFY_PRODUCT_SHA'));
+  assert.ok(workflow.includes('git -C $fresh checkout --quiet --detach $env:VERAPHIFY_PRODUCT_SHA'));
   assert.ok(workflow.includes("if: env.VERAPHIFY_EXPECTED_VERSION == 'v0.0.9.7'"));
   assert.ok(workflow.includes("github.ref == 'refs/heads/work/veraphify-v0.0.9.6'"));
 
