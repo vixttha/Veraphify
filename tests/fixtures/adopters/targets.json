@@ -37,6 +37,20 @@
       "size": 627,
       "sha256": "23d67cad8f77f62c00ecb996a5c82ed0e5358692cc7bce3c4b375ce2439c3004",
       "url": "https://github.com/vixttha/Provenistem/releases/download/v0.0.2.32/PREPARATION-RECEIPT.json"
+    },
+    "basic_asset": {
+      "name": "provenistem-v0.0.2.32-basic.zip",
+      "asset_id": 854523159,
+      "size": 212881,
+      "sha256": "8574daf94f41ac54430533848ef5f3c87087001b3ee5cd06a11ebae529d4bfd1",
+      "url": "https://github.com/vixttha/Provenistem/releases/download/v0.0.2.32/provenistem-v0.0.2.32-basic.zip"
+    },
+    "tools_asset": {
+      "name": "provenistem-v0.0.2.32-tools.zip",
+      "asset_id": 854523163,
+      "size": 493636,
+      "sha256": "3ed4322ddad333b97b20925719a93f5b5518f14018bd24e9eb310702b4070f75",
+      "url": "https://github.com/vixttha/Provenistem/releases/download/v0.0.2.32/provenistem-v0.0.2.32-tools.zip"
     }
   },
   "arch": {

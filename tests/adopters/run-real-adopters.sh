@@ -19,6 +19,11 @@ PROV_TAG=$(jq -r '.provenistem.release_tag' "$TARGETS")
 PROV_FULL_URL=$(jq -r '.provenistem.full_asset.url' "$TARGETS")
 PROV_FULL_SHA=$(jq -r '.provenistem.full_asset.sha256' "$TARGETS")
 PROV_FULL_SIZE=$(jq -r '.provenistem.full_asset.size' "$TARGETS")
+PROV_BASIC_SHA=$(jq -r '.provenistem.basic_asset.sha256' "$TARGETS")
+PROV_BASIC_NAME=$(jq -r '.provenistem.basic_asset.name' "$TARGETS")
+PROV_TOOLS_SHA=$(jq -r '.provenistem.tools_asset.sha256' "$TARGETS")
+PROV_TOOLS_NAME=$(jq -r '.provenistem.tools_asset.name' "$TARGETS")
+PROV_MANIFEST_BLOB=$(jq -r '.provenistem.distribution_manifest_git_blob' "$TARGETS")
 PROV_SUMS_URL=$(jq -r '.provenistem.sha256sums_asset.url' "$TARGETS")
 PROV_SUMS_SHA=$(jq -r '.provenistem.sha256sums_asset.sha256' "$TARGETS")
 PROV_RECEIPT_URL=$(jq -r '.provenistem.preparation_receipt_asset.url' "$TARGETS")
@@ -39,9 +44,8 @@ test "$(git -C "$GITHUB_WORKSPACE/_archive" rev-parse HEAD)" = "$GRAPHIFY_SHA"
 test -f "$KIT/evidence_map.py"
 test -f "$KIT/requirements.txt"
 
-python3.12 -m venv "$WORK/venv"
-PY="$WORK/venv/bin/python"
-"$PY" -m pip install --disable-pip-version-check --require-hashes --no-deps --only-binary=:all: -r "$KIT/requirements.txt"
+PY="$(command -v python)"
+"$PY" --version | grep -Eq '^Python 3\.12\.'
 "$PY" -m pip check
 
 clone_at_commit() {
@@ -63,10 +67,14 @@ clone_at_commit() {
 clone_at_commit "$PROV_REPO" "$PROV_SHA" "$WORK/provenistem" "release/v0.0.2.32"
 git -C "$WORK/provenistem" fetch --quiet --no-tags origin "refs/tags/$PROV_TAG:refs/tags/$PROV_TAG"
 test "$(git -C "$WORK/provenistem" rev-parse "refs/tags/$PROV_TAG^{commit}")" = "$PROV_SHA"
+test "$(git -C "$WORK/provenistem" rev-parse "$PROV_SHA:packages/provenistem/DISTRIBUTION-MANIFEST.json")" = "$PROV_MANIFEST_BLOB"
+PROV_PACKAGE_TREE=$(git -C "$WORK/provenistem" rev-parse "$PROV_SHA:packages/provenistem")
 
 clone_at_commit "$ARCH_REPO" "$ARCH17_SHA" "$WORK/arch17" "main"
 clone_at_commit "$ARCH_REPO" "$ARCH18_SHA" "$WORK/arch18" "development/v0.0.1.8"
 clone_at_commit "$ARCH_REPO" "$ARCH_WS_SHA" "$WORK/arch-workspace" "A.R.C.H"
+test "$(git -C "$WORK/arch17" ls-remote origin refs/heads/main | cut -f1)" = "$ARCH17_SHA"
+test "$(git -C "$WORK/arch18" ls-remote origin refs/heads/development/v0.0.1.8 | cut -f1)" = "$ARCH18_SHA"
 
 (
   cd "$WORK/arch17"
@@ -96,16 +104,51 @@ printf '%s  %s\n' "$PROV_SUMS_SHA" "$SHA256SUMS" | sha256sum --check --status
 printf '%s  %s\n' "$PROV_RECEIPT_SHA" "$RECEIPT" | sha256sum --check --status
 test "$(wc -c < "$FULL_ZIP" | tr -d ' ')" = "$PROV_FULL_SIZE"
 
-"$PY" - "$SHA256SUMS" "$PROV_FULL_SHA" <<'PY'
-import os, sys
-path, full_sha = sys.argv[1:]
+"$PY" - "$SHA256SUMS" "$PROV_BASIC_NAME" "$PROV_BASIC_SHA" "$PROV_TOOLS_NAME" "$PROV_TOOLS_SHA" "$PROV_FULL_SHA" <<'PY'
+import re, sys
+path, basic_name, basic_sha, tools_name, tools_sha, full_sha = sys.argv[1:]
 entries = {}
 for raw in open(path, encoding="utf-8"):
     parts = raw.strip().split(maxsplit=1)
     if len(parts) != 2:
         continue
-    entries[os.path.basename(parts[1].lstrip("*"))] = parts[0]
-assert entries.get("provenistem-v0.0.2.32-full.zip") == full_sha, "SHA256SUMS Full ZIP entry mismatch"
+    name = parts[1].lstrip("*").split("/")[-1]
+    assert re.fullmatch(r"[0-9a-f]{64}", parts[0]), "invalid SHA256SUMS digest"
+    assert name not in entries, "duplicate SHA256SUMS member"
+    entries[name] = parts[0]
+expected = {basic_name: basic_sha, tools_name: tools_sha, "provenistem-v0.0.2.32-full.zip": full_sha}
+assert entries == expected, "SHA256SUMS inventory or digest mismatch"
+PY
+
+"$PY" - "$FULL_ZIP" "$WORK/provenistem/packages/provenistem/DISTRIBUTION-MANIFEST.json" "$PROV_MANIFEST_SHA" <<'PY'
+import hashlib, json, sys, zipfile
+archive_path, manifest_path, expected_manifest_sha = sys.argv[1:]
+raw = open(manifest_path, "rb").read()
+assert hashlib.sha256(raw).hexdigest() == expected_manifest_sha, "source manifest SHA-256 mismatch"
+manifest = json.loads(raw)
+expected = sorted(["DISTRIBUTION-MANIFEST.json"] + [row["path"] for row in manifest["files"]])
+with zipfile.ZipFile(archive_path) as archive:
+    assert archive.namelist() == expected, "Full ZIP members differ from exact manifest inventory"
+    assert len(expected) == 35, "Full ZIP file count differs from pinned profile"
+    assert archive.testzip() is None, "Full ZIP CRC failure"
+    assert archive.read("DISTRIBUTION-MANIFEST.json") == raw, "Full ZIP manifest differs from pinned source"
+    for row in manifest["files"]:
+        data = archive.read(row["path"])
+        assert len(data) == row["size_bytes"], "payload size mismatch: " + row["path"]
+        assert hashlib.sha256(data).hexdigest() == row["sha256"], "payload digest mismatch: " + row["path"]
+PY
+
+"$PY" - "$RECEIPT" "$PROV_VERSION" "$PROV_SHA" "$PROV_PACKAGE_TREE" "$PROV_MANIFEST_SHA" "$PROV_BASIC_NAME" "$PROV_BASIC_SHA" "$PROV_TOOLS_NAME" "$PROV_TOOLS_SHA" "$PROV_FULL_SHA" <<'PY'
+import json, sys
+(path, version, source, package_tree, manifest_sha, basic_name, basic_sha, tools_name, tools_sha, full_sha) = sys.argv[1:]
+receipt = json.load(open(path, encoding="utf-8"))
+expected_archives = {basic_name: basic_sha, tools_name: tools_sha, "provenistem-v0.0.2.32-full.zip": full_sha}
+assert receipt["version"] == version, "preparation receipt version mismatch"
+assert receipt["source_commit"] == source, "preparation receipt source mismatch"
+assert receipt["package_tree"] == package_tree, "preparation receipt package tree mismatch"
+assert receipt["manifest_sha256"] == manifest_sha, "preparation receipt manifest mismatch"
+assert receipt["archives"] == expected_archives, "preparation receipt archive digests mismatch"
+assert receipt["distribution_authority"] == "NOT_ASSERTED", "preparation receipt authority semantics changed"
 PY
 
 unzip -q "$FULL_ZIP" -d "$WORK/provenistem-full"
@@ -115,6 +158,11 @@ test -f "$FULL_ROOT/tools/adopter.py"
 test -f "$FULL_ROOT/tests/test_adopter_profiles.py"
 actual_manifest_sha=$(sha256sum "$FULL_ROOT/DISTRIBUTION-MANIFEST.json" | awk '{print $1}')
 test "$actual_manifest_sha" = "$PROV_MANIFEST_SHA"
+mkdir -p "$HANDOFF/source-assets"
+cp "$FULL_ZIP" "$HANDOFF/source-assets/$PROV_FULL_NAME"
+cp "$SHA256SUMS" "$HANDOFF/source-assets/SHA256SUMS"
+cp "$RECEIPT" "$HANDOFF/source-assets/PREPARATION-RECEIPT.json"
+cp "$FULL_ROOT/DISTRIBUTION-MANIFEST.json" "$HANDOFF/source-assets/DISTRIBUTION-MANIFEST.json"
 
 for relative in README.md DISTRIBUTION-MANIFEST.json PROVENISTEM-LICENSE.md PROVENISTEM-NOTICE.md docs/ADOPTION.md tools/adopter.py tests/test_adopter_profiles.py; do
   cmp "$FULL_ROOT/$relative" "$WORK/provenistem/packages/provenistem/$relative"
@@ -137,26 +185,24 @@ PY
   "$PY" -B -m unittest discover -s tests -v
 ) 2>&1 | tee "$HANDOFF/reports/provenistem-full-package-tests.log"
 
-"$PY" - "$HANDOFF/reports/provenistem-release-verification.json" "$PROV_REPO" "$PROV_VERSION" "$PROV_SHA" "$PROV_FULL_SHA" "$PROV_SUMS_SHA" "$PROV_RECEIPT_SHA" "$PROV_MANIFEST_SHA" "$PROV_FULL_SIZE" <<'PY'
+"$PY" - "$HANDOFF/reports/provenistem-release-verification.json" "$PROV_REPO" "$PROV_VERSION" "$PROV_SHA" "$PROV_PACKAGE_TREE" "$PROV_FULL_SHA" "$PROV_FULL_SIZE" "$PROV_SUMS_SHA" "$PROV_RECEIPT_SHA" "$PROV_MANIFEST_SHA" "$PROV_MANIFEST_BLOB" "$PROV_BASIC_SHA" "$PROV_TOOLS_SHA" "$PROV_FULL_NAME" <<'PY'
 import json, sys
-path, repository, version, source, full_sha, sums_sha, receipt_sha, manifest_sha, size = sys.argv[1:]
+(path, repository, version, source, package_tree, full_sha, size, sums_sha, receipt_sha,
+ manifest_sha, manifest_blob, basic_sha, tools_sha, full_name) = sys.argv[1:]
 data = {
-  "repository": repository,
-  "version": version,
-  "source_commit": source,
-  "release_tag": version,
-  "profile": "full",
-  "full_asset_sha256": full_sha,
-  "full_asset_bytes": int(size),
-  "sha256sums_asset_sha256": sums_sha,
+  "repository": repository, "version": version, "source_commit": source, "release_tag": version,
+  "package_tree": package_tree, "profile": "full",
+  "full_asset_name": full_name, "full_asset_file": "source-assets/" + full_name,
+  "full_asset_sha256": full_sha, "full_asset_bytes": int(size),
+  "basic_asset_sha256": basic_sha, "tools_asset_sha256": tools_sha,
+  "sha256sums_asset_file": "source-assets/SHA256SUMS", "sha256sums_asset_sha256": sums_sha,
+  "preparation_receipt_asset_file": "source-assets/PREPARATION-RECEIPT.json",
   "preparation_receipt_asset_sha256": receipt_sha,
-  "distribution_manifest_sha256": manifest_sha,
-  "manifest_file_count": 34,
-  "full_package_file_count": 35,
-  "adoption_plan": "NEW_DESTINATION",
-  "adoption_plan_writes": False,
-  "adoption_plan_entries": 35,
-  "package_tests": "passed"
+  "distribution_manifest_file": "source-assets/DISTRIBUTION-MANIFEST.json",
+  "distribution_manifest_sha256": manifest_sha, "distribution_manifest_git_blob": manifest_blob,
+  "manifest_file_count": 34, "full_package_file_count": 35,
+  "adoption_plan": "NEW_DESTINATION", "adoption_plan_writes": False,
+  "adoption_plan_entries": 35, "package_tests": "passed"
 }
 open(path, "w", encoding="utf-8").write(json.dumps(data, indent=2, sort_keys=True) + "\n")
 PY
@@ -193,6 +239,11 @@ node "$CLI" import --archive "$HANDOFF/archive" --project "$ARCH_REPO" --version
   --source "$ARCH17_SHA" --checkout "$WORK/arch17" --evidence "$HANDOFF/evidence/arch-v0.0.1.7" \
   > "$WORK/import-arch17.json"
 
+PROV_ENTRY=$(cd "$ROOT" && node --input-type=module -e 'import { entryPath } from "./lib/archive.mjs"; console.log(entryPath(process.argv[1], process.argv[2], process.argv[3]))' "$HANDOFF/archive" "$PROV_REPO" "$PROV_VERSION")
+ARCH17_ENTRY=$(cd "$ROOT" && node --input-type=module -e 'import { entryPath } from "./lib/archive.mjs"; console.log(entryPath(process.argv[1], process.argv[2], process.argv[3]))' "$HANDOFF/archive" "$ARCH_REPO" "$ARCH17_VERSION")
+PROV_ARCHIVE_BEFORE=$(sha256sum "$PROV_ENTRY" | awk '{print $1}')
+ARCH17_ARCHIVE_BEFORE=$(sha256sum "$ARCH17_ENTRY" | awk '{print $1}')
+
 ARCH18_TREE=$(git -C "$WORK/arch18" rev-parse "$ARCH18_SHA^{tree}")
 cat > "$HANDOFF/metadata/arch18-snapshot.json" <<EOF
 {
@@ -208,7 +259,7 @@ cat > "$HANDOFF/metadata/arch18-snapshot.json" <<EOF
     "run_id": "$GITHUB_RUN_ID",
     "attempt": "$GITHUB_RUN_ATTEMPT",
     "artifact_id": null,
-    "workflow_sha": "$VERAPHIFY_PRODUCT_SHA",
+    "workflow_sha": "$GITHUB_WORKFLOW_SHA",
     "run_source": "$ARCH18_SHA"
   },
   "association": null
@@ -218,6 +269,11 @@ node "$CLI" snapshot import --archive "$HANDOFF/archive" --project "$ARCH_REPO" 
   --source "$ARCH18_SHA" --checkout "$WORK/arch18" --evidence "$HANDOFF/evidence/arch-v0.0.1.8" \
   --metadata "$HANDOFF/metadata/arch18-snapshot.json" --source-tree "$ARCH18_TREE" \
   > "$WORK/snapshot-arch18.json"
+
+test "$(sha256sum "$PROV_ENTRY" | awk '{print $1}')" = "$PROV_ARCHIVE_BEFORE"
+test "$(sha256sum "$ARCH17_ENTRY" | awk '{print $1}')" = "$ARCH17_ARCHIVE_BEFORE"
+ARCH18_VERSION_ENTRY=$(cd "$ROOT" && node --input-type=module -e 'import { entryPath } from "./lib/archive.mjs"; console.log(entryPath(process.argv[1], process.argv[2], process.argv[3]))' "$HANDOFF/archive" "$ARCH_REPO" "$ARCH18_VERSION")
+test ! -e "$ARCH18_VERSION_ENTRY"
 
 node "$ROOT/tests/adopters/create-handoff-pins.mjs" \
   "$HANDOFF/archive" "$HANDOFF" \
@@ -244,7 +300,7 @@ node "$CLI" snapshot verify --archive "$HANDOFF/archive" --project "$ARCH_REPO" 
 node "$CLI" compare --archive "$HANDOFF/archive" --project "$ARCH_REPO" \
   --left-kind version --left-version "$ARCH17_VERSION" --left-source "$ARCH17_SHA" --left-sha256 "$ARCH17_ARCHIVE_SHA" \
   --right-kind snapshot --right-version "$ARCH18_VERSION" --right-source "$ARCH18_SHA" --right-sha256 "$ARCH18_SNAPSHOT_SHA" \
-  --output json > "$HANDOFF/reports/compare-arch-v0.0.1.7-to-v0.0.1.8.json"
+  > "$HANDOFF/reports/compare-arch-v0.0.1.7-to-v0.0.1.8.json"
 
 "$PY" - "$HANDOFF/reports/verify-provenistem.json" "$HANDOFF/reports/verify-arch-v0.0.1.7.json" \
   "$HANDOFF/reports/verify-arch-v0.0.1.8-snapshot.json" \
@@ -337,3 +393,4 @@ The receiving environment should independently hash each file named in pins.json
 EOF
 
 echo "Real adopter walkthrough completed. Handoff: $HANDOFF"
+printf 'Real adopter handoff: %s\nProvenistem source: %s\nA.R.C.H .1.7: %s\nA.R.C.H .1.8 development snapshot: %s\n' "$HANDOFF" "$PROV_SHA" "$ARCH17_SHA" "$ARCH18_SHA" >> "$GITHUB_STEP_SUMMARY"
