@@ -393,7 +393,7 @@ node "$CLI" lookup --archive "$HANDOFF/archive" --project "$ARCH_REPO" --version
   --source "$ARCH17_SHA" --archive-sha256 "$ARCH17_ARCHIVE_SHA" --feature feature:workspace-observation \
   > "$HANDOFF/reports/lookup-arch-v0.0.1.7.json"
 node "$CLI" discover --archive "$HANDOFF/archive" --project "$ARCH_REPO" --version "$ARCH17_VERSION" \
-  --source "$ARCH17_SHA" --archive-sha256 "$ARCH17_ARCHIVE_SHA" --query "workspace observation membership" \
+  --source "$ARCH17_SHA" --archive-sha256 "$ARCH17_ARCHIVE_SHA" --query "saved workspace observation" \
   > "$HANDOFF/reports/discover-arch-v0.0.1.7.json"
 node "$CLI" navigate --archive "$HANDOFF/archive" --project "$ARCH_REPO" --version "$ARCH17_VERSION" \
   --source "$ARCH17_SHA" --archive-sha256 "$ARCH17_ARCHIVE_SHA" --feature feature:workspace-observation \

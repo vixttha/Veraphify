@@ -53,6 +53,7 @@ def main() -> int:
     require(manifest.get("source_revision") == record["installed_source_revision"], "installed source revision mismatch")
 
     require(index.get("repository") == record["repository"], "index repository mismatch")
+    require(index.get("workspace_id") == manifest.get("workspace_id"), "index workspace identity mismatch")
     require(index.get("installed_source_revision") == record["installed_source_revision"], "index source revision mismatch")
     require(index.get("source_head") == record["projection_input_head"], "projection input head mismatch")
     require(index.get("generated_at") == record["generated_at"], "generated timestamp mismatch")

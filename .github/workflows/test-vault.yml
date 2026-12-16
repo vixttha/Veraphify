@@ -436,7 +436,7 @@ jobs:
           Write-Output $result
           Add-Content -LiteralPath (Join-Path $env:RUNNER_TEMP 'ps.log') -Value 'PowerShell Vault completed successfully'
       - name: Match the Windows run to the catalog
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && needs.graph-consumers.result == 'success' }}
         shell: pwsh
         run: |
           python -B test-vault/verify_case_run.py windows $env:RUNNER_TEMP
