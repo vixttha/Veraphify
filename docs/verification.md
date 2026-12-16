@@ -12,7 +12,7 @@ The exact .9.6 main push run [49719097624, attempt 1](https://github.com/vixttha
 - Independent version archive replay on Ubuntu.
 - PowerShell receipt verifier on Windows.
 
-The baseline's exact tree and 51-entry preservation inventory are pinned in [baseline-preservation.json](../docs/evidence/v0.0.9.7/baseline-preservation.json). The frozen Vault case file is pinned by its original Git blob SHA and contains exactly 211 unique case IDs.
+The baseline's exact tree and 51-entry preservation inventory are pinned in [baseline-preservation.json](evidence/v0.0.9.7/baseline-preservation.json). The frozen Vault case file is pinned by its original Git blob SHA and contains exactly 211 unique case IDs.
 
 ## Candidate evidence required
 
