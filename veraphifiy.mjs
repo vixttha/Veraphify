@@ -4,15 +4,20 @@ import { snapshotCommand } from "./lib/snapshots.mjs";
 import { compareCommand } from "./lib/compare.mjs";
 import { discoveryCommand } from "./lib/discoveries.mjs";
 
-const usage = "Usage: node veraphifiy.mjs <import|verify|lookup|discover|navigate|brief> --archive DIR --project OWNER/REPO --version vX.Y.Z\n"
-  + "  import requires --source SHA --checkout DIR --evidence DIR\n"
+const usage = "Usage: node veraphifiy.mjs <command> [options]\n"
+  + "  version archives: import, verify, lookup, discover, navigate, brief\n"
+  + "  common archive selectors: --archive DIR --project OWNER/REPO --version vX.Y.Z\n"
+  + "  import requires --source FULL_SHA --checkout DIR --evidence DIR (writes an immutable entry)\n"
+  + "  verify, lookup, discover, navigate and brief are read-only; read commands accept independent --source SHA and --archive-sha256 HASH pins\n"
   + "  lookup, navigate and brief require --feature feature:ID; brief also requires --change TEXT\n"
-  + "  discover accepts --query TEXT; discover, navigate and brief accept --limit 1..200 and --offset N\n"
-  + "  specify each option at most once\n"
+  + "  discover, navigate and brief accept --limit 1..200 and --offset N; discover accepts --query TEXT\n"
+  + "  development snapshots: snapshot <import|list|verify|discover|navigate>; snapshot import writes, other snapshot commands read\n"
+  + "  compare reads and compares two exact version/snapshot selectors\n"
+  + "  relationship discoveries: discovery <add|append|list|search|index|show|verify|export|verify-export>; add/append write\n"
+  + "  specify each option at most once; unknown options and positional selectors fail\n"
   + "  project casing is ignored for selection; results keep the receipt spelling\n"
-  + "  all read commands accept --source SHA and --archive-sha256 HASH to check independently recorded pins\n"
   + "  new archives record Git file modes (format 2); format 1 remains readable\n"
-  + "  snapshot <import|list|verify|discover|navigate> and compare: see docs/development-snapshots.md\n  discovery: see docs/relationship-discoveries.md";
+  + "  see docs/agent-navigation.md, docs/development-snapshots.md and docs/relationship-discoveries.md";
 
 try {
   const [command, ...args] = process.argv.slice(2);
