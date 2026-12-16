@@ -116,6 +116,7 @@ for (const [field, digestField] of [
   assert.equal(hashFile(file), releaseReport[digestField], "release source asset digest mismatch: " + field);
 }
 const developmentBranchObservationPath = join(handoffRoot, "reports/arch-development-branch-observation.json");
+const archiveImmutabilityPath = join(handoffRoot, "reports/archive-immutability.json");
 const developmentBranchObservation = readJson(developmentBranchObservationPath);
 assert.equal(developmentBranchObservation.repository, targets.arch.repository, "A.R.C.H development observation repository mismatch");
 assert.equal(developmentBranchObservation.development_branch, targets.arch.development.branch, "A.R.C.H development branch mismatch");
@@ -127,6 +128,18 @@ assert.equal(developmentBranchObservation.main_matches_integrated_v0_0_1_7, true
 assert.equal(developmentBranchObservation.pinned_snapshot_source_is_on_main, false, "A.R.C.H .1.8 source must remain off main");
 assert.equal(developmentBranchObservation.snapshot_uses_exact_pinned_source_not_branch_head, true, "A.R.C.H snapshot did not use its exact source pin");
 const developmentBranchObservationSha256 = hashFile(developmentBranchObservationPath);
+const archiveImmutability = readJson(archiveImmutabilityPath);
+for (const digest of [
+  archiveImmutability.provenistem.after_initial_import,
+  archiveImmutability.provenistem.after_arch_v0_0_1_7_import,
+  archiveImmutability.provenistem.after_arch_v0_0_1_8_snapshot,
+  archiveImmutability.arch_v0_0_1_7.after_initial_import,
+  archiveImmutability.arch_v0_0_1_7.after_arch_v0_0_1_8_snapshot
+]) assert.match(digest, /^[0-9a-f]{64}$/, "invalid archive immutability digest");
+assert.equal(archiveImmutability.provenistem.unchanged_after_arch_v0_0_1_7_import, true, "Provenistem archive changed after A.R.C.H .1.7 import");
+assert.equal(archiveImmutability.provenistem.unchanged_after_arch_v0_0_1_8_snapshot, true, "Provenistem archive changed after A.R.C.H .1.8 snapshot");
+assert.equal(archiveImmutability.arch_v0_0_1_7.unchanged_after_arch_v0_0_1_8_snapshot, true, "A.R.C.H .1.7 archive changed after .1.8 snapshot");
+const archiveImmutabilitySha256 = hashFile(archiveImmutabilityPath);
 const workspaceRecord = readJson(workspaceRecordPath);
 assert.equal(workspaceRecord.observation_commit, targets.arch.workspace_observation.observation_commit, "workspace observation commit mismatch");
 assert.equal(workspaceRecord.installed_source_revision, targets.arch.integrated.source_commit, "workspace installed source mismatch");
@@ -158,6 +171,11 @@ const pins = {
     report_file: relativePath(developmentBranchObservationPath),
     report_sha256: developmentBranchObservationSha256,
     ...developmentBranchObservation
+  },
+  archive_immutability: {
+    report_file: relativePath(archiveImmutabilityPath),
+    report_sha256: archiveImmutabilitySha256,
+    ...archiveImmutability
   },
   workspace_observation: {
     record_file: relativePath(workspaceRecordPath), record_sha256: workspaceRecordSha256,

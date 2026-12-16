@@ -18,7 +18,7 @@ if ($Pins.schema -ne "veraphify-adopter-handoff/v1" -or $Pins.archive_root -ne "
 }
 if ($Pins.run.repository -ne $env:GITHUB_REPOSITORY -or
     $Pins.run.run_id -ne $env:GITHUB_RUN_ID -or $Pins.run.attempt -ne $env:GITHUB_RUN_ATTEMPT) {
-  throw "Adopter handoff run or attempt does not match this Windows replay."
+  throw "Adopter handoff run, repository or attempt does not match this Windows replay."
 }
 if ($Pins.run.workflow_sha -ne $env:GITHUB_WORKFLOW_SHA -or $Pins.run.product_sha -ne $env:VERAPHIFY_PRODUCT_SHA) {
   throw "Adopter handoff workflow or product commit does not match this candidate."
@@ -31,7 +31,8 @@ $Results = [System.Collections.Generic.List[object]]::new()
 
 function Get-PinnedFile {
   param([string]$RelativePath, [string]$Pattern)
-  if ($RelativePath -notmatch $Pattern -or $RelativePath.Contains("..") -or $RelativePath.Contains([char]92)) {
+  if ([string]::IsNullOrWhiteSpace($RelativePath) -or $RelativePath -notmatch $Pattern -or
+      $RelativePath.Contains("..") -or $RelativePath.Contains([char]92)) {
     throw "Unsafe handoff path: $RelativePath"
   }
   $Candidate = Join-Path $HandoffRoot ($RelativePath.Replace("/", [IO.Path]::DirectorySeparatorChar))
@@ -63,6 +64,7 @@ $Release = $Pins.provenistem_release
 $Prov = $Pins.version_archives | Where-Object { $_.id -eq "provenistem" }
 $Arch17 = $Pins.version_archives | Where-Object { $_.id -eq "arch-v0.0.1.7" }
 $Arch18 = $Pins.snapshots | Where-Object { $_.id -eq "arch-v0.0.1.8" }
+if (-not $Prov -or -not $Arch17 -or -not $Arch18) { throw "Required exact adopter identities are missing from pins." }
 
 if ($Release.repository -ne $Prov.project -or $Release.version -ne $Prov.version -or
     $Release.source_commit -ne $Prov.source -or $Release.profile -ne "full") {
@@ -78,7 +80,7 @@ if ($Release.source_commit -ne $Targets.provenistem.source_commit -or
     $Release.preparation_receipt_asset_sha256 -ne $Targets.provenistem.preparation_receipt_asset.sha256 -or
     $Release.basic_asset_sha256 -ne $Targets.provenistem.basic_asset.sha256 -or
     $Release.tools_asset_sha256 -ne $Targets.provenistem.tools_asset.sha256) {
-  throw "Provenistem source, release asset or distribution manifest differs from the adopter target pins."
+  throw "Provenistem source, release assets or distribution manifest differ from the adopter target pins."
 }
 $FullZip = Get-PinnedFile $Release.full_asset_file '^source-assets/[A-Za-z0-9._-]+\.zip$'
 $SumsFile = Get-PinnedFile $Release.sha256sums_asset_file '^source-assets/SHA256SUMS$'
@@ -91,10 +93,16 @@ $ManifestFile = Get-PinnedFile $Release.distribution_manifest_file '^source-asse
 if ((Get-Item -LiteralPath $FullZip).Length -ne $Release.full_asset_bytes) {
   throw "Provenistem Full ZIP byte size mismatch."
 }
-$SumsText = Get-Content -LiteralPath $SumsFile -Raw
-if ($SumsText -notmatch ("(?m)^" + [regex]::Escape($Release.full_asset_sha256) + "\s+\*?" +
-    [regex]::Escape($Release.full_asset_name) + "$")) {
-  throw "SHA256SUMS does not contain the pinned Full ZIP digest."
+$SumsLines = @(Get-Content -LiteralPath $SumsFile)
+$ExpectedSums = @(
+  @{ name = $Targets.provenistem.basic_asset.name; sha = $Targets.provenistem.basic_asset.sha256 },
+  @{ name = $Targets.provenistem.tools_asset.name; sha = $Targets.provenistem.tools_asset.sha256 },
+  @{ name = $Targets.provenistem.full_asset.name; sha = $Targets.provenistem.full_asset.sha256 }
+)
+foreach ($Asset in $ExpectedSums) {
+  if ($SumsLines -notcontains ($Asset.sha + "  " + $Asset.name)) {
+    throw "SHA256SUMS is missing an exact pinned asset line: $($Asset.name)"
+  }
 }
 $Receipt = Get-Content -LiteralPath $ReceiptFile -Raw | ConvertFrom-Json
 if ($Receipt.version -ne $Release.version -or $Receipt.source_commit -ne $Release.source_commit -or
@@ -104,9 +112,8 @@ if ($Receipt.version -ne $Release.version -or $Receipt.source_commit -ne $Releas
 if ($Receipt.distribution_authority -ne "NOT_ASSERTED") {
   throw "Preparation receipt authority semantics were changed or overstated."
 }
-if ($Receipt.archives.($Release.full_asset_name) -ne $Release.full_asset_sha256) {
-  throw "Preparation receipt does not pin the exact Full ZIP bytes."
-}
+$ReceiptFullDigest = $Receipt.archives.PSObject.Properties[$Release.full_asset_name].Value
+if ($ReceiptFullDigest -ne $Release.full_asset_sha256) { throw "Preparation receipt does not pin the exact Full ZIP bytes." }
 if ($Release.manifest_file_count -ne 34 -or $Release.full_package_file_count -ne 35 -or
     $Release.adoption_plan -ne "NEW_DESTINATION" -or $Release.adoption_plan_writes -ne $false -or
     $Release.adoption_plan_entries -ne 35 -or $Release.package_tests -ne "passed") {
@@ -152,10 +159,12 @@ foreach ($Entry in $Pins.snapshots) {
   if ($Verification.provenance -ne "caller_supplied_capture_not_ci_attestation") { throw "Snapshot provenance was overstated" }
   if ($Verification.tree_verification -ne "recorded_only") { throw "Snapshot tree verification was overstated" }
   $SnapshotEnvelope = Get-Content -LiteralPath $SnapshotFile -Raw | ConvertFrom-Json
-  if ($SnapshotEnvelope.capture.run_id -ne $env:GITHUB_RUN_ID -or
+  if ($SnapshotEnvelope.capture.repository -ne $env:GITHUB_REPOSITORY -or
+      $SnapshotEnvelope.capture.run_id -ne $env:GITHUB_RUN_ID -or
       $SnapshotEnvelope.capture.attempt -ne $env:GITHUB_RUN_ATTEMPT -or
       $SnapshotEnvelope.capture.workflow_sha -ne $env:GITHUB_WORKFLOW_SHA -or
-      $SnapshotEnvelope.capture.run_source -ne $Entry.source) {
+      $SnapshotEnvelope.capture.run_source -ne $Entry.source -or
+      $SnapshotEnvelope.capture.artifact_id -ne $null -or $SnapshotEnvelope.association -ne $null) {
     throw "Snapshot capture provenance does not match this exact run and source."
   }
   $Results.Add([pscustomobject]@{
@@ -164,6 +173,7 @@ foreach ($Entry in $Pins.snapshots) {
     verification = $Verification.verification
     status = $Verification.status
     provenance = $Verification.provenance
+    tree_verification = $Verification.tree_verification
     result = "passed"
   })
 }
@@ -173,6 +183,49 @@ $IdentityBucket = [Convert]::ToHexString([System.Security.Cryptography.SHA256]::
 if (Test-Path -LiteralPath (Join-Path $ArchiveRoot ($IdentityBucket + ".json"))) {
   throw "A.R.C.H .1.8 was incorrectly written as a regular version archive."
 }
+
+$BranchObservationPath = Get-PinnedFile $Pins.arch_development_branch_observation.report_file '^reports/arch-development-branch-observation\.json$'
+$BranchObservationHash = Assert-FileHash $BranchObservationPath $Pins.arch_development_branch_observation.report_sha256 "A.R.C.H development branch observation"
+$BranchObservation = Get-Content -LiteralPath $BranchObservationPath -Raw | ConvertFrom-Json
+if ($BranchObservation.repository -ne $Targets.arch.repository -or
+    $BranchObservation.development_branch -ne $Targets.arch.development.branch -or
+    $BranchObservation.pinned_snapshot_source -ne $Arch18.source -or
+    $BranchObservation.observed_development_head -ne $Pins.arch_development_branch_observation.observed_development_head -or
+    $BranchObservation.pinned_source_is_ancestor_of_development_head -ne $true -or
+    $BranchObservation.observed_main_head -ne $Arch17.source -or
+    $BranchObservation.main_matches_integrated_v0_0_1_7 -ne $true -or
+    $BranchObservation.pinned_snapshot_source_is_on_main -ne $false -or
+    $BranchObservation.snapshot_uses_exact_pinned_source_not_branch_head -ne $true) {
+  throw "A.R.C.H exact development source ancestry or main boundary evidence mismatch."
+}
+$Results.Add([pscustomobject]@{
+  id = "arch-development-branch-source-pin"
+  observed_branch_head = $BranchObservation.observed_development_head
+  pinned_snapshot_source = $BranchObservation.pinned_snapshot_source
+  pinned_source_is_ancestor = $BranchObservation.pinned_source_is_ancestor_of_development_head
+  main_head = $BranchObservation.observed_main_head
+  result = "passed"
+})
+
+$ImmutabilityPath = Get-PinnedFile $Pins.archive_immutability.report_file '^reports/archive-immutability\.json$'
+$ImmutabilityHash = Assert-FileHash $ImmutabilityPath $Pins.archive_immutability.report_sha256 "archive immutability report"
+$Immutability = Get-Content -LiteralPath $ImmutabilityPath -Raw | ConvertFrom-Json
+if ($Immutability.provenistem.after_initial_import -ne $Prov.archive_sha256 -or
+    $Immutability.provenistem.after_arch_v0_0_1_7_import -ne $Prov.archive_sha256 -or
+    $Immutability.provenistem.after_arch_v0_0_1_8_snapshot -ne $Prov.archive_sha256 -or
+    $Immutability.provenistem.unchanged_after_arch_v0_0_1_7_import -ne $true -or
+    $Immutability.provenistem.unchanged_after_arch_v0_0_1_8_snapshot -ne $true -or
+    $Immutability.arch_v0_0_1_7.after_initial_import -ne $Arch17.archive_sha256 -or
+    $Immutability.arch_v0_0_1_7.after_arch_v0_0_1_8_snapshot -ne $Arch17.archive_sha256 -or
+    $Immutability.arch_v0_0_1_7.unchanged_after_arch_v0_0_1_8_snapshot -ne $true) {
+  throw "Historical archive bytes changed during later imports or snapshot creation."
+}
+$Results.Add([pscustomobject]@{
+  id = "append-only-archive-immutability"
+  provenistem_archive_sha256 = $Prov.archive_sha256
+  arch_v0_0_1_7_archive_sha256 = $Arch17.archive_sha256
+  result = "passed"
+})
 
 $Comparison = Invoke-JsonCli -Arguments @(
   "compare", "--archive", $ArchiveRoot, "--project", $Arch17.project,
@@ -198,133 +251,7 @@ $Results.Add([pscustomobject]@{
   result = "passed"
 })
 
-$BranchObservationPath = Get-PinnedFile $Pins.arch_development_branch_observation.report_file '^reports/arch-development-branch-observation\.json
-$WorkspaceHash = Assert-FileHash $WorkspaceRecordPath $Pins.workspace_observation.record_sha256 "A.R.C.H workspace observation"
-$Workspace = Get-Content -LiteralPath $WorkspaceRecordPath -Raw | ConvertFrom-Json
-if ($Workspace.observation_commit -ne "6ea952716d6e43541179594082b04485fb0f7d31") { throw "Workspace observation commit mismatch" }
-if ($Workspace.installed_source_revision -ne $Arch17.source) { throw "Workspace source revision does not match A.R.C.H .1.7" }
-if ($Workspace.live_inventory -ne "unverified") { throw "Saved workspace observation was misrepresented as live inventory" }
-if ($Workspace.counts.unresolved -ne 31 -or $Workspace.counts.branch_records -ne 35 -or
-    $Workspace.counts.history_events -ne 175 -or $Workspace.counts.operation_requests -ne 116 -or
-    $Workspace.counts.operation_receipts -ne 117 -or $Workspace.counts.participating -ne 4 -or
-    $Workspace.counts.not_participating -ne 0) {
-  throw "Saved workspace observation counts changed."
-}
-if ($Workspace.coverage -ne "complete" -or $Workspace.freshness -ne "fresh" -or
-    $Workspace.observation_mode -ne "manual" -or $Workspace.host_schedule_activation -ne "unverified" -or
-    $Workspace.pending_operations -ne 0) {
-  throw "Saved workspace observation semantics changed."
-}
-$Results.Add([pscustomobject]@{
-  id = "arch-workspace-observation"
-  observation_commit = $Workspace.observation_commit
-  live_inventory = $Workspace.live_inventory
-  unresolved_membership = $Workspace.counts.unresolved
-  result = "passed"
-})
-
-$ProvLookup = Invoke-JsonCli -Arguments @(
-  "lookup", "--archive", $ArchiveRoot, "--project", $Prov.project,
-  "--version", $Prov.version, "--source", $Prov.source,
-  "--archive-sha256", $Prov.archive_sha256, "--feature", "feature:portable-adoption"
-)
-if (-not ($ProvLookup.citations | Where-Object { $_.path -eq "packages/provenistem/tools/adopter.py" })) {
-  throw "Windows Provenistem lookup did not return the exact adopter implementation citation."
-}
-$ArchLookup = Invoke-JsonCli -Arguments @(
-  "lookup", "--archive", $ArchiveRoot, "--project", $Arch17.project,
-  "--version", $Arch17.version, "--source", $Arch17.source,
-  "--archive-sha256", $Arch17.archive_sha256, "--feature", "feature:workspace-observation"
-)
-if (-not ($ArchLookup.citations | Where-Object { $_.path -eq "distribution/tools/arch_core.py" })) {
-  throw "Windows A.R.C.H lookup did not return the exact workspace implementation citation."
-}
-
-$OutputPath = Join-Path $HandoffRoot "reports/windows-replay.json"
-$Report = [pscustomobject]@{
-  result = "cross_platform_adopter_replay_passed"
-  platform = [System.Runtime.InteropServices.RuntimeInformation]::OSDescription
-  pins_sha256 = $PinsHash
-  archive_verifications = $Results
-  provenance_note = "The pins digest was supplied independently of the handoff artifact; the packet does not authenticate its own pins."
-}
-$Report | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $OutputPath -Encoding utf8
-Write-Output ($Report | ConvertTo-Json -Depth 12)
-
-$BranchObservationHash = Assert-FileHash $BranchObservationPath $Pins.arch_development_branch_observation.report_sha256 "A.R.C.H development branch observation"
-$BranchObservation = Get-Content -LiteralPath $BranchObservationPath -Raw | ConvertFrom-Json
-if ($BranchObservation.repository -ne $Targets.arch.repository -or
-    $BranchObservation.development_branch -ne $Targets.arch.development.branch -or
-    $BranchObservation.pinned_snapshot_source -ne $Arch18.source -or
-    $BranchObservation.pinned_source_is_ancestor_of_development_head -ne $true -or
-    $BranchObservation.observed_main_head -ne $Arch17.source -or
-    $BranchObservation.main_matches_integrated_v0_0_1_7 -ne $true -or
-    $BranchObservation.pinned_snapshot_source_is_on_main -ne $false -or
-    $BranchObservation.snapshot_uses_exact_pinned_source_not_branch_head -ne $true) {
-  throw "A.R.C.H exact development source ancestry or main boundary evidence mismatch."
-}
-$Results.Add([pscustomobject]@{
-  id = "arch-development-branch-source-pin"
-  observed_branch_head = $BranchObservation.observed_development_head
-  pinned_snapshot_source = $BranchObservation.pinned_snapshot_source
-  pinned_source_is_ancestor = $BranchObservation.pinned_source_is_ancestor_of_development_head
-  main_head = $BranchObservation.observed_main_head
-  result = "passed"
-})
-
-$WorkspaceRecordPath = Get-PinnedFile $Pins.workspace_observation.record_file '^reports/arch-workspace-observation\.json
-$WorkspaceHash = Assert-FileHash $WorkspaceRecordPath $Pins.workspace_observation.record_sha256 "A.R.C.H workspace observation"
-$Workspace = Get-Content -LiteralPath $WorkspaceRecordPath -Raw | ConvertFrom-Json
-if ($Workspace.observation_commit -ne "6ea952716d6e43541179594082b04485fb0f7d31") { throw "Workspace observation commit mismatch" }
-if ($Workspace.installed_source_revision -ne $Arch17.source) { throw "Workspace source revision does not match A.R.C.H .1.7" }
-if ($Workspace.live_inventory -ne "unverified") { throw "Saved workspace observation was misrepresented as live inventory" }
-if ($Workspace.counts.unresolved -ne 31 -or $Workspace.counts.branch_records -ne 35 -or
-    $Workspace.counts.history_events -ne 175 -or $Workspace.counts.operation_requests -ne 116 -or
-    $Workspace.counts.operation_receipts -ne 117 -or $Workspace.counts.participating -ne 4 -or
-    $Workspace.counts.not_participating -ne 0) {
-  throw "Saved workspace observation counts changed."
-}
-if ($Workspace.coverage -ne "complete" -or $Workspace.freshness -ne "fresh" -or
-    $Workspace.observation_mode -ne "manual" -or $Workspace.host_schedule_activation -ne "unverified" -or
-    $Workspace.pending_operations -ne 0) {
-  throw "Saved workspace observation semantics changed."
-}
-$Results.Add([pscustomobject]@{
-  id = "arch-workspace-observation"
-  observation_commit = $Workspace.observation_commit
-  live_inventory = $Workspace.live_inventory
-  unresolved_membership = $Workspace.counts.unresolved
-  result = "passed"
-})
-
-$ProvLookup = Invoke-JsonCli -Arguments @(
-  "lookup", "--archive", $ArchiveRoot, "--project", $Prov.project,
-  "--version", $Prov.version, "--source", $Prov.source,
-  "--archive-sha256", $Prov.archive_sha256, "--feature", "feature:portable-adoption"
-)
-if (-not ($ProvLookup.citations | Where-Object { $_.path -eq "packages/provenistem/tools/adopter.py" })) {
-  throw "Windows Provenistem lookup did not return the exact adopter implementation citation."
-}
-$ArchLookup = Invoke-JsonCli -Arguments @(
-  "lookup", "--archive", $ArchiveRoot, "--project", $Arch17.project,
-  "--version", $Arch17.version, "--source", $Arch17.source,
-  "--archive-sha256", $Arch17.archive_sha256, "--feature", "feature:workspace-observation"
-)
-if (-not ($ArchLookup.citations | Where-Object { $_.path -eq "distribution/tools/arch_core.py" })) {
-  throw "Windows A.R.C.H lookup did not return the exact workspace implementation citation."
-}
-
-$OutputPath = Join-Path $HandoffRoot "reports/windows-replay.json"
-$Report = [pscustomobject]@{
-  result = "cross_platform_adopter_replay_passed"
-  platform = [System.Runtime.InteropServices.RuntimeInformation]::OSDescription
-  pins_sha256 = $PinsHash
-  archive_verifications = $Results
-  provenance_note = "The pins digest was supplied independently of the handoff artifact; the packet does not authenticate its own pins."
-}
-$Report | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $OutputPath -Encoding utf8
-Write-Output ($Report | ConvertTo-Json -Depth 12)
-
+$WorkspaceRecordPath = Get-PinnedFile $Pins.workspace_observation.record_file '^reports/arch-workspace-observation\.json$'
 $WorkspaceHash = Assert-FileHash $WorkspaceRecordPath $Pins.workspace_observation.record_sha256 "A.R.C.H workspace observation"
 $Workspace = Get-Content -LiteralPath $WorkspaceRecordPath -Raw | ConvertFrom-Json
 if ($Workspace.observation_commit -ne "6ea952716d6e43541179594082b04485fb0f7d31") { throw "Workspace observation commit mismatch" }

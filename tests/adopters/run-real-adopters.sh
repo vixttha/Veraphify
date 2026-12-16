@@ -264,14 +264,17 @@ run_graphify "arch-v0.0.1.8" "$WORK/arch18" "$ARCH18_SHA" "$ROOT/tests/fixtures/
 node "$CLI" import --archive "$HANDOFF/archive" --project "$PROV_REPO" --version "$PROV_VERSION" \
   --source "$PROV_SHA" --checkout "$WORK/provenistem" --evidence "$HANDOFF/evidence/provenistem" \
   > "$WORK/import-provenistem.json"
+PROV_ENTRY=$(cd "$ROOT" && node --input-type=module -e 'import { entryPath } from "./lib/archive.mjs"; console.log(entryPath(process.argv[1], process.argv[2], process.argv[3]))' "$HANDOFF/archive" "$PROV_REPO" "$PROV_VERSION")
+PROV_ARCHIVE_AFTER_INITIAL=$(sha256sum "$PROV_ENTRY" | awk '{print $1}')
+
 node "$CLI" import --archive "$HANDOFF/archive" --project "$ARCH_REPO" --version "$ARCH17_VERSION" \
   --source "$ARCH17_SHA" --checkout "$WORK/arch17" --evidence "$HANDOFF/evidence/arch-v0.0.1.7" \
   > "$WORK/import-arch17.json"
-
-PROV_ENTRY=$(cd "$ROOT" && node --input-type=module -e 'import { entryPath } from "./lib/archive.mjs"; console.log(entryPath(process.argv[1], process.argv[2], process.argv[3]))' "$HANDOFF/archive" "$PROV_REPO" "$PROV_VERSION")
+test "$(sha256sum "$PROV_ENTRY" | awk '{print $1}')" = "$PROV_ARCHIVE_AFTER_INITIAL"
 ARCH17_ENTRY=$(cd "$ROOT" && node --input-type=module -e 'import { entryPath } from "./lib/archive.mjs"; console.log(entryPath(process.argv[1], process.argv[2], process.argv[3]))' "$HANDOFF/archive" "$ARCH_REPO" "$ARCH17_VERSION")
-PROV_ARCHIVE_BEFORE=$(sha256sum "$PROV_ENTRY" | awk '{print $1}')
-ARCH17_ARCHIVE_BEFORE=$(sha256sum "$ARCH17_ENTRY" | awk '{print $1}')
+PROV_ARCHIVE_AFTER_ARCH17=$(sha256sum "$PROV_ENTRY" | awk '{print $1}')
+ARCH17_ARCHIVE_AFTER_INITIAL=$(sha256sum "$ARCH17_ENTRY" | awk '{print $1}')
+test "$PROV_ARCHIVE_AFTER_INITIAL" = "$PROV_ARCHIVE_AFTER_ARCH17"
 
 ARCH18_TREE=$(git -C "$WORK/arch18" rev-parse "$ARCH18_SHA^{tree}")
 cat > "$HANDOFF/metadata/arch18-snapshot.json" <<EOF
@@ -299,10 +302,33 @@ node "$CLI" snapshot import --archive "$HANDOFF/archive" --project "$ARCH_REPO" 
   --metadata "$HANDOFF/metadata/arch18-snapshot.json" --source-tree "$ARCH18_TREE" \
   > "$WORK/snapshot-arch18.json"
 
-test "$(sha256sum "$PROV_ENTRY" | awk '{print $1}')" = "$PROV_ARCHIVE_BEFORE"
-test "$(sha256sum "$ARCH17_ENTRY" | awk '{print $1}')" = "$ARCH17_ARCHIVE_BEFORE"
+PROV_ARCHIVE_AFTER_ARCH18=$(sha256sum "$PROV_ENTRY" | awk '{print $1}')
+ARCH17_ARCHIVE_AFTER_ARCH18=$(sha256sum "$ARCH17_ENTRY" | awk '{print $1}')
+test "$PROV_ARCHIVE_AFTER_INITIAL" = "$PROV_ARCHIVE_AFTER_ARCH18"
+test "$ARCH17_ARCHIVE_AFTER_INITIAL" = "$ARCH17_ARCHIVE_AFTER_ARCH18"
 ARCH18_VERSION_ENTRY=$(cd "$ROOT" && node --input-type=module -e 'import { entryPath } from "./lib/archive.mjs"; console.log(entryPath(process.argv[1], process.argv[2], process.argv[3]))' "$HANDOFF/archive" "$ARCH_REPO" "$ARCH18_VERSION")
 test ! -e "$ARCH18_VERSION_ENTRY"
+"$PY" - "$HANDOFF/reports/archive-immutability.json" "$PROV_ARCHIVE_AFTER_INITIAL" "$PROV_ARCHIVE_AFTER_ARCH17" "$PROV_ARCHIVE_AFTER_ARCH18" "$ARCH17_ARCHIVE_AFTER_INITIAL" "$ARCH17_ARCHIVE_AFTER_ARCH18" <<'PY'
+import json, sys
+path, prov_initial, prov_after_17, prov_after_18, arch17_initial, arch17_after_18 = sys.argv[1:]
+report = {
+  "provenistem": {
+    "after_initial_import": prov_initial,
+    "after_arch_v0_0_1_7_import": prov_after_17,
+    "after_arch_v0_0_1_8_snapshot": prov_after_18,
+    "unchanged_after_arch_v0_0_1_7_import": prov_initial == prov_after_17,
+    "unchanged_after_arch_v0_0_1_8_snapshot": prov_initial == prov_after_18
+  },
+  "arch_v0_0_1_7": {
+    "after_initial_import": arch17_initial,
+    "after_arch_v0_0_1_8_snapshot": arch17_after_18,
+    "unchanged_after_arch_v0_0_1_8_snapshot": arch17_initial == arch17_after_18
+  }
+}
+assert all(report["provenistem"][key] for key in ("unchanged_after_arch_v0_0_1_7_import", "unchanged_after_arch_v0_0_1_8_snapshot"))
+assert report["arch_v0_0_1_7"]["unchanged_after_arch_v0_0_1_8_snapshot"]
+open(path, "w", encoding="utf-8").write(json.dumps(report, indent=2, sort_keys=True) + "\n")
+PY
 
 node "$ROOT/tests/adopters/create-handoff-pins.mjs" \
   "$HANDOFF/archive" "$HANDOFF" \

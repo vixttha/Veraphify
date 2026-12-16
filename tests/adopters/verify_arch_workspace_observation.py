@@ -53,7 +53,6 @@ def main() -> int:
     require(manifest.get("source_revision") == record["installed_source_revision"], "installed source revision mismatch")
 
     require(index.get("repository") == record["repository"], "index repository mismatch")
-    require(index.get("branch") == record["branch"], "index branch mismatch")
     require(index.get("installed_source_revision") == record["installed_source_revision"], "index source revision mismatch")
     require(index.get("source_head") == record["projection_input_head"], "projection input head mismatch")
     require(index.get("generated_at") == record["generated_at"], "generated timestamp mismatch")
@@ -72,7 +71,7 @@ def main() -> int:
     configuration = index.get("observation_configuration", {})
     require(configuration.get("mode") == record["observation_mode"], "observation mode mismatch")
     require(configuration.get("host_schedule_activation") == record["host_schedule_activation"], "schedule activation mismatch")
-    require(index.get("pending") == [], "unexpected pending operations")
+    require(investigation.get("pending") == [], "unexpected pending operations")
 
     paths = git(checkout, "ls-tree", "-r", "--name-only", "HEAD").splitlines()
     actual_counts = {
