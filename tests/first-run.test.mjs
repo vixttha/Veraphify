@@ -1,0 +1,58 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
+import { test } from "node:test";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const cli = resolve(root, "veraphifiy.mjs");
+const run = args => spawnSync(process.execPath, [cli, ...args], { cwd: root, encoding: "utf8", timeout: 15000 });
+
+test("first-run runtime and complete command orientation", () => {
+  assert.equal(process.versions.node.split(".")[0], "24", "first-run qualification requires Node.js 24");
+  const git = spawnSync("git", ["--version"], { cwd: root, encoding: "utf8", timeout: 15000 });
+  assert.equal(git.status, 0, git.stderr);
+  const version = run(["--version"]);
+  assert.equal(version.status, 0, version.stderr);
+  assert.equal(version.stdout.trim(), "v0.0.9.7");
+  const help = run(["--help"]);
+  assert.equal(help.status, 0, help.stderr);
+  for (const command of ["import", "verify", "lookup", "discover", "navigate", "brief", "snapshot", "compare", "discovery"]) {
+    assert.ok(help.stdout.includes(command), `--help omits ${command}`);
+  }
+  assert.ok(help.stdout.includes("format 1 remains readable"));
+  assert.ok(help.stdout.includes("docs/agent-navigation.md"));
+});
+
+test("first-run guides are complete, internally linked and honest about candidate status", () => {
+  const required = [
+    "README.md",
+    "docs/getting-started.md",
+    "docs/agent-navigation.md",
+    "docs/troubleshooting.md",
+    "docs/transfer-and-replay.md",
+    "docs/verification.md",
+    "docs/evidence/v0.0.9.7/baseline-preservation.json",
+  ];
+  for (const path of required) assert.ok(existsSync(resolve(root, path)), `missing first-run resource: ${path}`);
+  const files = required.filter(path => path.endsWith(".md"));
+  for (const file of files) {
+    const content = readFileSync(resolve(root, file), "utf8");
+    const base = dirname(resolve(root, file));
+    for (const match of content.matchAll(/\]\(([^)]+)\)/g)) {
+      const target = match[1].split("#", 1)[0];
+      if (!target || /^(?:https?:|mailto:|#)/i.test(target)) continue;
+      assert.ok(existsSync(resolve(base, target)), `${file} has a broken local link: ${target}`);
+    }
+  }
+  const readme = readFileSync(resolve(root, "README.md"), "utf8");
+  const quickstart = readme.split("## Quickstart")[1]?.split("## What Veraphify does")[0] ?? "";
+  assert.ok(quickstart.length > 0);
+  assert.ok(!quickstart.includes("66e822b56528c5f3e7b7730709d4b472ae2d5f1e"), "quickstart must not direct users to the historical preview");
+  assert.ok(readme.includes("There are no Basic/Tools/Full Veraphify installation profiles."));
+  const verification = readFileSync(resolve(root, "docs/verification.md"), "utf8");
+  assert.ok(verification.includes("no .9.7 candidate pass is claimed"));
+  const transfer = readFileSync(resolve(root, "docs/transfer-and-replay.md"), "utf8");
+  assert.ok(transfer.includes("not a claim that the full .9.7 handoff has passed"));
+});
