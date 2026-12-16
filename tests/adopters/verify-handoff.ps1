@@ -198,7 +198,133 @@ $Results.Add([pscustomobject]@{
   result = "passed"
 })
 
-$WorkspaceRecordPath = Get-PinnedFile $Pins.workspace_observation.record_file '^reports/arch-workspace-observation\.json$'
+$BranchObservationPath = Get-PinnedFile $Pins.arch_development_branch_observation.report_file '^reports/arch-development-branch-observation\.json
+$WorkspaceHash = Assert-FileHash $WorkspaceRecordPath $Pins.workspace_observation.record_sha256 "A.R.C.H workspace observation"
+$Workspace = Get-Content -LiteralPath $WorkspaceRecordPath -Raw | ConvertFrom-Json
+if ($Workspace.observation_commit -ne "6ea952716d6e43541179594082b04485fb0f7d31") { throw "Workspace observation commit mismatch" }
+if ($Workspace.installed_source_revision -ne $Arch17.source) { throw "Workspace source revision does not match A.R.C.H .1.7" }
+if ($Workspace.live_inventory -ne "unverified") { throw "Saved workspace observation was misrepresented as live inventory" }
+if ($Workspace.counts.unresolved -ne 31 -or $Workspace.counts.branch_records -ne 35 -or
+    $Workspace.counts.history_events -ne 175 -or $Workspace.counts.operation_requests -ne 116 -or
+    $Workspace.counts.operation_receipts -ne 117 -or $Workspace.counts.participating -ne 4 -or
+    $Workspace.counts.not_participating -ne 0) {
+  throw "Saved workspace observation counts changed."
+}
+if ($Workspace.coverage -ne "complete" -or $Workspace.freshness -ne "fresh" -or
+    $Workspace.observation_mode -ne "manual" -or $Workspace.host_schedule_activation -ne "unverified" -or
+    $Workspace.pending_operations -ne 0) {
+  throw "Saved workspace observation semantics changed."
+}
+$Results.Add([pscustomobject]@{
+  id = "arch-workspace-observation"
+  observation_commit = $Workspace.observation_commit
+  live_inventory = $Workspace.live_inventory
+  unresolved_membership = $Workspace.counts.unresolved
+  result = "passed"
+})
+
+$ProvLookup = Invoke-JsonCli -Arguments @(
+  "lookup", "--archive", $ArchiveRoot, "--project", $Prov.project,
+  "--version", $Prov.version, "--source", $Prov.source,
+  "--archive-sha256", $Prov.archive_sha256, "--feature", "feature:portable-adoption"
+)
+if (-not ($ProvLookup.citations | Where-Object { $_.path -eq "packages/provenistem/tools/adopter.py" })) {
+  throw "Windows Provenistem lookup did not return the exact adopter implementation citation."
+}
+$ArchLookup = Invoke-JsonCli -Arguments @(
+  "lookup", "--archive", $ArchiveRoot, "--project", $Arch17.project,
+  "--version", $Arch17.version, "--source", $Arch17.source,
+  "--archive-sha256", $Arch17.archive_sha256, "--feature", "feature:workspace-observation"
+)
+if (-not ($ArchLookup.citations | Where-Object { $_.path -eq "distribution/tools/arch_core.py" })) {
+  throw "Windows A.R.C.H lookup did not return the exact workspace implementation citation."
+}
+
+$OutputPath = Join-Path $HandoffRoot "reports/windows-replay.json"
+$Report = [pscustomobject]@{
+  result = "cross_platform_adopter_replay_passed"
+  platform = [System.Runtime.InteropServices.RuntimeInformation]::OSDescription
+  pins_sha256 = $PinsHash
+  archive_verifications = $Results
+  provenance_note = "The pins digest was supplied independently of the handoff artifact; the packet does not authenticate its own pins."
+}
+$Report | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $OutputPath -Encoding utf8
+Write-Output ($Report | ConvertTo-Json -Depth 12)
+
+$BranchObservationHash = Assert-FileHash $BranchObservationPath $Pins.arch_development_branch_observation.report_sha256 "A.R.C.H development branch observation"
+$BranchObservation = Get-Content -LiteralPath $BranchObservationPath -Raw | ConvertFrom-Json
+if ($BranchObservation.repository -ne $Targets.arch.repository -or
+    $BranchObservation.development_branch -ne $Targets.arch.development.branch -or
+    $BranchObservation.pinned_snapshot_source -ne $Arch18.source -or
+    $BranchObservation.pinned_source_is_ancestor_of_development_head -ne $true -or
+    $BranchObservation.observed_main_head -ne $Arch17.source -or
+    $BranchObservation.main_matches_integrated_v0_0_1_7 -ne $true -or
+    $BranchObservation.pinned_snapshot_source_is_on_main -ne $false -or
+    $BranchObservation.snapshot_uses_exact_pinned_source_not_branch_head -ne $true) {
+  throw "A.R.C.H exact development source ancestry or main boundary evidence mismatch."
+}
+$Results.Add([pscustomobject]@{
+  id = "arch-development-branch-source-pin"
+  observed_branch_head = $BranchObservation.observed_development_head
+  pinned_snapshot_source = $BranchObservation.pinned_snapshot_source
+  pinned_source_is_ancestor = $BranchObservation.pinned_source_is_ancestor_of_development_head
+  main_head = $BranchObservation.observed_main_head
+  result = "passed"
+})
+
+$WorkspaceRecordPath = Get-PinnedFile $Pins.workspace_observation.record_file '^reports/arch-workspace-observation\.json
+$WorkspaceHash = Assert-FileHash $WorkspaceRecordPath $Pins.workspace_observation.record_sha256 "A.R.C.H workspace observation"
+$Workspace = Get-Content -LiteralPath $WorkspaceRecordPath -Raw | ConvertFrom-Json
+if ($Workspace.observation_commit -ne "6ea952716d6e43541179594082b04485fb0f7d31") { throw "Workspace observation commit mismatch" }
+if ($Workspace.installed_source_revision -ne $Arch17.source) { throw "Workspace source revision does not match A.R.C.H .1.7" }
+if ($Workspace.live_inventory -ne "unverified") { throw "Saved workspace observation was misrepresented as live inventory" }
+if ($Workspace.counts.unresolved -ne 31 -or $Workspace.counts.branch_records -ne 35 -or
+    $Workspace.counts.history_events -ne 175 -or $Workspace.counts.operation_requests -ne 116 -or
+    $Workspace.counts.operation_receipts -ne 117 -or $Workspace.counts.participating -ne 4 -or
+    $Workspace.counts.not_participating -ne 0) {
+  throw "Saved workspace observation counts changed."
+}
+if ($Workspace.coverage -ne "complete" -or $Workspace.freshness -ne "fresh" -or
+    $Workspace.observation_mode -ne "manual" -or $Workspace.host_schedule_activation -ne "unverified" -or
+    $Workspace.pending_operations -ne 0) {
+  throw "Saved workspace observation semantics changed."
+}
+$Results.Add([pscustomobject]@{
+  id = "arch-workspace-observation"
+  observation_commit = $Workspace.observation_commit
+  live_inventory = $Workspace.live_inventory
+  unresolved_membership = $Workspace.counts.unresolved
+  result = "passed"
+})
+
+$ProvLookup = Invoke-JsonCli -Arguments @(
+  "lookup", "--archive", $ArchiveRoot, "--project", $Prov.project,
+  "--version", $Prov.version, "--source", $Prov.source,
+  "--archive-sha256", $Prov.archive_sha256, "--feature", "feature:portable-adoption"
+)
+if (-not ($ProvLookup.citations | Where-Object { $_.path -eq "packages/provenistem/tools/adopter.py" })) {
+  throw "Windows Provenistem lookup did not return the exact adopter implementation citation."
+}
+$ArchLookup = Invoke-JsonCli -Arguments @(
+  "lookup", "--archive", $ArchiveRoot, "--project", $Arch17.project,
+  "--version", $Arch17.version, "--source", $Arch17.source,
+  "--archive-sha256", $Arch17.archive_sha256, "--feature", "feature:workspace-observation"
+)
+if (-not ($ArchLookup.citations | Where-Object { $_.path -eq "distribution/tools/arch_core.py" })) {
+  throw "Windows A.R.C.H lookup did not return the exact workspace implementation citation."
+}
+
+$OutputPath = Join-Path $HandoffRoot "reports/windows-replay.json"
+$Report = [pscustomobject]@{
+  result = "cross_platform_adopter_replay_passed"
+  platform = [System.Runtime.InteropServices.RuntimeInformation]::OSDescription
+  pins_sha256 = $PinsHash
+  archive_verifications = $Results
+  provenance_note = "The pins digest was supplied independently of the handoff artifact; the packet does not authenticate its own pins."
+}
+$Report | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $OutputPath -Encoding utf8
+Write-Output ($Report | ConvertTo-Json -Depth 12)
+
 $WorkspaceHash = Assert-FileHash $WorkspaceRecordPath $Pins.workspace_observation.record_sha256 "A.R.C.H workspace observation"
 $Workspace = Get-Content -LiteralPath $WorkspaceRecordPath -Raw | ConvertFrom-Json
 if ($Workspace.observation_commit -ne "6ea952716d6e43541179594082b04485fb0f7d31") { throw "Workspace observation commit mismatch" }

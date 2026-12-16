@@ -34,6 +34,7 @@ ARCH_REPO=$(jq -r '.arch.repository' "$TARGETS")
 ARCH17_VERSION=$(jq -r '.arch.integrated.version' "$TARGETS")
 ARCH17_SHA=$(jq -r '.arch.integrated.source_commit' "$TARGETS")
 ARCH18_VERSION=$(jq -r '.arch.development.version' "$TARGETS")
+ARCH18_BRANCH=$(jq -r '.arch.development.branch' "$TARGETS")
 ARCH18_SHA=$(jq -r '.arch.development.source_commit' "$TARGETS")
 ARCH_WS_SHA=$(jq -r '.arch.workspace_observation.observation_commit' "$TARGETS")
 GRAPHIFY_SHA=$(jq -r '.graphify.commit' "$TARGETS")
@@ -74,8 +75,35 @@ PROV_PACKAGE_TREE=$(git -C "$WORK/provenistem" rev-parse "$PROV_SHA:packages/pro
 clone_at_commit "$ARCH_REPO" "$ARCH17_SHA" "$WORK/arch17" "main"
 clone_at_commit "$ARCH_REPO" "$ARCH18_SHA" "$WORK/arch18" "development/v0.0.1.8"
 clone_at_commit "$ARCH_REPO" "$ARCH_WS_SHA" "$WORK/arch-workspace" "A.R.C.H"
-test "$(git -C "$WORK/arch17" ls-remote origin refs/heads/main | cut -f1)" = "$ARCH17_SHA"
-test "$(git -C "$WORK/arch18" ls-remote origin refs/heads/development/v0.0.1.8 | cut -f1)" = "$ARCH18_SHA"
+git -C "$WORK/arch18" fetch --quiet --no-tags origin \
+  "refs/heads/main:refs/remotes/origin/main" \
+  "refs/heads/$ARCH18_BRANCH:refs/remotes/origin/$ARCH18_BRANCH"
+ARCH_MAIN_HEAD=$(git -C "$WORK/arch18" rev-parse refs/remotes/origin/main)
+ARCH18_BRANCH_HEAD=$(git -C "$WORK/arch18" rev-parse "refs/remotes/origin/$ARCH18_BRANCH")
+test "$ARCH_MAIN_HEAD" = "$ARCH17_SHA"
+git -C "$WORK/arch18" merge-base --is-ancestor "$ARCH18_SHA" "$ARCH18_BRANCH_HEAD"
+if git -C "$WORK/arch18" merge-base --is-ancestor "$ARCH18_SHA" "$ARCH_MAIN_HEAD"; then
+  echo "Pinned A.R.C.H .1.8 source is already on main; development-only boundary violated." >&2
+  exit 1
+fi
+"$PY" - "$HANDOFF/reports/arch-development-branch-observation.json" "$ARCH_REPO" "$ARCH18_BRANCH" "$ARCH18_BRANCH_HEAD" "$ARCH18_SHA" "$ARCH_MAIN_HEAD" "$ARCH17_SHA" <<'PY'
+import json, sys
+path, repository, branch, observed_head, pinned_source, main_head, integrated_source = sys.argv[1:]
+report = {
+    "repository": repository,
+    "development_branch": branch,
+    "observed_development_head": observed_head,
+    "pinned_snapshot_source": pinned_source,
+    "pinned_source_is_ancestor_of_development_head": True,
+    "main_branch": "main",
+    "observed_main_head": main_head,
+    "main_matches_integrated_v0_0_1_7": main_head == integrated_source,
+    "pinned_snapshot_source_is_on_main": False,
+    "snapshot_uses_exact_pinned_source_not_branch_head": True
+}
+assert report["main_matches_integrated_v0_0_1_7"]
+open(path, "w", encoding="utf-8").write(json.dumps(report, indent=2, sort_keys=True) + "\n")
+PY
 
 (
   cd "$WORK/arch17"

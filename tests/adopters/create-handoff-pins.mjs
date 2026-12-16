@@ -115,6 +115,18 @@ for (const [field, digestField] of [
   assert.ok(existsSync(file), "release source asset missing: " + field);
   assert.equal(hashFile(file), releaseReport[digestField], "release source asset digest mismatch: " + field);
 }
+const developmentBranchObservationPath = join(handoffRoot, "reports/arch-development-branch-observation.json");
+const developmentBranchObservation = readJson(developmentBranchObservationPath);
+assert.equal(developmentBranchObservation.repository, targets.arch.repository, "A.R.C.H development observation repository mismatch");
+assert.equal(developmentBranchObservation.development_branch, targets.arch.development.branch, "A.R.C.H development branch mismatch");
+assert.equal(developmentBranchObservation.pinned_snapshot_source, targets.arch.development.source_commit, "A.R.C.H pinned snapshot source mismatch");
+assert.equal(developmentBranchObservation.pinned_source_is_ancestor_of_development_head, true, "pinned .1.8 source is no longer in the development branch history");
+assert.equal(developmentBranchObservation.main_branch, targets.arch.integrated.branch, "A.R.C.H integrated branch mismatch");
+assert.equal(developmentBranchObservation.observed_main_head, targets.arch.integrated.source_commit, "A.R.C.H main moved from the approved .1.7 baseline");
+assert.equal(developmentBranchObservation.main_matches_integrated_v0_0_1_7, true, "A.R.C.H main no longer matches .1.7");
+assert.equal(developmentBranchObservation.pinned_snapshot_source_is_on_main, false, "A.R.C.H .1.8 source must remain off main");
+assert.equal(developmentBranchObservation.snapshot_uses_exact_pinned_source_not_branch_head, true, "A.R.C.H snapshot did not use its exact source pin");
+const developmentBranchObservationSha256 = hashFile(developmentBranchObservationPath);
 const workspaceRecord = readJson(workspaceRecordPath);
 assert.equal(workspaceRecord.observation_commit, targets.arch.workspace_observation.observation_commit, "workspace observation commit mismatch");
 assert.equal(workspaceRecord.installed_source_revision, targets.arch.integrated.source_commit, "workspace installed source mismatch");
@@ -142,6 +154,11 @@ const pins = {
     status: snapshotEntry.status, provenance: "caller_supplied_capture_not_ci_attestation"
   }],
   provenistem_release: releaseReport,
+  arch_development_branch_observation: {
+    report_file: relativePath(developmentBranchObservationPath),
+    report_sha256: developmentBranchObservationSha256,
+    ...developmentBranchObservation
+  },
   workspace_observation: {
     record_file: relativePath(workspaceRecordPath), record_sha256: workspaceRecordSha256,
     observation_commit: workspaceRecord.observation_commit,
