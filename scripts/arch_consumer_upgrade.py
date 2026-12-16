@@ -183,7 +183,7 @@ def main():
             raise RuntimeError("manual observation policy changed")
         if old_state["config/policy.json"]["provider_writes"] is not False:
             raise RuntimeError("provider-write policy is not disabled")
-        if storage.pending_metadata_requests(old_state) or storage.pending_rename_requests(old_state):
+        if core.pending_metadata_requests(old_state) or core.pending_rename_requests(old_state):
             raise RuntimeError("pending metadata or native rename request blocks upgrade")
 
         package = {}
