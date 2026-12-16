@@ -141,7 +141,7 @@ function boundaryFixture(root, lastLinkedSize) {
 test("exact 8 MiB passes and preflight/import use identical committed blob bytes", t => {
   const root = mkdtempSync(join(tmpdir(), "veraphify-preflight-exact-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  const fixture = boundaryFixture(root, 97155);
+  const fixture = boundaryFixture(root, 97154);
   const before = git(fixture.checkout, "status", "--porcelain");
   const archivePath = join(root, "archive-that-preflight-must-not-create");
 
@@ -181,7 +181,7 @@ test("exact 8 MiB passes and preflight/import use identical committed blob bytes
 test("one byte over fails with exact total and first offending path", t => {
   const root = mkdtempSync(join(tmpdir(), "veraphify-preflight-over-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  const fixture = boundaryFixture(root, 97156);
+  const fixture = boundaryFixture(root, 97155);
   const expected = /exact total 8388609 bytes\. Build a smaller map\./;
   assert.throws(() => preflightSourceInventory({
     checkout: fixture.checkout, source: fixture.source, manifest: fixture.manifestPath,
