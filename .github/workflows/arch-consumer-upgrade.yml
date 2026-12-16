@@ -1,0 +1,32 @@
+name: A.R.C.H v0.0.1.7 consumer installation
+on:
+  push:
+    branches:
+      - audit/arch-v0.0.1.7-veraphify-install
+permissions:
+  contents: write
+concurrency:
+  group: arch-consumer-upgrade-veraphify
+  cancel-in-progress: false
+jobs:
+  upgrade-consumer:
+    if: github.repository == 'vixttha/Veraphify'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out the one-time installation runner
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: audit/arch-v0.0.1.7-veraphify-install
+          fetch-depth: 0
+      - name: Check out exact A.R.C.H v0.0.1.7 source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: vixttha/A.R.C.H-Active-Retired-Continuous-History
+          ref: bb83501c4519a69084a02c4f88edb57e5949c197
+          path: arch-source
+          persist-credentials: false
+      - name: Upgrade and populate the existing Veraphify consumer branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/arch_consumer_upgrade.py
