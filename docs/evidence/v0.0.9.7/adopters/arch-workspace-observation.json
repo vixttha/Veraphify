@@ -1,0 +1,34 @@
+{
+  "schema": "veraphify-adopter-observation/v1",
+  "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+  "branch": "A.R.C.H",
+  "observation_commit": "6ea952716d6e43541179594082b04485fb0f7d31",
+  "installed_source_revision": "bb83501c4519a69084a02c4f88edb57e5949c197",
+  "projection_input_head": "6d6cd1e4fa5f56429804b2faa1275f1a974bcb7c",
+  "manifest_blob_sha1": "8b7e95f37f3cf19d893165136ad64bdece7f13d6",
+  "workspace_markdown_blob_sha1": "60b92dcfe05c864cd495f5ba0b42b18b769569af",
+  "workspace_index_blob_sha1": "67162e1c801fd5f2f650d6e358eec72fc2614e2f",
+  "generated_at": "2026-12-15T21:21:59.584743+00:00",
+  "last_observed_at": "2026-12-15T21:20:58.869649+00:00",
+  "coverage": "complete",
+  "freshness": "fresh",
+  "live_inventory": "unverified",
+  "observation_mode": "manual",
+  "host_schedule_activation": "unverified",
+  "pending_operations": 0,
+  "counts": {
+    "branch_records": 35,
+    "history_events": 175,
+    "operation_requests": 116,
+    "operation_receipts": 117,
+    "participating": 4,
+    "unresolved": 31,
+    "not_participating": 0
+  },
+  "trust_semantics": [
+    "This is a pinned saved observation, not a claim about today's live GitHub inventory.",
+    "Unresolved membership is not active, retired, excluded, or permission to act.",
+    "Generated workspace views are navigation aids; canonical records and receipts remain authoritative.",
+    "The installed source revision is v0.0.1.7; v0.0.1.8 remains a separate development-only candidate."
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+  "source_commit": "8b517ca44a832cd4eb683dbb113ddf39999d95f3",
+  "title": "A.R.C.H v0.0.1.8 — Development-only Product Consolidation Candidate",
+  "source_files": [
+    "README.md",
+    "VERSION",
+    "LICENSE",
+    "ACCEPTANCE.md",
+    "CONSOLIDATION.md",
+    "distribution/tools/arch_core.py",
+    "distribution/tools/arch_storage.py",
+    "tests/test_workspace.py",
+    "tests/test_product_consolidation.py",
+    "tools/verify_workspace_intelligence.py",
+    "tools/verify_product_consolidation.py",
+    "tools/historical_replay_coordinator.py"
+  ],
+  "features": [
+    {
+      "id": "workspace-observation",
+      "label": "Saved workspace observation and membership semantics",
+      "documented_in": [
+        {
+          "path": "README.md",
+          "anchor": "## Two pillars, one source of branch knowledge"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "VERSION",
+          "anchor": "v0.0.1.8"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "tests/test_workspace.py",
+          "anchor": "def test_no_inferred_membership(self):"
+        },
+        {
+          "path": "tests/test_workspace.py",
+          "anchor": "def test_workspace_saved_view_verification(self):"
+        },
+        {
+          "path": "tests/test_workspace.py",
+          "anchor": "def test_views_reproducible_safe_and_linked(self):"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "distribution/tools/arch_core.py",
+          "anchor": "def workspace_view(state, source_head, generated_at, stale_after_seconds=604800):"
+        }
+      ]
+    },
+    {
+      "id": "product-consolidation",
+      "label": "Product consolidation and historical replay",
+      "documented_in": [
+        {
+          "path": "CONSOLIDATION.md",
+          "anchor": "# Product Consolidation — evidence and dispositions"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "VERSION",
+          "anchor": "v0.0.1.8"
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "tests/test_product_consolidation.py",
+          "anchor": "def test_historical_stage_plan_is_exact_and_linear(self):"
+        },
+        {
+          "path": "tests/test_product_consolidation.py",
+          "anchor": "def test_predecessor_package_accepts_exact_allowlisted_blobs(self):"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "tools/verify_product_consolidation.py",
+          "anchor": "def candidate(parent, directory, sha, historical):"
+        },
+        {
+          "path": "tools/historical_replay_coordinator.py",
+          "anchor": "def run_historical_replay_coordinator(parent, directory, current_refs, current_at, emit):"
+        }
+      ]
+    }
+  ]
+}

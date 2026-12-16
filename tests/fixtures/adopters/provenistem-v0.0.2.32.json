@@ -1,0 +1,46 @@
+{
+  "repository": "vixttha/Provenistem",
+  "source_commit": "9e0308b01b1276869eeb3021b748da3677ff4ce5",
+  "title": "Provenistem v0.0.2.32 — Official Full Distribution Adoption",
+  "source_files": [
+    "packages/provenistem/README.md",
+    "packages/provenistem/DISTRIBUTION-MANIFEST.json",
+    "packages/provenistem/PROVENISTEM-LICENSE.md",
+    "packages/provenistem/PROVENISTEM-NOTICE.md",
+    "packages/provenistem/MIT-LICENSE.md",
+    "packages/provenistem/LICENSE",
+    "packages/provenistem/docs/ADOPTION.md",
+    "packages/provenistem/tools/adopter.py",
+    "packages/provenistem/tests/test_adopter_profiles.py"
+  ],
+  "features": [
+    {
+      "id": "portable-adoption",
+      "label": "Manifest-pinned portable adoption",
+      "documented_in": [
+        {
+          "path": "packages/provenistem/docs/ADOPTION.md",
+          "anchor": "## Zero-install copy"
+        }
+      ],
+      "changed_in": [
+        {
+          "path": "packages/provenistem/DISTRIBUTION-MANIFEST.json",
+          "anchor": "\"version\": \"v0.0.2.32\""
+        }
+      ],
+      "tested_by": [
+        {
+          "path": "packages/provenistem/tests/test_adopter_profiles.py",
+          "anchor": "def test_manifest_exact_inventory(self):"
+        }
+      ],
+      "implemented_in": [
+        {
+          "path": "packages/provenistem/tools/adopter.py",
+          "anchor": "def verified_plan(source, destination, profile=\"auto\", expected_sha256=None):"
+        }
+      ]
+    }
+  ]
+}

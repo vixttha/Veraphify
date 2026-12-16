@@ -1,0 +1,81 @@
+{
+  "schema": "veraphify-adopter-targets/v1",
+  "graphify": {
+    "repository": "vixttha/Blender-Agent-Refinement-Toolkit",
+    "commit": "6af3c2025be3f51e02dca4e4502088c526aae6d1",
+    "path": "versions/v0.0.8",
+    "version": "0.0.8"
+  },
+  "provenistem": {
+    "repository": "vixttha/Provenistem",
+    "version": "v0.0.2.32",
+    "source_commit": "9e0308b01b1276869eeb3021b748da3677ff4ce5",
+    "release_tag": "v0.0.2.32",
+    "distribution_manifest_sha256": "c1a5ce5626d35bac75690944dcd61399c28aa490747bf36bd52334f75d556c84",
+    "distribution_manifest_git_blob": "f595d7e47598cae637dd02167ea97c131889acf2",
+    "manifest_file_count": 34,
+    "full_package_file_count": 35,
+    "profile": "full",
+    "full_asset": {
+      "name": "provenistem-v0.0.2.32-full.zip",
+      "asset_id": 854523164,
+      "size": 909662,
+      "sha256": "41ecebb911c94e024a997eef5dc385641888781dab3704ee42f197fe79fcb3b8",
+      "url": "https://github.com/vixttha/Provenistem/releases/download/v0.0.2.32/provenistem-v0.0.2.32-full.zip"
+    },
+    "sha256sums_asset": {
+      "name": "SHA256SUMS",
+      "asset_id": 854523162,
+      "size": 293,
+      "sha256": "f6e03b57469610088e87f3b20a1aa0e1fefd4c5b61c4aad8a244197542c543b7",
+      "url": "https://github.com/vixttha/Provenistem/releases/download/v0.0.2.32/SHA256SUMS"
+    },
+    "preparation_receipt_asset": {
+      "name": "PREPARATION-RECEIPT.json",
+      "asset_id": 854523166,
+      "size": 627,
+      "sha256": "23d67cad8f77f62c00ecb996a5c82ed0e5358692cc7bce3c4b375ce2439c3004",
+      "url": "https://github.com/vixttha/Provenistem/releases/download/v0.0.2.32/PREPARATION-RECEIPT.json"
+    }
+  },
+  "arch": {
+    "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+    "integrated": {
+      "version": "v0.0.1.7",
+      "branch": "main",
+      "source_commit": "bb83501c4519a69084a02c4f88edb57e5949c197"
+    },
+    "development": {
+      "version": "v0.0.1.8",
+      "branch": "development/v0.0.1.8",
+      "source_commit": "8b517ca44a832cd4eb683dbb113ddf39999d95f3",
+      "status": "development_only"
+    },
+    "workspace_observation": {
+      "branch": "A.R.C.H",
+      "observation_commit": "6ea952716d6e43541179594082b04485fb0f7d31",
+      "installed_source_revision": "bb83501c4519a69084a02c4f88edb57e5949c197",
+      "projection_input_head": "6d6cd1e4fa5f56429804b2faa1275f1a974bcb7c",
+      "manifest_blob_sha1": "8b7e95f37f3cf19d893165136ad64bdece7f13d6",
+      "workspace_markdown_blob_sha1": "60b92dcfe05c864cd495f5ba0b42b18b769569af",
+      "workspace_index_blob_sha1": "67162e1c801fd5f2f650d6e358eec72fc2614e2f",
+      "generated_at": "2026-12-15T21:21:59.584743+00:00",
+      "last_observed_at": "2026-12-15T21:20:58.869649+00:00",
+      "coverage": "complete",
+      "freshness": "fresh",
+      "live_inventory": "unverified",
+      "observation_mode": "manual",
+      "host_schedule_activation": "unverified",
+      "pending_operations": 0,
+      "counts": {
+        "branch_records": 35,
+        "history_events": 175,
+        "operation_requests": 116,
+        "operation_receipts": 117,
+        "participating": 4,
+        "unresolved": 31,
+        "not_participating": 0
+      }
+    }
+  }
+}
