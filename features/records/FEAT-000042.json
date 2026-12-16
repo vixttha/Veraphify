@@ -4,8 +4,8 @@
   "title": "Relationship Discoveries library",
   "summary": "An optional project-local library records version-bound discoveries with stable identity, immutable observation history, trusted evidence, safe navigation and portable export.",
   "kind": "capability",
-  "lifecycle_status": "proposed",
-  "implementation_status": "not_planned",
+  "lifecycle_status": "implemented",
+  "implementation_status": "implemented",
   "idea_ids": [
     "IDEA-000039",
     "IDEA-000001",
@@ -23,7 +23,13 @@
     "Define versioned compatibility, bounded indexing and pagination, stale/partial/unknown states, replay and legacy archive preservation before gallery/export (#86)."
   ],
   "testing": {
-    "status": "untested"
+    "status": "tested",
+    "outcome": "pass",
+    "refs": [
+      "https://github.com/vixttha/Veraphify/actions/runs/49719097624",
+      "https://github.com/vixttha/Veraphify/actions/runs/49718325431",
+      "https://github.com/vixttha/Veraphify/actions/runs/49718325310"
+    ]
   },
   "evidence": [
     {
@@ -67,6 +73,27 @@
       "source_sha": "a32a9045637a8a630de910d9e5f65981667471ca",
       "source_path": "audit/2026-12-02/issue-sources.json",
       "receipt": "https://github.com/vixttha/Veraphify/issues/86"
+    },
+    {
+      "kind": "implementation",
+      "claim": "Veraphify v0.0.9.6 Relationship Discoveries is integrated on main at the exact recorded source revision. The implementation includes bounded discovery schema validation, immutable revision storage, evidence and trust checks, deterministic indexing, navigation and portable export. It does not infer runtime defects from graph membership or authorize external writes.",
+      "source_sha": "2ec33af2ed07168793f8ccd3f341596ae9260d54",
+      "source_path": "lib/discoveries.mjs",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/2ec33af2ed07168793f8ccd3f341596ae9260d54/lib/discoveries.mjs"
+    },
+    {
+      "kind": "test",
+      "claim": "Actual main push verification passed all three jobs: Graph build, consumers and Bash workflow; independent version archive replay on Ubuntu; and PowerShell receipt verifier on Windows. The main run includes relationship-discovery regression controls and same-attempt independent replay. Ordinary CI evidence is not advanced qualification or a public release.",
+      "source_sha": "2ec33af2ed07168793f8ccd3f341596ae9260d54",
+      "source_path": "tests/discoveries.test.mjs",
+      "receipt": "https://github.com/vixttha/Veraphify/actions/runs/49719097624"
+    },
+    {
+      "kind": "audit",
+      "claim": "The exact main integration retains the permanent v0.0.9.6 evidence package: 51 files in an embedded 11,512-byte archive with SHA-256 0658351be3912c5c10850ee6647ae6efa7c115b455a9d02b65755dbdb52f6c2c. Original artifact identities and exact source pins are recorded. Release membership remains unasserted.",
+      "source_sha": "2ec33af2ed07168793f8ccd3f341596ae9260d54",
+      "source_path": "docs/evidence/v0.0.9.6/evidence-package.json",
+      "receipt": "https://github.com/vixttha/Veraphify/blob/2ec33af2ed07168793f8ccd3f341596ae9260d54/docs/evidence/v0.0.9.6/evidence-package.json"
     }
   ],
   "release_membership": "NOT_ASSERTED"

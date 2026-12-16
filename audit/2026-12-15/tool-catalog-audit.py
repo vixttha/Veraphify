@@ -32,7 +32,8 @@ for item in manifest["files"]:
     if p in ("ideas/INDEX.md","features/INDEX.md"):continue
     raw=(ROOT/p).read_bytes()
     require(len(raw)==item["size_bytes"] and hashlib.sha256(raw).hexdigest()==item["sha256"],"manifest byte mismatch "+p)
-ledger=read(ROOT/"audit/2026-12-15/recovery.json")
+historical_ledger=read(ROOT/"audit/2026-12-15/recovery.json")
+current_ledger=read(ROOT/"audit/2026-12-16/reconciliation.json")
 original_ledger=read(ROOT/"audit/2026-12-09/reconciliation.json")
 rows={};refs=collections.defaultdict(set)
 for section,count in (("ideas",41),("features",44)):
@@ -44,7 +45,7 @@ for section,count in (("ideas",41),("features",44)):
         for e in row["evidence"]:
             key=(e["repository"],e["commit"],e["path"]) if section=="ideas" else (REPO,e["source_sha"],e["source_path"])
             refs[key].add(row["id"])
-require(set(rows)=={x["id"] for x in ledger["ideas"]+ledger["features"]},"current ledger coverage")
+require(set(rows)=={x["id"] for x in historical_ledger["ideas"]+historical_ledger["features"]},"current ledger coverage")
 require(set(rows)=={x["id"] for x in original_ledger["ideas"]+original_ledger["features"]},"original ledger coverage")
 for group in ("ideas","features"):
     assigned=[x for p in original_ledger["pipeline"] for x in p[group]]
@@ -58,10 +59,16 @@ for (repo,sha,path),ids in sorted(refs.items()):
     paths,err=cache[key];status="unavailable" if err is not None else "resolved" if path in paths else "missing_path"
     outcomes[status]+=1
     if status!="resolved":exceptions.append({"repository":repo,"sha":sha,"path":path,"records":sorted(ids),"status":status,"error":err})
+current_inventory=current_ledger["current_inventory"]
 actual=[x for x in api(REPO,"issues?state=all&per_page=100") if "pull_request" not in x]
-require(len(actual)==78 and all(any(y["number"]==x["number"] and y["title"]==x["title"] and y["state"]==x["state_at_recovery"] for y in actual) for x in ledger["issues"]),"issue metadata drift")
+issue_snapshot={x["number"]:x for x in current_ledger["issues"]}
+issue_actual={x["number"]:x for x in actual}
+require(len(actual)==current_inventory["issue_count"] and set(issue_actual)==set(issue_snapshot) and all(issue_actual[n]["title"]==issue_snapshot[n]["title"] and issue_actual[n]["state"]==issue_snapshot[n]["state"] for n in issue_snapshot),"issue metadata drift")
 prs=api(REPO,"pulls?state=all&per_page=100")
-require(len(prs)==len(ledger["current_inventory"]["pull_requests"]) and sum(x["merged_at"] is not None for x in prs)==ledger["current_inventory"]["merged_prs"] and sum(x["state"]=="open" for x in prs)==ledger["current_inventory"]["open_prs"],"PR inventory drift")
-for p in ledger["current_inventory"]["pull_requests"]:
-    require(any(y["number"]==p["number"] and ("merged" if y["merged_at"] else y["state"])==p["state"] for y in prs),"PR state mismatch")
-print("CATALOG_TOOL_AUDIT "+json.dumps({"version":manifest["version"],"installed_exact_distribution_files":33,"generated_indexes":2,"ideas":41,"features":44,"issues":78,"open_issues":46,"merged_prs":ledger["current_inventory"]["merged_prs"],"open_prs":ledger["current_inventory"]["open_prs"],"distinct_source_paths":len(refs),"reference_outcomes":dict(outcomes),"exceptions":exceptions,"scope":"source existence and structural/current metadata only; not semantic authentication of historical claims"},sort_keys=True),flush=True)
+pr_snapshot={x["number"]:x for x in current_inventory["pull_requests"]}
+pr_actual={x["number"]:x for x in prs}
+require(len(prs)==current_inventory["pr_count"] and len(prs)==len(pr_snapshot) and sum(x["merged_at"] is not None for x in prs)==current_inventory["merged_prs"] and sum(x["state"]=="open" for x in prs)==current_inventory["open_prs"],"PR inventory drift")
+for n,p in pr_snapshot.items():
+    y=pr_actual.get(n)
+    require(y is not None and ("merged" if y["merged_at"] else y["state"])==p["state"] and y["head"]["ref"]==p["head"] and y["head"]["sha"]==p["head_sha"] and y["base"]["ref"]==p["base"] and y["base"]["sha"]==p["base_sha"],"PR inventory mismatch "+str(n))
+print("CATALOG_TOOL_AUDIT "+json.dumps({"version":manifest["version"],"installed_exact_distribution_files":33,"generated_indexes":2,"ideas":41,"features":44,"issues":current_inventory["issue_count"],"open_issues":current_inventory["open_issues"],"merged_prs":current_inventory["merged_prs"],"open_prs":current_inventory["open_prs"],"branches":current_inventory["branch_count"],"releases":current_inventory["release_count"],"distinct_source_paths":len(refs),"reference_outcomes":dict(outcomes),"exceptions":exceptions,"scope":"source existence and structural/current metadata only; not semantic authentication of historical claims"},sort_keys=True),flush=True)

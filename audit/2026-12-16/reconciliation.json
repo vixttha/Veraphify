@@ -1,0 +1,702 @@
+{
+  "date": "2026-12-16",
+  "purpose": "Append-only current-state supplement for Veraphify v0.0.9.6 integration and its internal Provenistem catalog record. This file does not replace or rewrite the immutable 2026-12-09 or 2026-12-15 reconciliations.",
+  "catalog": {
+    "repository": "vixttha/Veraphify",
+    "branch": "Provenistem",
+    "previous_head": "09db802c37086e799b460ff86f1fc61c50c853f3",
+    "product_version": "Provenistem v0.0.2.32",
+    "idea_records": 41,
+    "feature_records": 44,
+    "updated_feature_records": [
+      "FEAT-000042"
+    ],
+    "unchanged_legacy_feature_records": 40,
+    "unchanged_idea_records": 41
+  },
+  "integration_v0_0_9_6": {
+    "repository": "vixttha/Veraphify",
+    "version": "v0.0.9.6",
+    "pull_request": 95,
+    "baseline_sha": "befb043e8b0859e76b6eeae20b1178c1900f6d6e",
+    "corrected_candidate_sha": "d5e36cdd7bc727694e18dfce927de259531904bf",
+    "main_sha": "2ec33af2ed07168793f8ccd3f341596ae9260d54",
+    "merged_at": "2026-12-16T04:32:43Z",
+    "main_ci": {
+      "run_id": 49719097624,
+      "event": "push",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 153158014327,
+          "name": "Graph build, consumers, and Bash workflow",
+          "conclusion": "success"
+        },
+        {
+          "id": 153159582126,
+          "name": "Independent version archive replay on Ubuntu",
+          "conclusion": "success"
+        },
+        {
+          "id": 153159582132,
+          "name": "PowerShell receipt verifier on Windows",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "pull_request_ci": {
+      "run_id": 49718325431,
+      "conclusion": "success"
+    },
+    "engineering_law_contract": {
+      "run_id": 49718325310,
+      "conclusion": "success"
+    },
+    "relationship_discovery_regressions": {
+      "passed": 24,
+      "failed": 0
+    },
+    "broader_suite": {
+      "passed": 41,
+      "failed": 0
+    },
+    "permanent_evidence_package": {
+      "path": "docs/evidence/v0.0.9.6/evidence-package.json",
+      "archive_files": 51,
+      "archive_bytes": 11512,
+      "archive_sha256": "0658351be3912c5c10850ee6647ae6efa7c115b455a9d02b65755dbdb52f6c2c",
+      "package_blob_sha": "813ee1001ba9b78fccb3f309d70795855394ce0d"
+    },
+    "release_membership": "NOT_ASSERTED",
+    "limitations": [
+      "No public release or tag is asserted.",
+      "No advanced qualification is asserted.",
+      "No external adopter installation or write is performed.",
+      "Interrupted unpublished lock recovery remains a documented quiescent manual operation; no global reader linearizability or hostile-parent safety is claimed."
+    ]
+  },
+  "feature_reconciliation": {
+    "id": "FEAT-000042",
+    "title": "Relationship Discoveries library",
+    "previous": {
+      "lifecycle_status": "proposed",
+      "implementation_status": "not_planned",
+      "testing": {
+        "status": "untested"
+      }
+    },
+    "current": {
+      "lifecycle_status": "implemented",
+      "implementation_status": "implemented",
+      "testing": {
+        "status": "tested",
+        "outcome": "pass",
+        "refs": [
+          "https://github.com/vixttha/Veraphify/actions/runs/49719097624",
+          "https://github.com/vixttha/Veraphify/actions/runs/49718325431",
+          "https://github.com/vixttha/Veraphify/actions/runs/49718325310"
+        ]
+      }
+    },
+    "evidence_paths": [
+      "lib/discoveries.mjs",
+      "tests/discoveries.test.mjs",
+      "docs/evidence/v0.0.9.6/evidence-package.json"
+    ],
+    "release_membership": "NOT_ASSERTED",
+    "note": "The feature record now reflects integrated implementation and actual main verification. The related legacy IDEA-000039 record remains unchanged because migrated idea lifecycle and implementation status are preserved."
+  },
+  "issues": [
+    {
+      "number": 1,
+      "title": "Fail Vault validation when a registered Graphify assertion disappears",
+      "state": "open"
+    },
+    {
+      "number": 2,
+      "title": "[Red Team] Retain the Graphify handoff files and Lydite verdict from public CI",
+      "state": "open"
+    },
+    {
+      "number": 3,
+      "title": "[Red Team] Bind the Graphify handoff receipt to both graph and provenance bytes",
+      "state": "closed"
+    },
+    {
+      "number": 4,
+      "title": "[Red Team] Validate the Graphify source-root identity and inventory digests in Node",
+      "state": "closed"
+    },
+    {
+      "number": 5,
+      "title": "[Red Team] Reject contradictory graph direction and duplicate logical edges",
+      "state": "closed"
+    },
+    {
+      "number": 6,
+      "title": "[Red Team] Reject ambiguous or invalid UTF-8 Graphify JSON in the Node consumer",
+      "state": "closed"
+    },
+    {
+      "number": 7,
+      "title": "[Red Team] Make Node and TypeScript reject malformed implementation citations",
+      "state": "closed"
+    },
+    {
+      "number": 8,
+      "title": "[Red Team] Validate Graphify node label types and finite graph numbers",
+      "state": "closed"
+    },
+    {
+      "number": 9,
+      "title": "[Red Team] Run the Graphify Vault on pull requests to its dedicated branch",
+      "state": "closed"
+    },
+    {
+      "number": 10,
+      "title": "[Red Team] Reject contradictory terminal case outcomes in standalone run reconciliation",
+      "state": "closed"
+    },
+    {
+      "number": 11,
+      "title": "[Red Team] Refuse invalid environment metadata before writing a passing handoff receipt",
+      "state": "closed"
+    },
+    {
+      "number": 12,
+      "title": "[Red Team] Bind compile-time Vault cases to their intended TypeScript diagnostics",
+      "state": "closed"
+    },
+    {
+      "number": 13,
+      "title": "[Blue Team] Reconcile available Graphify case results when a runner step fails",
+      "state": "open"
+    },
+    {
+      "number": 14,
+      "title": "Require terminal Go package success in standalone Vault reconciliation",
+      "state": "closed"
+    },
+    {
+      "number": 15,
+      "title": "Complete and track the remaining Vault test proposals",
+      "state": "open"
+    },
+    {
+      "number": 16,
+      "title": "Use a stable UTF-8 rejection contract in the frozen-builder test",
+      "state": "closed"
+    },
+    {
+      "number": 17,
+      "title": "[Purple Team] Use the canonical Veraphifiy repository in maintained evidence references",
+      "state": "open"
+    },
+    {
+      "number": 18,
+      "title": "[Purple Team] Bind Graphify observer records to the run attempt that produced them",
+      "state": "open"
+    },
+    {
+      "number": 19,
+      "title": "[Purple Team] Reject catalog case IDs that no Graphify runner will reconcile",
+      "state": "closed"
+    },
+    {
+      "number": 20,
+      "title": "[Purple Team] Reject malformed source revisions in typed implementation navigation",
+      "state": "closed"
+    },
+    {
+      "number": 21,
+      "title": "Veraphify v0.0.9 — first-party release and Test Vault",
+      "state": "open"
+    },
+    {
+      "number": 22,
+      "title": "Put the approved Veraphify identity on the default README and About",
+      "state": "open"
+    },
+    {
+      "number": 23,
+      "title": "Reconcile the Veraphifiy naming decision with current branding records",
+      "state": "open"
+    },
+    {
+      "number": 24,
+      "title": "Rebrand Test Vault workflow labels and coordinate any branch ref migration",
+      "state": "open"
+    },
+    {
+      "number": 25,
+      "title": "Document and verify Test Vault identifier compatibility through the rebrand",
+      "state": "open"
+    },
+    {
+      "number": 26,
+      "title": "Complete and verify the Veraphify logo and wordmark handoff",
+      "state": "open"
+    },
+    {
+      "number": 27,
+      "title": "Align the Branchwell adoption branch with Veraphifiy and clarify its CI coverage",
+      "state": "open"
+    },
+    {
+      "number": 28,
+      "title": "Distinguish invalid MCP node-selector types from valid no-match queries",
+      "state": "open"
+    },
+    {
+      "number": 29,
+      "title": "[White Team] State reuse terms for Veraphify-authored code and tests",
+      "state": "open"
+    },
+    {
+      "number": 30,
+      "title": "Preserve exact Lydite case-plan bytes across Ubuntu and Windows checkouts",
+      "state": "closed"
+    },
+    {
+      "number": 31,
+      "title": "Reject duplicate evidence in typed graph intake and citation lookup",
+      "state": "closed"
+    },
+    {
+      "number": 32,
+      "title": "Bind the published Vault verdict to tracked inputs and copied verifier modules",
+      "state": "closed"
+    },
+    {
+      "number": 33,
+      "title": "Catch missing and invisible case rows in the copied Vault catalog parser",
+      "state": "closed"
+    },
+    {
+      "number": 34,
+      "title": "Explain or handle Windows-only Vault reruns with a prior-attempt handoff",
+      "state": "closed"
+    },
+    {
+      "number": 35,
+      "title": "Scope four-part checkpoints by repository and exact source revision",
+      "state": "open"
+    },
+    {
+      "number": 36,
+      "title": "Provide a clean-checkout entry point for the Veraphifiy release",
+      "state": "open"
+    },
+    {
+      "number": 37,
+      "title": "Prove feature navigation across two independently pinned project versions",
+      "state": "open"
+    },
+    {
+      "number": 38,
+      "title": "Preserve native failure logs at literal PowerShell paths",
+      "state": "closed"
+    },
+    {
+      "number": 39,
+      "title": "[Full-stack audit] Make standalone Vault reconciliation reject failures outside the case catalog",
+      "state": "closed"
+    },
+    {
+      "number": 40,
+      "title": "Make receipt extension matching consistent across runners",
+      "state": "closed"
+    },
+    {
+      "number": 41,
+      "title": "[Integration audit] Correct the installed-file provenance for the adapted Lydite verifier",
+      "state": "closed"
+    },
+    {
+      "number": 42,
+      "title": "[Red Team] Bind the public handoff to independently replayable source evidence",
+      "state": "closed"
+    },
+    {
+      "number": 43,
+      "title": "[Red Team] Reject nonexistent source lines and non-code implementation citations",
+      "state": "closed"
+    },
+    {
+      "number": 44,
+      "title": "[Red Team] Enforce artifact read limits on the normal Vault replay path",
+      "state": "closed"
+    },
+    {
+      "number": 45,
+      "title": "[Red Team] Keep PR-generated Vault receipts distinct from release evidence",
+      "state": "closed"
+    },
+    {
+      "number": 46,
+      "title": "[Red Team] Apply upstream brand-approval and PNG integrity checks before artwork handoff",
+      "state": "open"
+    },
+    {
+      "number": 47,
+      "title": "[Red Team] Bind version lookup to the selected project and archive identity",
+      "state": "open"
+    },
+    {
+      "number": 49,
+      "title": "[Red Team] Preserve physical Git line numbers in archived citations",
+      "state": "open"
+    },
+    {
+      "number": 50,
+      "title": "[Red Team] Give archived source blobs restrictive permissions by default",
+      "state": "open"
+    },
+    {
+      "number": 51,
+      "title": "[Red Team Dev] Use one repository casing policy for archive keys and verification",
+      "state": "open"
+    },
+    {
+      "number": 52,
+      "title": "Reject out-of-range palette indices in indexed brand PNGs",
+      "state": "open"
+    },
+    {
+      "number": 53,
+      "title": "Require a completed successful unittest run during Vault replay",
+      "state": "open"
+    },
+    {
+      "number": 54,
+      "title": "Require source-file links for inventoried evidence anchors",
+      "state": "open"
+    },
+    {
+      "number": 57,
+      "title": "Bind archive import to the checkout explicitly selected by the caller",
+      "state": "closed"
+    },
+    {
+      "number": 58,
+      "title": "Require successful PowerShell suite completion during standalone Vault replay",
+      "state": "closed"
+    },
+    {
+      "number": 59,
+      "title": "Document Veraphify's archive size limit before adopters build a map",
+      "state": "closed"
+    },
+    {
+      "number": 60,
+      "title": "Reject conflicting CLI flags that select an archive or project version",
+      "state": "closed"
+    },
+    {
+      "number": 61,
+      "title": "Allow dot-prefixed repository names in the Veraphify CLI",
+      "state": "closed"
+    },
+    {
+      "number": 63,
+      "title": "Restore Brand Identity to its permanent branch and remove the workspace from main",
+      "state": "open"
+    },
+    {
+      "number": 64,
+      "title": "Restore the Test Vault branch boundary and decouple the product CLI from test tooling",
+      "state": "open"
+    },
+    {
+      "number": 65,
+      "title": "Consolidate Veraphify into one permanent Lydite-Test-Vault branch",
+      "state": "open"
+    },
+    {
+      "number": 66,
+      "title": "Publish Veraphify README output without merging the README HQ workspace",
+      "state": "open"
+    },
+    {
+      "number": 67,
+      "title": "Keep the Provenistem idea and feature library on its permanent branch",
+      "state": "open"
+    },
+    {
+      "number": 68,
+      "title": "Prevent Graphify HQ template imports from landing on product main",
+      "state": "open"
+    },
+    {
+      "number": 69,
+      "title": "Enforce one permanent named branch for every adopted template",
+      "state": "open"
+    },
+    {
+      "number": 77,
+      "title": "Owner decision: ENGINEERING-ECOSYSTEM-LAWS-001 — six architectural laws",
+      "state": "open"
+    },
+    {
+      "number": 80,
+      "title": "Plan prospective PolyForm Strict licensing transition — preserve existing rights",
+      "state": "open"
+    },
+    {
+      "number": 81,
+      "title": "Feature: permanent Relationship Discoveries library for version-bound Graphify findings",
+      "state": "open"
+    },
+    {
+      "number": 82,
+      "title": "RDL #81: define stable discovery identity, graph scope and cross-version matching",
+      "state": "open"
+    },
+    {
+      "number": 83,
+      "title": "RDL #81: enforce transactional append-only revisions and concurrent writer recovery",
+      "state": "open"
+    },
+    {
+      "number": 84,
+      "title": "RDL #81: separate provenance, verification, lifecycle and trusted evidence",
+      "state": "open"
+    },
+    {
+      "number": 85,
+      "title": "RDL #81: bound untrusted discovery ingestion, rendering and export",
+      "state": "open"
+    },
+    {
+      "number": 86,
+      "title": "RDL #81: versioned interoperability contract and bounded discovery indexing",
+      "state": "open"
+    },
+    {
+      "number": 87,
+      "title": "Qualify shared adoption verifier beyond disposable single-version receipts",
+      "state": "open"
+    },
+    {
+      "number": 88,
+      "title": "Feature: append-only development graph snapshots, separate from finalized version archives",
+      "state": "open"
+    },
+    {
+      "number": 89,
+      "title": "Agent-ready read-only workflow for the current Veraphify v0.0.9 installation",
+      "state": "open"
+    },
+    {
+      "number": 90,
+      "title": "Provenistem adoption record — historical feature reconciliation and comprehensive production evidence map",
+      "state": "open"
+    },
+    {
+      "number": 91,
+      "title": "Provenistem adoption lifecycle — accepted graph freeze, future synchronization and v0.0.3 readiness handoff",
+      "state": "open"
+    }
+  ],
+  "current_inventory": {
+    "main": "2ec33af2ed07168793f8ccd3f341596ae9260d54",
+    "issue_count": 78,
+    "open_issues": 46,
+    "closed_issues": 32,
+    "pr_count": 17,
+    "pull_requests": [
+      {
+        "number": 95,
+        "title": "v0.0.9.6 — Relationship Discoveries",
+        "state": "merged",
+        "head": "work/veraphify-v0.0.9.6",
+        "head_sha": "2ec33af2ed07168793f8ccd3f341596ae9260d54",
+        "base": "main",
+        "base_sha": "befb043e8b0859e76b6eeae20b1178c1900f6d6e",
+        "merge_commit_sha": "2ec33af2ed07168793f8ccd3f341596ae9260d54"
+      },
+      {
+        "number": 94,
+        "title": "v0.0.9.5 — Development Snapshots & Comparison",
+        "state": "merged",
+        "head": "work/veraphify-v0.0.9.5",
+        "head_sha": "befb043e8b0859e76b6eeae20b1178c1900f6d6e",
+        "base": "main",
+        "base_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+        "merge_commit_sha": "befb043e8b0859e76b6eeae20b1178c1900f6d6e"
+      },
+      {
+        "number": 93,
+        "title": "Veraphify v0.0.9.4 — Agent Discovery & Navigation integration review",
+        "state": "merged",
+        "head": "work/veraphify-v0.0.9.4",
+        "head_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+        "base": "main",
+        "base_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+        "merge_commit_sha": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad"
+      },
+      {
+        "number": 92,
+        "title": "Veraphify v0.0.9.3 — Archive & Evidence Integrity integration review",
+        "state": "merged",
+        "head": "work/veraphify-v0.0.9.3",
+        "head_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1",
+        "base": "main",
+        "base_sha": "b69be94753a29b885e7fe96bf673683a37565d05",
+        "merge_commit_sha": "c918c26fc50c3ba17ccf8f14f307894dbb47ecd1"
+      },
+      {
+        "number": 79,
+        "title": "Agent capability discovery and installation convention v1",
+        "state": "merged",
+        "head": "policy/capability-discovery-v1",
+        "head_sha": "35ae726dde904c92f3b26f953f2d6688b442ecf6",
+        "base": "main",
+        "base_sha": "ac9dfa3f0c5968b5d4609545327070ba57112628",
+        "merge_commit_sha": "add4a029312c958a5e126990fc49e802c0112c27"
+      },
+      {
+        "number": 78,
+        "title": "Adopt six owner-approved engineering ecosystem laws",
+        "state": "merged",
+        "head": "policy/six-engineering-laws",
+        "head_sha": "45b4eedd1436cac55d9698422f387397320c1ef4",
+        "base": "main",
+        "base_sha": "ed5650085e33cf142a37de695757a4df999a7cf3",
+        "merge_commit_sha": "ac9dfa3f0c5968b5d4609545327070ba57112628"
+      },
+      {
+        "number": 76,
+        "title": "Add Provenistem to readme-hq",
+        "state": "open",
+        "head": "adopt/provenistem-readme-hq",
+        "head_sha": "69a4411e54352849091631e1a8649be3cf89d9fb",
+        "base": "readme-hq",
+        "base_sha": "bad0eea429fd78b5d216cf01e26bcbaacbeddcb3",
+        "merge_commit_sha": "a452671671d80252979e577366f81c1b38a0c9d7"
+      },
+      {
+        "number": 75,
+        "title": "Add Provenistem to Brand-Identity",
+        "state": "open",
+        "head": "adopt/provenistem-brand-identity",
+        "head_sha": "08c7553516448706c3a2fe4b8b9cdcdb1b9a6510",
+        "base": "Brand-Identity",
+        "base_sha": "63c10e8797a1803f3198387d74c59ddc10056ae1",
+        "merge_commit_sha": "9ef00286807a2d56c6abb5a48525939ba82c61ca"
+      },
+      {
+        "number": 74,
+        "title": "Add Provenistem to Lydite-Test-Vault",
+        "state": "open",
+        "head": "adopt/provenistem-lydite-test-vault",
+        "head_sha": "f5a7f52f7f18507952a64342b9f9fab24136cd02",
+        "base": "Lydite-Test-Vault",
+        "base_sha": "653aa5b1cfafdd842e34b8e99f18502d0769d598",
+        "merge_commit_sha": "8193f1ee7d4f6568e6c35c60ef7de97f325692a9"
+      },
+      {
+        "number": 73,
+        "title": "Remove the Vault workspace from the Veraphify product tree",
+        "state": "open",
+        "head": "fix/product-vault-boundary",
+        "head_sha": "2f6c9bbaa94d6784cd9cd59f276f8d8b366a5f60",
+        "base": "main",
+        "base_sha": "ed5650085e33cf142a37de695757a4df999a7cf3",
+        "merge_commit_sha": null
+      },
+      {
+        "number": 72,
+        "title": "Boundary pilot: allow reviewed product documentation",
+        "state": "open",
+        "head": "pilot/approved-docs-only",
+        "head_sha": "5e3cbcc4c1f576fdd82d3860f05ad7d888a7ff97",
+        "base": "pilot/template-boundary",
+        "base_sha": "1724b33bff21be779842e9e0e46c6e954fd078b2",
+        "merge_commit_sha": "d134d73cbfcb15d174c5751b476260ff930e5aad"
+      },
+      {
+        "number": 71,
+        "title": "Boundary pilot: replay PR #56 with both workspaces",
+        "state": "open",
+        "head": "pilot/replay-pr-56",
+        "head_sha": "1fb1a4dae9517b51e1906a4b37520ccd65ea60fe",
+        "base": "pilot/template-boundary",
+        "base_sha": "1724b33bff21be779842e9e0e46c6e954fd078b2",
+        "merge_commit_sha": "f1e69e28c4f116ac5227fdcd5ee2db9ef9ced543"
+      },
+      {
+        "number": 70,
+        "title": "Consolidate Veraphify into the permanent Lydite Test Vault",
+        "state": "merged",
+        "head": "work/lydite-vault-consolidation",
+        "head_sha": "bd4b13dbf0bacec24630bd198335fecedc61ca88",
+        "base": "Lydite-Test-Vault",
+        "base_sha": "77ac3ab9c01fd34e985981c41b9c890dcebba5c9",
+        "merge_commit_sha": "bd4b13dbf0bacec24630bd198335fecedc61ca88"
+      },
+      {
+        "number": 62,
+        "title": "Update the public Branchwell guide for Veraphify v0.0.9",
+        "state": "merged",
+        "head": "chore/veraphify-v0.0.9",
+        "head_sha": "7cba4000fd91aa97667220d07e463f4da0aa0549",
+        "base": "branchwell-adoption",
+        "base_sha": "1b5168675163587020fe2a1fcb3138028de0f2f4",
+        "merge_commit_sha": "935192343bb5649ffbaa8d58339003c4294bc18d"
+      },
+      {
+        "number": 56,
+        "title": "Veraphify v0.0.9 mechanical integration candidate",
+        "state": "merged",
+        "head": "integration/veraphify-v0.0.9-mechanical",
+        "head_sha": "fdef4867c87148bdf0782e16de372b584d51588e",
+        "base": "main",
+        "base_sha": "2e43c950b564d525161e966a2a86de378c62d950",
+        "merge_commit_sha": "ed5650085e33cf142a37de695757a4df999a7cf3"
+      },
+      {
+        "number": 55,
+        "title": "Prepare the Veraphify v0.0.9 public README",
+        "state": "merged",
+        "head": "docs/veraphify-v0.0.9-readme",
+        "head_sha": "e42e9ff321432619a6004a59164f51b002ff6055",
+        "base": "main",
+        "base_sha": "2e43c950b564d525161e966a2a86de378c62d950",
+        "merge_commit_sha": "0ff057ce08bf20a45da6154000417c02652418c2"
+      },
+      {
+        "number": 48,
+        "title": "Veraphify v0.0.9 first-party archive candidate",
+        "state": "open",
+        "head": "work/veraphifiy-v0.0.9",
+        "head_sha": "66e822b56528c5f3e7b7730709d4b472ae2d5f1e",
+        "base": "graphify-hq-test-vault",
+        "base_sha": "be00421e0eb4b328bac1e1661e89fb946f374eaf",
+        "merge_commit_sha": null
+      }
+    ],
+    "merged_prs": 10,
+    "open_prs": 7,
+    "branch_count": 42,
+    "release_count": 0,
+    "as_of": "2026-12-16",
+    "scope": "Live GitHub metadata observed at reconciliation time; PR state is distinguished from merge evidence, and no release is inferred from integration."
+  },
+  "preservation": {
+    "idea_records": 41,
+    "feature_records": 44,
+    "legacy_feature_status_fields_changed": 0,
+    "idea_status_fields_changed": 0,
+    "frozen_vault_cases": 211,
+    "vault_case_catalog_changed": false,
+    "issue_closures": 0,
+    "branch_retirements": 0,
+    "external_adopter_writes": 0,
+    "release_tags_or_publications": 0
+  },
+  "limitations": [
+    "The A.R.C.H observation on the existing Veraphify A.R.C.H branch is historical and covered 40 visible refs; the current repository inventory has 42 branches. No refresh is inferred or performed by this catalog update.",
+    "Issue and pull-request states are inventory observations, not automatic issue closures or release authorization."
+  ]
+}
