@@ -55,6 +55,7 @@ Catalog status corrections are deliberately deferred until the .9.7 implementati
 - `SHA256SUMS` asset ID `854523162`, 293 bytes, published asset SHA-256 `f6e03b57469610088e87f3b20a1aa0e1fefd4c5b61c4aad8a244197542c543b7`.
 - `PREPARATION-RECEIPT.json` asset ID `854523166`, 627 bytes, published asset SHA-256 `23d67cad8f77f62c00ecb996a5c82ed0e5358692cc7bce3c4b375ce2439c3004`.
 - Distribution manifest at the exact source commit: blob `f595d7e47598cae637dd02167ea97c131889acf2`, version .32, 34 manifest-listed files; profiles declare Basic 25, Tools 28 and Full 35 files.
+- The package README at this source contains a pre-publication note referring to .31. The published .32 release explicitly says its release receipt supersedes the pre-publication .31 documentation and identifies the .32 assets as the official stable distribution. It also states that no blanket commercial-use or redistribution grant is implied. WP04 uses the official Full asset only in a disposable qualification workspace, does not publish the ZIP, does not claim broader rights and preserves applicable license/notice files with selected source evidence.
 - Use the official **Full** ZIP for the qualification fixture because it includes the full optional test/tool set; explicitly explain that this is a verification choice, not a new Veraphify installation profile. Basic and Tools remain separate Provenistem packages. Manual use does not require Python; the producer and optional tooling requirements must not be presented as universal runtime requirements.
 
 The release metadata and manifest are pinned here. The runner must download the actual release assets, verify their published SHA-256 values and the package's internal manifest, then install only into a disposable workspace. Do not modify the Provenistem repository or its installed branches.
@@ -68,6 +69,25 @@ The release metadata and manifest are pinned here. The runner must download the 
 - Demonstration must pin .1.7 and .1.8 separately. The .1.8 snapshot remains development-only; do not label it integrated, released or authoritative over .1.7.
 
 Both adopters are read-only inputs. No adopter branches, issues, records, installations or release state may be changed.
+
+### Separate installed-workspace observation (not a product source revision)
+
+The A.R.C.H product source and its installed workspace view are separate pinned objects:
+
+- Product source baseline: main `v0.0.1.7`, commit `bb83501c4519a69084a02c4f88edb57e5949c197`.
+- Installed workspace branch: `A.R.C.H`, containing observation commit `6ea952716d6e43541179594082b04485fb0f7d31`.
+- The workspace branch's `manifest.json` blob `8b7e95f37f3cf19d893165136ad64bdece7f13d6` records `source_revision` equal to the .1.7 product commit and the exact A.R.C.H repository identity.
+- `views/WORKSPACE.md` blob `60b92dcfe05c864cd495f5ba0b42b18b769569af`; machine-readable `views/workspace-index.json` blob `67162e1c801fd5f2f650d6e358eec72fc2614e2f`.
+- The workspace projection input head is `6d6cd1e4fa5f56429804b2faa1275f1a974bcb7c`, not the containing observation commit and not the installed product source revision.
+- Saved observation generated `2026-12-15T21:21:59.584743Z`; last complete observation `2026-12-15T21:20:58.869649Z`.
+- The saved index reports complete coverage and fresh-at-generation-time status, but explicitly says live inventory is unverified.
+- Exact pinned tree counts: 35 branch records, 175 history events, 116 operation requests and 117 operation receipts. Membership counts are 4 participating, 31 unresolved and 0 not-participating.
+
+These are counts in a saved observation, not claims about today's live GitHub branch inventory. The 31 unresolved memberships must not be inferred as active, retired or excluded work. The workspace markdown and index are generated navigation views; they do not replace canonical records, operation receipts or the exact product source pin. The workspace branch's installed-source manifest confirms .1.7; the .1.8 development candidate remains a separate source revision and must not be conflated with this observation.
+
+The .1.7 README at its original integration source still contains pre-integration candidate wording. The .1.8 candidate README explicitly confirms .1.7 is integrated, installed and operationally closed while .1.8 remains an unreleased development candidate. The A.R.C.H repository has no published GitHub releases. Do not infer a public release from main integration.
+
+The .1.7 main product tree does not contain the generated `views/WORKSPACE.md`; that view belongs to the separate `A.R.C.H` workspace branch above. WP04 must validate these distinct identities and use the saved view only as a pinned observation. No A.R.C.H branch or record is modified.
 
 ## 4. Existing issue boundaries
 

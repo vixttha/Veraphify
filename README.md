@@ -12,6 +12,7 @@
 | --- | --- |
 | Read or verify an existing archive | Node.js 24 |
 | Discover, look up or navigate an archived feature | Node.js 24 |
+| Preflight a Graphify source inventory | Node.js 24 and Git |
 | Import evidence | Node.js 24 and Git |
 | Generate Graphify evidence | The pinned Graphify producer and Python 3.12 |
 | Use Graphify MCP exploration | Optional Graphify MCP environment |
@@ -56,6 +57,7 @@ For a human or agent, supplying both independently retained pins is the recommen
 
 | Capability | Command | Effect |
 | --- | --- | --- |
+| Check a source inventory before Graphify | `preflight` | Read-only exact committed-blob inventory and 8 MiB budget check; no archive writes. |
 | Create an immutable version archive | `import` | Writes a new entry or accepts an exact retry; never replaces conflicting history. |
 | Verify an archive | `verify` | Read-only identity, structure, digest and optional independent-pin checks. |
 | Retrieve exact implementation citations | `lookup` | Read-only feature lookup in one selected version. |
@@ -82,7 +84,17 @@ These results are not interchangeable. An integrity-only pass does not establish
 
 ## Generate evidence
 
-Veraphify consumes evidence from the existing [pinned Graphify producer](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/tree/6af3c2025be3f51e02dca4e4502088c526aae6d1/versions/v0.0.8). The producer workflow uses Python 3.12 and its pinned dependencies. Scope the source manifest to the features and files needed before generation. The combined distinct committed source inventory must not exceed **8 MiB (8,388,608 bytes)**; graph, receipt and total archive entry have separate limits. See the [adopter walkthrough](docs/adopter-walkthrough.md).
+Before running Graphify, calculate the exact source inventory against the committed Git tree:
+
+```bash
+node veraphifiy.mjs preflight --checkout ./project --source FULL_SOURCE_COMMIT_SHA --manifest ./graphify-manifest.json
+```
+
+Preflight is read-only. It counts the union of `source_files` and every feature-reference path once, reports each committed blob's mode, Git object ID, SHA-256 and byte size, and checks the combined inventory against **8 MiB (8,388,608 bytes)**. The manifest's `source_commit` must equal `--source`. Preflight does not modify the checkout or create an archive.
+
+Preflight checks inventory paths and bytes, not the complete Graphify schema or whether every anchor resolves. The pinned Graphify producer remains responsible for full manifest validation and graph generation. Graph, receipt and total archive-entry sizes cannot be known before generation; import checks their existing limits.
+
+Veraphify consumes evidence from the existing [pinned Graphify producer](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/tree/6af3c2025be3f51e02dca4e4502088c526aae6d1/versions/v0.0.8). The producer workflow uses Python 3.12 and its pinned dependencies. Scope the source manifest before generation; never silently exclude files to force a pass. See the [adopter walkthrough](docs/adopter-walkthrough.md).
 
 Keep archives from private repositories in private storage. Do not put private project source or evidence on public runners.
 
@@ -92,7 +104,7 @@ The .9.7 candidate is being qualified against the official Provenistem v0.0.2.32
 
 ## Verification status
 
-The .9.6 baseline passed its three-job public run [49719097624](https://github.com/vixttha/Veraphify/actions/runs/49719097624). This is baseline evidence, not a .9.7 candidate pass. The .9.7 candidate's own Ubuntu, Windows, Vault, adopter and transfer/replay results will be recorded in [verification.md](docs/verification.md) after the corresponding public runs complete.
+The .9.6 baseline passed its three-job public run [49719097624](https://github.com/vixttha/Veraphify/actions/runs/49719097624). The .9.7 G3 first-run gate passed on Ubuntu and Windows in [run 49916863203](https://github.com/vixttha/Veraphify/actions/runs/49916863203), candidate `94459393a9f89a75313e5ea5c4183869611bbabc`. This is a sub-gate pass, not complete .9.7 qualification. Preflight, real-adopter, transfer/replay, full Vault and final audit evidence will be recorded in [verification.md](docs/verification.md) as those gates complete.
 
 Historical preview evidence remains available at [the original preview commit](https://github.com/vixttha/Veraphify/tree/66e822b56528c5f3e7b7730709d4b472ae2d5f1e).
 

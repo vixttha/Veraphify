@@ -45,38 +45,76 @@ Record the full SHA from `git rev-parse HEAD`. The branch is a moving ref; for a
 
 ## 3. Read an existing archive first
 
-A read-only verification requires an explicit archive directory, project and version:
+A read-only verification requires an explicit archive directory, project and version. Use both independently retained pins when available.
+
+**Windows PowerShell**
 
 ```powershell
 node .\veraphifiy.mjs verify --archive .\archive --project OWNER/REPOSITORY --version v1.2.3 --source FULL_SOURCE_COMMIT_SHA --archive-sha256 TRUSTED_ARCHIVE_SHA256
 ```
 
+**Linux/macOS Bash**
+
+```bash
+node veraphifiy.mjs verify --archive ./archive --project OWNER/REPOSITORY --version v1.2.3 --source FULL_SOURCE_COMMIT_SHA --archive-sha256 TRUSTED_ARCHIVE_SHA256
+```
+
 Use the same selectors with `discover`, `lookup`, `navigate` and `brief`. Obtain source and archive pins separately from the archive packet. Do not treat a digest copied only from the archive being checked as an independent trust anchor.
 
-## 4. Import only after source selection
+## 4. Preflight the source inventory
 
-Import requires the exact committed source SHA, its Git checkout and the Graphify evidence directory:
+After selecting the exact source commit and preparing the Graphify manifest, run preflight **before** generating evidence.
+
+**Windows PowerShell**
+
+```powershell
+node .\veraphifiy.mjs preflight --checkout .\project --source FULL_SOURCE_COMMIT_SHA --manifest .\graphify-manifest.json
+```
+
+**Linux/macOS Bash**
+
+```bash
+node veraphifiy.mjs preflight --checkout ./project --source FULL_SOURCE_COMMIT_SHA --manifest ./graphify-manifest.json
+```
+
+The manifest's `source_commit` must exactly match `--source`. Preflight resolves the union of `source_files` and every feature-reference path against the committed Git tree, counts each unique path once, and checks ordinary Git blob modes and exact blob sizes. It passes at exactly 8,388,608 bytes and rejects one byte over with the exact total and first path that crosses the limit.
+
+Preflight is read-only. It does not edit the checkout, exclude files, generate Graphify evidence or create an archive. It checks inventory paths, not the full Graphify schema or anchor existence. Graphify validates the complete manifest; Veraphify import checks graph, receipt and total archive-entry limits after generation.
+
+## 5. Generate Graphify evidence
+
+Use the exact pinned Graphify producer and its Python 3.12 environment. Generate the graph and receipt from the same checkout and full source commit used for preflight. Keep the resulting evidence directory together; Veraphify import expects `graph.json` and `receipt.json`.
+
+Python 3.12 is required for this producer workflow only. It is not required to read or verify an existing Veraphify archive.
+
+## 6. Import the evidence
+
+Import requires the exact committed source SHA, its Git checkout and the generated Graphify evidence directory.
+
+**Windows PowerShell**
 
 ```powershell
 node .\veraphifiy.mjs import --archive .\archive --project OWNER/REPOSITORY --version v1.2.3 --source FULL_SOURCE_COMMIT_SHA --checkout .\project --evidence .\evidence
 ```
 
-The source commit must exist in the selected checkout. The source inventory is read from committed Git blobs, not the working tree. Import creates an immutable entry; a conflicting existing project/version entry cannot be replaced.
+**Linux/macOS Bash**
 
-## 5. Understand the result
+```bash
+node veraphifiy.mjs import --archive ./archive --project OWNER/REPOSITORY --version v1.2.3 --source FULL_SOURCE_COMMIT_SHA --checkout ./project --evidence ./evidence
+```
 
-- `checkout_validated` means import inspected the selected committed source.
-- `integrity_only` means internal archive structure and digests are consistent.
-- `source_pinned` means the caller's source pin matches.
-- `archive_pinned` means the caller's archive digest matches.
-- `source_and_archive_pinned` means both supplied pins match.
+The source commit must exist in the selected checkout. Import uses the same canonical source-inventory inspection as preflight and reads committed Git blobs, not working-tree file sizes. Import creates an immutable entry; a conflicting existing project/version entry cannot be replaced.
 
-None of these claims that the software behaves correctly or that a test ran. See [the full command and trust reference](agent-navigation.md).
+## 7. Independently verify the imported archive
 
-## 6. Generate evidence only when needed
+Record the `archive_sha256` returned by import in a separate trusted record. Then verify with both the full source commit and that independently retained archive digest:
 
-The pinned Graphify producer is separate from Veraphify. Its workflow uses Python 3.12. Keep the combined distinct committed source inventory within 8 MiB, and also respect the separate graph, receipt and total-entry limits. Scope the manifest before generation; never silently omit files to force a pass. The .9.7 preflight command will be documented here after its implementation and regression tests pass.
+```powershell
+node .\veraphifiy.mjs verify --archive .\archive --project OWNER/REPOSITORY --version v1.2.3 --source FULL_SOURCE_COMMIT_SHA --archive-sha256 TRUSTED_ARCHIVE_SHA256
+```
 
-## 7. Keep data in the right place
+A source pin and archive pin establish identity/integrity only to the extent that the pins themselves are trusted. They do not prove that the source software behaves correctly or that a test ran.
+
+## 8. Keep data in the right place
 
 Private source and evidence must stay in private storage and must never be sent to public runners. The public qualification fixtures use public repositories and disposable workspaces only. Keep independently trusted pins outside the packet they verify.

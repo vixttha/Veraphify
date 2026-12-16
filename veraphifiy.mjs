@@ -3,9 +3,11 @@ import { TOOL_VERSION, requireIdentity, importVersion, readVersion } from "./lib
 import { snapshotCommand } from "./lib/snapshots.mjs";
 import { compareCommand } from "./lib/compare.mjs";
 import { discoveryCommand } from "./lib/discoveries.mjs";
+import { preflightCommand } from "./lib/preflight.mjs";
 
 const usage = "Usage: node veraphifiy.mjs <command> [options]\n"
   + "  version archives: import, verify, lookup, discover, navigate, brief\n"
+  + "  source inventory: preflight --checkout DIR --source FULL_SHA --manifest GRAPHIFY_MANIFEST.json (read-only)\n"
   + "  common archive selectors: --archive DIR --project OWNER/REPO --version vX.Y.Z\n"
   + "  import requires --source FULL_SHA --checkout DIR --evidence DIR (writes an immutable entry)\n"
   + "  verify, lookup, discover, navigate and brief are read-only; read commands accept independent --source SHA and --archive-sha256 HASH pins\n"
@@ -25,6 +27,8 @@ try {
     console.log(usage);
   } else if (command === "--version") {
     console.log(TOOL_VERSION);
+  } else if (command === "preflight") {
+    console.log(JSON.stringify(preflightCommand(args)));
   } else if (command === "discovery") {
     console.log(JSON.stringify(discoveryCommand(args)));
   } else if (command === "snapshot" || command === "compare") {

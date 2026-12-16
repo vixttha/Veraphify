@@ -18,7 +18,7 @@ test("first-run runtime and complete command orientation", () => {
   assert.equal(version.stdout.trim(), "v0.0.9.7");
   const help = run(["--help"]);
   assert.equal(help.status, 0, help.stderr);
-  for (const command of ["import", "verify", "lookup", "discover", "navigate", "brief", "snapshot", "compare", "discovery"]) {
+  for (const command of ["preflight", "import", "verify", "lookup", "discover", "navigate", "brief", "snapshot", "compare", "discovery"]) {
     assert.ok(help.stdout.includes(command), `--help omits ${command}`);
   }
   assert.ok(help.stdout.includes("format 1 remains readable"));
@@ -34,6 +34,7 @@ test("first-run guides are complete, internally linked and honest about candidat
     "docs/transfer-and-replay.md",
     "docs/verification.md",
     "docs/evidence/v0.0.9.7/baseline-preservation.json",
+    "docs/evidence/v0.0.9.7/g3-first-run.md",
   ];
   for (const path of required) assert.ok(existsSync(resolve(root, path)), `missing first-run resource: ${path}`);
   const files = required.filter(path => path.endsWith(".md"));
@@ -57,8 +58,10 @@ test("first-run guides are complete, internally linked and honest about candidat
   assert.ok(gettingStarted.includes("Set-Location .\\Veraphify"));
   assert.ok(gettingStarted.includes("node .\\veraphifiy.mjs --version"));
   assert.ok(gettingStarted.includes("git clone https://github.com/vixttha/Veraphify.git"));
+  assert.ok(gettingStarted.includes("preflight --checkout"));
+  assert.ok(readFileSync(resolve(root, "docs/agent-navigation.md"), "utf8").includes("## Source inventory preflight"));
   const verification = readFileSync(resolve(root, "docs/verification.md"), "utf8");
-  assert.ok(verification.includes("no .9.7 candidate pass is claimed"));
+  assert.ok(verification.includes("complete .9.7 qualification is not yet claimed"));
   const transfer = readFileSync(resolve(root, "docs/transfer-and-replay.md"), "utf8");
   assert.ok(transfer.includes("not a claim that the full .9.7 handoff has passed"));
 });
