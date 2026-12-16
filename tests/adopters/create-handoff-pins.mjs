@@ -82,7 +82,7 @@ assert.ok(!existsSync(entryPath(archiveRoot, targets.arch.repository, arch18.ver
   ".1.8 must not be written as a regular integrated version archive");
 assert.equal(snapshotEntry.evidence.source, arch18.source_commit, "snapshot evidence source mismatch");
 assert.equal(snapshotEntry.capture.kind, "github_actions", "snapshot capture kind mismatch");
-assert.equal(snapshotEntry.capture.repository, process.env.GITHUB_REPOSITORY, "snapshot capture repository mismatch");
+assert.equal(snapshotEntry.capture.repository.toLowerCase(), process.env.GITHUB_REPOSITORY.toLowerCase(), "snapshot capture repository mismatch");
 assert.equal(snapshotEntry.capture.run_id, process.env.GITHUB_RUN_ID, "snapshot capture run ID mismatch");
 assert.equal(snapshotEntry.capture.attempt, process.env.GITHUB_RUN_ATTEMPT, "snapshot capture attempt mismatch");
 assert.equal(snapshotEntry.capture.workflow_sha, process.env.GITHUB_WORKFLOW_SHA, "snapshot workflow SHA mismatch");
