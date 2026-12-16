@@ -72,6 +72,6 @@ The public citation line is one-based physical Git LF line. `producer_line`, whe
 
 ## Historical adopter example
 
-The existing regression reconstructs a historical Provenistem v0.0.2.5 archive using exact old pins and a disposable checkout. It is historical evidence only; it does not qualify the .9.7 Provenistem .32 or A.R.C.H .1.7 adoption demonstrations. See [the original .9.4 reference and evidence](https://github.com/vixttha/Veraphify/blob/047e62b6555e60852596d4b8bd00cd8926db3f3f/docs/agent-navigation.md).
+The existing regression reconstructs a historical Provenistem v0.0.2.5 archive using exact old pins and a disposable checkout. It is historical evidence only; it does not qualify the .9.7 Provenistem .32 or A.R.C.H .1.7 adoption demonstrations. See [the original .9.4 reference and evidence](https://github.com/vixttha/Veraphify/blob/2ec33af2ed07168793f8ccd3f341596ae9260d54/docs/agent-navigation.md).
 
 Graphify MCP may optionally serve a selected graph using its own pinned producer. Graph traversal is not Veraphify archive verification. Veraphify provides no native MCP server and does not require one.
