@@ -186,13 +186,14 @@ const original=fs.linkSync,flag=process.env.CRASH_FLAG;
 fs.linkSync=(...a)=>{if(process.env.CRASH_AFTER==="yes")original(...a);fs.writeFileSync(flag,"ready");const end=Date.now()+20000;while(Date.now()<end)Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,20);throw Error("crash barrier timeout");};syncBuiltinESMExports();`);
  for(const [i,after] of [false,true].entries()){
   const id=i?ID2:ID1,r=record(project,id,s.a),args=s.write(r),flag=join(s.root,"flag-"+i);
+  if(after){mkdirSync(s.dir(id),{recursive:true});for(let j=0;j<398;j++)mkdirSync(join(s.dir(id),".stage-"+j.toString(36)));}
   const c=spawn(process.execPath,["--import",pathToFileURL(hook).href,cli,...args],{env:{...process.env,CRASH_FLAG:flag,CRASH_AFTER:after?"yes":"no"},stdio:"ignore"});
   const stopped=new Promise((resolve,reject)=>{c.once("close",resolve);c.once("error",reject);});
   try{const end=Date.now()+20000;while(!existsSync(flag)){assert(Date.now()<end,"crash barrier missing");await pause(20);}
    const published=join(s.dir(id),"00000001.json");assert.equal(existsSync(published),after);if(after)assert.deepEqual(readFileSync(published),bytes(r));c.kill("SIGKILL");await stopped;
    assert.equal(ok(s.cmd("list")).discoveries.some(x=>x.id===id),after);
    const lock=join(s.library,"v1",hash(project),".publication-lock");assert(existsSync(lock));
-   if(after){assert.equal(s.put(r).revision_sha256,hash(bytes(r)));assert(existsSync(lock),"exact retry must not steal interrupted lock");}
+   if(after){assert.equal(readdirSync(s.dir(id)).length,400);assert.equal(s.put(r).revision_sha256,hash(bytes(r)));assert(existsSync(lock),"exact retry must not steal interrupted lock");console.log("RDL AFTER-LINK CAPACITY BOUNDARY PASS");}
    else bad(run(s.write(r)),/Publication lock busy/);
    // The only writer is demonstrably stopped; explicitly remove the known empty lock.
    rmdirSync(lock);assert.equal(s.put(r).revision_sha256,hash(bytes(r)));assert.deepEqual(readFileSync(published),bytes(r));
@@ -236,8 +237,8 @@ test("G3/G6: common framed byte boundary and physical staging admission",t=>{
  assert.doesNotThrow(()=>checkCapacity({...current,bytes:SCAN_BYTES-charge,count:9999},r,raw));
  assert.throws(()=>checkCapacity({...current,bytes:SCAN_BYTES-charge+1},r,raw),/Inventory byte budget/);
  assert.throws(()=>checkCapacity({...current,count:10000},r,raw),/Inventory revision budget/);
- // A killed write can leave a stage; reserve its physical scan slot before creating it.
- for(let i=0;i<399;i++)mkdirSync(join(s.dir(ID1),".stage-"+i.toString(36)));
+ // Reserve two physical slots: staging plus the linked revision. At 399 entries reject.
+ for(let i=0;i<398;i++)mkdirSync(join(s.dir(ID1),".stage-"+i.toString(36)));
  const next=review(r,hash(raw),s.a,"supported");bad(run(s.write(next)),/Directory scan budget/);
  assert.equal(ok(s.cmd("list")).pagination.total,1);assert.equal(s.put(r).revision_sha256,hash(raw));
 });
