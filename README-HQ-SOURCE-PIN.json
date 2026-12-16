@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "target": {
+    "repository": "vixttha/Veraphify",
+    "branch": "readme-hq",
+    "purpose": "internal README authoring workspace"
+  },
+  "readme_hq": {
+    "repository": "vixttha/README-HQ",
+    "version": "v0.0.7.9",
+    "source_commit": "99301fbb685c8a933f9b52b7c28c6bb40d26c587",
+    "distribution_manifest_blob": "e2599d0d214be92664f418388b379401486bd1fb",
+    "status": "unpublished_development_candidate",
+    "package_installed": false,
+    "package_redistributed": false,
+    "usage": "pinned source-only authoring reference; not an official release installation"
+  },
+  "technique_library": {
+    "repository": "vixttha/README-HQ",
+    "branch": "README-Technique-Library",
+    "version": "v0.1.11",
+    "branch_commit": "792c4647fe7746206acf68627e82adaff1af7013",
+    "version_manifest_blob": "137f386345afd55aa8b75f4a47f1f07c1e312118",
+    "catalog_index_blob": "d2b763905cd48a8a530a72225038b0a65b73e31e",
+    "counts": {
+      "techniques": 1000,
+      "active_techniques": 997,
+      "retired_techniques": 3,
+      "combinations": 107,
+      "presets": 31
+    },
+    "existing_portfolio_intelligence_unique_techniques": 107
+  },
+  "veraphify": {
+    "current_version": "v0.0.9.6",
+    "main_commit": "2ec33af2ed07168793f8ccd3f341596ae9260d54",
+    "next_version": "v0.0.9.7",
+    "next_version_status": "planning_only"
+  },
+  "policy": {
+    "no_adopter_installations": true,
+    "adopter_agent_owns_install_and_upgrade": true,
+    "private_data_on_public_runners": false,
+    "technique_library_is_optional": true
+  }
+}

@@ -1,33 +1,61 @@
-# Project name
+# Veraphify README — v0.0.9.7 authoring template
 
-<!-- Replace each instruction with confirmed project information. Remove unused sections. -->
+<!-- Planning template. Do not present planned capabilities as implemented. -->
 
-<!-- In one sentence, name what the project helps the reader do and what it produces. -->
+# Veraphify
 
-**Status** · <!-- State the release or preview status and link to its source. -->
+<!-- One sentence: what Veraphify helps a human or coding agent do. -->
 
-<!-- Link to the first action and one deeper documentation route if needed. -->
+**Status:** <!-- Exact version, candidate/release state, and pinned source commit. -->
+
+<!-- Primary action: a first useful task with a recognizable success result. -->
+<!-- Secondary action: a deeper guide or exact verification record. -->
 
 ## Quickstart
 
-<!-- List the exact prerequisites, checkout or install command, and first task. Use a fenced block with an explicit shell. Keep copyable commands together and place the expected output below them. Label the tested ref and platform when they affect the instructions. -->
+<!-- Exact prerequisites, clone/checkout instructions, working directory and command. -->
+<!-- State the tested OS/runtime and exact candidate SHA. -->
+<!-- Include the expected output and how to recognize failure. -->
 
-## What you can do
+## What Veraphify does
 
-<!-- Describe two to four supported tasks. Give a small example or an output when it clarifies the result. Link to the longer walkthrough or reference. -->
+<!-- Describe only implemented capabilities at the exact source revision. -->
+<!-- Separate finalized version archives, development snapshots, comparison, -->
+<!-- relationship discoveries, navigation and evidence verification. -->
 
-## Verification
+## First useful workflow
 
-<!-- Link to exact evidence for compatibility, release, or test claims. For GitHub Actions receipts, capture the commit SHA, workflow, run attempt, platform, and artifact ID and digest when applicable. -->
+<!-- Give one complete, copyable human/agent journey. -->
+<!-- Prefer a clean-checkout walkthrough and an exact expected result. -->
+<!-- Do not require an AI provider, paid service or external orchestration tool. -->
 
-## Development and support
+## Adoption and portability
 
-<!-- Link to repository instructions, source, contribution or issue routes, and the applicable license or attribution. Use descriptive relative links for files present on this ref. -->
+<!-- Include only .9.7 capabilities that are actually implemented and verified. -->
+<!-- Explain exact-source selection, package/profile identity, preflight, clean checkout, -->
+<!-- local/public execution boundaries, evidence retention and project-local ownership. -->
+<!-- State that the adopter's own agent performs installation and upgrades. -->
 
-<!--
-Draft review
-- Record the target ref and commit alongside the README draft.
-- Run the first-use commands from a clean checkout. Check the output and any files the example promises.
-- Open the rendered GitHub page at desktop and narrow widths. Check the heading outline, links, image alternatives, and light and dark appearance where relevant.
-- Keep draft, accepted archive, and published homepage evidence tied to their own revisions.
--->
+## Verification and evidence
+
+<!-- Link to exact source commit, workflow run and attempt, platform, artifact ID and digest. -->
+<!-- Distinguish producer execution from independent replay. -->
+<!-- State what the evidence does not establish. -->
+
+## Human and agent navigation
+
+<!-- Link to the agent entry point, architecture, CLI reference, tutorials, schemas and recovery. -->
+<!-- Keep the first page short; put deep detail in maintained guides. -->
+
+## Privacy, support and reuse
+
+<!-- Explain local/private handling, public-runner boundaries, issue reporting and applicable terms. -->
+<!-- Never imply private project data is safe to publish in public CI. -->
+
+## Development
+
+<!-- Link to contribution guidance, open issues and the next planned work. -->
+<!-- Distinguish current implementation from roadmap. -->
+
+<!-- Final review: clean checkout; real first-use run; links; headings; images/alt text; -->
+<!-- desktop and narrow viewport; dark/light appearance; license notices; owner approval. -->

@@ -1,24 +1,33 @@
-# README HQ for Veraphify
+# README HQ workspace for Veraphify
 
-This branch is the workspace for designing and validating Veraphify’s repository homepage.
+**Workspace purpose:** design, author, validate and preserve Veraphify's human- and agent-facing repository README. This branch is a documentation workspace, not Veraphify product runtime and not an adopter installation.
 
-- [Veraphify v0.0.9 README draft and public-run evidence](https://github.com/vixttha/Veraphify/pull/55)
-- [README template](TEMPLATE.md)
-- [Veraphify main-branch README plan and project facts](VERAPHIFY-MAIN-PLAN.md)
-- [README technique learning log](LEARNING.md)
+## Current pinned sources
 
-## Trial baseline
+- **README HQ:** latest identified source candidate `v0.0.7.9`, commit [`99301fbb685c8a933f9b52b7c28c6bb40d26c587`](https://github.com/vixttha/README-HQ/commit/99301fbb685c8a933f9b52b7c28c6bb40d26c587). Its distribution README explicitly says this is an unpublished development candidate; this workspace uses the pinned authoring guidance as a source reference only. No README HQ distribution package is installed or redistributed here.
+- **Technique Library:** released `v0.1.11`, branch [`README-Technique-Library`](https://github.com/vixttha/README-HQ/tree/README-Technique-Library), exact branch commit [`792c4647fe7746206acf68627e82adaff1af7013`](https://github.com/vixttha/README-HQ/commit/792c4647fe7746206acf68627e82adaff1af7013). It contains 1,000 technique IDs, 107 combinations and 31 presets. The library is optional; its definitions remain in that external branch.
+- **Veraphify product baseline:** `v0.0.9.6` is integrated on main at [`2ec33af2ed07168793f8ccd3f341596ae9260d54`](https://github.com/vixttha/Veraphify/commit/2ec33af2ed07168793f8ccd3f341596ae9260d54), through [PR #95](https://github.com/vixttha/Veraphify/pull/95). No official GitHub release is currently published.
+- **Next target:** `v0.0.9.7 — Adoption & Portability`, planning only. Its README is an explicit deliverable of that version, not a claim that proposed .9.7 features already exist.
 
-Use README HQ `v0.0.6.67` from the [exact repair candidate](https://github.com/vixttha/README-HQ/commit/8d50caec2bc6fcb998994a1fd302294a029325f9). The upstream [draft PR #68](https://github.com/vixttha/README-HQ/pull/68) records the combined candidate. Its [public runner attempt 1](https://github.com/vixttha/README-HQ/actions/runs/44538439592/attempts/1) passed the Ubuntu reader check, Windows reader check, and Graphify job at that SHA.
+## Workspace files
 
-The [candidate audit](https://github.com/vixttha/README-HQ/tree/6d6dc0a4a744f5700078fa936ce635c4bd45ed91) adds an audit script and workflow to that baseline. The [next repair plan](https://github.com/vixttha/README-HQ/blob/ac07987cfe11d6592b8def2ff16b72a6b2c0a203/plans/v0.0.6.68-to-v0.0.6.77/README.md) and [subsequent repair plan](https://github.com/vixttha/README-HQ/blob/4457fc1e82f2cff0225536ff1c43e3e565fb46db/plans/v0.0.6.78-to-v0.0.6.128/README.md) describe planned work. The upstream pull request records remaining checkpoint acceptance and merge-queue verification.
+- [v0.0.9.7 README plan](VERAPHIFY-V0.0.9.7-README-PLAN.md) — current product facts, proposed reader journey, evidence rules and README acceptance requirements.
+- [README authoring template](TEMPLATE.md) — current structure and review checklist.
+- [Technique learning log](LEARNING.md) — historical .9.0 trial plus current v0.1.11 research.
+- [README HQ source pin](README-HQ-SOURCE-PIN.json) — exact source and distribution-status record.
+- [Historical v0.0.9 README plan](VERAPHIFY-MAIN-PLAN.md) — retained unchanged as the original trial record.
 
-The template here is an original adaptation of the [pinned README guide](https://github.com/vixttha/README-HQ/blob/8d50caec2bc6fcb998994a1fd302294a029325f9/README-GUIDE.md). The [audit workflow](https://github.com/vixttha/README-HQ/blob/8d50caec2bc6fcb998994a1fd302294a029325f9/audits/README.md), [technique library](https://github.com/vixttha/README-HQ/blob/8d50caec2bc6fcb998994a1fd302294a029325f9/techniques/README.md), and [validator](https://github.com/vixttha/README-HQ/blob/8d50caec2bc6fcb998994a1fd302294a029325f9/tools/check_readme_hq.py) are available from the same upstream revision. Follow the upstream [reuse terms](https://github.com/vixttha/README-HQ/blob/8d50caec2bc6fcb998994a1fd302294a029325f9/REUSE.md) if distributing upstream material.
+## Operating boundaries
 
-## Use this workspace
+1. Keep this workspace independent from Veraphify product source and the internal Provenistem catalog.
+2. Use relative links for files shipped together on the same branch; pin claims about other revisions to exact commits.
+3. Bind verification claims to the exact commit, workflow run and attempt; preserve artifact ID and digest when applicable.
+4. Clearly separate implemented behavior, proposed .9.7 work, unverified claims and release membership.
+5. Use only the minimum relevant techniques for the reader task. A 100+ technique portfolio is a research/selection aid, not a requirement to put 100 techniques into one README.
+6. The agent maintaining Veraphify does not install or upgrade Veraphify in adopter repositories. Each adopter's own agent owns its installation, upgrade and local records.
+7. Use public GitHub-hosted runners only for public evidence. Never publish private adopter data, source or credentials to public runners.
+8. Preserve the six engineering laws: independence, composability, portability, persistence, verification and owner authority.
 
-1. Record the product ref and full commit SHA. Read the product files, entry point, and workflows at that revision.
-2. Use the template to draft a homepage in a review branch containing the product files. Use the plan for the first reader task and supporting evidence.
-3. Record observations from the trial in the learning log and reuse the upstream technique IDs.
-4. Validate the draft against the selected product checkout. Use the pinned README HQ audit as one check and record the observed result of running the actual first-use commands on public GitHub-hosted runners.
-5. After homepage approval, check the published GitHub view and record its commit and supporting runs.
+## Current status
+
+The .9.7 README is not ready for publication until the exact .9.7 candidate exists, its first-use workflow is tested from a clean checkout, all links and evidence are verified, and the owner approves the final page. Do not merge this workspace into product main wholesale.

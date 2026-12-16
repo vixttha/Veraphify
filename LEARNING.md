@@ -1,8 +1,18 @@
 # README technique learning log
 
+## Current research baseline — 2026-12-16
+
+The earlier `v0.0.9` homepage trial below is retained as historical evidence. The current authoring source is README HQ `v0.0.7.9` at [commit `99301fbb685c8a933f9b52b7c28c6bb40d26c587`](https://github.com/vixttha/README-HQ/commit/99301fbb685c8a933f9b52b7c28c6bb40d26c587). It is an unpublished development candidate: this workspace uses its pinned guidance only and does not install or redistribute its candidate package.
+
+The current external Technique Library is released `v0.1.11` at [branch commit `792c4647fe7746206acf68627e82adaff1af7013`](https://github.com/vixttha/README-HQ/commit/792c4647fe7746206acf68627e82adaff1af7013), with 1,000 technique IDs, 107 combinations and 31 presets. The existing `preset-portfolio-intelligence` resolves five mega-reader combinations to 107 unique active technique IDs. No single combination record currently exceeds 100 techniques; the largest flat combination has 57 steps. Therefore 100+ technique compositions are best represented as preset-level portfolios, not mislabeled as existing single-combination records. The library's v0.1.11 scope is a quality/reliability release with no new technique, combination or preset IDs; no canonical records are added by this README workspace.
+
+For the .9.7 README, use a small, relevant selection from existing adoption, continuity and evidence combinations. Do not dump the full 107-technique preset into the README. Full combination definitions remain in the external Technique Library; this workspace stores only source pins, selection rationale and observed outcomes.
+
+## Historical v0.0.9 homepage trial
+
 This log records approaches selected for Veraphify’s `v0.0.9` homepage trial. README HQ `v0.0.6.67` provides a shared [technique registry](https://github.com/vixttha/README-HQ/blob/8d50caec2bc6fcb998994a1fd302294a029325f9/techniques/registry.json) and a [learning intake](https://github.com/vixttha/README-HQ/blob/8d50caec2bc6fcb998994a1fd302294a029325f9/learning/README.md) for evidence tied to exact public Git sources. The observations here inform the local plan. A reproducible public trial can supply the measured outcomes for a later intake receipt.
 
-## Techniques that work together
+## Techniques that worked together in the historical trial
 
 | Reader task | Combine these techniques | Application to Veraphify | Evidence to collect |
 | --- | --- | --- | --- |
