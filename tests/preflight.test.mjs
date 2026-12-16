@@ -207,6 +207,11 @@ test("unsafe paths, missing blobs and mismatched manifest source fail closed", t
     checkout: fixture.checkout, source: fixture.source, manifest: fixture.manifestPath,
   }), /Invalid Graphify source path: \.\.\/outside\.py/);
 
+  writeFileSync(fixture.manifestPath, JSON.stringify({ ...manifest, source_files: [...manifest.source_files, "src/a:b.py"] }));
+  assert.throws(() => preflightSourceInventory({
+    checkout: fixture.checkout, source: fixture.source, manifest: fixture.manifestPath,
+  }), /Invalid Graphify source path: src\/a:b\.py/);
+
   writeFileSync(fixture.manifestPath, JSON.stringify({ ...manifest, source_files: [...manifest.source_files, "src/missing.py"] }));
   assert.throws(() => preflightSourceInventory({
     checkout: fixture.checkout, source: fixture.source, manifest: fixture.manifestPath,
