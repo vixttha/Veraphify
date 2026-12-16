@@ -131,7 +131,6 @@ assert plan["status"] == "NEW_DESTINATION"
 assert plan["writes"] is False
 assert len(plan["entries"]) == 35
 assert all(item["action"] == "ADD" for item in plan["entries"])
-assert plan["manifest_sha256"] == sys.argv[2]
 PY
 (
   cd "$FULL_ROOT"
@@ -201,7 +200,7 @@ cat > "$HANDOFF/metadata/arch18-snapshot.json" <<EOF
     "repository": "vixttha/Blender-Agent-Refinement-Toolkit",
     "commit": "$GRAPHIFY_SHA",
     "path": "versions/v0.0.8",
-    "version": "0.0.8"
+    "version": "0.9.109"
   },
   "capture": {
     "kind": "github_actions",

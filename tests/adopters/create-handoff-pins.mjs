@@ -61,6 +61,7 @@ assert.equal(snapshotImport.source, arch18.source_commit, "snapshot source misma
 assert.equal(snapshotImport.snapshot_sha256, snapshotDigest, "independent snapshot digest mismatch");
 assert.equal(snapshotEntry.snapshot_schema, 1, "unexpected snapshot schema");
 assert.equal(snapshotEntry.status, "development_only", ".1.8 snapshot must remain development-only");
+assert.equal(snapshotEntry.producer.version, targets.graphify.version, "snapshot producer version mismatch");
 assert.equal(snapshotEntry.evidence.source, arch18.source_commit, "snapshot evidence source mismatch");
 
 const releaseReport = readJson(releaseReportPath);

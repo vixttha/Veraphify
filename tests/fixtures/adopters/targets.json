@@ -4,7 +4,8 @@
     "repository": "vixttha/Blender-Agent-Refinement-Toolkit",
     "commit": "6af3c2025be3f51e02dca4e4502088c526aae6d1",
     "path": "versions/v0.0.8",
-    "version": "0.0.8"
+    "version": "0.9.109",
+    "archive_path_version": "v0.0.8"
   },
   "provenistem": {
     "repository": "vixttha/Provenistem",
