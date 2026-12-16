@@ -29,6 +29,10 @@ def main() -> int:
     checkout = Path(args.checkout).resolve()
     record = json.loads(Path(args.record).read_text(encoding="utf-8"))
     require(git(checkout, "rev-parse", "HEAD") == record["observation_commit"], "observation commit mismatch")
+    require(record.get("live_inventory") == "unverified", "saved observation must not be presented as live inventory")
+    require(record.get("installed_source_revision") == "bb83501c4519a69084a02c4f88edb57e5949c197", "installed .1.7 source revision mismatch")
+    require(record.get("counts", {}).get("unresolved") == 31, "unresolved workspace membership count mismatch")
+    require(record.get("pending_operations") == 0, "saved observation has pending operations")
 
     blob_pins = {
         "manifest.json": "manifest_blob_sha1",

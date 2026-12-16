@@ -349,22 +349,59 @@ node "$CLI" brief --archive "$HANDOFF/archive" --project "$ARCH_REPO" --version 
   --change "Review saved workspace membership and unresolved branch observations" \
   > "$HANDOFF/reports/brief-arch-v0.0.1.7.json"
 
+node "$CLI" snapshot discover --archive "$HANDOFF/archive" --project "$ARCH_REPO" --version "$ARCH18_VERSION" \
+  --source "$ARCH18_SHA" --snapshot-sha256 "$ARCH18_SNAPSHOT_SHA" --query "product consolidation" \
+  > "$HANDOFF/reports/discover-arch-v0.0.1.8.json"
+node "$CLI" snapshot navigate --archive "$HANDOFF/archive" --project "$ARCH_REPO" --version "$ARCH18_VERSION" \
+  --source "$ARCH18_SHA" --snapshot-sha256 "$ARCH18_SNAPSHOT_SHA" --feature feature:product-consolidation \
+  > "$HANDOFF/reports/navigate-arch-v0.0.1.8.json"
+
 "$PY" - "$HANDOFF/reports/lookup-provenistem.json" "$HANDOFF/reports/discover-provenistem.json" \
   "$HANDOFF/reports/navigate-provenistem.json" "$HANDOFF/reports/brief-provenistem.json" \
   "$HANDOFF/reports/lookup-arch-v0.0.1.7.json" "$HANDOFF/reports/discover-arch-v0.0.1.7.json" \
-  "$HANDOFF/reports/navigate-arch-v0.0.1.7.json" "$HANDOFF/reports/brief-arch-v0.0.1.7.json" <<'PY'
-import json, sys
-results = [json.load(open(p, encoding="utf-8")) for p in sys.argv[1:]]
+  "$HANDOFF/reports/navigate-arch-v0.0.1.7.json" "$HANDOFF/reports/brief-arch-v0.0.1.7.json" \
+  "$HANDOFF/reports/discover-arch-v0.0.1.8.json" "$HANDOFF/reports/navigate-arch-v0.0.1.8.json" \
+  "$WORK/provenistem" "$PROV_SHA" "$WORK/arch17" "$ARCH17_SHA" "$WORK/arch18" "$ARCH18_SHA" \
+  "$ROOT/tests/fixtures/adopters/provenistem-v0.0.2.32.json" \
+  "$ROOT/tests/fixtures/adopters/arch-v0.0.1.7.json" \
+  "$ROOT/tests/fixtures/adopters/arch-v0.0.1.8.json" <<'PY'
+import json, subprocess, sys
+(results_paths, args) = (sys.argv[1:11], sys.argv[11:])
+results = [json.load(open(p, encoding="utf-8")) for p in results_paths]
+prov_checkout, prov_sha, arch17_checkout, arch17_sha, arch18_checkout, arch18_sha, prov_manifest_path, arch17_manifest_path, arch18_manifest_path = args
+
+def exact_implementation_citations(citations, checkout, source, manifest_path, feature_id):
+    manifest = json.load(open(manifest_path, encoding="utf-8"))
+    feature = next(item for item in manifest["features"] if item["id"] == feature_id)
+    expected = {item["path"]: item["anchor"] for item in feature["implemented_in"]}
+    observed = {}
+    for citation in citations:
+        path = citation["path"]
+        if path not in expected:
+            continue
+        blob = subprocess.check_output(["git", "-C", checkout, "show", f"{source}:{path}"])
+        lines = blob.decode("utf-8").splitlines()
+        line_number = citation["line"]
+        assert isinstance(line_number, int) and 1 <= line_number <= len(lines), f"invalid source line: {path}:{line_number}"
+        assert expected[path] in lines[line_number - 1], f"citation does not point to the pinned implementation anchor: {path}:{line_number}"
+        observed[path] = line_number
+    assert set(observed) == set(expected), f"missing exact implementation citations: {set(expected) - set(observed)}"
+
 assert results[0]["citations"], "Provenistem lookup returned no citations"
-assert any("packages/provenistem/tools/adopter.py" in item["path"] for item in results[0]["citations"])
-assert results[1]["features"], "Provenistem discover returned no features"
+exact_implementation_citations(results[0]["citations"], prov_checkout, prov_sha, prov_manifest_path, "portable-adoption")
+assert any(item["id"] == "feature:portable-adoption" for item in results[1]["features"]), "Provenistem discover omitted portable adoption"
 assert results[2]["relationships"], "Provenistem navigate returned no relationships"
 assert results[3]["inspection_targets"], "Provenistem brief returned no targets"
-assert results[4]["citations"], "A.R.C.H lookup returned no citations"
-assert any("distribution/tools/arch_core.py" in item["path"] for item in results[4]["citations"])
-assert results[5]["features"], "A.R.C.H discover returned no features"
-assert results[6]["relationships"], "A.R.C.H navigate returned no relationships"
-assert results[7]["inspection_targets"], "A.R.C.H brief returned no targets"
+
+assert results[4]["citations"], "A.R.C.H .1.7 lookup returned no citations"
+exact_implementation_citations(results[4]["citations"], arch17_checkout, arch17_sha, arch17_manifest_path, "workspace-observation")
+assert any(item["id"] == "feature:workspace-observation" for item in results[5]["features"]), "A.R.C.H .1.7 discover omitted workspace observation"
+assert results[6]["relationships"], "A.R.C.H .1.7 navigate returned no relationships"
+assert results[7]["inspection_targets"], "A.R.C.H .1.7 brief returned no targets"
+
+assert any(item["id"] == "feature:product-consolidation" for item in results[8]["features"]), "A.R.C.H .1.8 snapshot discovery omitted product consolidation"
+implemented = [item["citation"] for item in results[9]["relationships"] if item["relation"] == "implemented_in"]
+exact_implementation_citations(implemented, arch18_checkout, arch18_sha, arch18_manifest_path, "product-consolidation")
 PY
 
 for checkout in "$WORK/provenistem" "$WORK/arch17" "$WORK/arch18" "$WORK/arch-workspace"; do
@@ -375,7 +412,7 @@ test ! -e "$WORK/provenistem-empty-target"
 cat > "$HANDOFF/README.md" <<EOF
 # Veraphify v0.0.9.7 — Real Adopter Handoff
 
-This packet contains original Veraphify archive JSON bytes under archive/, separate expected digests in pins.json, Graphify graph/receipt outputs under evidence/, and reproducibility reports under reports/.
+This packet contains original Veraphify archive JSON bytes under archive/, separate expected digests in pins.json, the verified Provenistem Full ZIP and release records under source-assets/, Graphify graph/receipt outputs under evidence/, and reproducibility reports under reports/.
 
 ## Identity boundaries
 
