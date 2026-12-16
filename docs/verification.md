@@ -1,6 +1,6 @@
 # Veraphify v0.0.9.7 — verification and evidence
 
-**Candidate status:** implementation in progress; G3 first-run sub-gate passed, but complete .9.7 qualification is not yet claimed.  
+**Candidate status:** G1–G4 passed; G5–G8 remain in progress. Complete .9.7 qualification is not yet claimed.  
 **Tracking:** [Issue #96](https://github.com/vixttha/Veraphify/issues/96).  
 **Baseline:** exact .9.6 main commit `2ec33af2ed07168793f8ccd3f341596ae9260d54`.
 
@@ -27,6 +27,24 @@ Public run [49916863203, attempt 1](https://github.com/vixttha/Veraphify/actions
 The first-run clean-clone step passed in both the Ubuntu and Windows jobs. Ubuntu executed the documented Bash clone/fetch/detach/version/help route; Windows executed the documented PowerShell route. Both checked the exact candidate SHA, Node.js 24, CLI version `v0.0.9.7` and `tests/first-run.test.mjs`. The test checked command help, required documentation files, local Markdown links, the single Veraphify installation route and truthful pending status for transfer qualification.
 
 The complete G3 evidence record is [g3-first-run.md](evidence/v0.0.9.7/g3-first-run.md). This is a gate-specific pass, not a claim that preflight, adopter qualification, portable replay or the full .9.7 candidate has passed.
+
+## G4 — Source inventory preflight (passed)
+
+Implementation candidate: `70190be4459ef98a25c9e1fe3b62afdb2950f154`.
+
+Final G4 public run [49921866309, attempt 1](https://github.com/vixttha/Veraphify/actions/runs/49921866309) completed successfully:
+
+- Graph build, consumers and Bash workflow — job `153862341695`.
+- PowerShell receipt verifier on Windows — job `153865083711`.
+- Independent version archive replay on Ubuntu — job `153865084035`.
+
+The preflight regression suite passed on Ubuntu 24.04 and Windows. It demonstrates the exact 8 MiB boundary, one-byte-over rejection with the exact total and first offending path, shared inventory-byte parity with import, read-only behavior, fail-closed path/blob/mode handling, and pinned Graphify producer compatibility. The latter includes the producer's nonempty UTF-8 source requirement and 1,000,000-byte per-file ceiling. A colon-containing path is rejected before Graphify generation.
+
+The importer's historical source-limit error wording remains unchanged for compatibility; the new preflight error adds the exact total and offending path. The initial boundary-test fixture was corrected after it was found to be one byte over its intended value; the production limit was not weakened.
+
+Follow-up public run [49923131178, attempt 1](https://github.com/vixttha/Veraphify/actions/runs/49923131178), candidate `88d9206ea98ba862163104716a0770c5143ee7c5`, also completed with all three jobs successful. It revalidated the candidate-only workflow gates and clean first-run checkout using the triggering repository and exact candidate SHA.
+
+The full G4 record is [g4-preflight.md](evidence/v0.0.9.7/g4-preflight.md). G4 does not imply that either real adopter, portable handoff, offline replay or the full .9.7 candidate has passed.
 
 ## Candidate evidence required
 

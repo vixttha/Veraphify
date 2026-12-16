@@ -35,6 +35,7 @@ test("first-run guides are complete, internally linked and honest about candidat
     "docs/verification.md",
     "docs/evidence/v0.0.9.7/baseline-preservation.json",
     "docs/evidence/v0.0.9.7/g3-first-run.md",
+    "docs/evidence/v0.0.9.7/g4-preflight.md",
   ];
   for (const path of required) assert.ok(existsSync(resolve(root, path)), `missing first-run resource: ${path}`);
   const files = required.filter(path => path.endsWith(".md"));
