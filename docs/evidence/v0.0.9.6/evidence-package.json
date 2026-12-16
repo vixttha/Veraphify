@@ -10,10 +10,67 @@
     "vault_sha": "194567b700799a70183a1aec44192d058e44fade",
     "bart_candidate_sha": "d227b202c7cce1b86a1ee06596d709f3dfee1039",
     "bart_workflow_sha": "2680e03a3d1a7216666554c5baca43b2ec93b944",
-    "bart_archive_sha": "6af3c2025be3f51e02dca4e4502088c526aae6d1",
-    "product_archive_entry_sha256": [
-      "d9532e25352d069e117c85ba14848678ce386fe2b179234e169f1bbed637c049",
-      "a56dcb02301f1898156176474794f96cdb200d05cf5dfc5a64cc15294b2225c3"
+    "bart_producer": {
+      "repository": "vixttha/Blender-Agent-Refinement-Toolkit",
+      "commit": "6af3c2025be3f51e02dca4e4502088c526aae6d1",
+      "path": "versions/v0.0.8",
+      "version": "0.9.109"
+    },
+    "discovery_fixture": {
+      "project": "example/rdl-fixture",
+      "producer_commit": "6af3c2025be3f51e02dca4e4502088c526aae6d1",
+      "pins": [
+        {
+          "version": "v1.0.0",
+          "source_commit": "0cb3ec95edc23980a8b5741c2cc086c2b3656372",
+          "archive_object_key": "55ca981b2546acc7ba26eada78618016887a563933c3aadbb659cb38cf451c46",
+          "entry_sha256": "fc6d13706747fd60b2a6d1937a857f0268822ef12e38b6b06f978f987692a588",
+          "test_sha256": "99b4e916512af9db3c16f6c86f620060b7f9cfaaeb737b109123923c55f01e08",
+          "expected": "2",
+          "actual": "1",
+          "exit": 1
+        },
+        {
+          "version": "v1.1.0",
+          "source_commit": "bb897b1742c0feb0b297614b0ef900b02a15cfcd",
+          "archive_object_key": "dc08947bf05dc40ff53b7031f834049cb8f970746be4a24b5a615bf3b77dbaa5",
+          "entry_sha256": "70bde916edf480f6d5a91b9640af723aa247a8b602a37bf0daa12e4fba506c46",
+          "test_sha256": "99b4e916512af9db3c16f6c86f620060b7f9cfaaeb737b109123923c55f01e08",
+          "expected": "2",
+          "actual": "2",
+          "exit": 0
+        }
+      ]
+    },
+    "product_fixture": {
+      "project": "vixttha/veraphify",
+      "history": "24e1009801aaeb42c680f33370d45f863cf17451",
+      "pins": [
+        {
+          "version": "v0.0.9.4",
+          "source_commit": "b7f5c0d74fdf238a3c6d3cc4a2dcce51e568e9ad",
+          "archive_object_key": "d9532e25352d069e117c85ba14848678ce386fe2b179234e169f1bbed637c049",
+          "entry_sha256": "e9e7ae3e7b567285890f8e8ff7f768db8f61243b40e23cf2b484f37293aeb365"
+        },
+        {
+          "version": "v0.0.9.5",
+          "source_commit": "befb043e8b0859e76b6eeae20b1178c1900f6d6e",
+          "archive_object_key": "a56dcb02301f1898156176474794f96cdb200d05cf5dfc5a64cc15294b2225c3",
+          "entry_sha256": "7f29d396c31fd160d35602ca477ce3b018943f195524964a7966314b8a2a541a"
+        }
+      ]
+    },
+    "snapshot_pins": [
+      {
+        "source": "d8540c5b5dcbbf29bc98c92d1c904ab6d337f981",
+        "tree": "3de31b429665f14f66909d94fd320fe6e4d12d08",
+        "snapshot_sha256": "3c9397b84a17d565481b3e960b7e5e2c0fdcf997d3bb64435ef410697fa2eace"
+      },
+      {
+        "source": "5382a0af64391a80865c149bac906792cdd8e209",
+        "tree": "8fa3ec74cb3c538ecbcc014f318be02c12faccff",
+        "snapshot_sha256": "0e12eaa165a09fccd4f8bdb8972a57d28643805ff5279e1a2b5d4eeea3968591"
+      }
     ]
   },
   "workflows": [
@@ -131,7 +188,7 @@
   "notes": [
     "Original artifact ZIPs were SHA-256 checked and ZIP CRC tested before archival.",
     "The permanent archive retains canonical discovery revision histories, roots/trust manifests, snapshot revisions/comparison evidence, and controlled Graphify graph/receipt/observations/evidence/verdict.",
-    "Two large historical product archive payloads are not duplicated in the compact archive; their exact SHA-256 selectors and pinned source commits are recorded above, and the exact pinned workflow reconstructs them.",
-    "GitHub Actions artifact retention is seven days; this committed evidence package is the permanent retained copy."
+    "GitHub Actions artifact retention is seven days; this committed evidence package is the permanent retained copy.",
+    "Large historical product archive payloads are not duplicated; the exact source commits, archive object keys, and actual entry SHA-256 values for v0.0.9.4 and v0.0.9.5 are recorded above. The discovery fixture source commits and entry hashes, plus both snapshot source/tree/digest pins, are also recorded exactly."
   ]
 }
