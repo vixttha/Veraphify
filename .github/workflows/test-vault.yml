@@ -86,6 +86,16 @@ jobs:
       - name: Verify first-run documentation from a clean checkout
         shell: bash
         run: |
+          cd "$RUNNER_TEMP"
+          git clone --quiet https://github.com/vixttha/Veraphify.git
+          cd Veraphify
+          git fetch origin work/veraphify-v0.0.9.7
+          git checkout --quiet --detach origin/work/veraphify-v0.0.9.7
+          test "$(git rev-parse HEAD)" = "$VERAPHIFY_PRODUCT_SHA"
+          test "$(node veraphifiy.mjs --version)" = "$VERAPHIFY_EXPECTED_VERSION"
+          node --test tests/first-run.test.mjs
+        shell: bash
+        run: |
           clean="$RUNNER_TEMP/first-run"
           git init -q "$clean"
           git -C "$clean" fetch --no-tags --depth=1 "$VERAPHIFY_PRODUCT_ROOT" "$VERAPHIFY_PRODUCT_SHA"
@@ -284,6 +294,18 @@ jobs:
           test "$(node "$VERAPHIFY_PRODUCT_ROOT/veraphifiy.mjs" --version)" = "$VERAPHIFY_EXPECTED_VERSION"
           node "$VERAPHIFY_PRODUCT_ROOT/veraphifiy.mjs" --help
       - name: Verify first-run documentation from a clean checkout
+        shell: pwsh
+        run: |
+          Set-Location $env:RUNNER_TEMP
+          git clone https://github.com/vixttha/Veraphify.git
+          Set-Location .\Veraphify
+          git fetch origin work/veraphify-v0.0.9.7
+          git checkout --detach origin/work/veraphify-v0.0.9.7
+          $head = (git rev-parse HEAD).Trim()
+          if ($head -ne $env:VERAPHIFY_PRODUCT_SHA) { throw "Clean checkout SHA does not match the workflow candidate." }
+          $version = (node .\veraphifiy.mjs --version).Trim()
+          if ($version -ne $env:VERAPHIFY_EXPECTED_VERSION) { throw "CLI version does not match the workflow candidate." }
+          node --test .\tests\first-run.test.mjs
         shell: bash
         run: |
           clean="$RUNNER_TEMP/first-run"
