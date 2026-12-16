@@ -1,0 +1,340 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="\${VERAPHIFY_PRODUCT_ROOT:?VERAPHIFY_PRODUCT_ROOT is required}"
+CLI="$ROOT/veraphifiy.mjs"
+TARGETS="$ROOT/tests/fixtures/adopters/targets.json"
+KIT="$GITHUB_WORKSPACE/_archive/versions/v0.0.8"
+WORK="$RUNNER_TEMP/veraphify-real-adopters"
+HANDOFF="$RUNNER_TEMP/adopter-handoff"
+
+rm -rf "$WORK" "$HANDOFF"
+mkdir -p "$WORK" "$HANDOFF/archive" "$HANDOFF/reports" "$HANDOFF/evidence" "$HANDOFF/manifests" "$HANDOFF/metadata"
+trap 'rm -rf "$WORK"' EXIT
+
+PROV_REPO=$(jq -r '.provenistem.repository' "$TARGETS")
+PROV_VERSION=$(jq -r '.provenistem.version' "$TARGETS")
+PROV_SHA=$(jq -r '.provenistem.source_commit' "$TARGETS")
+PROV_TAG=$(jq -r '.provenistem.release_tag' "$TARGETS")
+PROV_FULL_URL=$(jq -r '.provenistem.full_asset.url' "$TARGETS")
+PROV_FULL_SHA=$(jq -r '.provenistem.full_asset.sha256' "$TARGETS")
+PROV_FULL_SIZE=$(jq -r '.provenistem.full_asset.size' "$TARGETS")
+PROV_SUMS_URL=$(jq -r '.provenistem.sha256sums_asset.url' "$TARGETS")
+PROV_SUMS_SHA=$(jq -r '.provenistem.sha256sums_asset.sha256' "$TARGETS")
+PROV_RECEIPT_URL=$(jq -r '.provenistem.preparation_receipt_asset.url' "$TARGETS")
+PROV_RECEIPT_SHA=$(jq -r '.provenistem.preparation_receipt_asset.sha256' "$TARGETS")
+PROV_MANIFEST_SHA=$(jq -r '.provenistem.distribution_manifest_sha256' "$TARGETS")
+ARCH_REPO=$(jq -r '.arch.repository' "$TARGETS")
+ARCH17_VERSION=$(jq -r '.arch.integrated.version' "$TARGETS")
+ARCH17_SHA=$(jq -r '.arch.integrated.source_commit' "$TARGETS")
+ARCH18_VERSION=$(jq -r '.arch.development.version' "$TARGETS")
+ARCH18_SHA=$(jq -r '.arch.development.source_commit' "$TARGETS")
+ARCH_WS_SHA=$(jq -r '.arch.workspace_observation.observation_commit' "$TARGETS")
+GRAPHIFY_SHA=$(jq -r '.graphify.commit' "$TARGETS")
+
+test "$(git -C "$ROOT" rev-parse HEAD)" = "$VERAPHIFY_PRODUCT_SHA"
+node_version=$(node "$CLI" --version)
+case "$node_version" in *"\${VERAPHIFY_EXPECTED_VERSION#v}"*) ;; *) echo "Unexpected Veraphify version: $node_version" >&2; exit 1 ;; esac
+test "$(git -C "$GITHUB_WORKSPACE/_archive" rev-parse HEAD)" = "$GRAPHIFY_SHA"
+test -f "$KIT/evidence_map.py"
+test -f "$KIT/requirements.txt"
+
+python3.12 -m venv "$WORK/venv"
+PY="$WORK/venv/bin/python"
+"$PY" -m pip install --disable-pip-version-check --require-hashes --no-deps --only-binary=:all: -r "$KIT/requirements.txt"
+"$PY" -m pip check
+
+clone_at_commit() {
+  local repository="$1"
+  local source_sha="$2"
+  local destination="$3"
+  local local_branch="$4"
+  git clone --quiet --no-checkout "https://github.com/$repository.git" "$destination"
+  if ! git -C "$destination" cat-file -e "$source_sha^{commit}" 2>/dev/null; then
+    git -C "$destination" fetch --quiet --no-tags origin "$source_sha"
+  fi
+  git -C "$destination" checkout --quiet -B "$local_branch" "$source_sha"
+  git -C "$destination" config user.name "Veraphify Adopter Qualification"
+  git -C "$destination" config user.email "veraphify-adopter@example.invalid"
+  test "$(git -C "$destination" rev-parse HEAD)" = "$source_sha"
+  test -z "$(git -C "$destination" status --porcelain)"
+}
+
+clone_at_commit "$PROV_REPO" "$PROV_SHA" "$WORK/provenistem" "release/v0.0.2.32"
+git -C "$WORK/provenistem" fetch --quiet --no-tags origin "refs/tags/$PROV_TAG:refs/tags/$PROV_TAG"
+test "$(git -C "$WORK/provenistem" rev-parse "refs/tags/$PROV_TAG^{commit}")" = "$PROV_SHA"
+
+clone_at_commit "$ARCH_REPO" "$ARCH17_SHA" "$WORK/arch17" "main"
+clone_at_commit "$ARCH_REPO" "$ARCH18_SHA" "$WORK/arch18" "development/v0.0.1.8"
+clone_at_commit "$ARCH_REPO" "$ARCH_WS_SHA" "$WORK/arch-workspace" "A.R.C.H"
+
+(
+  cd "$WORK/arch17"
+  "$PY" -B -m unittest discover -s tests -v
+) 2>&1 | tee "$HANDOFF/reports/arch-v0.0.1.7-tests.log"
+(
+  cd "$WORK/arch18"
+  "$PY" -B -m unittest discover -s tests -v
+) 2>&1 | tee "$HANDOFF/reports/arch-v0.0.1.8-tests.log"
+
+WORKSPACE_RECORD="$ROOT/docs/evidence/v0.0.9.7/adopters/arch-workspace-observation.json"
+cp "$WORKSPACE_RECORD" "$HANDOFF/reports/arch-workspace-observation.json"
+"$PY" "$ROOT/tests/adopters/verify_arch_workspace_observation.py" \
+  --checkout "$WORK/arch-workspace" \
+  --record "$WORKSPACE_RECORD" \
+  > "$HANDOFF/reports/arch-workspace-observation-verification.json"
+
+mkdir -p "$WORK/release-assets" "$WORK/provenistem-full"
+FULL_ZIP="$WORK/release-assets/provenistem-v0.0.2.32-full.zip"
+SHA256SUMS="$WORK/release-assets/SHA256SUMS"
+RECEIPT="$WORK/release-assets/PREPARATION-RECEIPT.json"
+curl --fail --location --silent --show-error --retry 2 "$PROV_FULL_URL" -o "$FULL_ZIP"
+curl --fail --location --silent --show-error --retry 2 "$PROV_SUMS_URL" -o "$SHA256SUMS"
+curl --fail --location --silent --show-error --retry 2 "$PROV_RECEIPT_URL" -o "$RECEIPT"
+printf '%s  %s\n' "$PROV_FULL_SHA" "$FULL_ZIP" | sha256sum --check --status
+printf '%s  %s\n' "$PROV_SUMS_SHA" "$SHA256SUMS" | sha256sum --check --status
+printf '%s  %s\n' "$PROV_RECEIPT_SHA" "$RECEIPT" | sha256sum --check --status
+test "$(wc -c < "$FULL_ZIP" | tr -d ' ')" = "$PROV_FULL_SIZE"
+
+"$PY" - "$SHA256SUMS" "$PROV_FULL_SHA" <<'PY'
+import os, sys
+path, full_sha = sys.argv[1:]
+entries = {}
+for raw in open(path, encoding="utf-8"):
+    parts = raw.strip().split(maxsplit=1)
+    if len(parts) != 2:
+        continue
+    entries[os.path.basename(parts[1].lstrip("*"))] = parts[0]
+assert entries.get("provenistem-v0.0.2.32-full.zip") == full_sha, "SHA256SUMS Full ZIP entry mismatch"
+PY
+
+unzip -q "$FULL_ZIP" -d "$WORK/provenistem-full"
+FULL_ROOT=$(find "$WORK/provenistem-full" -maxdepth 3 -type f -name DISTRIBUTION-MANIFEST.json -print -quit | xargs -r dirname)
+test -n "$FULL_ROOT"
+test -f "$FULL_ROOT/tools/adopter.py"
+test -f "$FULL_ROOT/tests/test_adopter_profiles.py"
+actual_manifest_sha=$(sha256sum "$FULL_ROOT/DISTRIBUTION-MANIFEST.json" | awk '{print $1}')
+test "$actual_manifest_sha" = "$PROV_MANIFEST_SHA"
+
+for relative in README.md DISTRIBUTION-MANIFEST.json PROVENISTEM-LICENSE.md PROVENISTEM-NOTICE.md docs/ADOPTION.md tools/adopter.py tests/test_adopter_profiles.py; do
+  cmp "$FULL_ROOT/$relative" "$WORK/provenistem/packages/provenistem/$relative"
+done
+
+"$PY" -B "$FULL_ROOT/tools/adopter.py" "$WORK/provenistem-empty-target" \
+  --source "$FULL_ROOT" --profile full --expect-manifest-sha256 "$PROV_MANIFEST_SHA" \
+  > "$HANDOFF/reports/provenistem-adoption-plan.json"
+test ! -e "$WORK/provenistem-empty-target"
+"$PY" - "$HANDOFF/reports/provenistem-adoption-plan.json" "$PROV_MANIFEST_SHA" <<'PY'
+import json, sys
+plan = json.load(open(sys.argv[1], encoding="utf-8"))
+assert plan["status"] == "NEW_DESTINATION"
+assert plan["writes"] is False
+assert len(plan["entries"]) == 35
+assert all(item["action"] == "ADD" for item in plan["entries"])
+assert plan["manifest_sha256"] == sys.argv[2]
+PY
+(
+  cd "$FULL_ROOT"
+  "$PY" -B -m unittest discover -s tests -v
+) 2>&1 | tee "$HANDOFF/reports/provenistem-full-package-tests.log"
+
+"$PY" - "$HANDOFF/reports/provenistem-release-verification.json" "$PROV_REPO" "$PROV_VERSION" "$PROV_SHA" "$PROV_FULL_SHA" "$PROV_SUMS_SHA" "$PROV_RECEIPT_SHA" "$PROV_MANIFEST_SHA" "$PROV_FULL_SIZE" <<'PY'
+import json, sys
+path, repository, version, source, full_sha, sums_sha, receipt_sha, manifest_sha, size = sys.argv[1:]
+data = {
+  "repository": repository,
+  "version": version,
+  "source_commit": source,
+  "release_tag": version,
+  "profile": "full",
+  "full_asset_sha256": full_sha,
+  "full_asset_bytes": int(size),
+  "sha256sums_asset_sha256": sums_sha,
+  "preparation_receipt_asset_sha256": receipt_sha,
+  "distribution_manifest_sha256": manifest_sha,
+  "manifest_file_count": 34,
+  "full_package_file_count": 35,
+  "adoption_plan": "NEW_DESTINATION",
+  "adoption_plan_writes": False,
+  "adoption_plan_entries": 35,
+  "package_tests": "passed"
+}
+open(path, "w", encoding="utf-8").write(json.dumps(data, indent=2, sort_keys=True) + "\n")
+PY
+
+cp "$ROOT/tests/fixtures/adopters/"*.json "$HANDOFF/manifests/"
+
+run_graphify() {
+  local name="$1"
+  local checkout="$2"
+  local source="$3"
+  local manifest="$4"
+  local evidence="$HANDOFF/evidence/$name"
+  test "$(git -C "$checkout" rev-parse HEAD)" = "$source"
+  test -z "$(git -C "$checkout" status --porcelain)"
+  mkdir -p "$evidence"
+  node "$CLI" preflight --checkout "$checkout" --source "$source" --manifest "$manifest" \
+    > "$HANDOFF/reports/preflight-$name.json"
+  (
+    cd "$checkout"
+    GRAPHIFY_QUERY_LOG_DISABLE=1 PYTHONHASHSEED=0 "$PY" "$KIT/evidence_map.py" "$manifest" "$evidence"
+  )
+  test -s "$evidence/graph.json"
+  test -s "$evidence/receipt.json"
+}
+
+run_graphify "provenistem" "$WORK/provenistem" "$PROV_SHA" "$ROOT/tests/fixtures/adopters/provenistem-v0.0.2.32.json"
+run_graphify "arch-v0.0.1.7" "$WORK/arch17" "$ARCH17_SHA" "$ROOT/tests/fixtures/adopters/arch-v0.0.1.7.json"
+run_graphify "arch-v0.0.1.8" "$WORK/arch18" "$ARCH18_SHA" "$ROOT/tests/fixtures/adopters/arch-v0.0.1.8.json"
+
+node "$CLI" import --archive "$HANDOFF/archive" --project "$PROV_REPO" --version "$PROV_VERSION" \
+  --source "$PROV_SHA" --checkout "$WORK/provenistem" --evidence "$HANDOFF/evidence/provenistem" \
+  > "$WORK/import-provenistem.json"
+node "$CLI" import --archive "$HANDOFF/archive" --project "$ARCH_REPO" --version "$ARCH17_VERSION" \
+  --source "$ARCH17_SHA" --checkout "$WORK/arch17" --evidence "$HANDOFF/evidence/arch-v0.0.1.7" \
+  > "$WORK/import-arch17.json"
+
+ARCH18_TREE=$(git -C "$WORK/arch18" rev-parse "$ARCH18_SHA^{tree}")
+cat > "$HANDOFF/metadata/arch18-snapshot.json" <<EOF
+{
+  "producer": {
+    "repository": "vixttha/Blender-Agent-Refinement-Toolkit",
+    "commit": "$GRAPHIFY_SHA",
+    "path": "versions/v0.0.8",
+    "version": "0.0.8"
+  },
+  "capture": {
+    "kind": "github_actions",
+    "repository": "vixttha/Veraphify",
+    "run_id": "$GITHUB_RUN_ID",
+    "attempt": "$GITHUB_RUN_ATTEMPT",
+    "artifact_id": null,
+    "workflow_sha": "$VERAPHIFY_PRODUCT_SHA",
+    "run_source": "$ARCH18_SHA"
+  },
+  "association": null
+}
+EOF
+node "$CLI" snapshot import --archive "$HANDOFF/archive" --project "$ARCH_REPO" --version "$ARCH18_VERSION" \
+  --source "$ARCH18_SHA" --checkout "$WORK/arch18" --evidence "$HANDOFF/evidence/arch-v0.0.1.8" \
+  --metadata "$HANDOFF/metadata/arch18-snapshot.json" --source-tree "$ARCH18_TREE" \
+  > "$WORK/snapshot-arch18.json"
+
+node "$ROOT/tests/adopters/create-handoff-pins.mjs" \
+  "$HANDOFF/archive" "$HANDOFF" \
+  "$WORK/import-provenistem.json" "$WORK/import-arch17.json" "$WORK/snapshot-arch18.json" \
+  "$HANDOFF/evidence/provenistem" "$HANDOFF/evidence/arch-v0.0.1.7" "$HANDOFF/evidence/arch-v0.0.1.8" \
+  "$HANDOFF/reports/provenistem-release-verification.json" \
+  "$HANDOFF/reports/arch-workspace-observation.json" "$TARGETS" \
+  > "$HANDOFF/reports/handoff-pin-generation.json"
+
+PROV_ARCHIVE_SHA=$(jq -r '.version_archives[] | select(.id=="provenistem") | .archive_sha256' "$HANDOFF/pins.json")
+ARCH17_ARCHIVE_SHA=$(jq -r '.version_archives[] | select(.id=="arch-v0.0.1.7") | .archive_sha256' "$HANDOFF/pins.json")
+ARCH18_SNAPSHOT_SHA=$(jq -r '.snapshots[] | select(.id=="arch-v0.0.1.8") | .snapshot_sha256' "$HANDOFF/pins.json")
+
+node "$CLI" verify --archive "$HANDOFF/archive" --project "$PROV_REPO" --version "$PROV_VERSION" \
+  --source "$PROV_SHA" --archive-sha256 "$PROV_ARCHIVE_SHA" \
+  > "$HANDOFF/reports/verify-provenistem.json"
+node "$CLI" verify --archive "$HANDOFF/archive" --project "$ARCH_REPO" --version "$ARCH17_VERSION" \
+  --source "$ARCH17_SHA" --archive-sha256 "$ARCH17_ARCHIVE_SHA" \
+  > "$HANDOFF/reports/verify-arch-v0.0.1.7.json"
+node "$CLI" snapshot verify --archive "$HANDOFF/archive" --project "$ARCH_REPO" --version "$ARCH18_VERSION" \
+  --source "$ARCH18_SHA" --snapshot-sha256 "$ARCH18_SNAPSHOT_SHA" \
+  > "$HANDOFF/reports/verify-arch-v0.0.1.8-snapshot.json"
+
+node "$CLI" compare --archive "$HANDOFF/archive" --project "$ARCH_REPO" \
+  --left-kind version --left-version "$ARCH17_VERSION" --left-source "$ARCH17_SHA" --left-sha256 "$ARCH17_ARCHIVE_SHA" \
+  --right-kind snapshot --right-version "$ARCH18_VERSION" --right-source "$ARCH18_SHA" --right-sha256 "$ARCH18_SNAPSHOT_SHA" \
+  --output json > "$HANDOFF/reports/compare-arch-v0.0.1.7-to-v0.0.1.8.json"
+
+"$PY" - "$HANDOFF/reports/verify-provenistem.json" "$HANDOFF/reports/verify-arch-v0.0.1.7.json" \
+  "$HANDOFF/reports/verify-arch-v0.0.1.8-snapshot.json" \
+  "$HANDOFF/reports/compare-arch-v0.0.1.7-to-v0.0.1.8.json" <<'PY'
+import json, sys
+prov, arch17, arch18, comparison = [json.load(open(p, encoding="utf-8")) for p in sys.argv[1:]]
+assert prov["verification"] == "source_and_archive_pinned"
+assert arch17["verification"] == "source_and_archive_pinned"
+assert arch18["verification"] == "source_and_snapshot_pinned"
+assert arch18["status"] == "development_only"
+assert arch18["provenance"] == "caller_supplied_capture_not_ci_attestation"
+assert comparison["scope"] == "selected_feature_evidence_not_repository_diff"
+assert comparison["counts"]["feature"]["added"] == 1
+assert comparison["counts"]["feature"]["removed"] == 0
+assert any(change["category"] == "feature" and change["change"] == "added"
+           and change["identity"] == "feature:product-consolidation"
+           for change in comparison["changes"])
+PY
+
+node "$CLI" lookup --archive "$HANDOFF/archive" --project "$PROV_REPO" --version "$PROV_VERSION" \
+  --source "$PROV_SHA" --archive-sha256 "$PROV_ARCHIVE_SHA" --feature feature:portable-adoption \
+  > "$HANDOFF/reports/lookup-provenistem.json"
+node "$CLI" discover --archive "$HANDOFF/archive" --project "$PROV_REPO" --version "$PROV_VERSION" \
+  --source "$PROV_SHA" --archive-sha256 "$PROV_ARCHIVE_SHA" --query "portable adoption" \
+  > "$HANDOFF/reports/discover-provenistem.json"
+node "$CLI" navigate --archive "$HANDOFF/archive" --project "$PROV_REPO" --version "$PROV_VERSION" \
+  --source "$PROV_SHA" --archive-sha256 "$PROV_ARCHIVE_SHA" --feature feature:portable-adoption \
+  > "$HANDOFF/reports/navigate-provenistem.json"
+node "$CLI" brief --archive "$HANDOFF/archive" --project "$PROV_REPO" --version "$PROV_VERSION" \
+  --source "$PROV_SHA" --archive-sha256 "$PROV_ARCHIVE_SHA" --feature feature:portable-adoption \
+  --change "Review the official portable distribution and its exact manifest" \
+  > "$HANDOFF/reports/brief-provenistem.json"
+
+node "$CLI" lookup --archive "$HANDOFF/archive" --project "$ARCH_REPO" --version "$ARCH17_VERSION" \
+  --source "$ARCH17_SHA" --archive-sha256 "$ARCH17_ARCHIVE_SHA" --feature feature:workspace-observation \
+  > "$HANDOFF/reports/lookup-arch-v0.0.1.7.json"
+node "$CLI" discover --archive "$HANDOFF/archive" --project "$ARCH_REPO" --version "$ARCH17_VERSION" \
+  --source "$ARCH17_SHA" --archive-sha256 "$ARCH17_ARCHIVE_SHA" --query "workspace observation membership" \
+  > "$HANDOFF/reports/discover-arch-v0.0.1.7.json"
+node "$CLI" navigate --archive "$HANDOFF/archive" --project "$ARCH_REPO" --version "$ARCH17_VERSION" \
+  --source "$ARCH17_SHA" --archive-sha256 "$ARCH17_ARCHIVE_SHA" --feature feature:workspace-observation \
+  > "$HANDOFF/reports/navigate-arch-v0.0.1.7.json"
+node "$CLI" brief --archive "$HANDOFF/archive" --project "$ARCH_REPO" --version "$ARCH17_VERSION" \
+  --source "$ARCH17_SHA" --archive-sha256 "$ARCH17_ARCHIVE_SHA" --feature feature:workspace-observation \
+  --change "Review saved workspace membership and unresolved branch observations" \
+  > "$HANDOFF/reports/brief-arch-v0.0.1.7.json"
+
+"$PY" - "$HANDOFF/reports/lookup-provenistem.json" "$HANDOFF/reports/discover-provenistem.json" \
+  "$HANDOFF/reports/navigate-provenistem.json" "$HANDOFF/reports/brief-provenistem.json" \
+  "$HANDOFF/reports/lookup-arch-v0.0.1.7.json" "$HANDOFF/reports/discover-arch-v0.0.1.7.json" \
+  "$HANDOFF/reports/navigate-arch-v0.0.1.7.json" "$HANDOFF/reports/brief-arch-v0.0.1.7.json" <<'PY'
+import json, sys
+results = [json.load(open(p, encoding="utf-8")) for p in sys.argv[1:]]
+assert results[0]["citations"], "Provenistem lookup returned no citations"
+assert any("packages/provenistem/tools/adopter.py" in item["path"] for item in results[0]["citations"])
+assert results[1]["features"], "Provenistem discover returned no features"
+assert results[2]["relationships"], "Provenistem navigate returned no relationships"
+assert results[3]["inspection_targets"], "Provenistem brief returned no targets"
+assert results[4]["citations"], "A.R.C.H lookup returned no citations"
+assert any("distribution/tools/arch_core.py" in item["path"] for item in results[4]["citations"])
+assert results[5]["features"], "A.R.C.H discover returned no features"
+assert results[6]["relationships"], "A.R.C.H navigate returned no relationships"
+assert results[7]["inspection_targets"], "A.R.C.H brief returned no targets"
+PY
+
+for checkout in "$WORK/provenistem" "$WORK/arch17" "$WORK/arch18" "$WORK/arch-workspace"; do
+  test -z "$(git -C "$checkout" status --porcelain)"
+done
+test ! -e "$WORK/provenistem-empty-target"
+
+cat > "$HANDOFF/README.md" <<EOF
+# Veraphify v0.0.9.7 — Real Adopter Handoff
+
+This packet contains original Veraphify archive JSON bytes under archive/, separate expected digests in pins.json, Graphify graph/receipt outputs under evidence/, and reproducibility reports under reports/.
+
+## Identity boundaries
+
+- Provenistem v0.0.2.32: exact source commit and official Full release distribution are independently pinned. The Full package profile is a Provenistem distribution choice, not a Veraphify installation profile.
+- A.R.C.H v0.0.1.7: exact integrated source baseline.
+- A.R.C.H v0.0.1.8: development-only snapshot; not integrated or released.
+- A.R.C.H workspace observation: a separate saved observation commit whose installed source revision is .1.7. Its 31 unresolved memberships remain unresolved. The record does not claim current live GitHub inventory.
+
+## Trust boundary
+
+pins.json is outside the archive entries. It is not a self-authenticating trust anchor if both files are transported together; a receiving operator must obtain expected digests from a separately trusted record or source. The archive JSON bytes are retained without rewriting.
+
+## Verification
+
+The receiving environment should independently hash each file named in pins.json, then run Veraphify verify or snapshot verify with the separately obtained expected digest. The .1.8 comparison is selected feature evidence, not a repository diff. Graph relationships and inspection briefs are navigation evidence, not proof of runtime behavior or authority to act.
+EOF
+
+echo "Real adopter walkthrough completed. Handoff: $HANDOFF"
