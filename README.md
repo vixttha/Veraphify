@@ -90,7 +90,7 @@ Before running Graphify, calculate the exact source inventory against the commit
 node veraphifiy.mjs preflight --checkout ./project --source FULL_SOURCE_COMMIT_SHA --manifest ./graphify-manifest.json
 ```
 
-Preflight is read-only. It counts the union of `source_files` and every feature-reference path once, reports each committed blob's mode, Git object ID, SHA-256 and byte size, and checks the combined inventory against **8 MiB (8,388,608 bytes)**. The manifest's `source_commit` must equal `--source`. Preflight does not modify the checkout or create an archive.
+Preflight is read-only. It counts the union of `source_files` and every feature-reference path once, reports each committed blob's mode, Git object ID, SHA-256 and byte size, and checks the combined inventory against **8 MiB (8,388,608 bytes)** and checks the pinned Graphify producer's per-file requirements: nonempty UTF-8 blobs no larger than **1,000,000 bytes each**. The manifest's `source_commit` must equal `--source`. Preflight does not modify the checkout or create an archive.
 
 Preflight checks inventory paths and bytes, not the complete Graphify schema or whether every anchor resolves. The pinned Graphify producer remains responsible for full manifest validation and graph generation. Graph, receipt and total archive-entry sizes cannot be known before generation; import checks their existing limits.
 

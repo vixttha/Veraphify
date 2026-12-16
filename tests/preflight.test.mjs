@@ -192,7 +192,7 @@ test("one byte over fails with exact total and first offending path", t => {
   assert.throws(() => buildEntry({
     archive: join(root, "archive"), project, version: "v1.0.0", source: fixture.source,
     checkout: fixture.checkout, evidence: fixture.evidence,
-  }), /Source inventory exceeds the 8388608-byte archive limit at src\/z-impl\.py; exact total 8388609 bytes/);
+  }), /Source inventory exceeds the 8388608-byte archive limit at src\/z-impl\.py\. Build a smaller map\./);
 });
 
 test("unsafe paths, missing blobs and mismatched manifest source fail closed", t => {
@@ -252,4 +252,49 @@ test("symbolic links and submodule entries are not accepted as source blobs", t 
   assert.throws(() => preflightSourceInventory({
     checkout, source, manifest: manifestPath,
   }), /Not an ordinary committed source file: src\/submodule/);
+});
+
+
+test("pinned Graphify per-file size, empty-blob and UTF-8 constraints are checked", t => {
+  const root = mkdtempSync(join(tmpdir(), "veraphify-preflight-producer-limits-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const checkout = join(root, "checkout");
+  mkdirSync(join(checkout, "src"), { recursive: true });
+  git(checkout, "init", "-q");
+  git(checkout, "config", "user.name", "Preflight Fixture");
+  git(checkout, "config", "user.email", "preflight@example.invalid");
+
+  const max = Buffer.alloc(1000000, 0x78);
+  Buffer.from("# max\n").copy(max);
+  const over = Buffer.alloc(1000001, 0x78);
+  Buffer.from("# over\n").copy(over);
+  writeFileSync(join(checkout, "src/max.py"), max);
+  writeFileSync(join(checkout, "src/over.py"), over);
+  writeFileSync(join(checkout, "src/empty.py"), Buffer.alloc(0));
+  writeFileSync(join(checkout, "src/binary.py"), Buffer.from([0xff, 0xfe]));
+  git(checkout, "add", "-A");
+  git(checkout, "-c", "commit.gpgsign=false", "commit", "-qm", "Graphify per-file constraints");
+  const source = git(checkout, "rev-parse", "HEAD");
+  const manifestPath = join(root, "graphify-manifest.json");
+  const manifest = { repository: project, source_commit: source, title: "Producer file limits", source_files: ["src/max.py"], features: [] };
+  writeFileSync(manifestPath, JSON.stringify(manifest));
+
+  const maximum = preflightSourceInventory({ checkout, source, manifest: manifestPath });
+  assert.equal(maximum.source_bytes, 1000000);
+  assert.equal(maximum.limits.graphify_source_file_bytes, 1000000);
+
+  manifest.source_files = ["src/over.py"];
+  writeFileSync(manifestPath, JSON.stringify(manifest));
+  assert.throws(() => preflightSourceInventory({ checkout, source, manifest: manifestPath }),
+    /pinned producer's 1000000-byte per-file limit at src\/over\.py; exact size 1000001 bytes/);
+
+  manifest.source_files = ["src/empty.py"];
+  writeFileSync(manifestPath, JSON.stringify(manifest));
+  assert.throws(() => preflightSourceInventory({ checkout, source, manifest: manifestPath }),
+    /Graphify source blob is empty: src\/empty\.py/);
+
+  manifest.source_files = ["src/binary.py"];
+  writeFileSync(manifestPath, JSON.stringify(manifest));
+  assert.throws(() => preflightSourceInventory({ checkout, source, manifest: manifestPath }),
+    /Graphify source blob is not valid UTF-8: src\/binary\.py/);
 });

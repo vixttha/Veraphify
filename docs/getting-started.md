@@ -77,7 +77,7 @@ node .\veraphifiy.mjs preflight --checkout .\project --source FULL_SOURCE_COMMIT
 node veraphifiy.mjs preflight --checkout ./project --source FULL_SOURCE_COMMIT_SHA --manifest ./graphify-manifest.json
 ```
 
-The manifest's `source_commit` must exactly match `--source`. Preflight resolves the union of `source_files` and every feature-reference path against the committed Git tree, counts each unique path once, and checks ordinary Git blob modes and exact blob sizes. It passes at exactly 8,388,608 bytes and rejects one byte over with the exact total and first path that crosses the limit.
+The manifest's `source_commit` must exactly match `--source`. Preflight resolves the union of `source_files` and every feature-reference path against the committed Git tree, counts each unique path once, and checks ordinary Git blob modes and exact blob sizes. It passes at exactly 8,388,608 bytes and rejects one byte over with the exact total and first path that crosses the limit. It also checks the pinned Graphify producer's per-file requirements: each source blob must be nonempty, valid UTF-8 and no larger than 1,000,000 bytes.
 
 Preflight is read-only. It does not edit the checkout, exclude files, generate Graphify evidence or create an archive. It checks inventory paths, not the full Graphify schema or anchor existence. Graphify validates the complete manifest; Veraphify import checks graph, receipt and total archive-entry limits after generation.
 

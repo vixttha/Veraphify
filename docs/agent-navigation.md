@@ -24,7 +24,7 @@ node veraphifiy.mjs preflight --checkout ./project --source FULL_SOURCE_COMMIT_S
 
 Preflight is a read-only operation and does not require an archive directory or version selector. It requires Node.js 24, Git, a local checkout, a full commit SHA and the Graphify input manifest. The manifest's `source_commit` must equal `--source`; the commit must exist in the selected checkout.
 
-The inventory is the union of manifest `source_files` and every `documented_in`, `changed_in`, `tested_by` and optional `implemented_in` reference path. Each unique path is counted once. Preflight resolves those paths against the committed Git tree, accepts only ordinary blob modes `100644` and `100755`, reads exact Git blob sizes and returns a machine-readable file list and byte total.
+The inventory is the union of manifest `source_files` and every `documented_in`, `changed_in`, `tested_by` and optional `implemented_in` reference path. Each unique path is counted once. Preflight resolves those paths against the committed Git tree, accepts only ordinary blob modes `100644` and `100755`, reads exact Git blob sizes and returns a machine-readable file list and byte total. It also checks the pinned producer's per-file constraints: nonempty UTF-8 blobs no larger than 1,000,000 bytes.
 
 The 8 MiB source limit is exactly 8,388,608 bytes. That exact total passes; one byte over fails with the exact total and first path that crosses the limit. No files are automatically excluded. The report labels repository identity as a manifest claim; it does not authenticate the checkout's remote URL.
 
