@@ -2,7 +2,7 @@ name: Veraphify public verification
 
 on:
   push:
-    branches: [main, work/veraphify-v0.0.9.6]
+    branches: [main, work/veraphify-v0.0.9.6, work/veraphify-v0.0.9.7]
   pull_request:
     branches: [main]
 
@@ -11,8 +11,8 @@ permissions:
 
 env:
   VERAPHIFY_VAULT_SHA: 194567b700799a70183a1aec44192d058e44fade
-  VERAPHIFY_PRODUCT_SHA: ${{ github.sha }}
-  VERAPHIFY_EXPECTED_VERSION: v0.0.9.6
+  VERAPHIFY_PRODUCT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  VERAPHIFY_EXPECTED_VERSION: ${{ (github.ref == 'refs/heads/work/veraphify-v0.0.9.7' || github.head_ref == 'work/veraphify-v0.0.9.7') && 'v0.0.9.7' || 'v0.0.9.6' }}
   VERAPHIFY_EXPECTED_FORMAT: '2'
   VERAPHIFY_PRODUCT_ROOT: ${{ github.workspace }}/product-under-test
 
@@ -83,6 +83,16 @@ jobs:
           done
           test "$(node "$VERAPHIFY_PRODUCT_ROOT/veraphifiy.mjs" --version)" = "$VERAPHIFY_EXPECTED_VERSION"
           node "$VERAPHIFY_PRODUCT_ROOT/veraphifiy.mjs" --help
+      - name: Verify first-run documentation from a clean checkout
+        shell: bash
+        run: |
+          clean="$RUNNER_TEMP/first-run"
+          git init -q "$clean"
+          git -C "$clean" fetch --no-tags --depth=1 "$VERAPHIFY_PRODUCT_ROOT" "$VERAPHIFY_PRODUCT_SHA"
+          git -C "$clean" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$clean" rev-parse HEAD)" = "$VERAPHIFY_PRODUCT_SHA"
+          test "$(node "$clean/veraphifiy.mjs" --version)" = "$VERAPHIFY_EXPECTED_VERSION"
+          node --test "$clean/tests/first-run.test.mjs"
       - name: Test product archive integrity and overlapping publication
         shell: bash
         run: node --test "$VERAPHIFY_PRODUCT_ROOT/tests/archive-integrity.test.mjs"
@@ -273,6 +283,16 @@ jobs:
           done
           test "$(node "$VERAPHIFY_PRODUCT_ROOT/veraphifiy.mjs" --version)" = "$VERAPHIFY_EXPECTED_VERSION"
           node "$VERAPHIFY_PRODUCT_ROOT/veraphifiy.mjs" --help
+      - name: Verify first-run documentation from a clean checkout
+        shell: bash
+        run: |
+          clean="$RUNNER_TEMP/first-run"
+          git init -q "$clean"
+          git -C "$clean" fetch --no-tags --depth=1 "$VERAPHIFY_PRODUCT_ROOT" "$VERAPHIFY_PRODUCT_SHA"
+          git -C "$clean" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$clean" rev-parse HEAD)" = "$VERAPHIFY_PRODUCT_SHA"
+          test "$(node "$clean/veraphifiy.mjs" --version)" = "$VERAPHIFY_EXPECTED_VERSION"
+          node --test "$clean/tests/first-run.test.mjs"
       - name: Test product archive integrity and overlapping publication
         shell: bash
         run: node --test "$VERAPHIFY_PRODUCT_ROOT/tests/archive-integrity.test.mjs"
