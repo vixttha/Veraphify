@@ -414,7 +414,7 @@ import json, sys
 targets = json.load(open(targets_path, encoding="utf-8"))
 branch = json.load(open(branch_path, encoding="utf-8"))
 report = {
-    "schema": "veraphify-reconstruction-boundaries/v1",
+    "schema": "veraphify-reconstruction-boundaries/v2",
     "run": {"repository": repository, "run_id": run_id, "attempt": attempt, "workflow_sha": workflow_sha, "product_sha": product_sha},
     "source_pins": {
         "provenistem": {"repository": targets["provenistem"]["repository"], "version": targets["provenistem"]["version"], "source_commit": targets["provenistem"]["source_commit"]},

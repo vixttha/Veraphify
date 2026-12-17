@@ -21,7 +21,7 @@ if ($PinsItem.PSIsContainer -or (($PinsItem.Attributes -band [IO.FileAttributes]
 $PinsHash = (Get-FileHash -LiteralPath $PinsPath -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($PinsHash -ne $ExpectedPinsSha256) { throw "Handoff pins do not match the independently supplied digest." }
 $Pins = Get-Content -LiteralPath $PinsPath -Raw | ConvertFrom-Json
-if ($Pins.schema -ne "veraphify-adopter-handoff/v2" -or $Pins.archive_root -ne "archive") {
+if ($Pins.schema -ne "veraphify-adopter-handoff/v3" -or $Pins.archive_root -ne "archive") {
   throw "Unsupported adopter handoff schema or archive root."
 }
 if ($Pins.run.repository -ne $env:GITHUB_REPOSITORY -or
@@ -272,7 +272,7 @@ if ($Targets.schema -ne "veraphify-adopter-targets/v2" -or
 $ReconstructionPath = Get-PinnedFile $Pins.reconstruction_boundaries.report_file '^reports/reconstruction-boundaries\.json$'
 $ReconstructionHash = Assert-FileHash $ReconstructionPath $Pins.reconstruction_boundaries.report_sha256 "reconstruction boundary report"
 $Reconstruction = Get-Content -LiteralPath $ReconstructionPath -Raw | ConvertFrom-Json
-if ($Reconstruction.schema -ne "veraphify-reconstruction-boundaries/v1" -or
+if ($Reconstruction.schema -ne "veraphify-reconstruction-boundaries/v2" -or
     $Reconstruction.run.repository -ne $Pins.run.repository -or
     $Reconstruction.run.run_id -ne $Pins.run.run_id -or
     $Reconstruction.run.attempt -ne $Pins.run.attempt -or

@@ -122,7 +122,7 @@ const archiveImmutabilityPath = join(handoffRoot, "reports/archive-immutability.
 const reconstructionBoundariesPath = join(handoffRoot, "reports/reconstruction-boundaries.json");
 const developmentBranchObservation = readJson(developmentBranchObservationPath);
 const reconstructionBoundaries = readJson(reconstructionBoundariesPath);
-assert.equal(reconstructionBoundaries.schema, "veraphify-reconstruction-boundaries/v1", "unsupported reconstruction boundary report");
+assert.equal(reconstructionBoundaries.schema, "veraphify-reconstruction-boundaries/v2", "unsupported reconstruction boundary report");
 assert.equal(reconstructionBoundaries.run.repository, process.env.GITHUB_REPOSITORY, "reconstruction report repository mismatch");
 assert.equal(reconstructionBoundaries.run.run_id, process.env.GITHUB_RUN_ID, "reconstruction report run ID mismatch");
 assert.equal(reconstructionBoundaries.run.attempt, process.env.GITHUB_RUN_ATTEMPT, "reconstruction report attempt mismatch");
@@ -150,7 +150,7 @@ const reconstructionBoundariesSha256 = hashFile(reconstructionBoundariesPath);
 assert.equal(targets.schema, "veraphify-adopter-targets/v2", "unsupported adopter target manifest");
 assert.equal(targets.arch.development.status, "unreleased_candidate", "A.R.C.H .1.8 target must remain unreleased");
 assert.equal(targets.arch.main_candidate.status, "unreleased_candidate", "A.R.C.H main candidate must remain unreleased");
-assert.equal(developmentBranchObservation.schema, "veraphify-arch-branch-observation/v2", "unsupported A.R.C.H branch observation schema");
+assert.equal(developmentBranchObservation.schema, "veraphify-arch-branch-observation/v3", "unsupported A.R.C.H branch observation schema");
 assert.equal(developmentBranchObservation.repository, targets.arch.repository, "A.R.C.H branch observation repository mismatch");
 assert.equal(developmentBranchObservation.integrated_source_branch, targets.arch.integrated.source_branch, "A.R.C.H .1.7 source branch mismatch");
 assert.equal(developmentBranchObservation.integrated_source_commit, targets.arch.integrated.source_commit, "A.R.C.H .1.7 source commit mismatch");
@@ -225,7 +225,7 @@ assert.equal(workspaceRecord.counts.unresolved, 31, "workspace unresolved count 
 assert.equal(workspaceRecord.pending_operations, 0, "workspace pending operation count mismatch");
 const workspaceRecordSha256 = hashFile(workspaceRecordPath);
 const pins = {
-  schema: "veraphify-adopter-handoff/v2",
+  schema: "veraphify-adopter-handoff/v3",
   archive_root: "archive",
   runtime: { node: process.version },
   producer: targets.graphify,

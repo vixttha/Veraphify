@@ -17,7 +17,7 @@ const reportPath = resolve(reportArg || join(process.cwd(), "offline-adopter-rep
 const cliPath = fileURLToPath(new URL("../../veraphifiy.mjs", import.meta.url));
 const fixturesRoot = fileURLToPath(new URL("../fixtures/adopters/", import.meta.url));
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
-const gitBlobSha1 = (bytes) => createHash("sha1").update(Buffer.from("blob " + bytes.length + "\\0")).update(bytes).digest("hex");
+const gitBlobSha1 = (bytes) => createHash("sha1").update(Buffer.from("blob " + bytes.length + "\0")).update(bytes).digest("hex");
 
 function verifyExternalPins(bytes, expected) {
   assert.match(expected, /^[0-9a-f]{64}$/, "trusted pins digest must be lowercase SHA-256");
@@ -194,7 +194,7 @@ const pinsPath = safeFile(handoffRoot, "pins.json");
 const pinsBytes = readFileSync(pinsPath);
 const pinsSha256 = verifyExternalPins(pinsBytes, expectedPinsSha256);
 const pins = JSON.parse(pinsBytes.toString("utf8"));
-assert.equal(pins.schema, "veraphify-adopter-handoff/v2");
+assert.equal(pins.schema, "veraphify-adopter-handoff/v3");
 assert.equal(pins.archive_root, "archive");
 assert.equal(pins.version_archives.length, 2);
 assert.equal(pins.snapshots.length, 1);
@@ -281,7 +281,7 @@ try {
   const reconstructionPath = pins.reconstruction_boundaries.report_file;
   const reconstruction = readJson(minimalRoot, reconstructionPath);
   assert.equal(hash(readFileSync(safeFile(minimalRoot, reconstructionPath))), pins.reconstruction_boundaries.report_sha256);
-  assert.equal(reconstruction.schema, "veraphify-reconstruction-boundaries/v1");
+  assert.equal(reconstruction.schema, "veraphify-reconstruction-boundaries/v2");
   for (const [key, value] of Object.entries(pins.run)) assert.equal(reconstruction.run[key], value, "reconstruction run context mismatch: " + key);
   assert.equal(reconstruction.source_pins.provenistem.source_commit, provenistem.source);
   assert.equal(reconstruction.source_pins.arch_v0_0_1_7.source_commit, arch17.source);
@@ -480,13 +480,13 @@ try {
   }
 
   const report = {
-    schema: "veraphify-offline-adopter-replay/v2",
+    schema: "veraphify-offline-adopter-replay/v3",
     result: "offline_adopter_replay_passed",
     platform: process.platform,
     pins_sha256: pinsSha256,
     run: pins.run,
     offline_copy: {
-      included: ["pins.json", "archive/", "manifests/", "reports/"],
+      included: ["pins.json", "archive/", "manifests/", "reports/", "workspace-current/"],
       omitted: ["source-assets/", "evidence/"],
       source_assets_required: false,
       github_api_or_artifact_download_during_replay: false,
@@ -527,13 +527,29 @@ try {
       main_head: branchObservation.observed_main_head,
       main_version: branchObservation.main_version,
       main_readme_marks_unreleased: branchObservation.main_readme_marks_unreleased,
-      installed_product_version: branchObservation.installed_product_version,
-      installed_product_branch_head: branchObservation.installed_product_branch_head,
+      workspace_branch: branchObservation.workspace_branch,
+      workspace_branch_head: branchObservation.observed_workspace_branch_head,
+      historical_observation_source: branchObservation.pinned_historical_workspace_observation_product_source,
+      current_workspace_product_version: branchObservation.current_workspace_product_version,
+      current_workspace_product_source: branchObservation.current_workspace_product_source,
       snapshot_source_is_ancestor_of_main: branchObservation.pinned_snapshot_source_is_ancestor_of_main
     },
     workspace_boundary: {
-      live_inventory: workspace.live_inventory, unresolved_membership: workspace.counts.unresolved,
-      pending_operations: workspace.pending_operations
+      historical: {
+        live_inventory: workspace.live_inventory,
+        unresolved_membership: workspace.counts.unresolved,
+        pending_operations: workspace.pending_operations
+      },
+      current: {
+        product_version: currentWorkspace.product.version,
+        product_source: currentWorkspace.product.source_commit,
+        observation_id: currentWorkspace.observation.id,
+        unresolved_membership: currentWorkspace.index.counts.unresolved,
+        live_inventory: currentWorkspace.authority_boundary.live_inventory,
+        observation_mode: currentWorkspace.authority_boundary.observation_mode,
+        host_schedule_activation: currentWorkspace.authority_boundary.host_schedule_activation,
+        pending_operations: currentWorkspace.authority_boundary.pending_operations
+      }
     },
     negative_tests: negativeTests
   };
