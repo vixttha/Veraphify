@@ -15,7 +15,7 @@ const { PRODUCER } = await import(new URL("../../lib/snapshots.mjs", import.meta
 const targets = JSON.parse(readFileSync(targetsPath, "utf8"));
 const readJson = path => JSON.parse(readFileSync(path, "utf8"));
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
-const gitBlobSha1 = bytes => createHash("sha1").update(Buffer.from("blob " + bytes.length + "\\0")).update(bytes).digest("hex");
+const gitBlobSha1 = bytes => createHash("sha1").update(Buffer.from("blob " + bytes.length + "\0")).update(bytes).digest("hex");
 const hashFile = path => sha256(readFileSync(path));
 const relativePath = path => {
   const value = relative(handoffRoot, path).split(sep).join("/");
