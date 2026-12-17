@@ -21,7 +21,7 @@ if ($PinsItem.PSIsContainer -or (($PinsItem.Attributes -band [IO.FileAttributes]
 $PinsHash = (Get-FileHash -LiteralPath $PinsPath -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($PinsHash -ne $ExpectedPinsSha256) { throw "Handoff pins do not match the independently supplied digest." }
 $Pins = Get-Content -LiteralPath $PinsPath -Raw | ConvertFrom-Json
-if ($Pins.schema -ne "veraphify-adopter-handoff/v1" -or $Pins.archive_root -ne "archive") {
+if ($Pins.schema -ne "veraphify-adopter-handoff/v2" -or $Pins.archive_root -ne "archive") {
   throw "Unsupported adopter handoff schema or archive root."
 }
 if ($Pins.run.repository -ne $env:GITHUB_REPOSITORY -or
@@ -210,6 +210,8 @@ $BranchObservationPath = Get-PinnedFile $Pins.arch_development_branch_observatio
 $BranchObservationHash = Assert-FileHash $BranchObservationPath $Pins.arch_development_branch_observation.report_sha256 "A.R.C.H development branch observation"
 $BranchObservation = Get-Content -LiteralPath $BranchObservationPath -Raw | ConvertFrom-Json
 if ($Targets.schema -ne "veraphify-adopter-targets/v2" -or
+    $Targets.arch.development.status -ne "unreleased_candidate" -or
+    $Targets.arch.main_candidate.status -ne "unreleased_candidate" -or
     $BranchObservation.schema -ne "veraphify-arch-branch-observation/v2" -or
     $BranchObservation.repository -ne $Targets.arch.repository -or
     $BranchObservation.integrated_source_branch -ne $Targets.arch.integrated.source_branch -or
@@ -217,6 +219,7 @@ if ($Targets.schema -ne "veraphify-adopter-targets/v2" -or
     $BranchObservation.integrated_source_branch_head -ne $Arch17.source -or
     $BranchObservation.integrated_source_is_ancestor_of_main -ne $true -or
     $BranchObservation.development_branch -ne $Targets.arch.development.branch -or
+    $BranchObservation.development_branch_version -ne $Targets.arch.development.version -or
     $BranchObservation.pinned_snapshot_source -ne $Arch18.source -or
     $BranchObservation.observed_development_head -ne $Pins.arch_development_branch_observation.observed_development_head -or
     $BranchObservation.pinned_snapshot_source_is_ancestor_of_development_head -ne $true -or
@@ -233,12 +236,19 @@ if ($Targets.schema -ne "veraphify-adopter-targets/v2" -or
     $BranchObservation.installed_product_source -ne $Targets.arch.integrated.source_commit -or
     $BranchObservation.snapshot_uses_exact_pinned_source_not_branch_head -ne $true) {
   throw "A.R.C.H installed .1.7, unreleased .1.8 candidate and branch ancestry evidence mismatch."
-}$Results.Add([pscustomobject]@{
+}
+$Results.Add([pscustomobject]@{
   id = "arch-development-branch-source-pin"
   observed_branch_head = $BranchObservation.observed_development_head
   pinned_snapshot_source = $BranchObservation.pinned_snapshot_source
-  pinned_source_is_ancestor = $BranchObservation.pinned_source_is_ancestor_of_development_head
+  pinned_source_is_ancestor = $BranchObservation.pinned_snapshot_source_is_ancestor_of_development_head
+  pinned_source_is_ancestor_of_main = $BranchObservation.pinned_snapshot_source_is_ancestor_of_main
   main_head = $BranchObservation.observed_main_head
+  main_version = $BranchObservation.main_version
+  main_readme_marks_unreleased = $BranchObservation.main_readme_marks_unreleased
+  installed_product_branch = $BranchObservation.installed_product_branch
+  installed_product_branch_head = $BranchObservation.installed_product_branch_head
+  installed_product_version = $BranchObservation.installed_product_version
   result = "passed"
 })
 

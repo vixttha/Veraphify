@@ -37,6 +37,8 @@ function safeFile(root, relativePath) {
   const parts = normalized.split("/");
   assert.ok(parts.length > 0 && parts.every(part => part && part !== "." && part !== ".."),
     "empty and dot path segments are forbidden");
+  const rootInfo = lstatSync(root);
+  assert.ok(rootInfo.isDirectory() && !rootInfo.isSymbolicLink(), "packet root must be a real directory");
   const resolvedRoot = realpathSync(root);
   let resolved = resolvedRoot;
   for (let index = 0; index < parts.length; index += 1) {
@@ -166,7 +168,7 @@ const pinsPath = safeFile(handoffRoot, "pins.json");
 const pinsBytes = readFileSync(pinsPath);
 const pinsSha256 = verifyExternalPins(pinsBytes, expectedPinsSha256);
 const pins = JSON.parse(pinsBytes.toString("utf8"));
-assert.equal(pins.schema, "veraphify-adopter-handoff/v1");
+assert.equal(pins.schema, "veraphify-adopter-handoff/v2");
 assert.equal(pins.archive_root, "archive");
 assert.equal(pins.version_archives.length, 2);
 assert.equal(pins.snapshots.length, 1);
@@ -262,6 +264,7 @@ try {
   assert.equal(branchObservation.integrated_source_branch_head, arch17.source);
   assert.equal(branchObservation.integrated_source_is_ancestor_of_main, true);
   assert.equal(branchObservation.development_branch, targets.arch.development.branch);
+  assert.equal(branchObservation.development_branch_version, targets.arch.development.version);
   assert.equal(branchObservation.pinned_snapshot_source, arch18.source);
   assert.equal(branchObservation.pinned_snapshot_source_is_ancestor_of_development_head, true);
   assert.equal(branchObservation.pinned_snapshot_source_is_ancestor_of_main, true);
@@ -362,7 +365,7 @@ try {
   }
 
   const report = {
-    schema: "veraphify-offline-adopter-replay/v1",
+    schema: "veraphify-offline-adopter-replay/v2",
     result: "offline_adopter_replay_passed",
     platform: process.platform,
     pins_sha256: pinsSha256,

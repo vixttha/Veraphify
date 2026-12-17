@@ -93,10 +93,12 @@ git -C "$WORK/arch-workspace" fetch --quiet --no-tags origin \
 ARCH_MAIN_HEAD=$(git -C "$WORK/arch18" rev-parse "refs/remotes/origin/$ARCH_MAIN_BRANCH")
 ARCH17_BRANCH_HEAD=$(git -C "$WORK/arch18" rev-parse "refs/remotes/origin/$ARCH17_BRANCH")
 ARCH18_BRANCH_HEAD=$(git -C "$WORK/arch18" rev-parse "refs/remotes/origin/$ARCH18_BRANCH")
+ARCH18_BRANCH_VERSION=$(git -C "$WORK/arch18" show "$ARCH18_BRANCH_HEAD:VERSION" | tr -d '\r\n')
 ARCH_WS_BRANCH_HEAD=$(git -C "$WORK/arch-workspace" rev-parse "refs/remotes/origin/$ARCH_WS_BRANCH")
 test "$ARCH17_BRANCH_HEAD" = "$ARCH17_SHA"
 test "$ARCH_WS_BRANCH_HEAD" = "$ARCH_WS_SHA"
 test "$ARCH18_SHA" != "$ARCH18_BRANCH_HEAD"
+test "$ARCH18_BRANCH_VERSION" = "$ARCH18_VERSION"
 git -C "$WORK/arch18" merge-base --is-ancestor "$ARCH17_SHA" "$ARCH_MAIN_HEAD"
 git -C "$WORK/arch18" merge-base --is-ancestor "$ARCH18_SHA" "$ARCH18_BRANCH_HEAD"
 git -C "$WORK/arch18" merge-base --is-ancestor "$ARCH18_SHA" "$ARCH_MAIN_HEAD"
@@ -105,10 +107,10 @@ test "$ARCH_MAIN_VERSION" = "$ARCH_MAIN_VERSION_EXPECTED"
 ARCH_MAIN_README=$(git -C "$WORK/arch18" show "$ARCH_MAIN_HEAD:README.md")
 printf '%s\n' "$ARCH_MAIN_README" | grep -Fq "v0.0.1.8 Product Consolidation candidate (unreleased)."
 printf '%s\n' "$ARCH_MAIN_README" | grep -Fq "v0.0.1.7 is integrated, installed and operationally closed."
-"$PY" - "$HANDOFF/reports/arch-development-branch-observation.json" "$ARCH_REPO" "$ARCH17_BRANCH" "$ARCH17_SHA" "$ARCH17_BRANCH_HEAD" "$ARCH18_BRANCH" "$ARCH18_BRANCH_HEAD" "$ARCH18_SHA" "$ARCH_MAIN_BRANCH" "$ARCH_MAIN_HEAD" "$ARCH_MAIN_VERSION" "$ARCH_WS_BRANCH" "$ARCH_WS_BRANCH_HEAD" "$ARCH17_VERSION" <<'PY'
+"$PY" - "$HANDOFF/reports/arch-development-branch-observation.json" "$ARCH_REPO" "$ARCH17_BRANCH" "$ARCH17_SHA" "$ARCH17_BRANCH_HEAD" "$ARCH18_BRANCH" "$ARCH18_BRANCH_HEAD" "$ARCH18_BRANCH_VERSION" "$ARCH18_SHA" "$ARCH_MAIN_BRANCH" "$ARCH_MAIN_HEAD" "$ARCH_MAIN_VERSION" "$ARCH_WS_BRANCH" "$ARCH_WS_BRANCH_HEAD" "$ARCH17_VERSION" <<'PY'
 import json, sys
 (path, repository, integrated_branch, integrated_source, integrated_branch_head,
- development_branch, development_head, pinned_snapshot, main_branch, main_head,
+ development_branch, development_head, development_version, pinned_snapshot, main_branch, main_head,
  main_version, installed_branch, installed_branch_head, integrated_version) = sys.argv[1:]
 report = {
     "schema": "veraphify-arch-branch-observation/v2",
@@ -119,6 +121,7 @@ report = {
     "integrated_source_is_ancestor_of_main": True,
     "development_branch": development_branch,
     "observed_development_head": development_head,
+    "development_branch_version": development_version,
     "pinned_snapshot_source": pinned_snapshot,
     "pinned_snapshot_source_is_ancestor_of_development_head": True,
     "pinned_snapshot_source_is_ancestor_of_main": True,

@@ -128,6 +128,7 @@ assert.equal(developmentBranchObservation.integrated_source_commit, targets.arch
 assert.equal(developmentBranchObservation.integrated_source_branch_head, targets.arch.integrated.source_commit, "A.R.C.H .1.7 source branch moved");
 assert.equal(developmentBranchObservation.integrated_source_is_ancestor_of_main, true, "A.R.C.H .1.7 source is not in main history");
 assert.equal(developmentBranchObservation.development_branch, targets.arch.development.branch, "A.R.C.H .1.8 candidate branch mismatch");
+assert.equal(developmentBranchObservation.development_branch_version, targets.arch.development.version, "A.R.C.H .1.8 development branch version mismatch");
 assert.equal(developmentBranchObservation.pinned_snapshot_source, targets.arch.development.source_commit, "A.R.C.H pinned snapshot source mismatch");
 assert.equal(developmentBranchObservation.pinned_snapshot_source_is_ancestor_of_development_head, true, "pinned .1.8 source is no longer in development branch history");
 assert.equal(developmentBranchObservation.pinned_snapshot_source_is_ancestor_of_main, true, "pinned .1.8 source is not in current main history");
@@ -162,7 +163,7 @@ assert.equal(workspaceRecord.counts.unresolved, 31, "workspace unresolved count 
 assert.equal(workspaceRecord.pending_operations, 0, "workspace pending operation count mismatch");
 const workspaceRecordSha256 = hashFile(workspaceRecordPath);
 const pins = {
-  schema: "veraphify-adopter-handoff/v1",
+  schema: "veraphify-adopter-handoff/v2",
   archive_root: "archive",
   runtime: { node: process.version },
   producer: targets.graphify,
