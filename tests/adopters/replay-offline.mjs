@@ -375,8 +375,8 @@ try {
   assert.equal(currentIndex.last_observed_at, currentWorkspace.observation.recorded_at);
   assert.equal(currentIndex.counts.unresolved, currentWorkspace.index.counts.unresolved);
   assert.equal(currentObservation.id, currentWorkspace.observation.id);
-  assert.equal(currentObservation.provenance.refs.main, branchObservation.observed_main_head);
-  assert.equal(currentObservation.provenance.refs[targets.arch.development.branch], branchObservation.observed_development_head);
+  assert.equal(currentObservation.refs.main, branchObservation.observed_main_head);
+  assert.equal(currentObservation.refs[targets.arch.development.branch], branchObservation.observed_development_head);
   assert.equal(currentIndex.observation_configuration.mode, "manual");
   assert.equal(currentIndex.observation_configuration.host_schedule_activation, "unverified");
   assert.deepEqual(currentIndex.investigation.pending, []);

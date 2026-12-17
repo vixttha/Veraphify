@@ -435,7 +435,7 @@ $CurrentManifest = Get-Content -LiteralPath $CurrentManifestPath -Raw | ConvertF
 $CurrentIndex = Get-Content -LiteralPath $CurrentIndexPath -Raw | ConvertFrom-Json
 $CurrentObservation = Get-Content -LiteralPath $CurrentObservationPath -Raw | ConvertFrom-Json
 $CurrentMarkdown = Get-Content -LiteralPath $CurrentMarkdownPath -Raw
-$DevelopmentObservationHead = $CurrentObservation.provenance.refs.PSObject.Properties[$Targets.arch.development.branch].Value
+$DevelopmentObservationHead = $CurrentObservation.refs.PSObject.Properties[$Targets.arch.development.branch].Value
 if ($CurrentManifest.workspace_id -ne $CurrentWorkspace.workspace_id -or
     $CurrentManifest.canonical_branch -ne $CurrentWorkspace.branch -or
     $CurrentManifest.source_revision -ne $CurrentWorkspace.product.source_commit -or
@@ -445,7 +445,7 @@ if ($CurrentManifest.workspace_id -ne $CurrentWorkspace.workspace_id -or
     $CurrentIndex.last_observed_at -ne $CurrentWorkspace.observation.recorded_at -or
     $CurrentIndex.counts.unresolved -ne $CurrentWorkspace.index.counts.unresolved -or
     $CurrentObservation.id -ne $CurrentWorkspace.observation.id -or
-    $CurrentObservation.provenance.refs.main -ne $BranchObservation.observed_main_head -or
+    $CurrentObservation.refs.main -ne $BranchObservation.observed_main_head -or
     $DevelopmentObservationHead -ne $BranchObservation.observed_development_head -or
     $CurrentIndex.observation_configuration.mode -ne "manual" -or
     $CurrentIndex.observation_configuration.host_schedule_activation -ne "unverified" -or

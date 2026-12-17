@@ -105,7 +105,7 @@ def main() -> int:
     require(observation.get("coverage") == index.get("coverage") == "complete", "observation coverage mismatch")
     require(index.get("freshness") == "fresh", "current workspace observation is not fresh")
     require(observation.get("recorded_at") == index.get("last_observed_at"), "observation timestamp mismatch")
-    refs = observation.get("provenance", {}).get("refs", {})
+    refs = observation.get("refs", {})
     require(refs.get("main") == args.main_head, "observation did not record the observed main head")
     require(refs.get(args.development_branch) == args.development_head, "observation did not record the observed development head")
     require(observation.get("provenance", {}).get("scope") == "visible_repository_heads", "observation scope mismatch")
