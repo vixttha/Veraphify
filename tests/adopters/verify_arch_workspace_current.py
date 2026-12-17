@@ -45,6 +45,11 @@ def parse_json(raw: bytes, label: str) -> dict:
     return value
 
 
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise SystemExit("workspace verification failed: " + message)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkout", required=True)
@@ -87,7 +92,6 @@ def main() -> int:
         raise SystemExit("workspace verification failed: invalid installed source revision")
     version = commit_file(root, source, "VERSION").decode("utf-8").strip()
 
-    require = lambda condition, message: (_ for _ in ()).throw(SystemExit("workspace verification failed: " + message)) if not condition else None
     require(git(root, "rev-parse", branch_head).decode("ascii").strip() == branch_head, "current branch head is not available")
     require(manifest.get("repository") == "vixttha/A.R.C.H-Active-Retired-Continuous-History", "manifest repository mismatch")
     require(manifest.get("canonical_branch") == args.branch, "manifest canonical branch mismatch")
@@ -98,7 +102,8 @@ def main() -> int:
     require(version == args.expected_version, "current workspace package version changed from the approved observation target")
     require(is_ancestor(root, source, args.main_head), "current workspace source is not in the observed main history")
     require(observation.get("id") == index.get("observation_id"), "observation ID mismatch")
-    require(observation.get("coverage") == index.get("coverage"), "observation coverage mismatch")
+    require(observation.get("coverage") == index.get("coverage") == "complete", "observation coverage mismatch")
+    require(index.get("freshness") == "fresh", "current workspace observation is not fresh")
     require(observation.get("recorded_at") == index.get("last_observed_at"), "observation timestamp mismatch")
     refs = observation.get("provenance", {}).get("refs", {})
     require(refs.get("main") == args.main_head, "observation did not record the observed main head")
@@ -109,6 +114,8 @@ def main() -> int:
     require(all(isinstance(counts.get(key), int) and counts[key] >= 0 for key in ("participating", "unresolved", "not_participating")), "invalid membership counts")
     investigation = index.get("investigation", {})
     require(isinstance(investigation.get("pending"), list) and not investigation["pending"], "current workspace has pending operations")
+    require(all(isinstance(investigation.get(key), int) and investigation[key] >= 0
+                for key in ("history_count", "request_count", "receipt_count")), "invalid investigation counts")
     configuration = index.get("observation_configuration", {})
     require(configuration.get("mode") == "manual", "current workspace observation mode is not manual")
     require(configuration.get("host_schedule_activation") == "unverified", "host schedule activation must remain unverified")
