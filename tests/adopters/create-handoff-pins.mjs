@@ -117,7 +117,29 @@ for (const [field, digestField] of [
 }
 const developmentBranchObservationPath = join(handoffRoot, "reports/arch-development-branch-observation.json");
 const archiveImmutabilityPath = join(handoffRoot, "reports/archive-immutability.json");
+const reconstructionBoundariesPath = join(handoffRoot, "reports/reconstruction-boundaries.json");
 const developmentBranchObservation = readJson(developmentBranchObservationPath);
+const reconstructionBoundaries = readJson(reconstructionBoundariesPath);
+assert.equal(reconstructionBoundaries.schema, "veraphify-reconstruction-boundaries/v1", "unsupported reconstruction boundary report");
+assert.equal(reconstructionBoundaries.run.repository, process.env.GITHUB_REPOSITORY, "reconstruction report repository mismatch");
+assert.equal(reconstructionBoundaries.run.run_id, process.env.GITHUB_RUN_ID, "reconstruction report run ID mismatch");
+assert.equal(reconstructionBoundaries.run.attempt, process.env.GITHUB_RUN_ATTEMPT, "reconstruction report attempt mismatch");
+assert.equal(reconstructionBoundaries.run.workflow_sha, process.env.GITHUB_WORKFLOW_SHA, "reconstruction report workflow SHA mismatch");
+assert.equal(reconstructionBoundaries.run.product_sha, process.env.VERAPHIFY_PRODUCT_SHA, "reconstruction report product SHA mismatch");
+assert.equal(reconstructionBoundaries.source_pins.provenistem.source_commit, targets.provenistem.source_commit, "reconstruction Provenistem source pin mismatch");
+assert.equal(reconstructionBoundaries.source_pins.arch_v0_0_1_7.source_commit, targets.arch.integrated.source_commit, "reconstruction A.R.C.H .1.7 source pin mismatch");
+assert.equal(reconstructionBoundaries.source_pins.arch_v0_0_1_8_snapshot.source_commit, targets.arch.development.source_commit, "reconstruction A.R.C.H .1.8 source pin mismatch");
+assert.equal(reconstructionBoundaries.observed_branch_heads.arch_main, developmentBranchObservation.observed_main_head, "reconstruction main observation mismatch");
+assert.equal(reconstructionBoundaries.observed_branch_heads.arch_development, developmentBranchObservation.observed_development_head, "reconstruction development observation mismatch");
+assert.equal(reconstructionBoundaries.replay_contract.prior_actions_artifact_required, false, "reconstruction must not require an earlier Actions artifact");
+assert.equal(reconstructionBoundaries.replay_contract.prior_packet_required, false, "reconstruction must not require an earlier handoff packet");
+assert.equal(reconstructionBoundaries.replay_contract.fresh_external_pins_sha256_required, true, "reconstruction must require fresh external pins");
+assert.equal(reconstructionBoundaries.replay_contract.offline_replay_requires_network, false, "offline replay must remain network-independent");
+assert.equal(reconstructionBoundaries.replay_contract.original_snapshot_capture_event_reconstructed, false, "original snapshot capture must not be claimed as reconstructed");
+assert.equal(reconstructionBoundaries.replay_contract.original_actions_run_attestation_reconstructed, false, "original Actions attestation must not be claimed as reconstructed");
+assert.ok(reconstructionBoundaries.not_reconstructible_byte_identically.some(item => item.includes("snapshot capture envelope")), "snapshot capture limit missing");
+assert.ok(reconstructionBoundaries.not_reconstructible_byte_identically.some(item => item.includes("artifact ZIP")), "artifact upload limit missing");
+const reconstructionBoundariesSha256 = hashFile(reconstructionBoundariesPath);
 assert.equal(targets.schema, "veraphify-adopter-targets/v2", "unsupported adopter target manifest");
 assert.equal(targets.arch.development.status, "unreleased_candidate", "A.R.C.H .1.8 target must remain unreleased");
 assert.equal(targets.arch.main_candidate.status, "unreleased_candidate", "A.R.C.H main candidate must remain unreleased");
@@ -191,6 +213,11 @@ const pins = {
     report_file: relativePath(archiveImmutabilityPath),
     report_sha256: archiveImmutabilitySha256,
     ...archiveImmutability
+  },
+  reconstruction_boundaries: {
+    report_file: relativePath(reconstructionBoundariesPath),
+    report_sha256: reconstructionBoundariesSha256,
+    ...reconstructionBoundaries
   },
   workspace_observation: {
     record_file: relativePath(workspaceRecordPath), record_sha256: workspaceRecordSha256,

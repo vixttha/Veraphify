@@ -367,6 +367,57 @@ assert report["arch_v0_0_1_7"]["unchanged_after_arch_v0_0_1_8_snapshot"]
 open(path, "w", encoding="utf-8").write(json.dumps(report, indent=2, sort_keys=True) + "\n")
 PY
 
+"$PY" - "$HANDOFF/reports/reconstruction-boundaries.json" "$TARGETS" "$HANDOFF/reports/arch-development-branch-observation.json" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_WORKFLOW_SHA" "$VERAPHIFY_PRODUCT_SHA" <<'PY'
+import json, sys
+(path, targets_path, branch_path, repository, run_id, attempt, workflow_sha, product_sha) = sys.argv[1:]
+targets = json.load(open(targets_path, encoding="utf-8"))
+branch = json.load(open(branch_path, encoding="utf-8"))
+report = {
+    "schema": "veraphify-reconstruction-boundaries/v1",
+    "run": {"repository": repository, "run_id": run_id, "attempt": attempt, "workflow_sha": workflow_sha, "product_sha": product_sha},
+    "source_pins": {
+        "provenistem": {"repository": targets["provenistem"]["repository"], "version": targets["provenistem"]["version"], "source_commit": targets["provenistem"]["source_commit"]},
+        "arch_v0_0_1_7": {"repository": targets["arch"]["repository"], "version": targets["arch"]["integrated"]["version"], "source_commit": targets["arch"]["integrated"]["source_commit"]},
+        "arch_v0_0_1_8_snapshot": {"repository": targets["arch"]["repository"], "version": targets["arch"]["development"]["version"], "source_commit": targets["arch"]["development"]["source_commit"]},
+        "graphify": targets["graphify"],
+        "provenistem_release_assets": {
+            "full": targets["provenistem"]["full_asset"], "sha256sums": targets["provenistem"]["sha256sums_asset"],
+            "preparation_receipt": targets["provenistem"]["preparation_receipt_asset"],
+            "distribution_manifest_sha256": targets["provenistem"]["distribution_manifest_sha256"]
+        }
+    },
+    "observed_branch_heads": {"arch_main": branch["observed_main_head"], "arch_development": branch["observed_development_head"]},
+    "reconstructible_components": [
+        "Provenistem v0.0.2.32 Full release assets and exact package, while the pinned public release assets remain available.",
+        "Veraphify archive entries, graph/receipt bytes and committed source blobs for Provenistem v0.0.2.32 and A.R.C.H v0.0.1.7 from exact public source commits.",
+        "A.R.C.H v0.0.1.8 selected feature evidence from its exact pinned snapshot source commit, distinct from the moving branch tip.",
+        "The saved A.R.C.H workspace observation from its exact observation commit."
+    ],
+    "fresh_observations_required": [
+        "A.R.C.H main and development branch heads and ancestry are mutable and must be re-observed for every reconstruction.",
+        "Each new Actions run must capture its own run ID, attempt, workflow SHA, product SHA and current branch observations."
+    ],
+    "not_reconstructible_byte_identically": [
+        "The original .1.8 snapshot capture envelope because it contains the original run ID, attempt, workflow SHA and product SHA.",
+        "The original pins.json bytes because they contain run-specific context and the snapshot digest.",
+        "The original Actions artifact ZIP bytes, artifact ID and upload metadata.",
+        "The original GitHub Actions execution or any CI attestation for that execution."
+    ],
+    "replay_contract": {
+        "prior_actions_artifact_required": False, "prior_packet_required": False,
+        "regenerate_from_pinned_public_sources": True, "fresh_external_pins_sha256_required": True,
+        "offline_replay_requires_network": False, "original_snapshot_capture_event_reconstructed": False,
+        "original_actions_run_attestation_reconstructed": False
+    },
+    "limitations": [
+        "Regeneration requires the pinned public source commits and release assets to remain available.",
+        "A later run reconstructs the citation proof, not the original run's capture event or byte-identical transfer envelope.",
+        "A.R.C.H live branch observations are time-specific and must not be inferred from the pinned snapshot."
+    ]
+}
+open(path, "w", encoding="utf-8").write(json.dumps(report, indent=2, sort_keys=True) + "\n")
+PY
+
 node "$ROOT/tests/adopters/create-handoff-pins.mjs" \
   "$HANDOFF/archive" "$HANDOFF" \
   "$WORK/import-provenistem.json" "$WORK/import-arch17.json" "$WORK/snapshot-arch18.json" \
@@ -478,21 +529,44 @@ def exact_implementation_citations(citations, checkout, source, manifest_path, f
         observed[path] = line_number
     assert set(observed) == set(expected), f"missing exact implementation citations: {set(expected) - set(observed)}"
 
+def exact_relationship_citations(relationships, checkout, source, manifest_path, feature_id, relation):
+    manifest = json.load(open(manifest_path, encoding="utf-8"))
+    feature = next(item for item in manifest["features"] if item["id"] == feature_id)
+    expected = feature[relation]
+    edges = [item for item in relationships if item["relation"] == relation]
+    assert len(edges) == len(expected), f"{feature_id}: expected {len(expected)} {relation} edges, got {len(edges)}"
+    observed = set()
+    for edge in edges:
+        citation = edge["citation"]
+        path = citation["path"]
+        blob = subprocess.check_output(["git", "-C", checkout, "show", f"{source}:{path}"])
+        lines = blob.decode("utf-8").splitlines()
+        line_number = citation["line"]
+        assert isinstance(line_number, int) and 1 <= line_number <= len(lines), f"invalid {relation} source line: {path}:{line_number}"
+        matches = [item for item in expected if item["path"] == path and item["anchor"] in lines[line_number - 1]]
+        assert len(matches) == 1, f"{relation} citation does not resolve to one exact pinned anchor: {path}:{line_number}"
+        observed.add((matches[0]["path"], matches[0]["anchor"]))
+    expected_keys = {(item["path"], item["anchor"]) for item in expected}
+    assert observed == expected_keys, f"missing exact {relation} anchors: {expected_keys - observed}"
+
 assert results[0]["citations"], "Provenistem lookup returned no citations"
 exact_implementation_citations(results[0]["citations"], prov_checkout, prov_sha, prov_manifest_path, "portable-adoption")
 assert any(item["id"] == "feature:portable-adoption" for item in results[1]["features"]), "Provenistem discover omitted portable adoption"
 assert results[2]["relationships"], "Provenistem navigate returned no relationships"
+exact_relationship_citations(results[2]["relationships"], prov_checkout, prov_sha, prov_manifest_path, "portable-adoption", "tested_by")
 assert results[3]["inspection_targets"], "Provenistem brief returned no targets"
 
 assert results[4]["citations"], "A.R.C.H .1.7 lookup returned no citations"
 exact_implementation_citations(results[4]["citations"], arch17_checkout, arch17_sha, arch17_manifest_path, "workspace-observation")
 assert any(item["id"] == "feature:workspace-observation" for item in results[5]["features"]), "A.R.C.H .1.7 discover omitted workspace observation"
 assert results[6]["relationships"], "A.R.C.H .1.7 navigate returned no relationships"
+exact_relationship_citations(results[6]["relationships"], arch17_checkout, arch17_sha, arch17_manifest_path, "workspace-observation", "tested_by")
 assert results[7]["inspection_targets"], "A.R.C.H .1.7 brief returned no targets"
 
 assert any(item["id"] == "feature:product-consolidation" for item in results[8]["features"]), "A.R.C.H .1.8 snapshot discovery omitted product consolidation"
 implemented = [item["citation"] for item in results[9]["relationships"] if item["relation"] == "implemented_in"]
 exact_implementation_citations(implemented, arch18_checkout, arch18_sha, arch18_manifest_path, "product-consolidation")
+exact_relationship_citations(results[9]["relationships"], arch18_checkout, arch18_sha, arch18_manifest_path, "product-consolidation", "tested_by")
 PY
 
 for checkout in "$WORK/provenistem" "$WORK/arch17" "$WORK/arch18" "$WORK/arch-workspace"; do
@@ -509,7 +583,7 @@ This packet contains original Veraphify archive JSON bytes under archive/, separ
 
 - Provenistem v0.0.2.32: exact source commit and official Full release distribution are independently pinned. The Full package profile is a Provenistem distribution choice, not a Veraphify installation profile.
 - A.R.C.H v0.0.1.7: exact integrated source baseline.
-- A.R.C.H v0.0.1.8: development-only snapshot; not integrated or released.
+- A.R.C.H v0.0.1.8: an unreleased candidate is now present on main and development. The separately pinned snapshot remains a development-only evidence record, not a stable release or operational-closure claim.
 - A.R.C.H workspace observation: a separate saved observation commit whose installed source revision is .1.7. Its 31 unresolved memberships remain unresolved. The record does not claim current live GitHub inventory.
 
 ## Trust boundary
@@ -519,6 +593,10 @@ pins.json is outside the archive entries. It is not a self-authenticating trust 
 ## Verification
 
 The receiving environment should independently hash each file named in pins.json, then run Veraphify verify or snapshot verify with the separately obtained expected digest. The .1.8 comparison is selected feature evidence, not a repository diff. Graph relationships and inspection briefs are navigation evidence, not proof of runtime behavior or authority to act.
+
+## Reconstruction boundary
+
+A new run can regenerate the citation proof from pinned public sources without consuming a prior Actions artifact or handoff packet. It must issue a new pins digest and artifact. The original snapshot capture envelope, Actions run/attestation and artifact upload identity are run-specific and cannot be recreated byte-for-byte; reports/reconstruction-boundaries.json records these limits explicitly.
 EOF
 
 echo "Real adopter walkthrough completed. Handoff: $HANDOFF"

@@ -138,6 +138,28 @@ function assertExactSourceCitations(citations, archiveEntry, fixture, featureId,
   assert.deepEqual([...observed].sort(), expected.map((item) => item.path).sort(), label + ": exact implementation citations are incomplete");
 }
 
+function assertExactRelationshipCitations(relationships, archiveEntry, fixture, featureId, relation, label) {
+  const feature = fixture.features.find((item) => item.id === featureId);
+  assert.ok(feature, label + ": feature fixture is missing");
+  const expected = feature[relation] || [];
+  const edges = relationships.filter((item) => item.relation === relation);
+  assert.equal(edges.length, expected.length, label + ": unexpected " + relation + " edge count");
+  const blobs = new Map(archiveEntry.blobs.map(([path, encoded]) => [path, Buffer.from(encoded, "base64")]));
+  const observed = new Set();
+  for (const edge of edges) {
+    const citation = edge.citation;
+    const bytes = blobs.get(citation.path);
+    assert.ok(bytes, label + ": source blob is missing for " + citation.path);
+    const lines = bytes.toString("utf8").split(/\r?\n/);
+    assert.ok(Number.isInteger(citation.line) && citation.line > 0 && citation.line <= lines.length, label + ": invalid " + relation + " source line");
+    const matches = expected.filter(item => item.path === citation.path && lines[citation.line - 1].includes(item.anchor));
+    assert.equal(matches.length, 1, label + ": citation does not resolve to one exact " + relation + " anchor");
+    observed.add(matches[0].path + "\0" + matches[0].anchor);
+  }
+  const expectedKeys = expected.map(item => item.path + "\0" + item.anchor).sort();
+  assert.deepEqual([...observed].sort(), expectedKeys, label + ": not every " + relation + " anchor was returned");
+}
+
 function verifyArchiveEntry(packetRoot, entry) {
   const raw = readFileSync(safeFile(packetRoot, entry.archive_file));
   assert.equal(hash(raw), entry.archive_sha256, entry.id + ": archive byte digest mismatch");
@@ -252,6 +274,24 @@ try {
   assert.equal(workspace.counts.branch_records, 35);
   assert.equal(workspace.pending_operations, 0);
 
+  const reconstructionPath = pins.reconstruction_boundaries.report_file;
+  const reconstruction = readJson(minimalRoot, reconstructionPath);
+  assert.equal(hash(readFileSync(safeFile(minimalRoot, reconstructionPath))), pins.reconstruction_boundaries.report_sha256);
+  assert.equal(reconstruction.schema, "veraphify-reconstruction-boundaries/v1");
+  for (const [key, value] of Object.entries(pins.run)) assert.equal(reconstruction.run[key], value, "reconstruction run context mismatch: " + key);
+  assert.equal(reconstruction.source_pins.provenistem.source_commit, provenistem.source);
+  assert.equal(reconstruction.source_pins.arch_v0_0_1_7.source_commit, arch17.source);
+  assert.equal(reconstruction.source_pins.arch_v0_0_1_8_snapshot.source_commit, arch18.source);
+  assert.equal(reconstruction.replay_contract.prior_actions_artifact_required, false);
+  assert.equal(reconstruction.replay_contract.prior_packet_required, false);
+  assert.equal(reconstruction.replay_contract.regenerate_from_pinned_public_sources, true);
+  assert.equal(reconstruction.replay_contract.fresh_external_pins_sha256_required, true);
+  assert.equal(reconstruction.replay_contract.offline_replay_requires_network, false);
+  assert.equal(reconstruction.replay_contract.original_snapshot_capture_event_reconstructed, false);
+  assert.equal(reconstruction.replay_contract.original_actions_run_attestation_reconstructed, false);
+  assert.ok(reconstruction.not_reconstructible_byte_identically.some(item => item.includes("snapshot capture envelope")));
+  assert.ok(reconstruction.not_reconstructible_byte_identically.some(item => item.includes("artifact ZIP")));
+
   const branchObservation = readJson(minimalRoot, pins.arch_development_branch_observation.report_file);
   assert.equal(hash(readFileSync(safeFile(minimalRoot, pins.arch_development_branch_observation.report_file))), pins.arch_development_branch_observation.report_sha256);
   assert.equal(targets.schema, "veraphify-adopter-targets/v2");
@@ -323,8 +363,15 @@ try {
     "--source", arch18.source, "--snapshot-sha256", arch18.snapshot_sha256, "--query", "product consolidation"], minimalRoot, env);
   assert.ok(arch18Discover.features.some((item) => item.id === "feature:product-consolidation"));
 
+  const provNavigate = runCli(["navigate", "--archive", archiveRoot, "--project", provenistem.project, "--version", provenistem.version,
+    "--source", provenistem.source, "--archive-sha256", provenistem.archive_sha256, "--feature", "feature:portable-adoption"], minimalRoot, env);
+  const arch17Navigate = runCli(["navigate", "--archive", archiveRoot, "--project", arch17.project, "--version", arch17.version,
+    "--source", arch17.source, "--archive-sha256", arch17.archive_sha256, "--feature", "feature:workspace-observation"], minimalRoot, env);
+  assertExactRelationshipCitations(provNavigate.relationships, archiveResults.get("provenistem"), loadFixture("provenistem-v0.0.2.32.json"), "portable-adoption", "tested_by", "Provenistem");
+  assertExactRelationshipCitations(arch17Navigate.relationships, archiveResults.get("arch-v0.0.1.7"), loadFixture("arch-v0.0.1.7.json"), "workspace-observation", "tested_by", "A.R.C.H .1.7");
   const arch18Navigate = runCli(["snapshot", "navigate", "--archive", archiveRoot, "--project", arch18.project, "--version", arch18.version,
     "--source", arch18.source, "--snapshot-sha256", arch18.snapshot_sha256, "--feature", "feature:product-consolidation"], minimalRoot, env);
+  assertExactRelationshipCitations(arch18Navigate.relationships, snapshotEntry, loadFixture("arch-v0.0.1.8.json"), "product-consolidation", "tested_by", "A.R.C.H .1.8 snapshot");
   const snapshotCitations = arch18Navigate.relationships.filter((item) => item.relation === "implemented_in").map((item) => item.citation);
   const arch18Feature = loadFixture("arch-v0.0.1.8.json").features.find((item) => item.id === "product-consolidation");
   assert.ok(arch18Feature);
@@ -377,6 +424,14 @@ try {
       github_api_or_artifact_download_during_replay: false,
       git_protocol: "file-only",
       http_proxies: "loopback-blocked"
+    },
+    reconstruction_boundaries: {
+      prior_actions_artifact_required: reconstruction.replay_contract.prior_actions_artifact_required,
+      prior_packet_required: reconstruction.replay_contract.prior_packet_required,
+      fresh_external_pins_sha256_required: reconstruction.replay_contract.fresh_external_pins_sha256_required,
+      original_snapshot_capture_event_reconstructed: reconstruction.replay_contract.original_snapshot_capture_event_reconstructed,
+      original_actions_run_attestation_reconstructed: reconstruction.replay_contract.original_actions_run_attestation_reconstructed,
+      not_reconstructible_byte_identically: reconstruction.not_reconstructible_byte_identically
     },
     archive_verifications: pins.version_archives.map((entry) => ({
       id: entry.id, project: entry.project, version: entry.version, source: entry.source,
