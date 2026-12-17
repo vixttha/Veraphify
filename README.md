@@ -100,11 +100,11 @@ Keep archives from private repositories in private storage. Do not put private p
 
 ## Adoption and independence
 
-The .9.7 candidate is being qualified against the official Provenistem v0.0.2.32 distribution and the exact A.R.C.H v0.0.1.7 integrated source baseline. These are independent adopters, not runtime dependencies. A.R.C.H v0.0.1.8 is a separate development-only comparison and must not be described as integrated or released. See [issue #96](https://github.com/vixttha/Veraphify/issues/96) for exact pins and candidate evidence.
+The .9.7 candidate is being qualified against the official Provenistem v0.0.2.32 Full package and the exact A.R.C.H v0.0.1.7 integrated source baseline. Provenistem's Basic, Tools and Full labels are its own distribution profiles; they are not Veraphify installation modes. The Full package is a read-only adopter test input, not a Veraphify install option or runtime dependency. A.R.C.H v0.0.1.8 is a separate development-only snapshot comparison and must not be described as integrated or released. See [issue #96](https://github.com/vixttha/Veraphify/issues/96) for exact pins and candidate evidence.
 
 ## Verification status
 
-The .9.6 baseline passed its three-job public run [49719097624](https://github.com/vixttha/Veraphify/actions/runs/49719097624). The .9.7 G3 first-run gate passed on Ubuntu and Windows in [run 49916863203](https://github.com/vixttha/Veraphify/actions/runs/49916863203), candidate `94459393a9f89a75313e5ea5c4183869611bbabc`. This is a sub-gate pass, not complete .9.7 qualification. Preflight, real-adopter, transfer/replay, full Vault and final audit evidence will be recorded in [verification.md](docs/verification.md) as those gates complete.
+The .9.6 baseline passed its three-job public run [49719097624](https://github.com/vixttha/Veraphify/actions/runs/49719097624). The .9.7 G3 first-run gate passed on Ubuntu and Windows in [run 49916863203](https://github.com/vixttha/Veraphify/actions/runs/49916863203). G4 source-inventory preflight passed in [run 49921866309](https://github.com/vixttha/Veraphify/actions/runs/49921866309). G5 real-adopter qualification and independent Ubuntu/Windows replay passed in [run 49936080884](https://github.com/vixttha/Veraphify/actions/runs/49936080884). These are gate-specific passes, not complete .9.7 qualification; G6 portable offline replay, G7 full Vault/regression reconciliation and G8 internal audit remain open. See [verification.md](docs/verification.md) for exact pins and boundaries.
 
 Historical preview evidence remains available at [the original preview commit](https://github.com/vixttha/Veraphify/tree/66e822b56528c5f3e7b7730709d4b472ae2d5f1e).
 
