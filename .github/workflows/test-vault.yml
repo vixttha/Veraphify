@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: veraphify-test-vault-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   VERAPHIFY_VAULT_SHA: 194567b700799a70183a1aec44192d058e44fade
   VERAPHIFY_PRODUCT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
