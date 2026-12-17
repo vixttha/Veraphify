@@ -60,3 +60,16 @@ The public Ubuntu workflow pins README HQ at the exact commit above, creates an 
 The candidate check requires the documented first action to match the smoke specification and successfully clone the public Veraphify repository, producing **Veraphify/README.md**. The complete fetch, exact checkout, Node version and CLI help route remains independently tested by the G3 Ubuntu and Windows first-run gates.
 
 README HQ's check does not establish visual rendering, network reachability of every external URL, or independent human/fresh-agent usability. Those remain separate review boundaries.
+
+
+## Public application result
+
+The pinned README HQ v0.0.7.9 application passed in public run [49939789057, attempt 1](https://github.com/vixttha/Veraphify/actions/runs/49939789057), candidate **a8f855631b84218d1c8956e74423a476fb48ffa9**.
+
+- README HQ source: **f2f5f66e02b71a5549727be0a013072f8aa51ca2**; checker blob **aea996f387843e3354971d9f17580d2522acc24b**; guide blob **885c752aadaaf54a26ed9a8b42621662aa79cc20**.
+- Technique Library: v0.1.11 at **792c4647fe7746206acf68627e82adaff1af7013**.
+- Baseline reference check and candidate application check both passed with zero errors.
+- The candidate check found 13 local links. The documented first action matched at README line 27; the clone command exited 0 and created the expected Veraphify/README.md.
+- The README HQ review artifact is **17062674269**, 10,032 bytes, ZIP SHA-256 **3f59db11cd0429949c6f64bde9913f21fc581ecf44079f4ea127da7d60547465**.
+
+The five selected existing combinations supplied 20 placements and 18 distinct techniques. The Technique Library's existing evidence classifications were not changed. The check does not establish visual rendering, every external link's reachability, or independent human/fresh-agent usability; these remain explicit review limitations.

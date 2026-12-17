@@ -1,6 +1,6 @@
 # Veraphify v0.0.9.7 — verification and evidence
 
-**Candidate status:** G1–G5 passed; G6–G8 remain in progress. Complete .9.7 qualification is not yet claimed.  
+**Candidate status:** G1–G7 passed; G8 internal audit and merge review remain. Complete .9.7 qualification is not yet claimed until G8 closes.  
 **Tracking:** [Issue #96](https://github.com/vixttha/Veraphify/issues/96).  
 **Baseline:** exact .9.6 main commit `2ec33af2ed07168793f8ccd3f341596ae9260d54`.
 
@@ -68,6 +68,32 @@ The Provenistem Full release asset, 34-file manifest, 35-file package, read-only
 A.R.C.H main remained exactly .1.7 at **bb83501c4519a69084a02c4f88edb57e5949c197**. The .1.8 development branch head was observed as **f4f288ecbce7af4741ee250a18e3374c7f5b548e**; the snapshot continued to use the exact pinned ancestor **8b517ca44a832cd4eb683dbb113ddf39999d95f3**, not the moving branch tip.
 
 The full transfer boundary and replay procedure are documented in [transfer-and-replay.md](transfer-and-replay.md). The artifact's raw source blobs and Provenistem Full ZIP are not copied into the MIT-licensed Veraphify repository. Durable reconstruction pins and regeneration evidence are recorded separately.
+
+## G6 — Portable evidence transfer and offline replay (passed)
+
+Candidate SHA: **a8f855631b84218d1c8956e74423a476fb48ffa9**.
+
+Public run [49939789057, attempt 1](https://github.com/vixttha/Veraphify/actions/runs/49939789057) completed successfully with all three jobs:
+
+- Linux graph/consumer/Bash producer and real-adopter qualification — job **153924523010**.
+- PowerShell receipt verifier and independent Windows replay — job **153927642766**.
+- Independent version archive replay on Ubuntu — job **153927642812**.
+
+The same-attempt real-adopter handoff is artifact **17064502681**, 792,672 bytes, ZIP SHA-256 **a871e921782a44c38cd4c7e3eee3eb8d7b603480d508b340bd41be27721f87ae**. The independently computed SHA-256 of pins.json is **a46bdcb7d92527096636b612433d2f064e55ce6fa6b8b42089baf9e667215200**; it is retained outside the artifact in issue #96. The artifact digest was independently checked against the GitHub artifact metadata.
+
+Both Ubuntu and Windows independently replayed the A.R.C.H .1.8 snapshot, Relationship Discoveries, Provenistem .32 and A.R.C.H .1.7 evidence. The offline adopter replay reported offline_adopter_replay_passed, did not call GitHub APIs or download artifacts during replay, and rejected tampered archives and missing archive entries. Windows independently verified the same adopter packet and the existing Graphify handoff.
+
+Exact artifact identities, source pins, replay outputs and trust boundaries are in [g6-portable-replay.md](evidence/v0.0.9.7/g6-portable-replay.md). G6 does not create a new archive format or change historical archive bytes.
+
+## G7 — Cross-platform and frozen-Vault qualification (passed)
+
+The same exact candidate and public run **49939789057** completed all three jobs successfully on Ubuntu 24.04 and Windows. The run re-executed the candidate's clean first-run, preflight, archive integrity, snapshot, relationship-discovery, navigation and native receipt-verification regressions.
+
+The frozen Vault was checked out at exact commit **194567b700799a70183a1aec44192d058e44fade**. Its existing test-vault/cases.md Git blob remained **77dfdf58dc095129c029a2436714c387a4b42b67**; the unchanged-catalog check and validate_catalog.py passed. The G1 preservation record confirms the frozen catalog contains **211 unique case IDs**. Windows completed the PowerShell receipt suite, same-bundle replay and catalog reconciliation; the required PowerShell completion marker was present and the GHQ-PY-108 replay check passed.
+
+The pinned README HQ v0.0.7.9 application also passed its baseline and candidate checks. The first documented git clone action matched the README and created the expected Veraphify/README.md. The check recorded no errors; external-link reachability, visual rendering and independent human/fresh-agent usability remain explicit limitations.
+
+See [g7-cross-platform-qualification.md](evidence/v0.0.9.7/g7-cross-platform-qualification.md) and [readme-hq-application.md](evidence/v0.0.9.7/readme-hq-application.md). G7 is a candidate qualification result, not permission to merge or publish.
 
 ## Candidate evidence required
 

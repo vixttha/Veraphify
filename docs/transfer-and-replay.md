@@ -1,6 +1,6 @@
 # Portable evidence transfer and replay — v0.0.9.7
 
-**Status:** G5 real-adopter qualification passed; G6 portable offline replay is being completed. The existing archive formats 1 and 2 remain unchanged. This page distinguishes the temporary transfer packet from the local files required for replay.
+**Status:** G5 real-adopter qualification and G6 portable offline replay passed. The exact .9.7 candidate also passed G7 cross-platform/Vault qualification. The existing archive formats 1 and 2 remain unchanged. This page distinguishes the temporary transfer packet from the local files required for replay.
 
 ## What the handoff contains
 
@@ -20,7 +20,9 @@ The expected SHA-256 of pins.json must come from outside the packet. A digest st
 
 For the first complete G5 run, the external pins digest is recorded in [issue #96](https://github.com/vixttha/Veraphify/issues/96): **b9f46e4cf449e47c75c63b3e15aa88a295ebc8b383a809309d00a8f047a9c899**. That digest belongs to run 49936080884, attempt 1, candidate bfec5bf68ebc7f5cccfb89a096a11b24cf9eefae; it must not be reused for a later packet or run.
 
-The same issue comment records the artifact ZIP digest and the individual archive/snapshot digests. GitHub's artifact download action also checks its own artifact digest before replay begins.
+The latest complete G6/G7 qualification uses candidate **a8f855631b84218d1c8956e74423a476fb48ffa9**, run **49939789057**, attempt 1. Its adopter artifact ZIP digest is **a871e921782a44c38cd4c7e3eee3eb8d7b603480d508b340bd41be27721f87ae** and its independent pins.json digest is **a46bdcb7d92527096636b612433d2f064e55ce6fa6b8b42089baf9e667215200**. Both values are recorded outside the packet in issue #96 and the G6 evidence file. These values are specific to this exact run and must not be reused for a later packet.
+
+GitHub's artifact download action checked the ZIP digest before replay began. The replay then verified pins.json using the independent digest supplied separately from the artifact.
 
 ## Offline replay
 
@@ -43,13 +45,15 @@ The replay process does not call GitHub APIs, download an Actions artifact, fetc
 
 ## Platform qualification
 
-G5 passed in public run [49936080884, attempt 1](https://github.com/vixttha/Veraphify/actions/runs/49936080884):
+G5 first passed in public run [49936080884, attempt 1](https://github.com/vixttha/Veraphify/actions/runs/49936080884), with successful Linux producer, Ubuntu replay and Windows PowerShell/adopter replay jobs.
 
-- Linux producer job 153911791183 qualified the real Provenistem and A.R.C.H adopters and created the handoff.
-- Ubuntu archive replay job 153916339530 independently replayed the same-attempt snapshot, discovery and selected version archive evidence.
-- Windows job 153916339554 passed native PowerShell tests, independently verified the real adopter handoff, replayed the bundle and completed catalog reconciliation.
+G6 and G7 then passed for the exact candidate **a8f855631b84218d1c8956e74423a476fb48ffa9** in public run [49939789057, attempt 1](https://github.com/vixttha/Veraphify/actions/runs/49939789057):
 
-The next G6 run adds the minimal offline adopter replay and negative tamper/missing-entry checks on both Ubuntu and Windows. G6 is not marked passed until those checks succeed.
+- Linux graph/consumer/Bash producer and real-adopter qualification — job **153924523010**.
+- Independent version archive replay on Ubuntu — job **153927642812**.
+- Windows PowerShell receipt verifier, same-attempt adopter replay, offline replay and frozen-Vault reconciliation — job **153927642766**.
+
+All three jobs passed. The offline adopter replay passed on Ubuntu and Windows without GitHub API or artifact downloads during replay. Tampered archive and missing archive-entry cases were rejected. The Windows job independently verified the transferred Provenistem/A.R.C.H packet, reverified the Graphify handoff, completed the PowerShell Vault and matched the run to the frozen case catalog. See [the G6 evidence](evidence/v0.0.9.7/g6-portable-replay.md) and [the G7 evidence](evidence/v0.0.9.7/g7-cross-platform-qualification.md).
 
 ## Durable reconstruction and licensing
 
