@@ -106,10 +106,10 @@ test("first-run guides are complete, internally linked and honest about candidat
   const pinsBuilder = readFileSync(resolve(root, "tests/adopters/create-handoff-pins.mjs"), "utf8");
   assert.ok(pinsBuilder.includes("veraphify-adopter-handoff/v3"));
   const handoffVerifier = readFileSync(resolve(root, "tests/adopters/verify-handoff.ps1"), "utf8");
-  assert.ok(handoffVerifier.includes("veraphify-adopter-handoff/v2"));
+  assert.ok(handoffVerifier.includes("veraphify-adopter-handoff/v3"));
   assert.ok(handoffVerifier.includes("development_branch_version"));
   const offlineReplay = readFileSync(resolve(root, "tests/adopters/replay-offline.mjs"), "utf8");
-  assert.ok(offlineReplay.includes("veraphify-adopter-handoff/v2"));
+  assert.ok(offlineReplay.includes("veraphify-adopter-handoff/v3"));
   assert.ok(offlineReplay.includes("veraphify-offline-adopter-replay/v3"));
   assert.ok(handoffVerifier.includes("ReparsePoint"));
   assert.ok(handoffVerifier.includes("main_readme_marks_unreleased"));
