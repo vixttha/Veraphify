@@ -101,7 +101,7 @@ test("first-run guides are complete, internally linked and honest about candidat
   assert.ok(readFileSync(resolve(root, "docs/agent-navigation.md"), "utf8").includes("## Source inventory preflight"));
   const verification = readFileSync(resolve(root, "docs/verification.md"), "utf8");
   assert.ok(verification.includes("G1–G7 passed"));
-  assert.ok(verification.includes("Complete .9.7 qualification is not yet claimed."));
+  assert.ok(verification.includes("Complete .9.7 qualification is not yet claimed until G8 closes."));
   const transfer = readFileSync(resolve(root, "docs/transfer-and-replay.md"), "utf8");
   assert.ok(transfer.includes("G6 and G7 then passed"));
 });
