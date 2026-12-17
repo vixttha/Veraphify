@@ -100,7 +100,9 @@ test("first-run guides are complete, internally linked and honest about candidat
   const adopterRunner = readFileSync(resolve(root, "tests/adopters/run-real-adopters.sh"), "utf8");
   assert.ok(adopterRunner.includes("ARCH_MAIN_VERSION_EXPECTED"));
   assert.ok(adopterRunner.includes("main_readme_marks_unreleased"));
-  assert.ok(adopterRunner.includes("installed_product_branch_head"));
+  assert.ok(adopterRunner.includes("observed_workspace_branch_head"));
+  assert.ok(adopterRunner.includes("verify_arch_workspace_current.py"));
+  assert.ok(adopterRunner.includes("arch-current-workspace-state.json"));
   const pinsBuilder = readFileSync(resolve(root, "tests/adopters/create-handoff-pins.mjs"), "utf8");
   assert.ok(pinsBuilder.includes("veraphify-adopter-handoff/v2"));
   const handoffVerifier = readFileSync(resolve(root, "tests/adopters/verify-handoff.ps1"), "utf8");

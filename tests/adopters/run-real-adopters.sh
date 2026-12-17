@@ -107,13 +107,29 @@ test "$ARCH_MAIN_VERSION" = "$ARCH_MAIN_VERSION_EXPECTED"
 ARCH_MAIN_README=$(git -C "$WORK/arch18" show "$ARCH_MAIN_HEAD:README.md")
 printf '%s\n' "$ARCH_MAIN_README" | grep -Fq "v0.0.1.8 Product Consolidation candidate (unreleased)."
 printf '%s\n' "$ARCH_MAIN_README" | grep -Fq "v0.0.1.7 is integrated, installed and operationally closed."
-"$PY" - "$HANDOFF/reports/arch-development-branch-observation.json" "$ARCH_REPO" "$ARCH17_BRANCH" "$ARCH17_SHA" "$ARCH17_BRANCH_HEAD" "$ARCH18_BRANCH" "$ARCH18_BRANCH_HEAD" "$ARCH18_BRANCH_VERSION" "$ARCH18_SHA" "$ARCH_MAIN_BRANCH" "$ARCH_MAIN_HEAD" "$ARCH_MAIN_VERSION" "$ARCH_WS_BRANCH" "$ARCH_WS_BRANCH_HEAD" "$ARCH_WS_SHA" "$ARCH17_VERSION" <<'PY'
+"$PY" "$ROOT/tests/adopters/verify_arch_workspace_current.py" \
+  --checkout "$WORK/arch-workspace" \
+  --branch-head "$ARCH_WS_BRANCH_HEAD" \
+  --branch "$ARCH_WS_BRANCH" \
+  --main-head "$ARCH_MAIN_HEAD" \
+  --development-branch "$ARCH18_BRANCH" \
+  --development-head "$ARCH18_BRANCH_HEAD" \
+  --historical-observation "$ARCH_WS_SHA" \
+  --historical-source "$ARCH17_SHA" \
+  --historical-version "$ARCH17_VERSION" \
+  --historical-unresolved "$(jq -r '.arch.workspace_observation.counts.unresolved' "$TARGETS")" \
+  --expected-version "$ARCH18_VERSION" \
+  --packet-root "$HANDOFF/workspace-current" \
+  --report "$HANDOFF/reports/arch-current-workspace-state.json" \
+  > "$HANDOFF/reports/arch-current-workspace-verification.json"
+"$PY" - "$HANDOFF/reports/arch-development-branch-observation.json" "$ARCH_REPO" "$ARCH17_BRANCH" "$ARCH17_SHA" "$ARCH17_BRANCH_HEAD" "$ARCH18_BRANCH" "$ARCH18_BRANCH_HEAD" "$ARCH18_BRANCH_VERSION" "$ARCH18_SHA" "$ARCH_MAIN_BRANCH" "$ARCH_MAIN_HEAD" "$ARCH_MAIN_VERSION" "$ARCH_WS_BRANCH" "$ARCH_WS_BRANCH_HEAD" "$ARCH_WS_SHA" "$ARCH17_VERSION" "$HANDOFF/reports/arch-current-workspace-state.json" <<'PY'
 import json, sys
 (path, repository, integrated_branch, integrated_source, integrated_branch_head,
  development_branch, development_head, development_version, pinned_snapshot, main_branch, main_head,
- main_version, installed_branch, installed_branch_head, installed_observation_commit, integrated_version) = sys.argv[1:]
+ main_version, workspace_branch, workspace_branch_head, historical_observation_commit, historical_version, current_workspace_path) = sys.argv[1:]
+current_workspace = json.load(open(current_workspace_path, encoding="utf-8"))
 report = {
-    "schema": "veraphify-arch-branch-observation/v2",
+    "schema": "veraphify-arch-branch-observation/v3",
     "repository": repository,
     "integrated_source_branch": integrated_branch,
     "integrated_source_commit": integrated_source,
@@ -131,16 +147,32 @@ report = {
     "main_readme_marks_unreleased": True,
     "main_contains_integrated_source": True,
     "main_contains_pinned_snapshot_source": True,
-    "installed_product_branch": installed_branch,
-    "installed_product_branch_head": installed_branch_head,
-    "installed_product_observation_commit": installed_observation_commit,
-    "installed_product_observation_is_ancestor_of_branch_head": True,
-    "installed_product_version": integrated_version,
-    "installed_product_source": integrated_source,
+    "workspace_branch": workspace_branch,
+    "observed_workspace_branch_head": workspace_branch_head,
+    "pinned_historical_workspace_observation_commit": historical_observation_commit,
+    "pinned_historical_workspace_observation_is_ancestor_of_current_branch_head": True,
+    "pinned_historical_workspace_observation_product_version": historical_version,
+    "pinned_historical_workspace_observation_product_source": integrated_source,
+    "current_workspace_product_version": current_workspace["product"]["version"],
+    "current_workspace_product_source": current_workspace["product"]["source_commit"],
+    "current_workspace_product_source_is_main_head": current_workspace["product"]["is_main_head"],
+    "current_workspace_observation_id": current_workspace["observation"]["id"],
+    "current_workspace_counts": current_workspace["index"]["counts"],
+    "current_workspace_live_inventory": current_workspace["authority_boundary"]["live_inventory"],
+    "current_workspace_observation_mode": current_workspace["authority_boundary"]["observation_mode"],
+    "current_workspace_host_schedule_activation": current_workspace["authority_boundary"]["host_schedule_activation"],
+    "current_workspace_pending_operations": current_workspace["authority_boundary"]["pending_operations"],
     "snapshot_uses_exact_pinned_source_not_branch_head": pinned_snapshot != development_head
 }
 assert report["integrated_source_branch_head"] == report["integrated_source_commit"]
-assert report["installed_product_observation_is_ancestor_of_branch_head"]
+assert report["pinned_historical_workspace_observation_is_ancestor_of_current_branch_head"]
+assert report["current_workspace_product_version"] == development_version
+assert report["current_workspace_product_source"] == main_head
+assert report["current_workspace_product_source_is_main_head"]
+assert report["current_workspace_live_inventory"] == "unverified"
+assert report["current_workspace_observation_mode"] == "manual"
+assert report["current_workspace_host_schedule_activation"] == "unverified"
+assert report["current_workspace_pending_operations"] == 0
 assert report["snapshot_uses_exact_pinned_source_not_branch_head"]
 open(path, "w", encoding="utf-8").write(json.dumps(report, indent=2, sort_keys=True) + "\n")
 PY
