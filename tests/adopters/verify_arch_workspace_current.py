@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 COMMIT = re.compile(r"^[a-f0-9]{40}$")
-OBSERVATION_PATH = re.compile(r"^observations/runs/[A-Za-z0-9_.-]+\\.json$")
+OBSERVATION_PATH = re.compile(r"^observations/runs/[A-Za-z0-9_.-]+\.json$")
 
 
 def git(root: Path, *args: str) -> bytes:

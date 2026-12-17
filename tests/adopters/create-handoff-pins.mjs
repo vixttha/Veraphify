@@ -15,6 +15,7 @@ const { PRODUCER } = await import(new URL("../../lib/snapshots.mjs", import.meta
 const targets = JSON.parse(readFileSync(targetsPath, "utf8"));
 const readJson = path => JSON.parse(readFileSync(path, "utf8"));
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
+const gitBlobSha1 = bytes => createHash("sha1").update(Buffer.from("blob " + bytes.length + "\\0")).update(bytes).digest("hex");
 const hashFile = path => sha256(readFileSync(path));
 const relativePath = path => {
   const value = relative(handoffRoot, path).split(sep).join("/");
@@ -116,6 +117,7 @@ for (const [field, digestField] of [
   assert.equal(hashFile(file), releaseReport[digestField], "release source asset digest mismatch: " + field);
 }
 const developmentBranchObservationPath = join(handoffRoot, "reports/arch-development-branch-observation.json");
+const currentWorkspaceStatePath = join(handoffRoot, "reports/arch-current-workspace-state.json");
 const archiveImmutabilityPath = join(handoffRoot, "reports/archive-immutability.json");
 const reconstructionBoundariesPath = join(handoffRoot, "reports/reconstruction-boundaries.json");
 const developmentBranchObservation = readJson(developmentBranchObservationPath);
@@ -129,9 +131,13 @@ assert.equal(reconstructionBoundaries.run.product_sha, process.env.VERAPHIFY_PRO
 assert.equal(reconstructionBoundaries.source_pins.provenistem.source_commit, targets.provenistem.source_commit, "reconstruction Provenistem source pin mismatch");
 assert.equal(reconstructionBoundaries.source_pins.arch_v0_0_1_7.source_commit, targets.arch.integrated.source_commit, "reconstruction A.R.C.H .1.7 source pin mismatch");
 assert.equal(reconstructionBoundaries.source_pins.arch_v0_0_1_8_snapshot.source_commit, targets.arch.development.source_commit, "reconstruction A.R.C.H .1.8 source pin mismatch");
+assert.equal(reconstructionBoundaries.source_pins.arch_current_workspace.source_commit, developmentBranchObservation.current_workspace_product_source, "reconstruction current A.R.C.H workspace source pin mismatch");
 assert.equal(reconstructionBoundaries.observed_branch_heads.arch_main, developmentBranchObservation.observed_main_head, "reconstruction main observation mismatch");
 assert.equal(reconstructionBoundaries.observed_branch_heads.arch_development, developmentBranchObservation.observed_development_head, "reconstruction development observation mismatch");
-assert.equal(reconstructionBoundaries.observed_branch_heads.arch_workspace, developmentBranchObservation.installed_product_branch_head, "reconstruction workspace branch observation mismatch");
+assert.equal(reconstructionBoundaries.observed_branch_heads.arch_workspace, developmentBranchObservation.observed_workspace_branch_head, "reconstruction workspace branch observation mismatch");
+assert.equal(reconstructionBoundaries.workspace_observations.historical.commit, targets.arch.workspace_observation.observation_commit, "reconstruction historical workspace observation mismatch");
+assert.equal(reconstructionBoundaries.workspace_observations.current.branch_head, developmentBranchObservation.observed_workspace_branch_head, "reconstruction current workspace head mismatch");
+assert.equal(reconstructionBoundaries.workspace_observations.current.observation_id, developmentBranchObservation.current_workspace_observation_id, "reconstruction current workspace observation mismatch");
 assert.equal(reconstructionBoundaries.replay_contract.prior_actions_artifact_required, false, "reconstruction must not require an earlier Actions artifact");
 assert.equal(reconstructionBoundaries.replay_contract.prior_packet_required, false, "reconstruction must not require an earlier handoff packet");
 assert.equal(reconstructionBoundaries.replay_contract.fresh_external_pins_sha256_required, true, "reconstruction must require fresh external pins");
@@ -160,13 +166,45 @@ assert.equal(developmentBranchObservation.main_version, targets.arch.main_candid
 assert.equal(developmentBranchObservation.main_readme_marks_unreleased, true, "A.R.C.H main README no longer marks .1.8 unreleased");
 assert.equal(developmentBranchObservation.main_contains_integrated_source, true, "A.R.C.H main no longer contains the integrated .1.7 source");
 assert.equal(developmentBranchObservation.main_contains_pinned_snapshot_source, true, "A.R.C.H main no longer contains the pinned .1.8 snapshot source");
-assert.equal(developmentBranchObservation.installed_product_branch, targets.arch.workspace_observation.branch, "A.R.C.H installed product branch mismatch");
-assert.equal(developmentBranchObservation.installed_product_observation_commit, targets.arch.workspace_observation.observation_commit, "A.R.C.H saved workspace observation commit changed");
-assert.equal(developmentBranchObservation.installed_product_observation_is_ancestor_of_branch_head, true, "A.R.C.H saved workspace observation is no longer in branch history");
-assert.equal(developmentBranchObservation.installed_product_version, targets.arch.integrated.version, "A.R.C.H installed product version mismatch");
-assert.equal(developmentBranchObservation.installed_product_source, targets.arch.integrated.source_commit, "A.R.C.H installed product source mismatch");
+assert.equal(developmentBranchObservation.workspace_branch, targets.arch.workspace_observation.branch, "A.R.C.H workspace branch mismatch");
+assert.equal(developmentBranchObservation.pinned_historical_workspace_observation_commit, targets.arch.workspace_observation.observation_commit, "A.R.C.H historical workspace observation commit changed");
+assert.equal(developmentBranchObservation.pinned_historical_workspace_observation_is_ancestor_of_current_branch_head, true, "A.R.C.H historical workspace observation is no longer in current branch history");
+assert.equal(developmentBranchObservation.pinned_historical_workspace_observation_product_version, targets.arch.integrated.version, "A.R.C.H historical observation version mismatch");
+assert.equal(developmentBranchObservation.pinned_historical_workspace_observation_product_source, targets.arch.integrated.source_commit, "A.R.C.H historical observation source mismatch");
+assert.equal(developmentBranchObservation.observed_workspace_branch_head, developmentBranchObservation.current_workspace_state.branch_head, "A.R.C.H current workspace branch head mismatch");
+assert.equal(developmentBranchObservation.current_workspace_product_version, targets.arch.main_candidate.version, "A.R.C.H current workspace product version mismatch");
+assert.equal(developmentBranchObservation.current_workspace_product_source, developmentBranchObservation.observed_main_head, "A.R.C.H current workspace source is not the observed main source");
+assert.equal(developmentBranchObservation.current_workspace_product_source_is_main_head, true, "A.R.C.H current workspace source is not the observed main head");
+assert.equal(developmentBranchObservation.current_workspace_counts.unresolved, developmentBranchObservation.current_workspace_state.index.counts.unresolved, "A.R.C.H current unresolved count mismatch");
+assert.equal(developmentBranchObservation.current_workspace_live_inventory, "unverified", "A.R.C.H live inventory must remain unverified");
+assert.equal(developmentBranchObservation.current_workspace_observation_mode, "manual", "A.R.C.H workspace observation mode changed");
+assert.equal(developmentBranchObservation.current_workspace_host_schedule_activation, "unverified", "A.R.C.H host schedule activation must remain unverified");
+assert.equal(developmentBranchObservation.current_workspace_pending_operations, 0, "A.R.C.H current workspace has pending operations");
 assert.equal(developmentBranchObservation.snapshot_uses_exact_pinned_source_not_branch_head, true, "A.R.C.H snapshot did not use its exact source pin");
 const developmentBranchObservationSha256 = hashFile(developmentBranchObservationPath);
+const currentWorkspaceState = readJson(currentWorkspaceStatePath);
+assert.equal(currentWorkspaceState.schema, "veraphify-arch-current-workspace-state/v1", "unsupported current A.R.C.H workspace state report");
+assert.equal(currentWorkspaceState.repository, targets.arch.repository, "current A.R.C.H workspace repository mismatch");
+assert.equal(currentWorkspaceState.branch, targets.arch.workspace_observation.branch, "current A.R.C.H workspace branch mismatch");
+assert.equal(currentWorkspaceState.branch_head, developmentBranchObservation.observed_workspace_branch_head, "current A.R.C.H workspace branch head mismatch");
+assert.equal(currentWorkspaceState.product.version, targets.arch.main_candidate.version, "current A.R.C.H workspace package version mismatch");
+assert.equal(currentWorkspaceState.product.source_commit, developmentBranchObservation.current_workspace_product_source, "current A.R.C.H workspace source mismatch");
+assert.equal(currentWorkspaceState.product.is_main_head, true, "current A.R.C.H workspace source is not main head");
+assert.equal(currentWorkspaceState.historical_observation.commit, targets.arch.workspace_observation.observation_commit, "current state historical observation pin mismatch");
+assert.equal(currentWorkspaceState.historical_observation.source_commit, targets.arch.integrated.source_commit, "historical observation source mismatch");
+assert.equal(currentWorkspaceState.historical_observation.version, targets.arch.integrated.version, "historical observation version mismatch");
+assert.equal(currentWorkspaceState.historical_observation.unresolved_memberships, targets.arch.workspace_observation.counts.unresolved, "historical unresolved count mismatch");
+assert.equal(currentWorkspaceState.authority_boundary.live_inventory, "unverified", "current A.R.C.H live inventory must remain unverified");
+assert.equal(currentWorkspaceState.authority_boundary.observation_mode, "manual", "current A.R.C.H observation mode changed");
+assert.equal(currentWorkspaceState.authority_boundary.host_schedule_activation, "unverified", "current A.R.C.H schedule activation must remain unverified");
+assert.equal(currentWorkspaceState.authority_boundary.pending_operations, 0, "current A.R.C.H workspace has pending operations");
+for (const [name, file] of Object.entries(currentWorkspaceState.files)) {
+  const rawPath = join(handoffRoot, file.path);
+  const raw = readFileSync(rawPath);
+  assert.equal(sha256(raw), file.sha256, "current A.R.C.H workspace file SHA-256 mismatch: " + name);
+  assert.equal(gitBlobSha1(raw), file.git_blob, "current A.R.C.H workspace Git blob mismatch: " + name);
+}
+const currentWorkspaceStateSha256 = hashFile(currentWorkspaceStatePath);
 const archiveImmutability = readJson(archiveImmutabilityPath);
 for (const digest of [
   archiveImmutability.provenistem.after_initial_import,
@@ -227,7 +265,13 @@ const pins = {
     installed_source_revision: workspaceRecord.installed_source_revision,
     projection_input_head: workspaceRecord.projection_input_head,
     live_inventory: workspaceRecord.live_inventory,
-    counts: workspaceRecord.counts
+    counts: workspaceRecord.counts,
+    historical_observation: true
+  },
+  workspace_current_state: {
+    report_file: relativePath(currentWorkspaceStatePath),
+    report_sha256: currentWorkspaceStateSha256,
+    ...currentWorkspaceState
   }
 };
 
