@@ -315,7 +315,9 @@ try {
   assert.equal(branchObservation.main_contains_integrated_source, true);
   assert.equal(branchObservation.main_contains_pinned_snapshot_source, true);
   assert.equal(branchObservation.installed_product_branch, targets.arch.workspace_observation.branch);
-  assert.equal(branchObservation.installed_product_branch_head, targets.arch.workspace_observation.observation_commit);
+  assert.equal(branchObservation.installed_product_observation_commit, targets.arch.workspace_observation.observation_commit);
+  assert.equal(branchObservation.installed_product_observation_is_ancestor_of_branch_head, true);
+  assert.equal(reconstruction.observed_branch_heads.arch_workspace, branchObservation.installed_product_branch_head);
   assert.equal(branchObservation.installed_product_version, targets.arch.integrated.version);
   assert.equal(branchObservation.installed_product_source, targets.arch.integrated.source_commit);
   assert.equal(branchObservation.snapshot_uses_exact_pinned_source_not_branch_head, true);

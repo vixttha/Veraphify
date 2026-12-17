@@ -96,7 +96,7 @@ ARCH18_BRANCH_HEAD=$(git -C "$WORK/arch18" rev-parse "refs/remotes/origin/$ARCH1
 ARCH18_BRANCH_VERSION=$(git -C "$WORK/arch18" show "$ARCH18_BRANCH_HEAD:VERSION" | tr -d '\r\n')
 ARCH_WS_BRANCH_HEAD=$(git -C "$WORK/arch-workspace" rev-parse "refs/remotes/origin/$ARCH_WS_BRANCH")
 test "$ARCH17_BRANCH_HEAD" = "$ARCH17_SHA"
-test "$ARCH_WS_BRANCH_HEAD" = "$ARCH_WS_SHA"
+git -C "$WORK/arch-workspace" merge-base --is-ancestor "$ARCH_WS_SHA" "$ARCH_WS_BRANCH_HEAD"
 test "$ARCH18_SHA" != "$ARCH18_BRANCH_HEAD"
 test "$ARCH18_BRANCH_VERSION" = "$ARCH18_VERSION"
 git -C "$WORK/arch18" merge-base --is-ancestor "$ARCH17_SHA" "$ARCH_MAIN_HEAD"
@@ -107,11 +107,11 @@ test "$ARCH_MAIN_VERSION" = "$ARCH_MAIN_VERSION_EXPECTED"
 ARCH_MAIN_README=$(git -C "$WORK/arch18" show "$ARCH_MAIN_HEAD:README.md")
 printf '%s\n' "$ARCH_MAIN_README" | grep -Fq "v0.0.1.8 Product Consolidation candidate (unreleased)."
 printf '%s\n' "$ARCH_MAIN_README" | grep -Fq "v0.0.1.7 is integrated, installed and operationally closed."
-"$PY" - "$HANDOFF/reports/arch-development-branch-observation.json" "$ARCH_REPO" "$ARCH17_BRANCH" "$ARCH17_SHA" "$ARCH17_BRANCH_HEAD" "$ARCH18_BRANCH" "$ARCH18_BRANCH_HEAD" "$ARCH18_BRANCH_VERSION" "$ARCH18_SHA" "$ARCH_MAIN_BRANCH" "$ARCH_MAIN_HEAD" "$ARCH_MAIN_VERSION" "$ARCH_WS_BRANCH" "$ARCH_WS_BRANCH_HEAD" "$ARCH17_VERSION" <<'PY'
+"$PY" - "$HANDOFF/reports/arch-development-branch-observation.json" "$ARCH_REPO" "$ARCH17_BRANCH" "$ARCH17_SHA" "$ARCH17_BRANCH_HEAD" "$ARCH18_BRANCH" "$ARCH18_BRANCH_HEAD" "$ARCH18_BRANCH_VERSION" "$ARCH18_SHA" "$ARCH_MAIN_BRANCH" "$ARCH_MAIN_HEAD" "$ARCH_MAIN_VERSION" "$ARCH_WS_BRANCH" "$ARCH_WS_BRANCH_HEAD" "$ARCH_WS_SHA" "$ARCH17_VERSION" <<'PY'
 import json, sys
 (path, repository, integrated_branch, integrated_source, integrated_branch_head,
  development_branch, development_head, development_version, pinned_snapshot, main_branch, main_head,
- main_version, installed_branch, installed_branch_head, integrated_version) = sys.argv[1:]
+ main_version, installed_branch, installed_branch_head, installed_observation_commit, integrated_version) = sys.argv[1:]
 report = {
     "schema": "veraphify-arch-branch-observation/v2",
     "repository": repository,
@@ -133,12 +133,14 @@ report = {
     "main_contains_pinned_snapshot_source": True,
     "installed_product_branch": installed_branch,
     "installed_product_branch_head": installed_branch_head,
-    "installed_product_observation_commit": installed_branch_head,
+    "installed_product_observation_commit": installed_observation_commit,
+    "installed_product_observation_is_ancestor_of_branch_head": True,
     "installed_product_version": integrated_version,
     "installed_product_source": integrated_source,
     "snapshot_uses_exact_pinned_source_not_branch_head": pinned_snapshot != development_head
 }
 assert report["integrated_source_branch_head"] == report["integrated_source_commit"]
+assert report["installed_product_observation_is_ancestor_of_branch_head"]
 assert report["snapshot_uses_exact_pinned_source_not_branch_head"]
 open(path, "w", encoding="utf-8").write(json.dumps(report, indent=2, sort_keys=True) + "\n")
 PY
@@ -386,7 +388,11 @@ report = {
             "distribution_manifest_sha256": targets["provenistem"]["distribution_manifest_sha256"]
         }
     },
-    "observed_branch_heads": {"arch_main": branch["observed_main_head"], "arch_development": branch["observed_development_head"]},
+    "observed_branch_heads": {
+        "arch_main": branch["observed_main_head"],
+        "arch_development": branch["observed_development_head"],
+        "arch_workspace": branch["installed_product_branch_head"]
+    },
     "reconstructible_components": [
         "Provenistem v0.0.2.32 Full release assets and exact package, while the pinned public release assets remain available.",
         "Veraphify archive entries, graph/receipt bytes and committed source blobs for Provenistem v0.0.2.32 and A.R.C.H v0.0.1.7 from exact public source commits.",

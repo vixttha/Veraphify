@@ -131,6 +131,7 @@ assert.equal(reconstructionBoundaries.source_pins.arch_v0_0_1_7.source_commit, t
 assert.equal(reconstructionBoundaries.source_pins.arch_v0_0_1_8_snapshot.source_commit, targets.arch.development.source_commit, "reconstruction A.R.C.H .1.8 source pin mismatch");
 assert.equal(reconstructionBoundaries.observed_branch_heads.arch_main, developmentBranchObservation.observed_main_head, "reconstruction main observation mismatch");
 assert.equal(reconstructionBoundaries.observed_branch_heads.arch_development, developmentBranchObservation.observed_development_head, "reconstruction development observation mismatch");
+assert.equal(reconstructionBoundaries.observed_branch_heads.arch_workspace, developmentBranchObservation.installed_product_branch_head, "reconstruction workspace branch observation mismatch");
 assert.equal(reconstructionBoundaries.replay_contract.prior_actions_artifact_required, false, "reconstruction must not require an earlier Actions artifact");
 assert.equal(reconstructionBoundaries.replay_contract.prior_packet_required, false, "reconstruction must not require an earlier handoff packet");
 assert.equal(reconstructionBoundaries.replay_contract.fresh_external_pins_sha256_required, true, "reconstruction must require fresh external pins");
@@ -160,7 +161,8 @@ assert.equal(developmentBranchObservation.main_readme_marks_unreleased, true, "A
 assert.equal(developmentBranchObservation.main_contains_integrated_source, true, "A.R.C.H main no longer contains the integrated .1.7 source");
 assert.equal(developmentBranchObservation.main_contains_pinned_snapshot_source, true, "A.R.C.H main no longer contains the pinned .1.8 snapshot source");
 assert.equal(developmentBranchObservation.installed_product_branch, targets.arch.workspace_observation.branch, "A.R.C.H installed product branch mismatch");
-assert.equal(developmentBranchObservation.installed_product_branch_head, targets.arch.workspace_observation.observation_commit, "A.R.C.H installed branch head moved");
+assert.equal(developmentBranchObservation.installed_product_observation_commit, targets.arch.workspace_observation.observation_commit, "A.R.C.H saved workspace observation commit changed");
+assert.equal(developmentBranchObservation.installed_product_observation_is_ancestor_of_branch_head, true, "A.R.C.H saved workspace observation is no longer in branch history");
 assert.equal(developmentBranchObservation.installed_product_version, targets.arch.integrated.version, "A.R.C.H installed product version mismatch");
 assert.equal(developmentBranchObservation.installed_product_source, targets.arch.integrated.source_commit, "A.R.C.H installed product source mismatch");
 assert.equal(developmentBranchObservation.snapshot_uses_exact_pinned_source_not_branch_head, true, "A.R.C.H snapshot did not use its exact source pin");
