@@ -233,7 +233,7 @@ $BranchObservation = Get-Content -LiteralPath $BranchObservationPath -Raw | Conv
 if ($Targets.schema -ne "veraphify-adopter-targets/v2" -or
     $Targets.arch.development.status -ne "unreleased_candidate" -or
     $Targets.arch.main_candidate.status -ne "unreleased_candidate" -or
-    $BranchObservation.schema -ne "veraphify-arch-branch-observation/v2" -or
+    $BranchObservation.schema -ne "veraphify-arch-branch-observation/v3" -or
     $BranchObservation.repository -ne $Targets.arch.repository -or
     $BranchObservation.integrated_source_branch -ne $Targets.arch.integrated.source_branch -or
     $BranchObservation.integrated_source_commit -ne $Arch17.source -or
@@ -251,13 +251,23 @@ if ($Targets.schema -ne "veraphify-adopter-targets/v2" -or
     $BranchObservation.main_readme_marks_unreleased -ne $true -or
     $BranchObservation.main_contains_integrated_source -ne $true -or
     $BranchObservation.main_contains_pinned_snapshot_source -ne $true -or
-    $BranchObservation.installed_product_branch -ne $Targets.arch.workspace_observation.branch -or
-    $BranchObservation.installed_product_observation_commit -ne $Targets.arch.workspace_observation.observation_commit -or
-    $BranchObservation.installed_product_observation_is_ancestor_of_branch_head -ne $true -or
-    $BranchObservation.installed_product_version -ne $Targets.arch.integrated.version -or
-    $BranchObservation.installed_product_source -ne $Targets.arch.integrated.source_commit -or
+    $BranchObservation.workspace_branch -ne $Targets.arch.workspace_observation.branch -or
+    $BranchObservation.pinned_historical_workspace_observation_commit -ne $Targets.arch.workspace_observation.observation_commit -or
+    $BranchObservation.pinned_historical_workspace_observation_is_ancestor_of_current_branch_head -ne $true -or
+    $BranchObservation.pinned_historical_workspace_observation_product_version -ne $Targets.arch.integrated.version -or
+    $BranchObservation.pinned_historical_workspace_observation_product_source -ne $Targets.arch.integrated.source_commit -or
+    $BranchObservation.observed_workspace_branch_head -ne $BranchObservation.current_workspace_state.branch_head -or
+    $BranchObservation.current_workspace_product_version -ne $Targets.arch.main_candidate.version -or
+    $BranchObservation.current_workspace_product_source -ne $BranchObservation.observed_main_head -or
+    $BranchObservation.current_workspace_product_source_is_main_head -ne $true -or
+    $BranchObservation.current_workspace_counts.unresolved -ne $BranchObservation.current_workspace_state.index.counts.unresolved -or
+    $BranchObservation.current_workspace_live_inventory -ne "unverified" -or
+    $BranchObservation.current_workspace_observation_mode -ne "manual" -or
+    $BranchObservation.current_workspace_host_schedule_activation -ne "unverified" -or
+    $BranchObservation.current_workspace_pending_operations -ne 0 -or
     $BranchObservation.snapshot_uses_exact_pinned_source_not_branch_head -ne $true) {
-  throw "A.R.C.H installed .1.7, unreleased .1.8 candidate and branch ancestry evidence mismatch."
+  throw "A.R.C.H historical .1.7 observation and current .1.8 workspace evidence were conflated or changed."
+}
 }
 $ReconstructionPath = Get-PinnedFile $Pins.reconstruction_boundaries.report_file '^reports/reconstruction-boundaries\.json$'
 $ReconstructionHash = Assert-FileHash $ReconstructionPath $Pins.reconstruction_boundaries.report_sha256 "reconstruction boundary report"
@@ -271,9 +281,13 @@ if ($Reconstruction.schema -ne "veraphify-reconstruction-boundaries/v1" -or
     $Reconstruction.source_pins.provenistem.source_commit -ne $Prov.source -or
     $Reconstruction.source_pins.arch_v0_0_1_7.source_commit -ne $Arch17.source -or
     $Reconstruction.source_pins.arch_v0_0_1_8_snapshot.source_commit -ne $Arch18.source -or
+    $Reconstruction.source_pins.arch_current_workspace.source_commit -ne $BranchObservation.current_workspace_product_source -or
     $Reconstruction.observed_branch_heads.arch_main -ne $BranchObservation.observed_main_head -or
     $Reconstruction.observed_branch_heads.arch_development -ne $BranchObservation.observed_development_head -or
-    $Reconstruction.observed_branch_heads.arch_workspace -ne $BranchObservation.installed_product_branch_head -or
+    $Reconstruction.observed_branch_heads.arch_workspace -ne $BranchObservation.observed_workspace_branch_head -or
+    $Reconstruction.workspace_observations.historical.commit -ne $Targets.arch.workspace_observation.observation_commit -or
+    $Reconstruction.workspace_observations.current.branch_head -ne $BranchObservation.observed_workspace_branch_head -or
+    $Reconstruction.workspace_observations.current.observation_id -ne $BranchObservation.current_workspace_observation_id -or
     $Reconstruction.replay_contract.prior_actions_artifact_required -ne $false -or
     $Reconstruction.replay_contract.prior_packet_required -ne $false -or
     $Reconstruction.replay_contract.regenerate_from_pinned_public_sources -ne $true -or
@@ -304,9 +318,12 @@ $Results.Add([pscustomobject]@{
   main_head = $BranchObservation.observed_main_head
   main_version = $BranchObservation.main_version
   main_readme_marks_unreleased = $BranchObservation.main_readme_marks_unreleased
-  installed_product_branch = $BranchObservation.installed_product_branch
-  installed_product_branch_head = $BranchObservation.installed_product_branch_head
-  installed_product_version = $BranchObservation.installed_product_version
+  workspace_branch = $BranchObservation.workspace_branch
+  workspace_branch_head = $BranchObservation.observed_workspace_branch_head
+  historical_observation_source = $BranchObservation.pinned_historical_workspace_observation_product_source
+  current_workspace_product_version = $BranchObservation.current_workspace_product_version
+  current_workspace_product_source = $BranchObservation.current_workspace_product_source
+  current_workspace_unresolved_memberships = $BranchObservation.current_workspace_counts.unresolved
   result = "passed"
 })
 
@@ -372,10 +389,358 @@ if ($Workspace.coverage -ne "complete" -or $Workspace.freshness -ne "fresh" -or
   throw "Saved workspace observation semantics changed."
 }
 $Results.Add([pscustomobject]@{
-  id = "arch-workspace-observation"
+  id = "arch-historical-workspace-observation"
   observation_commit = $Workspace.observation_commit
+  product_source = $Workspace.installed_source_revision
   live_inventory = $Workspace.live_inventory
   unresolved_membership = $Workspace.counts.unresolved
+  result = "passed"
+})
+
+$CurrentWorkspaceReportPath = Get-PinnedFile $Pins.workspace_current_state.report_file '^reports/arch-current-workspace-state\\.json -Arguments @(
+  "lookup", "--archive", $ArchiveRoot, "--project", $Prov.project,
+  "--version", $Prov.version, "--source", $Prov.source,
+  "--archive-sha256", $Prov.archive_sha256, "--feature", "feature:portable-adoption"
+)
+if (-not ($ProvLookup.citations | Where-Object { $_.path -eq "packages/provenistem/tools/adopter.py" })) {
+  throw "Windows Provenistem lookup did not return the exact adopter implementation citation."
+}
+$ArchLookup = Invoke-JsonCli -Arguments @(
+  "lookup", "--archive", $ArchiveRoot, "--project", $Arch17.project,
+  "--version", $Arch17.version, "--source", $Arch17.source,
+  "--archive-sha256", $Arch17.archive_sha256, "--feature", "feature:workspace-observation"
+)
+if (-not ($ArchLookup.citations | Where-Object { $_.path -eq "distribution/tools/arch_core.py" })) {
+  throw "Windows A.R.C.H lookup did not return the exact workspace implementation citation."
+}
+
+$ProvManifestPath = Get-PinnedFile "manifests/provenistem-v0.0.2.32.json" '^manifests/provenistem-v0\.0\.2\.32\.json$'
+$Arch17ManifestPath = Get-PinnedFile "manifests/arch-v0.0.1.7.json" '^manifests/arch-v0\.0\.1\.7\.json$'
+$Arch18ManifestPath = Get-PinnedFile "manifests/arch-v0.0.1.8.json" '^manifests/arch-v0\.0\.1\.8\.json$'
+$ProvArchivePath = Get-PinnedFile $Prov.archive_file '^archive/[a-f0-9]{64}\.json$'
+$Arch17ArchivePath = Get-PinnedFile $Arch17.archive_file '^archive/[a-f0-9]{64}\.json$'
+$Arch18ArchivePath = Get-PinnedFile $Arch18.snapshot_file '^archive/development-v1/[a-f0-9]{64}/[a-f0-9]{40}\.json$'
+$ProvManifest = Get-Content -LiteralPath $ProvManifestPath -Raw | ConvertFrom-Json
+$Arch17Manifest = Get-Content -LiteralPath $Arch17ManifestPath -Raw | ConvertFrom-Json
+$Arch18Manifest = Get-Content -LiteralPath $Arch18ManifestPath -Raw | ConvertFrom-Json
+$ProvArchive = Get-Content -LiteralPath $ProvArchivePath -Raw | ConvertFrom-Json
+$Arch17Archive = Get-Content -LiteralPath $Arch17ArchivePath -Raw | ConvertFrom-Json
+$Arch18Archive = Get-Content -LiteralPath $Arch18ArchivePath -Raw | ConvertFrom-Json
+if (-not $Arch18Archive.evidence -or
+    $Arch18Archive.evidence.format -ne 2 -or
+    $Arch18Archive.evidence.project -ne $Arch18.project -or
+    $Arch18Archive.evidence.version -ne $Arch18.version -or
+    $Arch18Archive.evidence.source -ne $Arch18.source -or
+    -not $Arch18Archive.evidence.blobs) {
+  throw "A.R.C.H .1.8 snapshot evidence payload is missing or does not match the exact pinned identity."
+}
+$ProvNavigate = Invoke-JsonCli -Arguments @("navigate", "--archive", $ArchiveRoot, "--project", $Prov.project, "--version", $Prov.version, "--source", $Prov.source, "--archive-sha256", $Prov.archive_sha256, "--feature", "feature:portable-adoption")
+$Arch17Navigate = Invoke-JsonCli -Arguments @("navigate", "--archive", $ArchiveRoot, "--project", $Arch17.project, "--version", $Arch17.version, "--source", $Arch17.source, "--archive-sha256", $Arch17.archive_sha256, "--feature", "feature:workspace-observation")
+$Arch18Navigate = Invoke-JsonCli -Arguments @("snapshot", "navigate", "--archive", $ArchiveRoot, "--project", $Arch18.project, "--version", $Arch18.version, "--source", $Arch18.source, "--snapshot-sha256", $Arch18.snapshot_sha256, "--feature", "feature:product-consolidation")
+Assert-TestedByAnchors $ProvNavigate $ProvManifest $ProvArchive "portable-adoption" "Provenistem"
+Assert-TestedByAnchors $Arch17Navigate $Arch17Manifest $Arch17Archive "workspace-observation" "A.R.C.H .1.7"
+Assert-TestedByAnchors $Arch18Navigate $Arch18Manifest $Arch18Archive.evidence "product-consolidation" "A.R.C.H .1.8 snapshot"
+$Results.Add([pscustomobject]@{ id = "tested-by-citation-anchors"; provenistem = "passed"; arch_v0_0_1_7 = "passed"; arch_v0_0_1_8_snapshot = "passed" })
+
+$OutputPath = Join-Path $HandoffRoot "reports/windows-replay.json"
+$Report = [pscustomobject]@{
+  result = "cross_platform_adopter_replay_passed"
+  platform = [System.Runtime.InteropServices.RuntimeInformation]::OSDescription
+  pins_sha256 = $PinsHash
+  archive_verifications = $Results
+  provenance_note = "The pins digest was supplied independently of the handoff artifact; the packet does not authenticate its own pins."
+}
+$Report | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $OutputPath -Encoding utf8
+Write-Output ($Report | ConvertTo-Json -Depth 12)
+
+$CurrentWorkspaceReportHash = Assert-FileHash $CurrentWorkspaceReportPath $Pins.workspace_current_state.report_sha256 "current A.R.C.H workspace report"
+$CurrentWorkspace = Get-Content -LiteralPath $CurrentWorkspaceReportPath -Raw | ConvertFrom-Json
+if ($CurrentWorkspace.schema -ne "veraphify-arch-current-workspace-state/v1" -or
+    $CurrentWorkspace.repository -ne $Targets.arch.repository -or
+    $CurrentWorkspace.branch -ne $Targets.arch.workspace_observation.branch -or
+    $CurrentWorkspace.branch_head -ne $BranchObservation.observed_workspace_branch_head -or
+    $CurrentWorkspace.product.version -ne $Targets.arch.main_candidate.version -or
+    $CurrentWorkspace.product.source_commit -ne $BranchObservation.current_workspace_product_source -or
+    $CurrentWorkspace.product.is_main_head -ne $true -or
+    $CurrentWorkspace.historical_observation.commit -ne $Workspace.observation_commit -or
+    $CurrentWorkspace.historical_observation.source_commit -ne $Arch17.source -or
+    $CurrentWorkspace.historical_observation.version -ne $Arch17.version -or
+    $CurrentWorkspace.historical_observation.unresolved_memberships -ne $Workspace.counts.unresolved -or
+    $CurrentWorkspace.authority_boundary.live_inventory -ne "unverified" -or
+    $CurrentWorkspace.authority_boundary.observation_mode -ne "manual" -or
+    $CurrentWorkspace.authority_boundary.host_schedule_activation -ne "unverified" -or
+    $CurrentWorkspace.authority_boundary.pending_operations -ne 0) {
+  throw "Current A.R.C.H workspace state does not match the pinned historical/current distinction."
+}
+$CurrentManifestPath = Get-PinnedFile $CurrentWorkspace.files.manifest.path '^workspace-current/manifest\\.json -Arguments @(
+  "lookup", "--archive", $ArchiveRoot, "--project", $Prov.project,
+  "--version", $Prov.version, "--source", $Prov.source,
+  "--archive-sha256", $Prov.archive_sha256, "--feature", "feature:portable-adoption"
+)
+if (-not ($ProvLookup.citations | Where-Object { $_.path -eq "packages/provenistem/tools/adopter.py" })) {
+  throw "Windows Provenistem lookup did not return the exact adopter implementation citation."
+}
+$ArchLookup = Invoke-JsonCli -Arguments @(
+  "lookup", "--archive", $ArchiveRoot, "--project", $Arch17.project,
+  "--version", $Arch17.version, "--source", $Arch17.source,
+  "--archive-sha256", $Arch17.archive_sha256, "--feature", "feature:workspace-observation"
+)
+if (-not ($ArchLookup.citations | Where-Object { $_.path -eq "distribution/tools/arch_core.py" })) {
+  throw "Windows A.R.C.H lookup did not return the exact workspace implementation citation."
+}
+
+$ProvManifestPath = Get-PinnedFile "manifests/provenistem-v0.0.2.32.json" '^manifests/provenistem-v0\.0\.2\.32\.json$'
+$Arch17ManifestPath = Get-PinnedFile "manifests/arch-v0.0.1.7.json" '^manifests/arch-v0\.0\.1\.7\.json$'
+$Arch18ManifestPath = Get-PinnedFile "manifests/arch-v0.0.1.8.json" '^manifests/arch-v0\.0\.1\.8\.json$'
+$ProvArchivePath = Get-PinnedFile $Prov.archive_file '^archive/[a-f0-9]{64}\.json$'
+$Arch17ArchivePath = Get-PinnedFile $Arch17.archive_file '^archive/[a-f0-9]{64}\.json$'
+$Arch18ArchivePath = Get-PinnedFile $Arch18.snapshot_file '^archive/development-v1/[a-f0-9]{64}/[a-f0-9]{40}\.json$'
+$ProvManifest = Get-Content -LiteralPath $ProvManifestPath -Raw | ConvertFrom-Json
+$Arch17Manifest = Get-Content -LiteralPath $Arch17ManifestPath -Raw | ConvertFrom-Json
+$Arch18Manifest = Get-Content -LiteralPath $Arch18ManifestPath -Raw | ConvertFrom-Json
+$ProvArchive = Get-Content -LiteralPath $ProvArchivePath -Raw | ConvertFrom-Json
+$Arch17Archive = Get-Content -LiteralPath $Arch17ArchivePath -Raw | ConvertFrom-Json
+$Arch18Archive = Get-Content -LiteralPath $Arch18ArchivePath -Raw | ConvertFrom-Json
+if (-not $Arch18Archive.evidence -or
+    $Arch18Archive.evidence.format -ne 2 -or
+    $Arch18Archive.evidence.project -ne $Arch18.project -or
+    $Arch18Archive.evidence.version -ne $Arch18.version -or
+    $Arch18Archive.evidence.source -ne $Arch18.source -or
+    -not $Arch18Archive.evidence.blobs) {
+  throw "A.R.C.H .1.8 snapshot evidence payload is missing or does not match the exact pinned identity."
+}
+$ProvNavigate = Invoke-JsonCli -Arguments @("navigate", "--archive", $ArchiveRoot, "--project", $Prov.project, "--version", $Prov.version, "--source", $Prov.source, "--archive-sha256", $Prov.archive_sha256, "--feature", "feature:portable-adoption")
+$Arch17Navigate = Invoke-JsonCli -Arguments @("navigate", "--archive", $ArchiveRoot, "--project", $Arch17.project, "--version", $Arch17.version, "--source", $Arch17.source, "--archive-sha256", $Arch17.archive_sha256, "--feature", "feature:workspace-observation")
+$Arch18Navigate = Invoke-JsonCli -Arguments @("snapshot", "navigate", "--archive", $ArchiveRoot, "--project", $Arch18.project, "--version", $Arch18.version, "--source", $Arch18.source, "--snapshot-sha256", $Arch18.snapshot_sha256, "--feature", "feature:product-consolidation")
+Assert-TestedByAnchors $ProvNavigate $ProvManifest $ProvArchive "portable-adoption" "Provenistem"
+Assert-TestedByAnchors $Arch17Navigate $Arch17Manifest $Arch17Archive "workspace-observation" "A.R.C.H .1.7"
+Assert-TestedByAnchors $Arch18Navigate $Arch18Manifest $Arch18Archive.evidence "product-consolidation" "A.R.C.H .1.8 snapshot"
+$Results.Add([pscustomobject]@{ id = "tested-by-citation-anchors"; provenistem = "passed"; arch_v0_0_1_7 = "passed"; arch_v0_0_1_8_snapshot = "passed" })
+
+$OutputPath = Join-Path $HandoffRoot "reports/windows-replay.json"
+$Report = [pscustomobject]@{
+  result = "cross_platform_adopter_replay_passed"
+  platform = [System.Runtime.InteropServices.RuntimeInformation]::OSDescription
+  pins_sha256 = $PinsHash
+  archive_verifications = $Results
+  provenance_note = "The pins digest was supplied independently of the handoff artifact; the packet does not authenticate its own pins."
+}
+$Report | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $OutputPath -Encoding utf8
+Write-Output ($Report | ConvertTo-Json -Depth 12)
+
+$CurrentIndexPath = Get-PinnedFile $CurrentWorkspace.files.index.path '^workspace-current/views/workspace-index\\.json -Arguments @(
+  "lookup", "--archive", $ArchiveRoot, "--project", $Prov.project,
+  "--version", $Prov.version, "--source", $Prov.source,
+  "--archive-sha256", $Prov.archive_sha256, "--feature", "feature:portable-adoption"
+)
+if (-not ($ProvLookup.citations | Where-Object { $_.path -eq "packages/provenistem/tools/adopter.py" })) {
+  throw "Windows Provenistem lookup did not return the exact adopter implementation citation."
+}
+$ArchLookup = Invoke-JsonCli -Arguments @(
+  "lookup", "--archive", $ArchiveRoot, "--project", $Arch17.project,
+  "--version", $Arch17.version, "--source", $Arch17.source,
+  "--archive-sha256", $Arch17.archive_sha256, "--feature", "feature:workspace-observation"
+)
+if (-not ($ArchLookup.citations | Where-Object { $_.path -eq "distribution/tools/arch_core.py" })) {
+  throw "Windows A.R.C.H lookup did not return the exact workspace implementation citation."
+}
+
+$ProvManifestPath = Get-PinnedFile "manifests/provenistem-v0.0.2.32.json" '^manifests/provenistem-v0\.0\.2\.32\.json$'
+$Arch17ManifestPath = Get-PinnedFile "manifests/arch-v0.0.1.7.json" '^manifests/arch-v0\.0\.1\.7\.json$'
+$Arch18ManifestPath = Get-PinnedFile "manifests/arch-v0.0.1.8.json" '^manifests/arch-v0\.0\.1\.8\.json$'
+$ProvArchivePath = Get-PinnedFile $Prov.archive_file '^archive/[a-f0-9]{64}\.json$'
+$Arch17ArchivePath = Get-PinnedFile $Arch17.archive_file '^archive/[a-f0-9]{64}\.json$'
+$Arch18ArchivePath = Get-PinnedFile $Arch18.snapshot_file '^archive/development-v1/[a-f0-9]{64}/[a-f0-9]{40}\.json$'
+$ProvManifest = Get-Content -LiteralPath $ProvManifestPath -Raw | ConvertFrom-Json
+$Arch17Manifest = Get-Content -LiteralPath $Arch17ManifestPath -Raw | ConvertFrom-Json
+$Arch18Manifest = Get-Content -LiteralPath $Arch18ManifestPath -Raw | ConvertFrom-Json
+$ProvArchive = Get-Content -LiteralPath $ProvArchivePath -Raw | ConvertFrom-Json
+$Arch17Archive = Get-Content -LiteralPath $Arch17ArchivePath -Raw | ConvertFrom-Json
+$Arch18Archive = Get-Content -LiteralPath $Arch18ArchivePath -Raw | ConvertFrom-Json
+if (-not $Arch18Archive.evidence -or
+    $Arch18Archive.evidence.format -ne 2 -or
+    $Arch18Archive.evidence.project -ne $Arch18.project -or
+    $Arch18Archive.evidence.version -ne $Arch18.version -or
+    $Arch18Archive.evidence.source -ne $Arch18.source -or
+    -not $Arch18Archive.evidence.blobs) {
+  throw "A.R.C.H .1.8 snapshot evidence payload is missing or does not match the exact pinned identity."
+}
+$ProvNavigate = Invoke-JsonCli -Arguments @("navigate", "--archive", $ArchiveRoot, "--project", $Prov.project, "--version", $Prov.version, "--source", $Prov.source, "--archive-sha256", $Prov.archive_sha256, "--feature", "feature:portable-adoption")
+$Arch17Navigate = Invoke-JsonCli -Arguments @("navigate", "--archive", $ArchiveRoot, "--project", $Arch17.project, "--version", $Arch17.version, "--source", $Arch17.source, "--archive-sha256", $Arch17.archive_sha256, "--feature", "feature:workspace-observation")
+$Arch18Navigate = Invoke-JsonCli -Arguments @("snapshot", "navigate", "--archive", $ArchiveRoot, "--project", $Arch18.project, "--version", $Arch18.version, "--source", $Arch18.source, "--snapshot-sha256", $Arch18.snapshot_sha256, "--feature", "feature:product-consolidation")
+Assert-TestedByAnchors $ProvNavigate $ProvManifest $ProvArchive "portable-adoption" "Provenistem"
+Assert-TestedByAnchors $Arch17Navigate $Arch17Manifest $Arch17Archive "workspace-observation" "A.R.C.H .1.7"
+Assert-TestedByAnchors $Arch18Navigate $Arch18Manifest $Arch18Archive.evidence "product-consolidation" "A.R.C.H .1.8 snapshot"
+$Results.Add([pscustomobject]@{ id = "tested-by-citation-anchors"; provenistem = "passed"; arch_v0_0_1_7 = "passed"; arch_v0_0_1_8_snapshot = "passed" })
+
+$OutputPath = Join-Path $HandoffRoot "reports/windows-replay.json"
+$Report = [pscustomobject]@{
+  result = "cross_platform_adopter_replay_passed"
+  platform = [System.Runtime.InteropServices.RuntimeInformation]::OSDescription
+  pins_sha256 = $PinsHash
+  archive_verifications = $Results
+  provenance_note = "The pins digest was supplied independently of the handoff artifact; the packet does not authenticate its own pins."
+}
+$Report | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $OutputPath -Encoding utf8
+Write-Output ($Report | ConvertTo-Json -Depth 12)
+
+$CurrentMarkdownPath = Get-PinnedFile $CurrentWorkspace.files.workspace_markdown.path '^workspace-current/views/WORKSPACE\\.md -Arguments @(
+  "lookup", "--archive", $ArchiveRoot, "--project", $Prov.project,
+  "--version", $Prov.version, "--source", $Prov.source,
+  "--archive-sha256", $Prov.archive_sha256, "--feature", "feature:portable-adoption"
+)
+if (-not ($ProvLookup.citations | Where-Object { $_.path -eq "packages/provenistem/tools/adopter.py" })) {
+  throw "Windows Provenistem lookup did not return the exact adopter implementation citation."
+}
+$ArchLookup = Invoke-JsonCli -Arguments @(
+  "lookup", "--archive", $ArchiveRoot, "--project", $Arch17.project,
+  "--version", $Arch17.version, "--source", $Arch17.source,
+  "--archive-sha256", $Arch17.archive_sha256, "--feature", "feature:workspace-observation"
+)
+if (-not ($ArchLookup.citations | Where-Object { $_.path -eq "distribution/tools/arch_core.py" })) {
+  throw "Windows A.R.C.H lookup did not return the exact workspace implementation citation."
+}
+
+$ProvManifestPath = Get-PinnedFile "manifests/provenistem-v0.0.2.32.json" '^manifests/provenistem-v0\.0\.2\.32\.json$'
+$Arch17ManifestPath = Get-PinnedFile "manifests/arch-v0.0.1.7.json" '^manifests/arch-v0\.0\.1\.7\.json$'
+$Arch18ManifestPath = Get-PinnedFile "manifests/arch-v0.0.1.8.json" '^manifests/arch-v0\.0\.1\.8\.json$'
+$ProvArchivePath = Get-PinnedFile $Prov.archive_file '^archive/[a-f0-9]{64}\.json$'
+$Arch17ArchivePath = Get-PinnedFile $Arch17.archive_file '^archive/[a-f0-9]{64}\.json$'
+$Arch18ArchivePath = Get-PinnedFile $Arch18.snapshot_file '^archive/development-v1/[a-f0-9]{64}/[a-f0-9]{40}\.json$'
+$ProvManifest = Get-Content -LiteralPath $ProvManifestPath -Raw | ConvertFrom-Json
+$Arch17Manifest = Get-Content -LiteralPath $Arch17ManifestPath -Raw | ConvertFrom-Json
+$Arch18Manifest = Get-Content -LiteralPath $Arch18ManifestPath -Raw | ConvertFrom-Json
+$ProvArchive = Get-Content -LiteralPath $ProvArchivePath -Raw | ConvertFrom-Json
+$Arch17Archive = Get-Content -LiteralPath $Arch17ArchivePath -Raw | ConvertFrom-Json
+$Arch18Archive = Get-Content -LiteralPath $Arch18ArchivePath -Raw | ConvertFrom-Json
+if (-not $Arch18Archive.evidence -or
+    $Arch18Archive.evidence.format -ne 2 -or
+    $Arch18Archive.evidence.project -ne $Arch18.project -or
+    $Arch18Archive.evidence.version -ne $Arch18.version -or
+    $Arch18Archive.evidence.source -ne $Arch18.source -or
+    -not $Arch18Archive.evidence.blobs) {
+  throw "A.R.C.H .1.8 snapshot evidence payload is missing or does not match the exact pinned identity."
+}
+$ProvNavigate = Invoke-JsonCli -Arguments @("navigate", "--archive", $ArchiveRoot, "--project", $Prov.project, "--version", $Prov.version, "--source", $Prov.source, "--archive-sha256", $Prov.archive_sha256, "--feature", "feature:portable-adoption")
+$Arch17Navigate = Invoke-JsonCli -Arguments @("navigate", "--archive", $ArchiveRoot, "--project", $Arch17.project, "--version", $Arch17.version, "--source", $Arch17.source, "--archive-sha256", $Arch17.archive_sha256, "--feature", "feature:workspace-observation")
+$Arch18Navigate = Invoke-JsonCli -Arguments @("snapshot", "navigate", "--archive", $ArchiveRoot, "--project", $Arch18.project, "--version", $Arch18.version, "--source", $Arch18.source, "--snapshot-sha256", $Arch18.snapshot_sha256, "--feature", "feature:product-consolidation")
+Assert-TestedByAnchors $ProvNavigate $ProvManifest $ProvArchive "portable-adoption" "Provenistem"
+Assert-TestedByAnchors $Arch17Navigate $Arch17Manifest $Arch17Archive "workspace-observation" "A.R.C.H .1.7"
+Assert-TestedByAnchors $Arch18Navigate $Arch18Manifest $Arch18Archive.evidence "product-consolidation" "A.R.C.H .1.8 snapshot"
+$Results.Add([pscustomobject]@{ id = "tested-by-citation-anchors"; provenistem = "passed"; arch_v0_0_1_7 = "passed"; arch_v0_0_1_8_snapshot = "passed" })
+
+$OutputPath = Join-Path $HandoffRoot "reports/windows-replay.json"
+$Report = [pscustomobject]@{
+  result = "cross_platform_adopter_replay_passed"
+  platform = [System.Runtime.InteropServices.RuntimeInformation]::OSDescription
+  pins_sha256 = $PinsHash
+  archive_verifications = $Results
+  provenance_note = "The pins digest was supplied independently of the handoff artifact; the packet does not authenticate its own pins."
+}
+$Report | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $OutputPath -Encoding utf8
+Write-Output ($Report | ConvertTo-Json -Depth 12)
+
+$CurrentObservationPath = Get-PinnedFile $CurrentWorkspace.files.observation.path '^workspace-current/observations/runs/[A-Za-z0-9_.-]+\\.json -Arguments @(
+  "lookup", "--archive", $ArchiveRoot, "--project", $Prov.project,
+  "--version", $Prov.version, "--source", $Prov.source,
+  "--archive-sha256", $Prov.archive_sha256, "--feature", "feature:portable-adoption"
+)
+if (-not ($ProvLookup.citations | Where-Object { $_.path -eq "packages/provenistem/tools/adopter.py" })) {
+  throw "Windows Provenistem lookup did not return the exact adopter implementation citation."
+}
+$ArchLookup = Invoke-JsonCli -Arguments @(
+  "lookup", "--archive", $ArchiveRoot, "--project", $Arch17.project,
+  "--version", $Arch17.version, "--source", $Arch17.source,
+  "--archive-sha256", $Arch17.archive_sha256, "--feature", "feature:workspace-observation"
+)
+if (-not ($ArchLookup.citations | Where-Object { $_.path -eq "distribution/tools/arch_core.py" })) {
+  throw "Windows A.R.C.H lookup did not return the exact workspace implementation citation."
+}
+
+$ProvManifestPath = Get-PinnedFile "manifests/provenistem-v0.0.2.32.json" '^manifests/provenistem-v0\.0\.2\.32\.json$'
+$Arch17ManifestPath = Get-PinnedFile "manifests/arch-v0.0.1.7.json" '^manifests/arch-v0\.0\.1\.7\.json$'
+$Arch18ManifestPath = Get-PinnedFile "manifests/arch-v0.0.1.8.json" '^manifests/arch-v0\.0\.1\.8\.json$'
+$ProvArchivePath = Get-PinnedFile $Prov.archive_file '^archive/[a-f0-9]{64}\.json$'
+$Arch17ArchivePath = Get-PinnedFile $Arch17.archive_file '^archive/[a-f0-9]{64}\.json$'
+$Arch18ArchivePath = Get-PinnedFile $Arch18.snapshot_file '^archive/development-v1/[a-f0-9]{64}/[a-f0-9]{40}\.json$'
+$ProvManifest = Get-Content -LiteralPath $ProvManifestPath -Raw | ConvertFrom-Json
+$Arch17Manifest = Get-Content -LiteralPath $Arch17ManifestPath -Raw | ConvertFrom-Json
+$Arch18Manifest = Get-Content -LiteralPath $Arch18ManifestPath -Raw | ConvertFrom-Json
+$ProvArchive = Get-Content -LiteralPath $ProvArchivePath -Raw | ConvertFrom-Json
+$Arch17Archive = Get-Content -LiteralPath $Arch17ArchivePath -Raw | ConvertFrom-Json
+$Arch18Archive = Get-Content -LiteralPath $Arch18ArchivePath -Raw | ConvertFrom-Json
+if (-not $Arch18Archive.evidence -or
+    $Arch18Archive.evidence.format -ne 2 -or
+    $Arch18Archive.evidence.project -ne $Arch18.project -or
+    $Arch18Archive.evidence.version -ne $Arch18.version -or
+    $Arch18Archive.evidence.source -ne $Arch18.source -or
+    -not $Arch18Archive.evidence.blobs) {
+  throw "A.R.C.H .1.8 snapshot evidence payload is missing or does not match the exact pinned identity."
+}
+$ProvNavigate = Invoke-JsonCli -Arguments @("navigate", "--archive", $ArchiveRoot, "--project", $Prov.project, "--version", $Prov.version, "--source", $Prov.source, "--archive-sha256", $Prov.archive_sha256, "--feature", "feature:portable-adoption")
+$Arch17Navigate = Invoke-JsonCli -Arguments @("navigate", "--archive", $ArchiveRoot, "--project", $Arch17.project, "--version", $Arch17.version, "--source", $Arch17.source, "--archive-sha256", $Arch17.archive_sha256, "--feature", "feature:workspace-observation")
+$Arch18Navigate = Invoke-JsonCli -Arguments @("snapshot", "navigate", "--archive", $ArchiveRoot, "--project", $Arch18.project, "--version", $Arch18.version, "--source", $Arch18.source, "--snapshot-sha256", $Arch18.snapshot_sha256, "--feature", "feature:product-consolidation")
+Assert-TestedByAnchors $ProvNavigate $ProvManifest $ProvArchive "portable-adoption" "Provenistem"
+Assert-TestedByAnchors $Arch17Navigate $Arch17Manifest $Arch17Archive "workspace-observation" "A.R.C.H .1.7"
+Assert-TestedByAnchors $Arch18Navigate $Arch18Manifest $Arch18Archive.evidence "product-consolidation" "A.R.C.H .1.8 snapshot"
+$Results.Add([pscustomobject]@{ id = "tested-by-citation-anchors"; provenistem = "passed"; arch_v0_0_1_7 = "passed"; arch_v0_0_1_8_snapshot = "passed" })
+
+$OutputPath = Join-Path $HandoffRoot "reports/windows-replay.json"
+$Report = [pscustomobject]@{
+  result = "cross_platform_adopter_replay_passed"
+  platform = [System.Runtime.InteropServices.RuntimeInformation]::OSDescription
+  pins_sha256 = $PinsHash
+  archive_verifications = $Results
+  provenance_note = "The pins digest was supplied independently of the handoff artifact; the packet does not authenticate its own pins."
+}
+$Report | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $OutputPath -Encoding utf8
+Write-Output ($Report | ConvertTo-Json -Depth 12)
+
+foreach ($Pair in @(
+  @($CurrentManifestPath, $CurrentWorkspace.files.manifest),
+  @($CurrentIndexPath, $CurrentWorkspace.files.index),
+  @($CurrentMarkdownPath, $CurrentWorkspace.files.workspace_markdown),
+  @($CurrentObservationPath, $CurrentWorkspace.files.observation)
+)) {
+  $ExpectedFile = $Pair[1]
+  $ActualPath = $Pair[0]
+  $ActualHash = Assert-FileHash $ActualPath $ExpectedFile.sha256 "current A.R.C.H workspace $($ExpectedFile.path)"
+  $Blob = (& git hash-object -- $ActualPath).Trim()
+  if ($LASTEXITCODE -ne 0 -or $Blob -ne $ExpectedFile.git_blob) {
+    throw "Current A.R.C.H workspace Git blob mismatch: $($ExpectedFile.path)"
+  }
+}
+$CurrentManifest = Get-Content -LiteralPath $CurrentManifestPath -Raw | ConvertFrom-Json
+$CurrentIndex = Get-Content -LiteralPath $CurrentIndexPath -Raw | ConvertFrom-Json
+$CurrentObservation = Get-Content -LiteralPath $CurrentObservationPath -Raw | ConvertFrom-Json
+$CurrentMarkdown = Get-Content -LiteralPath $CurrentMarkdownPath -Raw
+$DevelopmentObservationHead = $CurrentObservation.provenance.refs.PSObject.Properties[$Targets.arch.development.branch].Value
+if ($CurrentManifest.workspace_id -ne $CurrentWorkspace.workspace_id -or
+    $CurrentManifest.canonical_branch -ne $CurrentWorkspace.branch -or
+    $CurrentManifest.source_revision -ne $CurrentWorkspace.product.source_commit -or
+    $CurrentIndex.workspace_id -ne $CurrentWorkspace.workspace_id -or
+    $CurrentIndex.installed_source_revision -ne $CurrentWorkspace.product.source_commit -or
+    $CurrentIndex.observation_id -ne $CurrentWorkspace.observation.id -or
+    $CurrentIndex.last_observed_at -ne $CurrentWorkspace.observation.recorded_at -or
+    $CurrentIndex.counts.unresolved -ne $CurrentWorkspace.index.counts.unresolved -or
+    $CurrentObservation.id -ne $CurrentWorkspace.observation.id -or
+    $CurrentObservation.provenance.refs.main -ne $BranchObservation.observed_main_head -or
+    $DevelopmentObservationHead -ne $BranchObservation.observed_development_head -or
+    $CurrentIndex.observation_configuration.mode -ne "manual" -or
+    $CurrentIndex.observation_configuration.host_schedule_activation -ne "unverified" -or
+    $CurrentIndex.investigation.pending.Count -ne 0 -or
+    -not $CurrentMarkdown.Contains("Live inventory: unverified by saved view")) {
+  throw "Current A.R.C.H workspace files do not match their exact observation report."
+}
+$Results.Add([pscustomobject]@{
+  id = "arch-current-workspace-state"
+  branch_head = $CurrentWorkspace.branch_head
+  product_version = $CurrentWorkspace.product.version
+  product_source = $CurrentWorkspace.product.source_commit
+  observation_id = $CurrentWorkspace.observation.id
+  unresolved_memberships = $CurrentWorkspace.index.counts.unresolved
+  live_inventory = $CurrentWorkspace.authority_boundary.live_inventory
+  schedule_mode = $CurrentWorkspace.authority_boundary.observation_mode
   result = "passed"
 })
 
