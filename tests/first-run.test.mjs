@@ -68,6 +68,7 @@ test("first-run guides are complete, internally linked and honest about candidat
   assert.ok(workflow.includes("steps.windows-handoff-replay.outcome == 'success'"));
   assert.ok(workflow.includes("id: windows-offline-adopter-replay"));
   assert.ok(workflow.includes("replay-offline.mjs"));
+  assert.ok(workflow.includes("node --check tests/adopters/replay-offline.mjs"));
   assert.ok(workflow.includes("Independently replay real adopter packet offline on Ubuntu"));
   assert.ok(workflow.includes("Review README with pinned README HQ v0.0.7.9"));
   assert.ok(workflow.includes("--profile application"));
@@ -91,8 +92,8 @@ test("first-run guides are complete, internally linked and honest about candidat
   assert.ok(gettingStarted.includes("preflight --checkout"));
   assert.ok(readFileSync(resolve(root, "docs/agent-navigation.md"), "utf8").includes("## Source inventory preflight"));
   const verification = readFileSync(resolve(root, "docs/verification.md"), "utf8");
-  assert.ok(verification.includes("G1–G4 passed"));
+  assert.ok(verification.includes("G1–G5 passed"));
   assert.ok(verification.includes("Complete .9.7 qualification is not yet claimed."));
   const transfer = readFileSync(resolve(root, "docs/transfer-and-replay.md"), "utf8");
-  assert.ok(transfer.includes("not a claim that the full .9.7 handoff has passed"));
+  assert.ok(transfer.includes("G6 is not marked passed until those checks succeed."));
 });

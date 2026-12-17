@@ -100,6 +100,7 @@ jobs:
           cd "$fresh"
           test "$(git rev-parse HEAD)" = "$VERAPHIFY_PRODUCT_SHA"
           test "$(node veraphifiy.mjs --version)" = "$VERAPHIFY_EXPECTED_VERSION"
+          node --check tests/adopters/replay-offline.mjs
           node --test tests/first-run.test.mjs
       - name: Review README with pinned README HQ v0.0.7.9
         if: github.ref == 'refs/heads/work/veraphify-v0.0.9.7'
