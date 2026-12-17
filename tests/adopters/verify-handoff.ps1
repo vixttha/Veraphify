@@ -5,11 +5,19 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+$RootItem = Get-Item -LiteralPath $HandoffRoot -Force
+if (-not $RootItem.PSIsContainer -or (($RootItem.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0)) {
+  throw "The handoff root must be a real directory, not a symbolic link or reparse point."
+}
 $HandoffRoot = (Resolve-Path -LiteralPath $HandoffRoot).Path
 $CliPath = (Resolve-Path -LiteralPath $CliPath).Path
 if ($ExpectedPinsSha256 -notmatch '^[0-9a-f]{64}$') { throw "A lowercase external pins SHA-256 is required." }
 
 $PinsPath = Join-Path $HandoffRoot "pins.json"
+$PinsItem = Get-Item -LiteralPath $PinsPath -Force
+if ($PinsItem.PSIsContainer -or (($PinsItem.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0)) {
+  throw "The handoff pins must be a regular file, not a symbolic link or reparse point."
+}
 $PinsHash = (Get-FileHash -LiteralPath $PinsPath -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($PinsHash -ne $ExpectedPinsSha256) { throw "Handoff pins do not match the independently supplied digest." }
 $Pins = Get-Content -LiteralPath $PinsPath -Raw | ConvertFrom-Json
@@ -32,8 +40,23 @@ $Results = [System.Collections.Generic.List[object]]::new()
 function Get-PinnedFile {
   param([string]$RelativePath, [string]$Pattern)
   if ([string]::IsNullOrWhiteSpace($RelativePath) -or $RelativePath -notmatch $Pattern -or
-      $RelativePath.Contains("..") -or $RelativePath.Contains([char]92)) {
+      $RelativePath.Contains("..") -or $RelativePath.Contains([char]92) -or $RelativePath.Contains(":")) {
     throw "Unsafe handoff path: $RelativePath"
+  }
+  $Parts = $RelativePath.Split("/")
+  $Current = $HandoffRoot
+  for ($Index = 0; $Index -lt $Parts.Count; $Index++) {
+    $Current = Join-Path $Current $Parts[$Index]
+    $Item = Get-Item -LiteralPath $Current -Force
+    if (($Item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
+      throw "Symbolic links and reparse points are not allowed in handoff paths: $RelativePath"
+    }
+    if ($Index -lt ($Parts.Count - 1) -and -not $Item.PSIsContainer) {
+      throw "Handoff path parent is not a directory: $RelativePath"
+    }
+    if ($Index -eq ($Parts.Count - 1) -and $Item.PSIsContainer) {
+      throw "Handoff path must identify a regular file: $RelativePath"
+    }
   }
   $Candidate = Join-Path $HandoffRoot ($RelativePath.Replace("/", [IO.Path]::DirectorySeparatorChar))
   $Resolved = (Resolve-Path -LiteralPath $Candidate).Path
@@ -43,7 +66,6 @@ function Get-PinnedFile {
   }
   return $Resolved
 }
-
 function Assert-FileHash {
   param([string]$Path, [string]$Expected, [string]$Label)
   $Actual = (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -155,7 +177,7 @@ foreach ($Entry in $Pins.snapshots) {
     "--snapshot-sha256", $Entry.snapshot_sha256
   )
   if ($Verification.verification -ne "source_and_snapshot_pinned") { throw "Snapshot source and digest pins did not both verify" }
-  if ($Verification.status -ne "development_only") { throw "A.R.C.H .1.8 lost development-only status" }
+  if ($Verification.status -ne "development_only") { throw "Veraphify .1.8 snapshot must remain a development-only archive record" }
   if ($Verification.provenance -ne "caller_supplied_capture_not_ci_attestation") { throw "Snapshot provenance was overstated" }
   if ($Verification.tree_verification -ne "recorded_only") { throw "Snapshot tree verification was overstated" }
   $SnapshotEnvelope = Get-Content -LiteralPath $SnapshotFile -Raw | ConvertFrom-Json
@@ -187,18 +209,31 @@ if (Test-Path -LiteralPath (Join-Path $ArchiveRoot ($IdentityBucket + ".json")))
 $BranchObservationPath = Get-PinnedFile $Pins.arch_development_branch_observation.report_file '^reports/arch-development-branch-observation\.json$'
 $BranchObservationHash = Assert-FileHash $BranchObservationPath $Pins.arch_development_branch_observation.report_sha256 "A.R.C.H development branch observation"
 $BranchObservation = Get-Content -LiteralPath $BranchObservationPath -Raw | ConvertFrom-Json
-if ($BranchObservation.repository -ne $Targets.arch.repository -or
+if ($Targets.schema -ne "veraphify-adopter-targets/v2" -or
+    $BranchObservation.schema -ne "veraphify-arch-branch-observation/v2" -or
+    $BranchObservation.repository -ne $Targets.arch.repository -or
+    $BranchObservation.integrated_source_branch -ne $Targets.arch.integrated.source_branch -or
+    $BranchObservation.integrated_source_commit -ne $Arch17.source -or
+    $BranchObservation.integrated_source_branch_head -ne $Arch17.source -or
+    $BranchObservation.integrated_source_is_ancestor_of_main -ne $true -or
     $BranchObservation.development_branch -ne $Targets.arch.development.branch -or
     $BranchObservation.pinned_snapshot_source -ne $Arch18.source -or
     $BranchObservation.observed_development_head -ne $Pins.arch_development_branch_observation.observed_development_head -or
-    $BranchObservation.pinned_source_is_ancestor_of_development_head -ne $true -or
-    $BranchObservation.observed_main_head -ne $Arch17.source -or
-    $BranchObservation.main_matches_integrated_v0_0_1_7 -ne $true -or
-    $BranchObservation.pinned_snapshot_source_is_on_main -ne $false -or
+    $BranchObservation.pinned_snapshot_source_is_ancestor_of_development_head -ne $true -or
+    $BranchObservation.pinned_snapshot_source_is_ancestor_of_main -ne $true -or
+    $BranchObservation.main_branch -ne $Targets.arch.main_candidate.branch -or
+    $BranchObservation.observed_main_head -ne $Pins.arch_development_branch_observation.observed_main_head -or
+    $BranchObservation.main_version -ne $Targets.arch.main_candidate.version -or
+    $BranchObservation.main_readme_marks_unreleased -ne $true -or
+    $BranchObservation.main_contains_integrated_source -ne $true -or
+    $BranchObservation.main_contains_pinned_snapshot_source -ne $true -or
+    $BranchObservation.installed_product_branch -ne $Targets.arch.workspace_observation.branch -or
+    $BranchObservation.installed_product_branch_head -ne $Targets.arch.workspace_observation.observation_commit -or
+    $BranchObservation.installed_product_version -ne $Targets.arch.integrated.version -or
+    $BranchObservation.installed_product_source -ne $Targets.arch.integrated.source_commit -or
     $BranchObservation.snapshot_uses_exact_pinned_source_not_branch_head -ne $true) {
-  throw "A.R.C.H exact development source ancestry or main boundary evidence mismatch."
-}
-$Results.Add([pscustomobject]@{
+  throw "A.R.C.H installed .1.7, unreleased .1.8 candidate and branch ancestry evidence mismatch."
+}$Results.Add([pscustomobject]@{
   id = "arch-development-branch-source-pin"
   observed_branch_head = $BranchObservation.observed_development_head
   pinned_snapshot_source = $BranchObservation.pinned_snapshot_source

@@ -1,5 +1,5 @@
 {
-  "schema": "veraphify-adopter-targets/v1",
+  "schema": "veraphify-adopter-targets/v2",
   "graphify": {
     "repository": "vixttha/Blender-Agent-Refinement-Toolkit",
     "commit": "6af3c2025be3f51e02dca4e4502088c526aae6d1",
@@ -57,14 +57,14 @@
     "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
     "integrated": {
       "version": "v0.0.1.7",
-      "branch": "main",
-      "source_commit": "bb83501c4519a69084a02c4f88edb57e5949c197"
+      "source_commit": "bb83501c4519a69084a02c4f88edb57e5949c197",
+      "source_branch": "development/v0.0.1.7"
     },
     "development": {
       "version": "v0.0.1.8",
       "branch": "development/v0.0.1.8",
       "source_commit": "8b517ca44a832cd4eb683dbb113ddf39999d95f3",
-      "status": "development_only"
+      "status": "unreleased_candidate"
     },
     "workspace_observation": {
       "branch": "A.R.C.H",
@@ -91,6 +91,11 @@
         "unresolved": 31,
         "not_participating": 0
       }
+    },
+    "main_candidate": {
+      "branch": "main",
+      "version": "v0.0.1.8",
+      "status": "unreleased_candidate"
     }
   }
 }

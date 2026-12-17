@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 import assert from "node:assert/strict";
-import { appendFileSync, copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, copyFileSync, cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
-import { dirname, isAbsolute, join, resolve, sep } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
@@ -31,14 +31,45 @@ function safeFile(root, relativePath) {
   assert.ok(!isAbsolute(relativePath), "absolute packet paths are forbidden");
   assert.ok(!relativePath.includes(".."), "parent traversal is forbidden");
   assert.ok(!relativePath.includes("\\"), "packet paths must use forward slashes");
-  const resolvedRoot = resolve(root);
-  const resolved = resolve(resolvedRoot, ...relativePath.split("/"));
-  const prefix = resolvedRoot.endsWith(sep) ? resolvedRoot : resolvedRoot + sep;
-  assert.ok(resolved.startsWith(prefix), "packet path escaped the packet root");
-  assert.ok(existsSync(resolved), "required packet file is missing: " + relativePath);
-  return resolved;
+  assert.ok(!relativePath.includes(":"), "drive-qualified packet paths are forbidden");
+  const expectDirectory = relativePath.endsWith("/");
+  const normalized = expectDirectory ? relativePath.slice(0, -1) : relativePath;
+  const parts = normalized.split("/");
+  assert.ok(parts.length > 0 && parts.every(part => part && part !== "." && part !== ".."),
+    "empty and dot path segments are forbidden");
+  const resolvedRoot = realpathSync(root);
+  let resolved = resolvedRoot;
+  for (let index = 0; index < parts.length; index += 1) {
+    resolved = join(resolved, parts[index]);
+    const info = lstatSync(resolved);
+    assert.ok(!info.isSymbolicLink(), "symbolic links are not allowed in handoff paths");
+    if (index < parts.length - 1 || expectDirectory) {
+      assert.ok(info.isDirectory(), "handoff path parent is not a directory");
+    } else {
+      assert.ok(info.isFile(), "handoff path must be a regular file");
+    }
+  }
+  const actual = realpathSync(resolved);
+  const fromRoot = relative(resolvedRoot, actual);
+  assert.ok(fromRoot && fromRoot !== ".." && !fromRoot.startsWith(".." + sep) && !isAbsolute(fromRoot),
+    "packet path escaped the packet root");
+  return actual;
 }
 
+function assertRejectsSymlinkEscape() {
+  const root = mkdtempSync(join(tmpdir(), "veraphify-packet-root-"));
+  const outside = mkdtempSync(join(tmpdir(), "veraphify-packet-outside-"));
+  try {
+    mkdirSync(join(root, "reports"));
+    writeFileSync(join(outside, "outside.json"), "{}\n");
+    symlinkSync(outside, join(root, "reports", "outside"), process.platform === "win32" ? "junction" : "dir");
+    assert.throws(() => safeFile(root, "reports/outside/outside.json"), /symbolic links|packet root/i);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+    rmSync(outside, { recursive: true, force: true });
+  }
+}
+assertRejectsSymlinkEscape();
 function readJson(root, relativePath) {
   return JSON.parse(readFileSync(safeFile(root, relativePath), "utf8"));
 }
@@ -221,13 +252,29 @@ try {
 
   const branchObservation = readJson(minimalRoot, pins.arch_development_branch_observation.report_file);
   assert.equal(hash(readFileSync(safeFile(minimalRoot, pins.arch_development_branch_observation.report_file))), pins.arch_development_branch_observation.report_sha256);
+  assert.equal(targets.schema, "veraphify-adopter-targets/v2");
+  assert.equal(targets.arch.development.status, "unreleased_candidate");
+  assert.equal(targets.arch.main_candidate.status, "unreleased_candidate");
+  assert.equal(branchObservation.schema, "veraphify-arch-branch-observation/v2");
   assert.equal(branchObservation.repository, targets.arch.repository);
+  assert.equal(branchObservation.integrated_source_branch, targets.arch.integrated.source_branch);
+  assert.equal(branchObservation.integrated_source_commit, arch17.source);
+  assert.equal(branchObservation.integrated_source_branch_head, arch17.source);
+  assert.equal(branchObservation.integrated_source_is_ancestor_of_main, true);
   assert.equal(branchObservation.development_branch, targets.arch.development.branch);
   assert.equal(branchObservation.pinned_snapshot_source, arch18.source);
-  assert.equal(branchObservation.pinned_source_is_ancestor_of_development_head, true);
-  assert.equal(branchObservation.observed_main_head, arch17.source);
-  assert.equal(branchObservation.main_matches_integrated_v0_0_1_7, true);
-  assert.equal(branchObservation.pinned_snapshot_source_is_on_main, false);
+  assert.equal(branchObservation.pinned_snapshot_source_is_ancestor_of_development_head, true);
+  assert.equal(branchObservation.pinned_snapshot_source_is_ancestor_of_main, true);
+  assert.equal(branchObservation.main_branch, targets.arch.main_candidate.branch);
+  assert.equal(branchObservation.observed_main_head, pins.arch_development_branch_observation.observed_main_head);
+  assert.equal(branchObservation.main_version, targets.arch.main_candidate.version);
+  assert.equal(branchObservation.main_readme_marks_unreleased, true);
+  assert.equal(branchObservation.main_contains_integrated_source, true);
+  assert.equal(branchObservation.main_contains_pinned_snapshot_source, true);
+  assert.equal(branchObservation.installed_product_branch, targets.arch.workspace_observation.branch);
+  assert.equal(branchObservation.installed_product_branch_head, targets.arch.workspace_observation.observation_commit);
+  assert.equal(branchObservation.installed_product_version, targets.arch.integrated.version);
+  assert.equal(branchObservation.installed_product_source, targets.arch.integrated.source_commit);
   assert.equal(branchObservation.snapshot_uses_exact_pinned_source_not_branch_head, true);
 
   const snapshotBytes = readFileSync(safeFile(minimalRoot, arch18.snapshot_file));
@@ -350,10 +397,13 @@ try {
     branch_boundary: {
       development_branch_head: branchObservation.observed_development_head,
       pinned_snapshot_source: branchObservation.pinned_snapshot_source,
-      pinned_source_is_ancestor: branchObservation.pinned_source_is_ancestor_of_development_head,
+      pinned_source_is_ancestor: branchObservation.pinned_snapshot_source_is_ancestor_of_development_head,
       main_head: branchObservation.observed_main_head,
-      main_matches_v0_0_1_7: branchObservation.main_matches_integrated_v0_0_1_7,
-      snapshot_source_is_on_main: branchObservation.pinned_snapshot_source_is_on_main
+      main_version: branchObservation.main_version,
+      main_readme_marks_unreleased: branchObservation.main_readme_marks_unreleased,
+      installed_product_version: branchObservation.installed_product_version,
+      installed_product_branch_head: branchObservation.installed_product_branch_head,
+      snapshot_source_is_ancestor_of_main: branchObservation.pinned_snapshot_source_is_ancestor_of_main
     },
     workspace_boundary: {
       live_inventory: workspace.live_inventory, unresolved_membership: workspace.counts.unresolved,

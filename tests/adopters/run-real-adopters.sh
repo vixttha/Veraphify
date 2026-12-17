@@ -30,14 +30,23 @@ PROV_SUMS_SHA=$(jq -r '.provenistem.sha256sums_asset.sha256' "$TARGETS")
 PROV_RECEIPT_URL=$(jq -r '.provenistem.preparation_receipt_asset.url' "$TARGETS")
 PROV_RECEIPT_SHA=$(jq -r '.provenistem.preparation_receipt_asset.sha256' "$TARGETS")
 PROV_MANIFEST_SHA=$(jq -r '.provenistem.distribution_manifest_sha256' "$TARGETS")
+test "$(jq -r '.schema' "$TARGETS")" = "veraphify-adopter-targets/v2"
 ARCH_REPO=$(jq -r '.arch.repository' "$TARGETS")
 ARCH17_VERSION=$(jq -r '.arch.integrated.version' "$TARGETS")
+ARCH17_BRANCH=$(jq -r '.arch.integrated.source_branch' "$TARGETS")
 ARCH17_SHA=$(jq -r '.arch.integrated.source_commit' "$TARGETS")
 ARCH18_VERSION=$(jq -r '.arch.development.version' "$TARGETS")
 ARCH18_BRANCH=$(jq -r '.arch.development.branch' "$TARGETS")
 ARCH18_SHA=$(jq -r '.arch.development.source_commit' "$TARGETS")
+ARCH18_STATUS=$(jq -r '.arch.development.status' "$TARGETS")
+ARCH_MAIN_BRANCH=$(jq -r '.arch.main_candidate.branch' "$TARGETS")
+ARCH_MAIN_VERSION_EXPECTED=$(jq -r '.arch.main_candidate.version' "$TARGETS")
+ARCH_MAIN_STATUS=$(jq -r '.arch.main_candidate.status' "$TARGETS")
+ARCH_WS_BRANCH=$(jq -r '.arch.workspace_observation.branch' "$TARGETS")
 ARCH_WS_SHA=$(jq -r '.arch.workspace_observation.observation_commit' "$TARGETS")
 GRAPHIFY_SHA=$(jq -r '.graphify.commit' "$TARGETS")
+test "$ARCH18_STATUS" = "unreleased_candidate"
+test "$ARCH_MAIN_STATUS" = "unreleased_candidate"
 
 test "$(git -C "$ROOT" rev-parse HEAD)" = "$VERAPHIFY_PRODUCT_SHA"
 node_version=$(node "$CLI" --version)
@@ -72,39 +81,64 @@ test "$(git -C "$WORK/provenistem" rev-parse "refs/tags/$PROV_TAG^{commit}")" = 
 test "$(git -C "$WORK/provenistem" rev-parse "$PROV_SHA:packages/provenistem/DISTRIBUTION-MANIFEST.json")" = "$PROV_MANIFEST_BLOB"
 PROV_PACKAGE_TREE=$(git -C "$WORK/provenistem" rev-parse "$PROV_SHA:packages/provenistem")
 
-clone_at_commit "$ARCH_REPO" "$ARCH17_SHA" "$WORK/arch17" "main"
+clone_at_commit "$ARCH_REPO" "$ARCH17_SHA" "$WORK/arch17" "$ARCH17_BRANCH"
 clone_at_commit "$ARCH_REPO" "$ARCH18_SHA" "$WORK/arch18" "development/v0.0.1.8"
 clone_at_commit "$ARCH_REPO" "$ARCH_WS_SHA" "$WORK/arch-workspace" "A.R.C.H"
 git -C "$WORK/arch18" fetch --quiet --no-tags origin \
-  "refs/heads/main:refs/remotes/origin/main" \
+  "refs/heads/$ARCH_MAIN_BRANCH:refs/remotes/origin/$ARCH_MAIN_BRANCH" \
+  "refs/heads/$ARCH17_BRANCH:refs/remotes/origin/$ARCH17_BRANCH" \
   "refs/heads/$ARCH18_BRANCH:refs/remotes/origin/$ARCH18_BRANCH"
-ARCH_MAIN_HEAD=$(git -C "$WORK/arch18" rev-parse refs/remotes/origin/main)
+git -C "$WORK/arch-workspace" fetch --quiet --no-tags origin \
+  "refs/heads/$ARCH_WS_BRANCH:refs/remotes/origin/$ARCH_WS_BRANCH"
+ARCH_MAIN_HEAD=$(git -C "$WORK/arch18" rev-parse "refs/remotes/origin/$ARCH_MAIN_BRANCH")
+ARCH17_BRANCH_HEAD=$(git -C "$WORK/arch18" rev-parse "refs/remotes/origin/$ARCH17_BRANCH")
 ARCH18_BRANCH_HEAD=$(git -C "$WORK/arch18" rev-parse "refs/remotes/origin/$ARCH18_BRANCH")
-test "$ARCH_MAIN_HEAD" = "$ARCH17_SHA"
+ARCH_WS_BRANCH_HEAD=$(git -C "$WORK/arch-workspace" rev-parse "refs/remotes/origin/$ARCH_WS_BRANCH")
+test "$ARCH17_BRANCH_HEAD" = "$ARCH17_SHA"
+test "$ARCH_WS_BRANCH_HEAD" = "$ARCH_WS_SHA"
+test "$ARCH18_SHA" != "$ARCH18_BRANCH_HEAD"
+git -C "$WORK/arch18" merge-base --is-ancestor "$ARCH17_SHA" "$ARCH_MAIN_HEAD"
 git -C "$WORK/arch18" merge-base --is-ancestor "$ARCH18_SHA" "$ARCH18_BRANCH_HEAD"
-if git -C "$WORK/arch18" merge-base --is-ancestor "$ARCH18_SHA" "$ARCH_MAIN_HEAD"; then
-  echo "Pinned A.R.C.H .1.8 source is already on main; development-only boundary violated." >&2
-  exit 1
-fi
-"$PY" - "$HANDOFF/reports/arch-development-branch-observation.json" "$ARCH_REPO" "$ARCH18_BRANCH" "$ARCH18_BRANCH_HEAD" "$ARCH18_SHA" "$ARCH_MAIN_HEAD" "$ARCH17_SHA" <<'PY'
+git -C "$WORK/arch18" merge-base --is-ancestor "$ARCH18_SHA" "$ARCH_MAIN_HEAD"
+ARCH_MAIN_VERSION=$(git -C "$WORK/arch18" show "$ARCH_MAIN_HEAD:VERSION" | tr -d '\r\n')
+test "$ARCH_MAIN_VERSION" = "$ARCH_MAIN_VERSION_EXPECTED"
+ARCH_MAIN_README=$(git -C "$WORK/arch18" show "$ARCH_MAIN_HEAD:README.md")
+printf '%s\n' "$ARCH_MAIN_README" | grep -Fq "v0.0.1.8 Product Consolidation candidate (unreleased)."
+printf '%s\n' "$ARCH_MAIN_README" | grep -Fq "v0.0.1.7 is integrated, installed and operationally closed."
+"$PY" - "$HANDOFF/reports/arch-development-branch-observation.json" "$ARCH_REPO" "$ARCH17_BRANCH" "$ARCH17_SHA" "$ARCH17_BRANCH_HEAD" "$ARCH18_BRANCH" "$ARCH18_BRANCH_HEAD" "$ARCH18_SHA" "$ARCH_MAIN_BRANCH" "$ARCH_MAIN_HEAD" "$ARCH_MAIN_VERSION" "$ARCH_WS_BRANCH" "$ARCH_WS_BRANCH_HEAD" "$ARCH17_VERSION" <<'PY'
 import json, sys
-path, repository, branch, observed_head, pinned_source, main_head, integrated_source = sys.argv[1:]
+(path, repository, integrated_branch, integrated_source, integrated_branch_head,
+ development_branch, development_head, pinned_snapshot, main_branch, main_head,
+ main_version, installed_branch, installed_branch_head, integrated_version) = sys.argv[1:]
 report = {
+    "schema": "veraphify-arch-branch-observation/v2",
     "repository": repository,
-    "development_branch": branch,
-    "observed_development_head": observed_head,
-    "pinned_snapshot_source": pinned_source,
-    "pinned_source_is_ancestor_of_development_head": True,
-    "main_branch": "main",
+    "integrated_source_branch": integrated_branch,
+    "integrated_source_commit": integrated_source,
+    "integrated_source_branch_head": integrated_branch_head,
+    "integrated_source_is_ancestor_of_main": True,
+    "development_branch": development_branch,
+    "observed_development_head": development_head,
+    "pinned_snapshot_source": pinned_snapshot,
+    "pinned_snapshot_source_is_ancestor_of_development_head": True,
+    "pinned_snapshot_source_is_ancestor_of_main": True,
+    "main_branch": main_branch,
     "observed_main_head": main_head,
-    "main_matches_integrated_v0_0_1_7": main_head == integrated_source,
-    "pinned_snapshot_source_is_on_main": False,
-    "snapshot_uses_exact_pinned_source_not_branch_head": True
+    "main_version": main_version,
+    "main_readme_marks_unreleased": True,
+    "main_contains_integrated_source": True,
+    "main_contains_pinned_snapshot_source": True,
+    "installed_product_branch": installed_branch,
+    "installed_product_branch_head": installed_branch_head,
+    "installed_product_observation_commit": installed_branch_head,
+    "installed_product_version": integrated_version,
+    "installed_product_source": integrated_source,
+    "snapshot_uses_exact_pinned_source_not_branch_head": pinned_snapshot != development_head
 }
-assert report["main_matches_integrated_v0_0_1_7"]
+assert report["integrated_source_branch_head"] == report["integrated_source_commit"]
+assert report["snapshot_uses_exact_pinned_source_not_branch_head"]
 open(path, "w", encoding="utf-8").write(json.dumps(report, indent=2, sort_keys=True) + "\n")
 PY
-
 (
   cd "$WORK/arch17"
   "$PY" -B -m unittest discover -s tests -v
