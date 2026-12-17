@@ -487,23 +487,27 @@ jobs:
           path: ${{ runner.temp }}/linux-handoff
           digest-mismatch: error
       - name: Download same-attempt snapshot fixture
+        if: ${{ needs.graph-consumers.result == 'success' }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           artifact-ids: ${{ needs.graph-consumers.outputs.snapshot-id }}
           path: ${{ runner.temp }}/snapshot-handoff
           digest-mismatch: error
       - name: Independently verify snapshot bytes and comparison without producer
+        if: ${{ needs.graph-consumers.result == 'success' }}
         shell: bash
         env:
           SNAPSHOT_PINS: ${{ needs.graph-consumers.outputs.snapshot-pins }}
         run: node "$VERAPHIFY_PRODUCT_ROOT/tests/replay-snapshot-handoff.mjs" "$RUNNER_TEMP/snapshot-handoff" "$SNAPSHOT_PINS"
       - name: Download same-attempt discovery evidence
+        if: ${{ needs.graph-consumers.result == 'success' }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           artifact-ids: ${{ needs.graph-consumers.outputs.discovery-id }}
           path: ${{ runner.temp }}/discovery-handoff
           digest-mismatch: error
       - name: Independently replay relationship discovery exports
+        if: ${{ needs.graph-consumers.result == 'success' }}
         shell: bash
         env:
           DISCOVERY_PINS: ${{ needs.graph-consumers.outputs.discovery-pins }}

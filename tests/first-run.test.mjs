@@ -34,6 +34,8 @@ test("first-run guides are complete, internally linked and honest about candidat
     "docs/transfer-and-replay.md",
     "docs/evidence/v0.0.9.7/readme-hq-application.md",
     "docs/evidence/v0.0.9.7/g5-adopter-reconstruction.md",
+    "docs/evidence/v0.0.9.7/g6-portable-replay.md",
+    "docs/evidence/v0.0.9.7/g7-cross-platform-qualification.md",
     "docs/verification.md",
     "docs/evidence/v0.0.9.7/baseline-preservation.json",
     "docs/evidence/v0.0.9.7/g3-first-run.md",
@@ -69,6 +71,12 @@ test("first-run guides are complete, internally linked and honest about candidat
   assert.ok(workflow.includes("id: windows-offline-adopter-replay"));
   assert.ok(workflow.includes("replay-offline.mjs"));
   assert.ok(workflow.includes("node --check tests/adopters/replay-offline.mjs"));
+  for (const step of ["Download same-attempt snapshot fixture", "Independently verify snapshot bytes and comparison without producer", "Download same-attempt discovery evidence", "Independently replay relationship discovery exports"]) {
+    const start = workflow.indexOf("- name: " + step);
+    const next = workflow.indexOf("\n      - name: ", start + 1);
+    const block = workflow.slice(start, next < 0 ? undefined : next);
+    assert.ok(block.includes("needs.graph-consumers.result == 'success'"), step);
+  }
   assert.ok(workflow.includes("Independently replay real adopter packet offline on Ubuntu"));
   assert.ok(workflow.includes("Review README with pinned README HQ v0.0.7.9"));
   assert.ok(workflow.includes("--profile application"));
@@ -92,8 +100,8 @@ test("first-run guides are complete, internally linked and honest about candidat
   assert.ok(gettingStarted.includes("preflight --checkout"));
   assert.ok(readFileSync(resolve(root, "docs/agent-navigation.md"), "utf8").includes("## Source inventory preflight"));
   const verification = readFileSync(resolve(root, "docs/verification.md"), "utf8");
-  assert.ok(verification.includes("G1–G5 passed"));
+  assert.ok(verification.includes("G1–G7 passed"));
   assert.ok(verification.includes("Complete .9.7 qualification is not yet claimed."));
   const transfer = readFileSync(resolve(root, "docs/transfer-and-replay.md"), "utf8");
-  assert.ok(transfer.includes("G6 is not marked passed until those checks succeed."));
+  assert.ok(transfer.includes("G6 and G7 then passed"));
 });
