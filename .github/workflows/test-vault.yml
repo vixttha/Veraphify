@@ -146,7 +146,7 @@ jobs:
           first = after["cases"]["first_action"]
           assert first["result"] == "passed", "README first action smoke did not pass"
           assert first["documentation"]["status"] == "matched", "README first action did not match its documented command"
-          assert after["cases"]["navigation"]["result"] == "passed", "README local navigation did not pass"
+          assert after["cases"]["first_action_route"]["result"] == "passed", "README first-action route did not pass"
           def git_blob(commit):
               return subprocess.check_output(["git", "-C", product_root, "rev-parse", f"{commit}:README.md"], text=True).strip()
           diff_path = os.path.join(os.environ["RUNNER_TEMP"], "readme-hq-readme.diff")
@@ -198,7 +198,7 @@ jobs:
                   "unchecked": after["unchecked"],
                   "first_action_result": first["result"],
                   "first_action_documentation": first["documentation"],
-                  "navigation_result": after["cases"]["navigation"]["result"],
+                  "first_action_route_result": after["cases"]["first_action_route"]["result"],
                   "receipt_run_url": after.get("run_url")
               },
               "workflow": {
