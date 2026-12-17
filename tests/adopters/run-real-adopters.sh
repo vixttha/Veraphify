@@ -408,11 +408,12 @@ assert report["arch_v0_0_1_7"]["unchanged_after_arch_v0_0_1_8_snapshot"]
 open(path, "w", encoding="utf-8").write(json.dumps(report, indent=2, sort_keys=True) + "\n")
 PY
 
-"$PY" - "$HANDOFF/reports/reconstruction-boundaries.json" "$TARGETS" "$HANDOFF/reports/arch-development-branch-observation.json" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_WORKFLOW_SHA" "$VERAPHIFY_PRODUCT_SHA" <<'PY'
+"$PY" - "$HANDOFF/reports/reconstruction-boundaries.json" "$TARGETS" "$HANDOFF/reports/arch-development-branch-observation.json" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_WORKFLOW_SHA" "$VERAPHIFY_PRODUCT_SHA" "$HANDOFF/reports/arch-current-workspace-state.json" <<'PY'
 import json, sys
-(path, targets_path, branch_path, repository, run_id, attempt, workflow_sha, product_sha) = sys.argv[1:]
+(path, targets_path, branch_path, repository, run_id, attempt, workflow_sha, product_sha, current_workspace_path) = sys.argv[1:]
 targets = json.load(open(targets_path, encoding="utf-8"))
 branch = json.load(open(branch_path, encoding="utf-8"))
+current_workspace = json.load(open(current_workspace_path, encoding="utf-8"))
 report = {
     "schema": "veraphify-reconstruction-boundaries/v2",
     "run": {"repository": repository, "run_id": run_id, "attempt": attempt, "workflow_sha": workflow_sha, "product_sha": product_sha},
