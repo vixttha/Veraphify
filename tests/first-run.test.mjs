@@ -109,10 +109,8 @@ test("first-run guides are complete, internally linked and honest about candidat
   const offlineReplay = readFileSync(resolve(root, "tests/adopters/replay-offline.mjs"), "utf8");
   assert.ok(offlineReplay.includes("veraphify-adopter-handoff/v2"));
   assert.ok(offlineReplay.includes("veraphify-offline-adopter-replay/v2"));
-  const handoffVerifier = readFileSync(resolve(root, "tests/adopters/verify-handoff.ps1"), "utf8");
   assert.ok(handoffVerifier.includes("ReparsePoint"));
   assert.ok(handoffVerifier.includes("main_readme_marks_unreleased"));
-  const offlineReplay = readFileSync(resolve(root, "tests/adopters/replay-offline.mjs"), "utf8");
   assert.ok(offlineReplay.includes("assertRejectsSymlinkEscape"));
   assert.ok(offlineReplay.includes("lstatSync"));
   assert.ok(offlineReplay.includes("pinned_snapshot_source_is_ancestor_of_main"));
