@@ -116,6 +116,9 @@ test("first-run guides are complete, internally linked and honest about candidat
   assert.ok(offlineReplay.includes("assertRejectsSymlinkEscape"));
   assert.ok(offlineReplay.includes("lstatSync"));
   assert.ok(offlineReplay.includes("pinned_snapshot_source_is_ancestor_of_main"));
+  assert.ok(offlineReplay.includes("arch-current-workspace-state"));
+  assert.ok(offlineReplay.includes("current workspace Git blob mismatch"));
+  assert.ok(handoffVerifier.includes("arch-current-workspace-state"));
   const gettingStarted = readFileSync(resolve(root, "docs/getting-started.md"), "utf8");
   assert.ok(gettingStarted.includes("### Windows PowerShell"));
   assert.ok(gettingStarted.includes("### Linux/macOS Bash"));

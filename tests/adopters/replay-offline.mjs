@@ -17,6 +17,7 @@ const reportPath = resolve(reportArg || join(process.cwd(), "offline-adopter-rep
 const cliPath = fileURLToPath(new URL("../../veraphifiy.mjs", import.meta.url));
 const fixturesRoot = fileURLToPath(new URL("../fixtures/adopters/", import.meta.url));
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
+const gitBlobSha1 = (bytes) => createHash("sha1").update(Buffer.from("blob " + bytes.length + "\\0")).update(bytes).digest("hex");
 
 function verifyExternalPins(bytes, expected) {
   assert.match(expected, /^[0-9a-f]{64}$/, "trusted pins digest must be lowercase SHA-256");
@@ -210,7 +211,7 @@ if (process.env.GITHUB_REPOSITORY) assert.equal(pins.run.repository.toLowerCase(
 
 const minimalRoot = mkdtempSync(join(tmpdir(), "veraphify-offline-adopter-"));
 try {
-  for (const directory of ["archive", "manifests", "reports"]) {
+  for (const directory of ["archive", "manifests", "reports", "workspace-current"]) {
     cpSync(safeFile(handoffRoot, directory + "/"), join(minimalRoot, directory), { recursive: true });
   }
   copyFileSync(pinsPath, join(minimalRoot, "pins.json"));
@@ -285,6 +286,10 @@ try {
   assert.equal(reconstruction.source_pins.provenistem.source_commit, provenistem.source);
   assert.equal(reconstruction.source_pins.arch_v0_0_1_7.source_commit, arch17.source);
   assert.equal(reconstruction.source_pins.arch_v0_0_1_8_snapshot.source_commit, arch18.source);
+  assert.equal(reconstruction.source_pins.arch_current_workspace.source_commit, pins.arch_development_branch_observation.current_workspace_product_source);
+  assert.equal(reconstruction.workspace_observations.historical.commit, targets.arch.workspace_observation.observation_commit);
+  assert.equal(reconstruction.workspace_observations.current.branch_head, pins.arch_development_branch_observation.observed_workspace_branch_head);
+  assert.equal(reconstruction.workspace_observations.current.observation_id, pins.arch_development_branch_observation.current_workspace_observation_id);
   assert.equal(reconstruction.replay_contract.prior_actions_artifact_required, false);
   assert.equal(reconstruction.replay_contract.prior_packet_required, false);
   assert.equal(reconstruction.replay_contract.regenerate_from_pinned_public_sources, true);
@@ -300,7 +305,7 @@ try {
   assert.equal(targets.schema, "veraphify-adopter-targets/v2");
   assert.equal(targets.arch.development.status, "unreleased_candidate");
   assert.equal(targets.arch.main_candidate.status, "unreleased_candidate");
-  assert.equal(branchObservation.schema, "veraphify-arch-branch-observation/v2");
+  assert.equal(branchObservation.schema, "veraphify-arch-branch-observation/v3");
   assert.equal(branchObservation.repository, targets.arch.repository);
   assert.equal(branchObservation.integrated_source_branch, targets.arch.integrated.source_branch);
   assert.equal(branchObservation.integrated_source_commit, arch17.source);
@@ -317,13 +322,66 @@ try {
   assert.equal(branchObservation.main_readme_marks_unreleased, true);
   assert.equal(branchObservation.main_contains_integrated_source, true);
   assert.equal(branchObservation.main_contains_pinned_snapshot_source, true);
-  assert.equal(branchObservation.installed_product_branch, targets.arch.workspace_observation.branch);
-  assert.equal(branchObservation.installed_product_observation_commit, targets.arch.workspace_observation.observation_commit);
-  assert.equal(branchObservation.installed_product_observation_is_ancestor_of_branch_head, true);
-  assert.equal(reconstruction.observed_branch_heads.arch_workspace, branchObservation.installed_product_branch_head);
-  assert.equal(branchObservation.installed_product_version, targets.arch.integrated.version);
-  assert.equal(branchObservation.installed_product_source, targets.arch.integrated.source_commit);
+  assert.equal(branchObservation.workspace_branch, targets.arch.workspace_observation.branch);
+  assert.equal(branchObservation.pinned_historical_workspace_observation_commit, targets.arch.workspace_observation.observation_commit);
+  assert.equal(branchObservation.pinned_historical_workspace_observation_is_ancestor_of_current_branch_head, true);
+  assert.equal(branchObservation.pinned_historical_workspace_observation_product_version, targets.arch.integrated.version);
+  assert.equal(branchObservation.pinned_historical_workspace_observation_product_source, targets.arch.integrated.source_commit);
+  assert.equal(branchObservation.observed_workspace_branch_head, branchObservation.current_workspace_state.branch_head);
+  assert.equal(reconstruction.observed_branch_heads.arch_workspace, branchObservation.observed_workspace_branch_head);
+  assert.equal(branchObservation.current_workspace_product_version, targets.arch.main_candidate.version);
+  assert.equal(branchObservation.current_workspace_product_source, branchObservation.observed_main_head);
+  assert.equal(branchObservation.current_workspace_product_source_is_main_head, true);
+  assert.equal(branchObservation.current_workspace_counts.unresolved, branchObservation.current_workspace_state.index.counts.unresolved);
+  assert.equal(branchObservation.current_workspace_live_inventory, "unverified");
+  assert.equal(branchObservation.current_workspace_observation_mode, "manual");
+  assert.equal(branchObservation.current_workspace_host_schedule_activation, "unverified");
+  assert.equal(branchObservation.current_workspace_pending_operations, 0);
   assert.equal(branchObservation.snapshot_uses_exact_pinned_source_not_branch_head, true);
+
+  const currentWorkspace = readJson(minimalRoot, pins.workspace_current_state.report_file);
+  assert.equal(hash(readFileSync(safeFile(minimalRoot, pins.workspace_current_state.report_file))), pins.workspace_current_state.report_sha256);
+  assert.equal(currentWorkspace.schema, "veraphify-arch-current-workspace-state/v1");
+  assert.equal(currentWorkspace.repository, targets.arch.repository);
+  assert.equal(currentWorkspace.branch, targets.arch.workspace_observation.branch);
+  assert.equal(currentWorkspace.branch_head, branchObservation.observed_workspace_branch_head);
+  assert.equal(currentWorkspace.product.version, targets.arch.main_candidate.version);
+  assert.equal(currentWorkspace.product.source_commit, branchObservation.current_workspace_product_source);
+  assert.equal(currentWorkspace.product.is_main_head, true);
+  assert.equal(currentWorkspace.historical_observation.commit, workspace.observation_commit);
+  assert.equal(currentWorkspace.historical_observation.source_commit, arch17.source);
+  assert.equal(currentWorkspace.historical_observation.version, arch17.version);
+  assert.equal(currentWorkspace.historical_observation.unresolved_memberships, workspace.counts.unresolved);
+  assert.equal(currentWorkspace.authority_boundary.live_inventory, "unverified");
+  assert.equal(currentWorkspace.authority_boundary.observation_mode, "manual");
+  assert.equal(currentWorkspace.authority_boundary.host_schedule_activation, "unverified");
+  assert.equal(currentWorkspace.authority_boundary.pending_operations, 0);
+  const currentManifest = readJson(minimalRoot, currentWorkspace.files.manifest.path);
+  const currentIndex = readJson(minimalRoot, currentWorkspace.files.index.path);
+  const currentObservation = readJson(minimalRoot, currentWorkspace.files.observation.path);
+  const currentMarkdownBytes = readFileSync(safeFile(minimalRoot, currentWorkspace.files.workspace_markdown.path));
+  const currentMarkdown = currentMarkdownBytes.toString("utf8");
+  for (const [name, file] of Object.entries(currentWorkspace.files)) {
+    const bytes = readFileSync(safeFile(minimalRoot, file.path));
+    assert.equal(hash(bytes), file.sha256, "current workspace SHA-256 mismatch: " + name);
+    assert.equal(gitBlobSha1(bytes), file.git_blob, "current workspace Git blob mismatch: " + name);
+  }
+  assert.equal(currentManifest.workspace_id, currentWorkspace.workspace_id);
+  assert.equal(currentManifest.canonical_branch, currentWorkspace.branch);
+  assert.equal(currentManifest.source_revision, currentWorkspace.product.source_commit);
+  assert.equal(currentIndex.workspace_id, currentWorkspace.workspace_id);
+  assert.equal(currentIndex.installed_source_revision, currentWorkspace.product.source_commit);
+  assert.equal(currentIndex.observation_id, currentWorkspace.observation.id);
+  assert.equal(currentIndex.last_observed_at, currentWorkspace.observation.recorded_at);
+  assert.equal(currentIndex.counts.unresolved, currentWorkspace.index.counts.unresolved);
+  assert.equal(currentObservation.id, currentWorkspace.observation.id);
+  assert.equal(currentObservation.provenance.refs.main, branchObservation.observed_main_head);
+  assert.equal(currentObservation.provenance.refs[targets.arch.development.branch], branchObservation.observed_development_head);
+  assert.equal(currentIndex.observation_configuration.mode, "manual");
+  assert.equal(currentIndex.observation_configuration.host_schedule_activation, "unverified");
+  assert.deepEqual(currentIndex.investigation.pending, []);
+  assert.ok(currentMarkdown.includes("Live inventory: unverified by saved view"));
+  assert.equal(currentWorkspace.index.counts.unresolved, branchObservation.current_workspace_counts.unresolved);
 
   const snapshotBytes = readFileSync(safeFile(minimalRoot, arch18.snapshot_file));
   assert.equal(hash(snapshotBytes), arch18.snapshot_sha256);
