@@ -88,6 +88,7 @@ function Assert-TestedByAnchors {
   $Edges = @($Navigate.relationships | Where-Object { $_.relation -eq "tested_by" })
   if ($Edges.Count -ne $Expected.Count) { throw "$Label tested_by relationship count mismatch." }
   foreach ($ExpectedItem in $Expected) {
+    if (-not $ArchiveEntry -or -not $ArchiveEntry.blobs) { throw "$Label archive evidence source blobs are missing." }
     $BlobPair = $ArchiveEntry.blobs | Where-Object { $_[0] -eq $ExpectedItem.path } | Select-Object -First 1
     if (-not $BlobPair) { throw "$Label source blob is missing: $($ExpectedItem.path)" }
     $SourceLines = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($BlobPair[1])) -split "\r?\n"
@@ -407,12 +408,20 @@ $Arch18Manifest = Get-Content -LiteralPath $Arch18ManifestPath -Raw | ConvertFro
 $ProvArchive = Get-Content -LiteralPath $ProvArchivePath -Raw | ConvertFrom-Json
 $Arch17Archive = Get-Content -LiteralPath $Arch17ArchivePath -Raw | ConvertFrom-Json
 $Arch18Archive = Get-Content -LiteralPath $Arch18ArchivePath -Raw | ConvertFrom-Json
+if (-not $Arch18Archive.evidence -or
+    $Arch18Archive.evidence.format -ne 2 -or
+    $Arch18Archive.evidence.project -ne $Arch18.project -or
+    $Arch18Archive.evidence.version -ne $Arch18.version -or
+    $Arch18Archive.evidence.source -ne $Arch18.source -or
+    -not $Arch18Archive.evidence.blobs) {
+  throw "A.R.C.H .1.8 snapshot evidence payload is missing or does not match the exact pinned identity."
+}
 $ProvNavigate = Invoke-JsonCli -Arguments @("navigate", "--archive", $ArchiveRoot, "--project", $Prov.project, "--version", $Prov.version, "--source", $Prov.source, "--archive-sha256", $Prov.archive_sha256, "--feature", "feature:portable-adoption")
 $Arch17Navigate = Invoke-JsonCli -Arguments @("navigate", "--archive", $ArchiveRoot, "--project", $Arch17.project, "--version", $Arch17.version, "--source", $Arch17.source, "--archive-sha256", $Arch17.archive_sha256, "--feature", "feature:workspace-observation")
 $Arch18Navigate = Invoke-JsonCli -Arguments @("snapshot", "navigate", "--archive", $ArchiveRoot, "--project", $Arch18.project, "--version", $Arch18.version, "--source", $Arch18.source, "--snapshot-sha256", $Arch18.snapshot_sha256, "--feature", "feature:product-consolidation")
 Assert-TestedByAnchors $ProvNavigate $ProvManifest $ProvArchive "portable-adoption" "Provenistem"
 Assert-TestedByAnchors $Arch17Navigate $Arch17Manifest $Arch17Archive "workspace-observation" "A.R.C.H .1.7"
-Assert-TestedByAnchors $Arch18Navigate $Arch18Manifest $Arch18Archive "product-consolidation" "A.R.C.H .1.8 snapshot"
+Assert-TestedByAnchors $Arch18Navigate $Arch18Manifest $Arch18Archive.evidence "product-consolidation" "A.R.C.H .1.8 snapshot"
 $Results.Add([pscustomobject]@{ id = "tested-by-citation-anchors"; provenistem = "passed"; arch_v0_0_1_7 = "passed"; arch_v0_0_1_8_snapshot = "passed" })
 
 $OutputPath = Join-Path $HandoffRoot "reports/windows-replay.json"

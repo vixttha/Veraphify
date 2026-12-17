@@ -123,6 +123,7 @@ function assertExactSourceCitations(citations, archiveEntry, fixture, featureId,
   assert.ok(feature, label + ": feature fixture is missing");
   const expected = feature.implemented_in || [];
   assert.ok(expected.length > 0, label + ": no implemented_in fixture entries");
+  assert.ok(Array.isArray(archiveEntry.blobs), label + ": archive evidence source blobs are missing");
   const blobs = new Map(archiveEntry.blobs.map(([path, encoded]) => [path, Buffer.from(encoded, "base64")]));
   const observed = new Set();
   for (const citation of citations) {
@@ -144,6 +145,7 @@ function assertExactRelationshipCitations(relationships, archiveEntry, fixture, 
   const expected = feature[relation] || [];
   const edges = relationships.filter((item) => item.relation === relation);
   assert.equal(edges.length, expected.length, label + ": unexpected " + relation + " edge count");
+  assert.ok(Array.isArray(archiveEntry.blobs), label + ": archive evidence source blobs are missing");
   const blobs = new Map(archiveEntry.blobs.map(([path, encoded]) => [path, Buffer.from(encoded, "base64")]));
   const observed = new Set();
   for (const edge of edges) {
@@ -177,6 +179,7 @@ function verifyArchiveEntry(packetRoot, entry) {
   assert.equal(receipt.repository.toLowerCase(), entry.project.toLowerCase(), entry.id + ": receipt repository mismatch");
   assert.equal(receipt.source_commit, entry.source, entry.id + ": receipt source mismatch");
   assert.equal(receipt.graph_sha256, entry.graph_sha256, entry.id + ": receipt graph digest mismatch");
+  assert.ok(Array.isArray(archiveEntry.blobs), entry.id + ": archive source blobs are missing");
   const blobMap = new Map(archiveEntry.blobs.map(([path, encoded]) => [path, Buffer.from(encoded, "base64")]));
   assert.deepEqual([...blobMap.keys()].sort(), Object.keys(receipt.source_sha256).sort(), entry.id + ": source inventory and blob paths differ");
   assert.deepEqual([...receipt.source_files].sort(), [...blobMap.keys()].sort(), entry.id + ": receipt source file list differs");
@@ -326,6 +329,11 @@ try {
   assert.equal(hash(snapshotBytes), arch18.snapshot_sha256);
   const snapshotEntry = JSON.parse(snapshotBytes.toString("utf8"));
   assert.equal(snapshotEntry.status, "development_only");
+  assert.equal(snapshotEntry.evidence.format, 2);
+  assert.equal(snapshotEntry.evidence.project.toLowerCase(), arch18.project.toLowerCase());
+  assert.equal(snapshotEntry.evidence.version, arch18.version);
+  assert.equal(snapshotEntry.evidence.source, arch18.source);
+  assert.ok(Array.isArray(snapshotEntry.evidence.blobs), "A.R.C.H .1.8 snapshot evidence source blobs are missing");
   assert.equal(snapshotEntry.capture.kind, "github_actions");
   assert.equal(snapshotEntry.capture.repository.toLowerCase(), pins.run.repository.toLowerCase());
   assert.equal(snapshotEntry.capture.run_id, pins.run.run_id);
@@ -373,7 +381,7 @@ try {
   assertExactRelationshipCitations(arch17Navigate.relationships, archiveResults.get("arch-v0.0.1.7"), loadFixture("arch-v0.0.1.7.json"), "workspace-observation", "tested_by", "A.R.C.H .1.7");
   const arch18Navigate = runCli(["snapshot", "navigate", "--archive", archiveRoot, "--project", arch18.project, "--version", arch18.version,
     "--source", arch18.source, "--snapshot-sha256", arch18.snapshot_sha256, "--feature", "feature:product-consolidation"], minimalRoot, env);
-  assertExactRelationshipCitations(arch18Navigate.relationships, snapshotEntry, loadFixture("arch-v0.0.1.8.json"), "product-consolidation", "tested_by", "A.R.C.H .1.8 snapshot");
+  assertExactRelationshipCitations(arch18Navigate.relationships, snapshotEntry.evidence, loadFixture("arch-v0.0.1.8.json"), "product-consolidation", "tested_by", "A.R.C.H .1.8 snapshot");
   const snapshotCitations = arch18Navigate.relationships.filter((item) => item.relation === "implemented_in").map((item) => item.citation);
   const arch18Feature = loadFixture("arch-v0.0.1.8.json").features.find((item) => item.id === "product-consolidation");
   assert.ok(arch18Feature);
