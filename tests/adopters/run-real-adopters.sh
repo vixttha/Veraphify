@@ -156,6 +156,13 @@ report = {
     "current_workspace_product_version": current_workspace["product"]["version"],
     "current_workspace_product_source": current_workspace["product"]["source_commit"],
     "current_workspace_product_source_is_main_head": current_workspace["product"]["is_main_head"],
+    "current_workspace_state": {
+        "branch_head": current_workspace["branch_head"],
+        "product": current_workspace["product"],
+        "index": current_workspace["index"],
+        "observation": current_workspace["observation"],
+        "authority_boundary": current_workspace["authority_boundary"]
+    },
     "current_workspace_observation_id": current_workspace["observation"]["id"],
     "current_workspace_counts": current_workspace["index"]["counts"],
     "current_workspace_live_inventory": current_workspace["authority_boundary"]["live_inventory"],
@@ -413,6 +420,7 @@ report = {
         "provenistem": {"repository": targets["provenistem"]["repository"], "version": targets["provenistem"]["version"], "source_commit": targets["provenistem"]["source_commit"]},
         "arch_v0_0_1_7": {"repository": targets["arch"]["repository"], "version": targets["arch"]["integrated"]["version"], "source_commit": targets["arch"]["integrated"]["source_commit"]},
         "arch_v0_0_1_8_snapshot": {"repository": targets["arch"]["repository"], "version": targets["arch"]["development"]["version"], "source_commit": targets["arch"]["development"]["source_commit"]},
+        "arch_current_workspace": {"repository": targets["arch"]["repository"], "version": current_workspace["product"]["version"], "source_commit": current_workspace["product"]["source_commit"]},
         "graphify": targets["graphify"],
         "provenistem_release_assets": {
             "full": targets["provenistem"]["full_asset"], "sha256sums": targets["provenistem"]["sha256sums_asset"],
@@ -423,13 +431,29 @@ report = {
     "observed_branch_heads": {
         "arch_main": branch["observed_main_head"],
         "arch_development": branch["observed_development_head"],
-        "arch_workspace": branch["installed_product_branch_head"]
+        "arch_workspace": branch["observed_workspace_branch_head"]
+    },
+    "workspace_observations": {
+        "historical": {
+            "commit": current_workspace["historical_observation"]["commit"],
+            "source_commit": current_workspace["historical_observation"]["source_commit"],
+            "version": current_workspace["historical_observation"]["version"],
+            "unresolved_memberships": current_workspace["historical_observation"]["unresolved_memberships"]
+        },
+        "current": {
+            "branch_head": current_workspace["branch_head"],
+            "product_source": current_workspace["product"]["source_commit"],
+            "product_version": current_workspace["product"]["version"],
+            "observation_id": current_workspace["observation"]["id"],
+            "unresolved_memberships": current_workspace["index"]["counts"]["unresolved"]
+        }
     },
     "reconstructible_components": [
         "Provenistem v0.0.2.32 Full release assets and exact package, while the pinned public release assets remain available.",
         "Veraphify archive entries, graph/receipt bytes and committed source blobs for Provenistem v0.0.2.32 and A.R.C.H v0.0.1.7 from exact public source commits.",
         "A.R.C.H v0.0.1.8 selected feature evidence from its exact pinned snapshot source commit, distinct from the moving branch tip.",
-        "The saved A.R.C.H workspace observation from its exact observation commit."
+        "The historical A.R.C.H .1.7 workspace observation from its exact observation commit.",
+        "The current A.R.C.H workspace manifest, index, saved view and observation from the exact observed branch head."
     ],
     "fresh_observations_required": [
         "A.R.C.H main and development branch heads and ancestry are mutable and must be re-observed for every reconstruction.",
@@ -450,7 +474,8 @@ report = {
     "limitations": [
         "Regeneration requires the pinned public source commits and release assets to remain available.",
         "A later run reconstructs the citation proof, not the original run's capture event or byte-identical transfer envelope.",
-        "A.R.C.H live branch observations are time-specific and must not be inferred from the pinned snapshot."
+        "A.R.C.H live branch observations are time-specific and must not be inferred from the pinned snapshot.",
+        "The current saved view explicitly leaves live inventory and host schedule activation unverified."
     ]
 }
 open(path, "w", encoding="utf-8").write(json.dumps(report, indent=2, sort_keys=True) + "\n")
