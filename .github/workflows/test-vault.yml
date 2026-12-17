@@ -16,6 +16,8 @@ env:
   VERAPHIFY_EXPECTED_VERSION: ${{ (github.ref == 'refs/heads/work/veraphify-v0.0.9.6' || github.head_ref == 'work/veraphify-v0.0.9.6') && 'v0.0.9.6' || 'v0.0.9.7' }}
   VERAPHIFY_EXPECTED_FORMAT: '2'
   VERAPHIFY_PRODUCT_ROOT: ${{ github.workspace }}/product-under-test
+  VERAPHIFY_BASELINE_SHA: 2ec33af2ed07168793f8ccd3f341596ae9260d54
+  README_HQ_SHA: f2f5f66e02b71a5549727be0a013072f8aa51ca2
 
 jobs:
   graph-consumers:
@@ -99,6 +101,129 @@ jobs:
           test "$(git rev-parse HEAD)" = "$VERAPHIFY_PRODUCT_SHA"
           test "$(node veraphifiy.mjs --version)" = "$VERAPHIFY_EXPECTED_VERSION"
           node --test tests/first-run.test.mjs
+      - name: Review README with pinned README HQ v0.0.7.9
+        if: github.ref == 'refs/heads/work/veraphify-v0.0.9.7'
+        shell: bash
+        run: |
+          set -euo pipefail
+          hq="$RUNNER_TEMP/readme-hq"
+          git init --quiet "$hq"
+          git -C "$hq" remote add origin https://github.com/vixttha/README-HQ.git
+          git -C "$hq" fetch --quiet --depth=1 --no-tags origin "$README_HQ_SHA"
+          git -C "$hq" checkout --quiet --detach FETCH_HEAD
+          test "$(git -C "$hq" rev-parse HEAD)" = "$README_HQ_SHA"
+          python -m venv "$RUNNER_TEMP/readme-hq-venv"
+          hq_python="$RUNNER_TEMP/readme-hq-venv/bin/python"
+          "$hq_python" -m pip install --require-hashes --no-cache-dir -r "$hq/tools/requirements.txt"
+          git -C "$VERAPHIFY_PRODUCT_ROOT" fetch --quiet --no-tags origin "$VERAPHIFY_BASELINE_SHA"
+          node --input-type=module - "$VERAPHIFY_PRODUCT_SHA" "$RUNNER_TEMP/readme-hq-first-action.json" <<'NODE'
+          import { writeFileSync } from "node:fs";
+          const [commit, destination] = process.argv.slice(2);
+          const smoke = {
+            commit,
+            argv: ["git", "clone", "https://github.com/vixttha/Veraphify.git"],
+            timeout: 300,
+            expected: { exit: 0, file: "Veraphify/README.md", file_mode: "created" }
+          };
+          writeFileSync(destination, JSON.stringify(smoke, null, 2) + "\n");
+          NODE
+          set +e
+          "$hq_python" "$hq/tools/check_readme_hq.py" --repo "$VERAPHIFY_PRODUCT_ROOT" --ref "$VERAPHIFY_BASELINE_SHA" --profile reference --receipt "$RUNNER_TEMP/readme-hq-before.json"
+          before_status=$?
+          set -e
+          if [ "$before_status" -gt 2 ]; then exit "$before_status"; fi
+          "$hq_python" "$hq/tools/check_readme_hq.py" --repo "$VERAPHIFY_PRODUCT_ROOT" --ref "$VERAPHIFY_PRODUCT_SHA" --profile application --receipt "$RUNNER_TEMP/readme-hq-after.json" --smoke "$RUNNER_TEMP/readme-hq-first-action.json" --require-smoke
+          git -C "$VERAPHIFY_PRODUCT_ROOT" diff --check "$VERAPHIFY_BASELINE_SHA" "$VERAPHIFY_PRODUCT_SHA" -- README.md
+          git -C "$VERAPHIFY_PRODUCT_ROOT" diff --no-ext-diff --unified=3 "$VERAPHIFY_BASELINE_SHA" "$VERAPHIFY_PRODUCT_SHA" -- README.md > "$RUNNER_TEMP/readme-hq-readme.diff"
+          python - "$RUNNER_TEMP/readme-hq-before.json" "$RUNNER_TEMP/readme-hq-after.json" "$RUNNER_TEMP/readme-hq-qualification.json" "$VERAPHIFY_PRODUCT_ROOT" "$VERAPHIFY_BASELINE_SHA" "$VERAPHIFY_PRODUCT_SHA" "$README_HQ_SHA" <<'PY'
+          import hashlib, json, os, subprocess, sys
+          before_path, after_path, report_path, product_root, baseline, candidate, tool_sha = sys.argv[1:]
+          before = json.load(open(before_path, encoding="utf-8"))
+          after = json.load(open(after_path, encoding="utf-8"))
+          assert after["commit"] == candidate, "README HQ checked the wrong candidate commit"
+          assert after["result"] == "passed", f"README HQ candidate check did not pass: {after['errors']}"
+          first = after["cases"]["first_action"]
+          assert first["result"] == "passed", "README first action smoke did not pass"
+          assert first["documentation"]["status"] == "matched", "README first action did not match its documented command"
+          assert after["cases"]["navigation"]["result"] == "passed", "README local navigation did not pass"
+          def git_blob(commit):
+              return subprocess.check_output(["git", "-C", product_root, "rev-parse", f"{commit}:README.md"], text=True).strip()
+          diff_path = os.path.join(os.environ["RUNNER_TEMP"], "readme-hq-readme.diff")
+          report = {
+              "schema": "veraphify-readme-hq-review/v1",
+              "tool": {
+                  "repository": "vixttha/README-HQ",
+                  "branch": "development/v0.0.7.9",
+                  "commit": tool_sha,
+                  "development_revision": "v0.0.7.9",
+                  "checker_blob": "aea996f387843e3354971d9f17580d2522acc24b",
+                  "guide_blob": "885c752aadaaf54a26ed9a8b42621662aa79cc20",
+                  "release_status": "VERIFY_OFFICIAL_PUBLICATION_EXTERNALLY",
+                  "version_record_source_full_candidate": "99301fbb685c8a933f9b52b7c28c6bb40d26c587"
+              },
+              "technique_library": {
+                  "repository": "vixttha/README-HQ",
+                  "version": "v0.1.11",
+                  "commit": "792c4647fe7746206acf68627e82adaff1af7013",
+                  "combinations": [
+                      "reader-platform-command-route",
+                      "reader-claim-to-proof-map",
+                      "reader-agent-entry-and-authority",
+                      "reader-honest-scope",
+                      "reader-documentation-routing"
+                  ],
+                  "combination_placements": 20,
+                  "unique_techniques": 18,
+                  "library_evidence_status_changed": False
+              },
+              "target": {
+                  "repository": "vixttha/Veraphify",
+                  "baseline_commit": baseline,
+                  "candidate_commit": candidate,
+                  "baseline_readme_git_blob": git_blob(baseline),
+                  "candidate_readme_git_blob": git_blob(candidate),
+                  "baseline_readme_sha256": before.get("sources", {}).get("README.md"),
+                  "candidate_readme_sha256": after.get("sources", {}).get("README.md"),
+                  "readme_diff_sha256": hashlib.sha256(open(diff_path, "rb").read()).hexdigest()
+              },
+              "baseline_check": {
+                  "result": before["result"],
+                  "errors": before["errors"],
+                  "unchecked": before["unchecked"]
+              },
+              "candidate_check": {
+                  "result": after["result"],
+                  "errors": after["errors"],
+                  "unchecked": after["unchecked"],
+                  "first_action_result": first["result"],
+                  "first_action_documentation": first["documentation"],
+                  "navigation_result": after["cases"]["navigation"]["result"],
+                  "receipt_run_url": after.get("run_url")
+              },
+              "workflow": {
+                  "run_id": os.environ.get("GITHUB_RUN_ID"),
+                  "attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+                  "product_sha": candidate
+              },
+              "limitations": [
+                  "The first-action smoke checks the documented git clone command; the full fetch, exact checkout, Node and CLI route is separately covered by the Ubuntu and Windows first-run gates.",
+                  "The checker does not establish visual rendering, network reachability of every external URL, or independent human/fresh-agent usability."
+              ]
+          }
+          open(report_path, "w", encoding="utf-8").write(json.dumps(report, indent=2) + "\n")
+          print(json.dumps(report, indent=2))
+          PY
+      - name: Retain README HQ review evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: veraphify-readme-hq-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/readme-hq-before.json
+            ${{ runner.temp }}/readme-hq-after.json
+            ${{ runner.temp }}/readme-hq-qualification.json
+            ${{ runner.temp }}/readme-hq-readme.diff
+          if-no-files-found: error
+          retention-days: 90
       - name: Verify shared source inventory preflight and importer parity
         if: env.VERAPHIFY_EXPECTED_VERSION == 'v0.0.9.7'
         shell: bash
@@ -403,6 +528,19 @@ jobs:
           $cliPath = Join-Path $env:VERAPHIFY_PRODUCT_ROOT 'veraphifiy.mjs'
           $verifierPath = Join-Path $env:VERAPHIFY_PRODUCT_ROOT 'tests/adopters/verify-handoff.ps1'
           & $verifierPath -HandoffRoot $handoffRoot -CliPath $cliPath -ExpectedPinsSha256 $env:EXPECTED_PINS_SHA256
+      - name: Independently replay minimal adopter packet offline on Windows
+        id: windows-offline-adopter-replay
+        if: ${{ needs.graph-consumers.result == 'success' }}
+        shell: pwsh
+        env:
+          EXPECTED_PINS_SHA256: ${{ needs.graph-consumers.outputs.adopter-pins-sha256 }}
+        run: |
+          $handoffRoot = Join-Path $env:RUNNER_TEMP 'adopter-handoff'
+          $reportPath = Join-Path $env:RUNNER_TEMP 'adopter-offline-replay.json'
+          $replayPath = Join-Path $env:VERAPHIFY_PRODUCT_ROOT 'tests/adopters/replay-offline.mjs'
+          & node $replayPath $handoffRoot $env:EXPECTED_PINS_SHA256 $reportPath
+          if ($LASTEXITCODE -ne 0) { throw "Offline adopter replay failed." }
+          Get-Content -LiteralPath $reportPath | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY
       - name: Reverify the same bundle on Windows
         id: windows-handoff-replay
         if: ${{ needs.graph-consumers.result == 'success' }}
@@ -441,7 +579,7 @@ jobs:
           Write-Output $result
           Add-Content -LiteralPath (Join-Path $env:RUNNER_TEMP 'ps.log') -Value 'PowerShell Vault completed successfully'
       - name: Match the Windows run to the catalog
-        if: ${{ !cancelled() && needs.graph-consumers.result == 'success' && steps.windows-adopter-replay.outcome == 'success' && steps.windows-handoff-replay.outcome == 'success' }}
+        if: ${{ !cancelled() && needs.graph-consumers.result == 'success' && steps.windows-adopter-replay.outcome == 'success' && steps.windows-offline-adopter-replay.outcome == 'success' && steps.windows-handoff-replay.outcome == 'success' }}
         shell: pwsh
         run: |
           python -B test-vault/verify_case_run.py windows $env:RUNNER_TEMP
@@ -454,7 +592,7 @@ jobs:
     needs: graph-consumers
     if: ${{ toJSON(github.event.repository.private) == 'false' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -519,3 +657,16 @@ jobs:
         env:
           HANDOFF: ${{ runner.temp }}/linux-handoff
         run: node test-vault/javascript/verify-archive-replay.mjs "$HANDOFF" --actions
+      - name: Download same-attempt real adopter handoff
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.graph-consumers.outputs.adopter-id }}
+          path: ${{ runner.temp }}/adopter-handoff
+          digest-mismatch: error
+      - name: Independently replay real adopter packet offline on Ubuntu
+        shell: bash
+        env:
+          EXPECTED_PINS_SHA256: ${{ needs.graph-consumers.outputs.adopter-pins-sha256 }}
+        run: |
+          node "$VERAPHIFY_PRODUCT_ROOT/tests/adopters/replay-offline.mjs" "$RUNNER_TEMP/adopter-handoff" "$EXPECTED_PINS_SHA256" "$RUNNER_TEMP/adopter-offline-replay.json"
+          cat "$RUNNER_TEMP/adopter-offline-replay.json" >> "$GITHUB_STEP_SUMMARY"

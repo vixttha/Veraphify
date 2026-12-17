@@ -32,6 +32,8 @@ test("first-run guides are complete, internally linked and honest about candidat
     "docs/agent-navigation.md",
     "docs/troubleshooting.md",
     "docs/transfer-and-replay.md",
+    "docs/evidence/v0.0.9.7/readme-hq-application.md",
+    "docs/evidence/v0.0.9.7/g5-adopter-reconstruction.md",
     "docs/verification.md",
     "docs/evidence/v0.0.9.7/baseline-preservation.json",
     "docs/evidence/v0.0.9.7/g3-first-run.md",
@@ -64,12 +66,22 @@ test("first-run guides are complete, internally linked and honest about candidat
   assert.ok(workflow.includes("id: windows-handoff-replay"));
   assert.ok(workflow.includes("steps.windows-adopter-replay.outcome == 'success'"));
   assert.ok(workflow.includes("steps.windows-handoff-replay.outcome == 'success'"));
+  assert.ok(workflow.includes("id: windows-offline-adopter-replay"));
+  assert.ok(workflow.includes("replay-offline.mjs"));
+  assert.ok(workflow.includes("Independently replay real adopter packet offline on Ubuntu"));
+  assert.ok(workflow.includes("Review README with pinned README HQ v0.0.7.9"));
+  assert.ok(workflow.includes("--profile application"));
+  assert.ok(workflow.includes("--require-smoke"));
+  assert.ok(workflow.includes("README_HQ_SHA: f2f5f66e02b71a5549727be0a013072f8aa51ca2"));
+  assert.ok(workflow.includes("VERAPHIFY_BASELINE_SHA: 2ec33af2ed07168793f8ccd3f341596ae9260d54"));
 
   const readme = readFileSync(resolve(root, "README.md"), "utf8");
   const quickstart = readme.split("## Quickstart")[1]?.split("## What Veraphify does")[0] ?? "";
   assert.ok(quickstart.length > 0);
   assert.ok(!quickstart.includes("66e822b56528c5f3e7b7730709d4b472ae2d5f1e"), "quickstart must not direct users to the historical preview");
   assert.ok(readme.includes("There are no Basic/Tools/Full Veraphify installation profiles."));
+  assert.ok(readme.includes("Provenistem's Basic, Tools and Full labels are its own distribution profiles"));
+  assert.ok(readme.includes("The Full package is a read-only adopter test input"));
   const gettingStarted = readFileSync(resolve(root, "docs/getting-started.md"), "utf8");
   assert.ok(gettingStarted.includes("### Windows PowerShell"));
   assert.ok(gettingStarted.includes("### Linux/macOS Bash"));
